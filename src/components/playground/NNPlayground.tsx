@@ -118,9 +118,10 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             <span className="text-[11px] font-medium tracking-wide text-muted uppercase">{t('epoch')}</span>
             <span className="font-mono text-2xl tabular-nums">{String(final?.epochs ?? 0).padStart(3, '0')}<span className="text-base text-subtle"> / {cfg.epochs}</span></span>
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             <Select label={t('fields.learningRate')} help={help('fields', 'learningRate')} value={cfg.learningRate} options={[0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1]} onChange={(v) => set('learningRate', v)} disabled={busy} locked={isLocked('learningRate')} />
             <Select label={t('fields.activation')} help={help('fields', 'activation')} value={cfg.activation} options={['relu', 'tanh', 'sigmoid', 'linear'] as const} onChange={(v) => set('activation', v)} disabled={busy} locked={isLocked('activation')} format={(v) => t(`activation.${v}`)} />
+            <Select label={t('fields.init')} help={help('fields', 'init')} value={cfg.init} options={['auto', 'small', 'large'] as const} onChange={(v) => set('init', v)} disabled={busy} locked={isLocked('init')} format={(v) => t(`init.${v}`)} />
             <Select label={t('fields.optimizer')} help={help('fields', 'optimizer')} value={cfg.optimizer} options={['sgd', 'momentum', 'adam'] as const} onChange={(v) => set('optimizer', v)} disabled={busy} locked={isLocked('optimizer')} format={(v) => t(`optimizer.${v}`)} />
             <Select label={t('fields.regularization')} help={help('fields', 'regularization')} value={cfg.regularization} options={['none', 'l1', 'l2'] as const} onChange={(v) => set('regularization', v)} disabled={busy} locked={isLocked('regularization')} format={(v) => t(`regularization.${v}`)} />
             <Select label={t('fields.regRate')} help={help('fields', 'regRate')} value={cfg.regRate} options={[0, 0.001, 0.003, 0.01, 0.03, 0.1]} onChange={(v) => set('regRate', v)} disabled={busy || cfg.regularization === 'none'} locked={isLocked('regRate')} />

@@ -15,6 +15,8 @@ export const nn2dConfigSchema = z.object({
   regRate: z.number().min(0),
   batchSize: z.number().int().min(1).max(100),
   epochs: z.number().int().min(1).max(2000),
+  /** Weight init: auto = He for ReLU, Xavier otherwise; small/large are deliberately bad choices for lab 3.6. */
+  init: z.enum(['auto', 'small', 'large']).default('auto'),
 });
 
 export type NN2DConfig = z.infer<typeof nn2dConfigSchema>;

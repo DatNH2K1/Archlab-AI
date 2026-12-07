@@ -64,7 +64,7 @@ self.onmessage = async () => {
   const rows: BenchRow[] = [];
   const t0 = performance.now();
   const s = createSession(
-    { dataset: 'xor', numPoints: 2000, noise: 0, trainRatio: 0.5, features: ['x1', 'x2'], hiddenLayers: [8, 8], activation: 'relu', optimizer: 'adam', learningRate: 0.03, regularization: 'none', regRate: 0, batchSize: 32, epochs: 20 },
+    { dataset: 'xor', numPoints: 2000, noise: 0, trainRatio: 0.5, features: ['x1', 'x2'], hiddenLayers: [8, 8], activation: 'relu', optimizer: 'adam', learningRate: 0.03, regularization: 'none', regRate: 0, batchSize: 32, epochs: 20, init: 'auto' },
     1,
   );
   for (let e = 0; e < 20; e++) s.trainEpoch();

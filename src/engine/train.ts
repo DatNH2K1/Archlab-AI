@@ -57,7 +57,7 @@ export function createSession(cfg: NN2DConfig, seed: number) {
   const rng = createRng(seed);
   const all = generate2D(cfg.dataset, cfg.numPoints, cfg.noise, rng);
   const { train, test } = trainTestSplit(all, cfg.trainRatio, rng);
-  const net = createMLP([cfg.features.length, ...cfg.hiddenLayers, 1], cfg.activation, 'sigmoid', rng);
+  const net = createMLP([cfg.features.length, ...cfg.hiddenLayers, 1], cfg.activation, 'sigmoid', rng, cfg.init);
   const step = createOptimizer(net, { name: cfg.optimizer, learningRate: cfg.learningRate, regularization: cfg.regularization, regRate: cfg.regRate });
   let epoch = 0;
 

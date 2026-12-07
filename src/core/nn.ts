@@ -16,18 +16,27 @@ export type MLP = {
 /** Intermediate state of a forward pass, needed by backward and for neuron visualization. */
 export type ForwardCache = { inputs: Float64Array[]; pre: Float64Array[]; post: Float64Array[] };
 
+export type WeightInit = 'auto' | 'small' | 'large';
+
+/** Std-dev of initial weights. auto: He for ReLU, Xavier otherwise; small/large show vanishing and saturating signals. */
+export function initScale(init: WeightInit, act: ActivationName, nIn: number): number {
+  if (init === 'small') return 0.01;
+  if (init === 'large') return 3;
+  return act === 'relu' ? Math.sqrt(2 / nIn) : Math.sqrt(1 / nIn);
+}
+
 export function createMLP(
   sizes: number[],
   hiddenActivation: ActivationName,
   outputActivation: ActivationName,
   rng: Rng,
+  init: WeightInit = 'auto',
 ): MLP {
   const layers: Layer[] = [];
   for (let l = 0; l < sizes.length - 1; l++) {
     const nIn = sizes[l]!;
     const nOut = sizes[l + 1]!;
-    // He init for ReLU, Xavier otherwise
-    const scale = hiddenActivation === 'relu' ? Math.sqrt(2 / nIn) : Math.sqrt(1 / nIn);
+    const scale = initScale(init, hiddenActivation, nIn);
     const W = new Float64Array(nIn * nOut);
     for (let i = 0; i < W.length; i++) W[i] = rng.normal() * scale;
     layers.push({ nIn, nOut, W, b: new Float64Array(nOut) });

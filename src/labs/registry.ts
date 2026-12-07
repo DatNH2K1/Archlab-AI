@@ -1,8 +1,15 @@
+import { backpropLab } from './ch03-neural-networks/backprop';
+import { hiddenActivationLab } from './ch03-neural-networks/hidden-activation';
+import { initializationLab } from './ch03-neural-networks/initialization';
+import { overfittingLab } from './ch03-neural-networks/overfitting';
+import { spiralLab } from './ch03-neural-networks/spiral';
+import { tuningLab } from './ch03-neural-networks/tuning';
 import { xorLab } from './ch03-neural-networks/xor';
-import { chapterSlugs } from './chapters';
-import { type LabDefinition, labSchema } from './schema';
+import { type ChapterId, chapterSlugs } from './chapters';
+import { type LabDefinition, labSchema, starCount } from './schema';
 
-export const labs: LabDefinition[] = [xorLab];
+/** In course order; the lab page links each lab to its neighbours. */
+export const labs: LabDefinition[] = [xorLab, hiddenActivationLab, backpropLab, spiralLab, overfittingLab, initializationLab, tuningLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));
 
@@ -14,3 +21,17 @@ export const labRouteParams = () => parsed.map((l) => ({ chapter: chapterSlugs[l
 export const findLab = (chapter: string, slug: string) => parsed.find((l) => chapterSlugs[l.chapter] === chapter && l.slug === slug);
 
 export const firstLab = parsed[0]!;
+
+/** Previous and next lab in course order, for the links at the bottom of a lab. */
+export function labNeighbors(id: string) {
+  const i = parsed.findIndex((l) => l.id === id);
+  const pick = (l: (typeof parsed)[number] | undefined) => (l ? { id: l.id, path: labPath(l) } : null);
+  return { prev: pick(parsed[i - 1]), next: pick(parsed[i + 1]) };
+}
+
+/** Chapter outlines for the Learn index; a chapter with no labs yet is shown as coming soon. */
+export type OutlineLab = { id: string; path: string; stars: number };
+export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03'] as const).map((chapter) => ({
+  chapter,
+  labs: parsed.filter((l) => l.chapter === chapter).map((l) => ({ id: l.id, path: labPath(l), stars: starCount(l) })),
+}));

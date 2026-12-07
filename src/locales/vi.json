@@ -100,7 +100,8 @@
       "regularization": "Chính quy hoá",
       "regRate": "Hệ số chính quy",
       "batchSize": "Kích thước lô",
-      "epochs": "Số vòng"
+      "epochs": "Số vòng",
+      "init": "Khởi tạo trọng số"
     },
     "dataset": {
       "circle": "Vòng tròn",
@@ -156,15 +157,24 @@
       "dataset": "dataset",
       "features": "features",
       "hiddenLayers": "hidden layers",
-      "epochsUsed": "epochs"
+      "epochsUsed": "epochs",
+      "init": "weight initialization"
     },
-    "featuresLocked": "Bài này khoá đặc trưng đầu vào: chỉ dùng x₁, x₂ để buộc mạng tự học ranh giới bằng lớp ẩn."
+    "featuresLocked": "Bài này khoá đặc trưng đầu vào: chỉ dùng các đặc trưng đang bật.",
+    "init": {
+      "auto": "Xavier / He",
+      "small": "Rất nhỏ",
+      "large": "Rất lớn"
+    }
   },
   "Lab": {
     "home": "Trang chủ",
     "best": "Tốt nhất",
     "chapter": {
-      "ch03": "Chương 3 · Mạng nơ-ron"
+      "ch03": "Chương 3 · Mạng nơ-ron",
+      "ch00": "Chương 0 · Nền tảng toán & dữ liệu",
+      "ch01": "Chương 1 · Hồi quy",
+      "ch02": "Chương 2 · Phân loại"
     },
     "explain": "Giải thích",
     "challenge": "Thử thách",
@@ -177,12 +187,39 @@
       "params": "Số tham số",
       "epochs": "Số vòng"
     },
-    "starsAria": "{value} trên {total} sao"
+    "starsAria": "{value} trên {total} sao",
+    "prev": "Bài trước",
+    "next": "Bài tiếp",
+    "backToCourse": "Về danh sách bài học"
   },
   "Labs": {
     "ch03_xor": {
       "title": "3.1 Perceptron & bài toán XOR",
       "explain": "Dữ liệu XOR: điểm xanh ở góc phần tư I và III, điểm cam ở góc II và IV. Không có đường thẳng nào tách được hai màu.\n\nMạng không có lớp ẩn thực chất chỉ là hồi quy logistic, nên ranh giới luôn là một đường thẳng. Hãy nhấn ▶ ngay để thấy nó thất bại.\n\nThêm lớp ẩn để mạng uốn cong được ranh giới. Thử các hàm kích hoạt và bộ tối ưu khác nhau: lời giải gọn và nhanh nhất đạt 3 sao."
+    },
+    "ch03_hidden-activation": {
+      "title": "3.2 Lớp ẩn & hàm kích hoạt",
+      "explain": "Dữ liệu vòng tròn: một đĩa xanh nằm giữa vành cam. Bài này chỉ cho dùng x₁ và x₂, không có lối tắt x².\n\nNhấn ▶ ngay: không có lớp ẩn thì ranh giới là đường thẳng và thất bại. Giờ thêm một lớp ẩn nhưng chọn hàm kích hoạt Tuyến tính: vẫn là đường thẳng, vì chồng nhiều lớp tuyến tính vẫn chỉ là tuyến tính.\n\nĐổi sang ReLU, Tanh hoặc Sigmoid và quan sát: mỗi nơ-ron ẩn vẽ một nhát cắt thẳng, nơ-ron đầu ra ghép các nhát cắt thành một hình khép kín. Ba nơ-ron ReLU là đủ để tạo một tam giác bao quanh đĩa."
+    },
+    "ch03_spiral": {
+      "title": "3.4 Xoắn ốc: sâu hay rộng",
+      "explain": "Hai đường xoắn ốc lồng vào nhau là bộ dữ liệu 2D khó nhất ở đây: ranh giới phải uốn quanh tâm nhiều vòng.\n\nMạng nhỏ không uốn được nhiều như vậy. Thử thêm nơ-ron vào một lớp (mạng rộng hơn) so với thêm lớp (mạng sâu hơn), rồi xem bản đồ nhiệt của từng nơ-ron: lớp sau ghép các hình đơn giản của lớp trước thành hình phức tạp hơn.\n\nĐặc trưng đầu vào cũng giúp ích: sin x₁ và sin x₂ vốn đã gợn sóng nên mạng cần ít nơ-ron hơn. Mạng lớn sẽ học thuộc các điểm huấn luyện, nên hãy theo dõi lỗi kiểm tra và thêm một chút L2 nếu nó tăng."
+    },
+    "ch03_overfitting": {
+      "title": "3.5 Quá khớp & chính quy hoá",
+      "explain": "Chỉ 10% số điểm được dùng để huấn luyện, lại còn nhiễu. Một mạng lớn có thể khớp hoàn hảo 20 điểm đó (lỗi huấn luyện gần 0) trong khi lỗi kiểm tra tăng vọt: đó là quá khớp.\n\nNhấn ▶ và so sánh hai đường lỗi. Sau đó chống lại nó: L2 kéo trọng số về gần 0 cho ranh giới mượt hơn, L1 tắt hẳn các trọng số vô ích, ít vòng hơn để dừng trước khi học thuộc, còn mạng nhỏ hơn thì đơn giản là ít khả năng ghi nhớ hơn.\n\nTốt nhất là chọn đúng đặc trưng đầu vào: x₁² và x₂² mô tả trực tiếp hình tròn, nên mô hình rất nhỏ vẫn tổng quát hoá tốt."
+    },
+    "ch03_initialization": {
+      "title": "3.6 Khởi tạo & gradient biến mất",
+      "explain": "Một mạng sâu: 6 lớp ẩn, huấn luyện bằng SGD thuần. Nhấn ▶ và lỗi đứng yên quanh 0,69: mạng không học được gì.\n\nKhi lan truyền ngược, gradient bị nhân với trọng số và độ dốc hàm kích hoạt của từng lớp. Độ dốc của Sigmoid tối đa chỉ 0,25, nên sau 6 lớp gần như không còn gì đến được các lớp đầu: đó là gradient biến mất. Trọng số ban đầu quá nhỏ làm tình hình tệ hơn, còn quá lớn thì đẩy nơ-ron vào vùng bão hoà, nơi độ dốc gần bằng 0.\n\nĐể ý các ô nơ-ron ẩn: lúc đầu chúng gần như chỉ có một màu, vì mỗi nơ-ron cho ra gần cùng một giá trị ở mọi điểm, tín hiệu đã bị mất trên đường đi. Khi mạng học được, các ô sẽ hiện hình rõ dần.\n\nThử Tanh (độ dốc tới 1) cùng khởi tạo Xavier / He, cách khởi tạo giúp tín hiệu giữ nguyên độ lớn, rồi chỉnh tốc độ học."
+    },
+    "ch03_tuning": {
+      "title": "3.7 Tinh chỉnh siêu tham số",
+      "explain": "XOR có nhiễu, và mọi thiết lập trừ dữ liệu đều do bạn quyết định: số lớp, số nơ-ron, hàm kích hoạt, bộ tối ưu, tốc độ học, chính quy hoá, kích thước lô, số vòng.\n\nCấu hình ban đầu học quá chậm. Mỗi lần chỉ đổi một thứ rồi so sánh kết quả: đó là cách tinh chỉnh trong thực tế. Thứ tự hợp lý là bộ tối ưu và tốc độ học trước, rồi kích thước mạng, cuối cùng là chính quy hoá.\n\nSao thứ 3 đòi hỏi một mạng gọn: mô hình lớn thì dễ, nhỏ mà chính xác mới cần suy nghĩ."
+    },
+    "ch03_backprop": {
+      "title": "3.3 Lan truyền ngược từng bước",
+      "explain": "Làm sao mạng biết nên chỉnh mỗi trọng số theo hướng nào? Nhờ lan truyền ngược: tính lỗi, rồi đi ngược từ đầu ra về đầu vào, áp dụng quy tắc chuỗi qua từng lớp.\n\nĐây là một mạng đủ nhỏ để theo dõi bằng tay: 2 đầu vào, 2 nơ-ron ẩn dùng tanh, 1 đầu ra dùng sigmoid, và một mẫu huấn luyện. Mỗi bước đều hiện công thức kèm con số thật.\n\nTrước khi xem mỗi nhóm gradient, hãy đoán dấu của nó: dấu + nghĩa là tăng trọng số đó sẽ làm lỗi tăng, nên gradient descent sẽ giảm nó. Bạn chỉ cần xét dấu của các thừa số trong công thức."
     }
   },
   "Theme": {
@@ -280,6 +317,10 @@
       "hiddenLayers": {
         "text": "Các lớp nơ-ron nằm giữa đầu vào và đầu ra. Mỗi ô là một nơ-ron; hình bên trong cho thấy nơ-ron đó phản ứng thế nào trên toàn mặt phẳng.",
         "tip": "Thêm lớp hoặc nơ-ron giúp mạng học ranh giới phức tạp hơn, nhưng cũng tăng số tham số và nguy cơ overfitting."
+      },
+      "init": {
+        "text": "Cách chọn trọng số ban đầu. Xavier/He điều chỉnh độ lớn theo số nơ-ron của lớp, để tín hiệu và gradient giữ được độ lớn hợp lý qua mọi lớp (He cho ReLU, Xavier cho các hàm khác).",
+        "tip": "Trọng số quá nhỏ làm tín hiệu teo dần qua từng lớp (gradient biến mất); quá lớn đẩy sigmoid/tanh vào vùng bão hoà, nơi gradient gần bằng 0."
       }
     },
     "metrics": {
@@ -302,6 +343,72 @@
       "epochsUsed": {
         "text": "Số vòng huấn luyện đã chạy để đạt kết quả.",
         "tip": "Bộ tối ưu và tốc độ học tốt giúp đạt mục tiêu với ít vòng hơn."
+      }
+    }
+  },
+  "Learn": {
+    "title": "Khoá học",
+    "subtitle": "Mỗi bài gồm phần giải thích ngắn, thực hành huấn luyện, rồi thử thách 1–3 sao. Số sao cao nhất được lưu trên trình duyệt này.",
+    "soon": "Sắp ra mắt",
+    "chapterDesc": {
+      "ch00": "Vector và ma trận, đạo hàm và gradient, xác suất, khám phá dữ liệu.",
+      "ch01": "Hồi quy tuyến tính, gradient descent, SGD/Momentum/Adam, đặc trưng đa thức, đánh đổi bias–variance.",
+      "ch02": "Hồi quy logistic, chỉ số đánh giá, k-NN, cây quyết định, SVM, dữ liệu mất cân bằng."
+    }
+  },
+  "Backprop": {
+    "network": "Mạng 2-2-1",
+    "newExample": "Ví dụ khác",
+    "legend": "Độ dày cạnh = |trọng số|. Sau khi lộ gradient: đỏ = gradient dương (trọng số sẽ giảm), xanh = âm (trọng số sẽ tăng).",
+    "stepOf": "Bước {n}/{total}",
+    "back": "Quay lại",
+    "forward": "Tiếp",
+    "check": "Kiểm tra",
+    "predict": "Đoán dấu của từng gradient:",
+    "predictResult": "Dự đoán của bạn:",
+    "hintV": "Gợi ý: dấu của ∂L/∂z × dấu của hⱼ.",
+    "hintW": "Gợi ý: dấu của ∂L/∂zⱼ (bước trước) × dấu của xᵢ.",
+    "score": "Số dấu đoán đúng",
+    "tier1": "Đi hết tất cả các bước",
+    "tier2": "Đoán đúng dấu ít nhất {n}/{total} gradient",
+    "tier3": "Đoán đúng cả {total} dấu",
+    "done": "Hoàn thành: {stars}/3 sao. Thử ví dụ khác để luyện thêm.",
+    "steps": {
+      "start": {
+        "title": "Mạng và một mẫu dữ liệu",
+        "text": "Đầu vào x₁, x₂ với nhãn y. Trọng số w nối đầu vào với lớp ẩn, v nối lớp ẩn với đầu ra. Độ lệch (bias) bắt đầu bằng 0 và được lược bớt cho phép tính gọn."
+      },
+      "hidden": {
+        "title": "Lan truyền xuôi: lớp ẩn",
+        "text": "Mỗi nơ-ron ẩn lấy tổng có trọng số của đầu vào, gọi là z, rồi nén nó vào khoảng (−1, 1) bằng tanh."
+      },
+      "output": {
+        "title": "Lan truyền xuôi: đầu ra",
+        "text": "Nơ-ron đầu ra cộng các giá trị ẩn theo trọng số v, sau đó sigmoid biến kết quả thành xác suất ŷ để nhãn bằng 1."
+      },
+      "loss": {
+        "title": "Hàm lỗi",
+        "text": "Cross-entropy đo mức sai của ŷ: gần 0 khi ŷ khớp với y, rất lớn khi mô hình tự tin mà sai."
+      },
+      "dOut": {
+        "title": "Lan truyền ngược: sai số đầu ra",
+        "text": "Lan truyền ngược bắt đầu từ đây. Với sigmoid và cross-entropy, đạo hàm của lỗi theo z gọn lại chỉ còn ŷ − y: dương khi dự đoán quá cao."
+      },
+      "gradV": {
+        "title": "Gradient của trọng số đầu ra",
+        "text": "Quy tắc chuỗi: z = v₁h₁ + v₂h₂ nên ∂z/∂vⱼ = hⱼ. Nhân sai số đầu ra với giá trị đã chảy qua cạnh đó."
+      },
+      "dHidden": {
+        "title": "Lan truyền ngược: lớp ẩn",
+        "text": "Sai số chảy ngược theo từng v về các nơ-ron ẩn, rồi đi qua tanh với độ dốc 1 − h². Nơ-ron bão hoà (h gần ±1) gần như không truyền được gì về."
+      },
+      "gradW": {
+        "title": "Gradient của trọng số lớp ẩn",
+        "text": "Cùng một quy luật ở lớp dưới: sai số tại zⱼ nhân với đầu vào xᵢ đã đi vào cạnh đó."
+      },
+      "update": {
+        "title": "Cập nhật",
+        "text": "Gradient descent dịch mỗi trọng số một bước nhỏ ngược chiều gradient. Chạy lại cùng mẫu đó thì lỗi đã thấp hơn: đó là một bước học."
       }
     }
   }

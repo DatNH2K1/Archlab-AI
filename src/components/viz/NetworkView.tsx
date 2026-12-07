@@ -1,5 +1,5 @@
 'use client';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ActivationName } from '@/core/activations';
 import { allFeatures, type FeatureName, featureFns } from '@/core/features';
 import type { NetworkSnapshot } from '@/engine/train';
@@ -8,7 +8,9 @@ import { Heatmap } from './Heatmap';
 
 const NODE = 34;
 const ROW = 46;
-const COL = 116;
+/** Column spacing: as wide as this, shrunk to fit the container down to MIN_COL, then it scrolls. */
+const MAX_COL = 116;
+const MIN_COL = 70;
 const TOP = 44;
 
 type Props = {
@@ -41,9 +43,18 @@ function featureThumbs(size = 20) {
 /** TensorFlow-Playground-style network diagram: neuron heatmaps, edges weighted by sign and magnitude. */
 export function NetworkView({ features, hiddenLayers, activation, snapshot, disabled, featuresLocked, lockedNotice, featureLabel, neuronsLabel, addNeuronLabel, removeNeuronLabel, onToggleFeature, onNeurons }: Props) {
   const thumbs = useMemo(() => featureThumbs(), []);
+  const box = useRef<HTMLDivElement>(null);
+  const [boxWidth, setBoxWidth] = useState(0);
+  useEffect(() => {
+    if (!box.current) return;
+    const ro = new ResizeObserver(([e]) => setBoxWidth(e!.contentRect.width));
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, []);
   const columns = [allFeatures.length, ...hiddenLayers, 1];
   const maxRows = Math.max(...columns);
   const height = TOP + maxRows * ROW;
+  const COL = boxWidth ? Math.max(MIN_COL, Math.min(MAX_COL, (boxWidth - NODE - 60) / (columns.length - 1))) : MAX_COL;
   const width = (columns.length - 1) * COL + NODE + 60;
   const yOf = (count: number, i: number) => TOP + ((maxRows - count) * ROW) / 2 + i * ROW;
   const xOf = (c: number) => 30 + c * COL;
@@ -73,7 +84,7 @@ export function NetworkView({ features, hiddenLayers, activation, snapshot, disa
           {lockedNotice}
         </p>
       )}
-    <div className="overflow-x-auto">
+    <div ref={box} className="overflow-x-auto">
       <div className="relative" style={{ width, height }}>
         <svg width={width} height={height} className="absolute inset-0">
           {edges.map((e, k) => {

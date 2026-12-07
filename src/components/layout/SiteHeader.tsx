@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { firstLab, labPath } from '@/labs/registry';
 import { ThemeToggle } from '../theme/ThemeToggle';
 
 export function SiteHeader() {
@@ -12,7 +11,7 @@ export function SiteHeader() {
   const other = locale === 'vi' ? 'en' : 'vi';
   const switchHref = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${other}`);
   const links = [
-    { href: `/${locale}${labPath(firstLab)}`, label: t('learn'), match: '/learn' },
+    { href: `/${locale}/learn/`, label: t('learn'), match: '/learn' },
     { href: `/${locale}/play/nn/`, label: t('playground'), match: '/play' },
   ];
   return (
