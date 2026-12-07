@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HeroArt } from '@/components/layout/HeroArt';
+import { firstLab, labPath } from '@/labs/registry';
 
 const modalities = [
   { key: 'tabular', icon: 'M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14', ready: true },
@@ -27,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h1 className="text-4xl leading-tight font-semibold tracking-tight md:text-5xl">{t('title')}</h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted">{t('subtitle')}</p>
           <div className="flex flex-wrap gap-3">
-            <Link className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-accent/25 transition hover:bg-accent/90" href={`/${locale}/learn/ch03.xor/`}>{t('startLab')} →</Link>
+            <Link className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-accent/25 transition hover:bg-accent/90" href={`/${locale}${labPath(firstLab)}`}>{t('startLab')} →</Link>
             <Link className="rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium transition hover:bg-canvas" href={`/${locale}/play/nn/`}>{t('openPlayground')}</Link>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">

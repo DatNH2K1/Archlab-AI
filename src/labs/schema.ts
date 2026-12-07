@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { nn2dConfigSchema } from '@/engine/config';
+import { type ChapterId, chapterSlugs } from './chapters';
 
 export const metricSchema = z.enum(['test_accuracy', 'test_loss', 'train_loss', 'params', 'epochs']);
 
@@ -11,7 +12,9 @@ export const challengeSchema = z.object({
 
 export const labSchema = z.object({
   id: z.string().regex(/^ch\d{2}\.[a-z0-9-]+$/),
-  chapter: z.string(),
+  /** URL segment, unique within its chapter: /learn/<chapter slug>/<slug>/ */
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  chapter: z.enum(Object.keys(chapterSlugs) as [ChapterId, ...ChapterId[]]),
   modality: z.enum(['tabular', 'timeseries', 'image', 'audio', 'video', 'text', 'generative', 'rl']),
   playground: z.literal('nn2d'),
   seed: z.number().int(),

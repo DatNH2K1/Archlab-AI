@@ -3,6 +3,7 @@ import type { LabDefinition } from '../schema';
 /** Lab 3.1, Perceptron & XOR: why hidden layers are needed. */
 export const xorLab: LabDefinition = {
   id: 'ch03.xor',
+  slug: 'perceptron-xor',
   chapter: 'ch03',
   modality: 'tabular',
   playground: 'nn2d',
