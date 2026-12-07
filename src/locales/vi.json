@@ -1,0 +1,228 @@
+{
+  "Nav": {
+    "learn": "Học",
+    "playground": "Thực hành"
+  },
+  "Home": {
+    "badge": "Học AI/ML bằng cách tự tay thử",
+    "title": "Hiểu AI từ bên trong, ngay trên trình duyệt",
+    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng nơ-ron thay đổi. Từ hồi quy tuyến tính tới tinh chỉnh LLM, mỗi bài là một thử thách có chấm điểm.",
+    "startLab": "Bắt đầu bài học đầu tiên",
+    "openPlayground": "Mở trang thực hành",
+    "points": {
+      "p1": "Chạy 100% trên trình duyệt",
+      "p2": "Không cần GPU hay cài đặt",
+      "p3": "Mã nguồn mở"
+    },
+    "modalitiesTitle": "Học qua mọi loại dữ liệu",
+    "ready": "Đã có",
+    "soon": "Sắp có",
+    "modalities": {
+      "tabular": {
+        "title": "Dữ liệu bảng",
+        "desc": "Hồi quy, phân loại, cây quyết định, mạng nơ-ron."
+      },
+      "timeseries": {
+        "title": "Chuỗi thời gian",
+        "desc": "Dự báo doanh số, thời tiết bằng mạng LSTM."
+      },
+      "image": {
+        "title": "Hình ảnh",
+        "desc": "Phép tích chập, mạng CNN, học chuyển giao bằng webcam."
+      },
+      "audio": {
+        "title": "Âm thanh",
+        "desc": "Phổ tần số, nhận dạng từ khoá, mô hình Whisper."
+      },
+      "video": {
+        "title": "Video",
+        "desc": "Nhận dạng tư thế và động tác theo thời gian thực."
+      },
+      "text": {
+        "title": "Văn bản & LLM",
+        "desc": "Token, vector nhúng, cơ chế chú ý, GPT thu nhỏ, LoRA, RAG."
+      },
+      "generative": {
+        "title": "Mô hình sinh",
+        "desc": "Bộ tự mã hoá, VAE, GAN, mô hình khuếch tán."
+      },
+      "rl": {
+        "title": "Học tăng cường",
+        "desc": "Q-learning, gradient chính sách."
+      }
+    },
+    "roadmapTitle": "Lộ trình",
+    "chapters": {
+      "ch00": "Nền tảng toán & dữ liệu",
+      "ch01": "Hồi quy",
+      "ch02": "Phân loại",
+      "ch03": "Mạng nơ-ron",
+      "ch04": "Học không giám sát",
+      "ch05": "Chuỗi thời gian",
+      "ch06": "Thị giác máy tính",
+      "ch07": "Âm thanh",
+      "ch08": "Video & tư thế",
+      "ch09": "Xử lý ngôn ngữ tự nhiên",
+      "ch10": "Transformer & LLM",
+      "ch11": "Mô hình sinh"
+    }
+  },
+  "Playground": {
+    "title": "Sân chơi mạng nơ-ron",
+    "subtitle": "Chọn dữ liệu, dựng mạng và nhấn ▶ để xem mạng học như thế nào.",
+    "train": "Huấn luyện",
+    "pause": "Tạm dừng",
+    "reset": "Đặt lại",
+    "step": "Chạy 1 vòng",
+    "epoch": "Vòng",
+    "data": "Dữ liệu",
+    "output": "Kết quả",
+    "hiddenLayersCount": "{count} lớp ẩn",
+    "neurons": "{count} nơ-ron",
+    "addLayer": "Thêm lớp",
+    "removeLayer": "Bớt lớp",
+    "params": "Tham số",
+    "networkHint": "Nhấn vào đặc trưng đầu vào để bật/tắt. Màu cạnh: xanh = trọng số dương, cam = trọng số âm; nét càng đậm, trọng số càng lớn.",
+    "testLoss": "Lỗi kiểm tra",
+    "trainLoss": "Lỗi huấn luyện",
+    "testAcc": "Độ chính xác",
+    "showTest": "Hiện dữ liệu kiểm tra (viền đậm)",
+    "fields": {
+      "dataset": "Dữ liệu",
+      "numPoints": "Số điểm",
+      "noise": "Nhiễu",
+      "trainRatio": "Tỉ lệ huấn luyện",
+      "features": "Đặc trưng",
+      "hiddenLayers": "Lớp ẩn",
+      "activation": "Hàm kích hoạt",
+      "optimizer": "Bộ tối ưu",
+      "learningRate": "Tốc độ học",
+      "regularization": "Chính quy hoá",
+      "regRate": "Hệ số chính quy",
+      "batchSize": "Kích thước lô",
+      "epochs": "Số vòng"
+    },
+    "dataset": {
+      "circle": "Vòng tròn",
+      "xor": "XOR",
+      "gauss": "Gauss",
+      "spiral": "Xoắn ốc"
+    },
+    "activation": {
+      "relu": "ReLU",
+      "tanh": "Tanh",
+      "sigmoid": "Sigmoid",
+      "linear": "Tuyến tính"
+    },
+    "optimizer": {
+      "sgd": "SGD",
+      "momentum": "Momentum",
+      "adam": "Adam"
+    },
+    "regularization": {
+      "none": "Không",
+      "l1": "L1",
+      "l2": "L2"
+    },
+    "feature": {
+      "x1": "x₁",
+      "x2": "x₂",
+      "x1sq": "x₁²",
+      "x2sq": "x₂²",
+      "x1x2": "x₁x₂",
+      "sinx1": "sin x₁",
+      "sinx2": "sin x₂"
+    },
+    "a11yBoundary": "Ranh giới quyết định của mô hình",
+    "a11yLossChart": "Lỗi theo từng vòng",
+    "chartEpoch": "vòng {n}",
+    "addNeuron": "Thêm nơ-ron",
+    "removeNeuron": "Bớt nơ-ron",
+    "terms": {
+      "learningRate": "learning rate",
+      "activation": "activation function",
+      "optimizer": "optimizer",
+      "regularization": "regularization",
+      "regRate": "regularization rate",
+      "batchSize": "batch size",
+      "epochs": "epochs",
+      "trainRatio": "train/test split",
+      "noise": "noise",
+      "trainLoss": "train loss",
+      "testLoss": "test loss",
+      "testAcc": "accuracy",
+      "hiddenLayersCount": "hidden layers",
+      "params": "parameters"
+    }
+  },
+  "Lab": {
+    "home": "Trang chủ",
+    "best": "Tốt nhất",
+    "chapter": {
+      "ch03": "Chương 3 · Mạng nơ-ron"
+    },
+    "explain": "Giải thích",
+    "challenge": "Thử thách",
+    "result": "Đạt {stars}/{total} sao!",
+    "tryAgain": "Chưa đạt sao nào, hãy thử cấu hình khác.",
+    "metric": {
+      "test_accuracy": "Độ chính xác kiểm tra",
+      "test_loss": "Lỗi kiểm tra",
+      "train_loss": "Lỗi huấn luyện",
+      "params": "Số tham số",
+      "epochs": "Số vòng"
+    },
+    "starsAria": "{value} trên {total} sao"
+  },
+  "Labs": {
+    "ch03_xor": {
+      "title": "3.1 Perceptron & bài toán XOR",
+      "explain": "Dữ liệu XOR: điểm xanh ở góc phần tư I và III, điểm cam ở góc II và IV. Không có đường thẳng nào tách được hai màu.\n\nMạng không có lớp ẩn thực chất chỉ là hồi quy logistic, nên ranh giới luôn là một đường thẳng. Hãy nhấn ▶ ngay để thấy nó thất bại.\n\nThêm lớp ẩn để mạng uốn cong được ranh giới. Thử các hàm kích hoạt và bộ tối ưu khác nhau: lời giải gọn và nhanh nhất đạt 3 sao."
+    }
+  },
+  "Theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống"
+  },
+  "Spike": {
+    "title": "Thử nghiệm: Pyodide & TF.js",
+    "runPy": "Chạy thử Pyodide",
+    "runTf": "Chạy thử TF.js",
+    "env": "crossOriginIsolated: {coi} · WebGPU: {gpu}",
+    "yes": "có",
+    "no": "không",
+    "colStep": "Bước",
+    "colMs": "ms",
+    "colOk": "Đạt",
+    "colNote": "Ghi chú",
+    "colBackend": "Backend",
+    "colTask": "Tác vụ",
+    "timeout": "Quá thời gian {ms} ms; đã dừng và khởi động lại Python",
+    "steps": {
+      "load": "Tải Pyodide (lần đầu)",
+      "numpy": "Tải gói numpy",
+      "sklearn": "Tải gói scikit-learn (kèm scipy)",
+      "sklearnRun": "sklearn: LogisticRegression + kNN trên make_moons",
+      "grade": "Chấm bài: code người học + kiểm thử",
+      "binding": "JS gọi hàm Python step() 10.000 lần",
+      "syntax": "Lỗi cú pháp",
+      "loop": "Vòng lặp vô hạn, giới hạn 3 giây",
+      "reload": "Sau khi quá giờ: tải lại Pyodide + numpy (từ bộ nhớ đệm)"
+    },
+    "coreBackend": "core (TS tự viết)",
+    "tasks": {
+      "mlp": "MLP 2-8-8-1, 1000 mẫu, 20 vòng",
+      "cnn": "CNN nhỏ, 512 ảnh 28×28, 2 vòng",
+      "gpu": "navigator.gpu trong worker",
+      "init": "Khởi tạo"
+    },
+    "notes": {
+      "yes": "có",
+      "no": "không",
+      "error": "lỗi:",
+      "unavailable": "không khả dụng"
+    }
+  }
+}

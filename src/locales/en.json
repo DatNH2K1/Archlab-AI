@@ -1,0 +1,228 @@
+{
+  "Nav": {
+    "learn": "Learn",
+    "playground": "Playground"
+  },
+  "Home": {
+    "badge": "Learn AI/ML by doing",
+    "title": "Understand AI from the inside, right in your browser",
+    "subtitle": "Tweak models, train them and watch every neuron change. From linear regression to fine-tuning LLMs, every lesson is a scored challenge.",
+    "startLab": "Start the first lab",
+    "openPlayground": "Open Playground",
+    "points": {
+      "p1": "Runs 100% in the browser",
+      "p2": "No GPU or install needed",
+      "p3": "Open source"
+    },
+    "modalitiesTitle": "Learn across every kind of data",
+    "ready": "Available",
+    "soon": "Coming soon",
+    "modalities": {
+      "tabular": {
+        "title": "Tabular",
+        "desc": "Regression, classification, trees, neural nets."
+      },
+      "timeseries": {
+        "title": "Time series",
+        "desc": "Forecast sales and weather with LSTMs."
+      },
+      "image": {
+        "title": "Images",
+        "desc": "Convolutions, CNNs, transfer learning with your webcam."
+      },
+      "audio": {
+        "title": "Audio",
+        "desc": "Spectrograms, keyword spotting, Whisper."
+      },
+      "video": {
+        "title": "Video",
+        "desc": "Real-time pose and action recognition."
+      },
+      "text": {
+        "title": "Text & LLMs",
+        "desc": "Tokens, embeddings, attention, mini GPT, LoRA, RAG."
+      },
+      "generative": {
+        "title": "Generative",
+        "desc": "Autoencoders, VAEs, GANs, diffusion."
+      },
+      "rl": {
+        "title": "Reinforcement",
+        "desc": "Q-learning, policy gradients."
+      }
+    },
+    "roadmapTitle": "Roadmap",
+    "chapters": {
+      "ch00": "Math & data foundations",
+      "ch01": "Regression",
+      "ch02": "Classification",
+      "ch03": "Neural networks",
+      "ch04": "Unsupervised learning",
+      "ch05": "Time series",
+      "ch06": "Computer vision",
+      "ch07": "Audio",
+      "ch08": "Video & pose",
+      "ch09": "NLP foundations",
+      "ch10": "Transformers & LLMs",
+      "ch11": "Generative"
+    }
+  },
+  "Playground": {
+    "title": "Neural Net Playground",
+    "subtitle": "Pick a dataset, build a network and press ▶ to watch it learn.",
+    "train": "Train",
+    "pause": "Pause",
+    "reset": "Reset",
+    "step": "Run 1 epoch",
+    "epoch": "Epoch",
+    "data": "Data",
+    "output": "Output",
+    "hiddenLayersCount": "{count, plural, one {# hidden layer} other {# hidden layers}}",
+    "neurons": "{count, plural, one {# neuron} other {# neurons}}",
+    "addLayer": "Add layer",
+    "removeLayer": "Remove layer",
+    "params": "Params",
+    "networkHint": "Click an input feature to toggle it. Edge color: blue = positive weight, orange = negative; thicker means larger.",
+    "testLoss": "Test loss",
+    "trainLoss": "Train loss",
+    "testAcc": "Accuracy",
+    "showTest": "Show test data (contrasting ring)",
+    "fields": {
+      "dataset": "Dataset",
+      "numPoints": "Points",
+      "noise": "Noise",
+      "trainRatio": "Train ratio",
+      "features": "Features",
+      "hiddenLayers": "Hidden layers",
+      "activation": "Activation",
+      "optimizer": "Optimizer",
+      "learningRate": "Learning rate",
+      "regularization": "Regularization",
+      "regRate": "Reg. rate",
+      "batchSize": "Batch size",
+      "epochs": "Epochs"
+    },
+    "dataset": {
+      "circle": "Circle",
+      "xor": "XOR",
+      "gauss": "Gaussian",
+      "spiral": "Spiral"
+    },
+    "activation": {
+      "relu": "ReLU",
+      "tanh": "Tanh",
+      "sigmoid": "Sigmoid",
+      "linear": "Linear"
+    },
+    "optimizer": {
+      "sgd": "SGD",
+      "momentum": "Momentum",
+      "adam": "Adam"
+    },
+    "regularization": {
+      "none": "None",
+      "l1": "L1",
+      "l2": "L2"
+    },
+    "feature": {
+      "x1": "x₁",
+      "x2": "x₂",
+      "x1sq": "x₁²",
+      "x2sq": "x₂²",
+      "x1x2": "x₁x₂",
+      "sinx1": "sin x₁",
+      "sinx2": "sin x₂"
+    },
+    "a11yBoundary": "Decision boundary of the model",
+    "a11yLossChart": "Loss per epoch",
+    "chartEpoch": "epoch {n}",
+    "addNeuron": "Add neuron",
+    "removeNeuron": "Remove neuron",
+    "terms": {
+      "learningRate": "learning rate",
+      "activation": "activation function",
+      "optimizer": "optimizer",
+      "regularization": "regularization",
+      "regRate": "regularization rate",
+      "batchSize": "batch size",
+      "epochs": "epochs",
+      "trainRatio": "train/test split",
+      "noise": "noise",
+      "trainLoss": "train loss",
+      "testLoss": "test loss",
+      "testAcc": "accuracy",
+      "hiddenLayersCount": "hidden layers",
+      "params": "parameters"
+    }
+  },
+  "Lab": {
+    "home": "Home",
+    "best": "Best",
+    "chapter": {
+      "ch03": "Chapter 3 · Neural networks"
+    },
+    "explain": "Explanation",
+    "challenge": "Challenge",
+    "result": "Earned {stars}/{total} stars!",
+    "tryAgain": "No stars yet, try another configuration.",
+    "metric": {
+      "test_accuracy": "Test accuracy",
+      "test_loss": "Test loss",
+      "train_loss": "Train loss",
+      "params": "Parameters",
+      "epochs": "Epochs"
+    },
+    "starsAria": "{value} of {total} stars"
+  },
+  "Labs": {
+    "ch03_xor": {
+      "title": "3.1 Perceptron & the XOR problem",
+      "explain": "XOR data: blue points in quadrants I and III, orange in II and IV. No straight line separates them.\n\nA network with no hidden layer is just logistic regression, so its boundary is always a straight line. Press ▶ now to watch it fail.\n\nAdd a hidden layer so the network can bend the boundary. Try different activations and optimizers: the most compact and fastest solution earns 3 stars."
+    }
+  },
+  "Theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Spike": {
+    "title": "Spike: Pyodide & TF.js",
+    "runPy": "Run Pyodide spike",
+    "runTf": "Run TF.js spike",
+    "env": "crossOriginIsolated: {coi} · WebGPU: {gpu}",
+    "yes": "yes",
+    "no": "no",
+    "colStep": "Step",
+    "colMs": "ms",
+    "colOk": "OK",
+    "colNote": "Note",
+    "colBackend": "Backend",
+    "colTask": "Task",
+    "timeout": "Timed out after {ms} ms; Python was stopped and restarted",
+    "steps": {
+      "load": "Load Pyodide (first time)",
+      "numpy": "loadPackage numpy",
+      "sklearn": "loadPackage scikit-learn (pulls scipy)",
+      "sklearnRun": "sklearn: LogisticRegression + kNN on make_moons",
+      "grade": "Grading: learner code + tests",
+      "binding": "JS calls Python step() 10,000 times",
+      "syntax": "Syntax error",
+      "loop": "Infinite loop, 3 s timeout",
+      "reload": "After timeout: reload Pyodide + numpy (cached)"
+    },
+    "coreBackend": "core (hand-written TS)",
+    "tasks": {
+      "mlp": "MLP 2-8-8-1, 1000 samples, 20 epochs",
+      "cnn": "Small CNN, 512 images 28×28, 2 epochs",
+      "gpu": "navigator.gpu in worker",
+      "init": "Initialize"
+    },
+    "notes": {
+      "yes": "yes",
+      "no": "no",
+      "error": "error:",
+      "unavailable": "unavailable"
+    }
+  }
+}

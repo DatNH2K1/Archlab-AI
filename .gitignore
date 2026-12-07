@@ -1,1 +1,29 @@
+# === Dependencies ===
+node_modules/
+
+# === Build output (Next.js) ===
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# === Testing ===
+coverage/
+test-results/
+playwright-report/
+
+# === Logs ===
+*.log
+npm-debug.log*
+
+# === Environment ===
+.env*.local
+
+# === IDE / Editor ===
 .idea/
+.vscode/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+

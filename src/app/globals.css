@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the .dark class on <html>, set by ThemeProvider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Raw palette per theme. Components only use the semantic tokens declared in @theme below. */
+:root {
+  color-scheme: light;
+  --c-canvas: #f6f7f9;
+  --c-surface: #ffffff;
+  --c-raised: #ffffff;
+  --c-line: #e4e7ec;
+  --c-ink: #101828;
+  --c-muted: #667085;
+  --c-subtle: #98a2b3;
+  --c-accent: #4f46e5;
+  --c-accent-soft: #eef2ff;
+  --c-neg: #f59322;
+  --c-pos: #0877bd;
+  --c-train: #12b76a;
+  --c-test: #f04438;
+  --c-star: #fbbf24;
+  /* Midpoint of the orange-blue heatmap scale and the ring around data points */
+  --c-heat-mid: #ffffff;
+  --c-point-ring: #ffffff;
+  --c-point-ring-test: #101828;
+  --c-shadow: 16 24 40;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-canvas: #0b0f19;
+  --c-surface: #121826;
+  --c-raised: #1a2233;
+  --c-line: #243044;
+  --c-ink: #e6eaf2;
+  --c-muted: #94a3b8;
+  --c-subtle: #64748b;
+  --c-accent: #818cf8;
+  --c-accent-soft: #1e1b4b;
+  --c-neg: #fb9a3c;
+  --c-pos: #38a3e8;
+  --c-train: #32d583;
+  --c-test: #f97066;
+  --c-star: #fcd34d;
+  --c-heat-mid: #121826;
+  --c-point-ring: #0b0f19;
+  --c-point-ring-test: #e6eaf2;
+  --c-shadow: 0 0 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-subtle: var(--c-subtle);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-neg: var(--c-neg);
+  --color-pos: var(--c-pos);
+  --color-train: var(--c-train);
+  --color-test: var(--c-test);
+  --color-star: var(--c-star);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease;
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent);
+}

@@ -51,7 +51,7 @@
 | Giảm chiều | umap-js, tsne-js trong worker | Chạy client | — |
 | Công thức | KaTeX | Nhẹ | MathJax |
 | Code editor | CodeMirror 6 | Nhẹ hơn Monaco nhiều | Monaco |
-| Python runtime | Pyodide (worker riêng, lazy ~10 MB + gói NumPy/sklearn) | Python thật trong trình duyệt | JupyterLite (nặng hơn) |
+| Python runtime | Pyodide 314 trong **module worker tĩnh** (`public/workers/pyodide.worker.mjs`, không qua bundler), tải từ CDN khi cần | Python thật trong trình duyệt; xem [09-spike-results.md](09-spike-results.md) | JupyterLite (nặng hơn) |
 | Worker RPC | Comlink | Gọi hàm worker như async | postMessage thủ công |
 | Lưu trữ | idb-keyval / Dexie (IndexedDB) | Lưu tensor/binary lớn | — |
 | State | Zustand | Nhẹ, dùng ngoài React được | Redux |
@@ -179,7 +179,9 @@ Editor (CodeMirror) ──run──► Code Worker (Pyodide | JS sandbox)
 - `bindings` = tên hàm playground sẽ gọi từ code người học (FR-C-06): qua Comlink, với Python dùng `pyodide.globals.get(name)`.
 - CI chạy `solution` qua cùng bộ test (Pyodide trong Node).
 
-## 8. Rủi ro kỹ thuật & spike cần làm sớm
+## 8. Rủi ro kỹ thuật & spike
+
+Spike Pyodide và TF.js WebGPU đã làm, kết quả ở [09-spike-results.md](09-spike-results.md). Các mục 2–4 dưới đây vẫn mở.
 
 0. Spike Pyodide + scikit-learn trong worker trên GitHub Pages (thời gian tải, cache).
 1. Spike TF.js WebGPU trong Web Worker trên Safari/Firefox.
