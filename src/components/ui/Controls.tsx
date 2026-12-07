@@ -1,18 +1,19 @@
 'use client';
 import { type ReactNode, useId } from 'react';
 import { FieldLabel } from './FieldLabel';
+import type { Help } from './InfoTip';
 
 export { FieldLabel } from './FieldLabel';
 export { Select } from './Select';
 
-export function Slider({ label, value, min, max, step, onChange, disabled, locked, format, hint }: {
-  label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void; disabled?: boolean; locked?: boolean; format?: (v: number) => string; hint?: string;
+export function Slider({ label, value, min, max, step, onChange, disabled, locked, format, help }: {
+  label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void; disabled?: boolean; locked?: boolean; format?: (v: number) => string; help?: Help;
 }) {
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
       <span className="flex justify-between">
-        <FieldLabel locked={locked} htmlId={id} hint={hint}>{label}</FieldLabel>
+        <FieldLabel locked={locked} htmlId={id} help={help}>{label}</FieldLabel>
         <span className="font-mono text-xs text-ink">{format ? format(value) : value}</span>
       </span>
       <input id={id} type="range" min={min} max={max} step={step} value={value} disabled={disabled || locked} onChange={(e) => onChange(Number(e.target.value))} className="disabled:opacity-50" />

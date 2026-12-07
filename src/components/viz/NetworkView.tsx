@@ -18,6 +18,7 @@ type Props = {
   snapshot: NetworkSnapshot | null;
   disabled: boolean;
   featuresLocked: boolean;
+  lockedNotice: string;
   featureLabel: (f: FeatureName) => string;
   neuronsLabel: (n: number) => string;
   addNeuronLabel: string;
@@ -38,7 +39,7 @@ function featureThumbs(size = 20) {
 }
 
 /** TensorFlow-Playground-style network diagram: neuron heatmaps, edges weighted by sign and magnitude. */
-export function NetworkView({ features, hiddenLayers, activation, snapshot, disabled, featuresLocked, featureLabel, neuronsLabel, addNeuronLabel, removeNeuronLabel, onToggleFeature, onNeurons }: Props) {
+export function NetworkView({ features, hiddenLayers, activation, snapshot, disabled, featuresLocked, lockedNotice, featureLabel, neuronsLabel, addNeuronLabel, removeNeuronLabel, onToggleFeature, onNeurons }: Props) {
   const thumbs = useMemo(() => featureThumbs(), []);
   const columns = [allFeatures.length, ...hiddenLayers, 1];
   const maxRows = Math.max(...columns);
@@ -65,6 +66,13 @@ export function NetworkView({ features, hiddenLayers, activation, snapshot, disa
   }
 
   return (
+    <div className="flex flex-col gap-2">
+      {featuresLocked && (
+        <p className="flex w-fit items-center gap-1.5 rounded-md bg-canvas px-2 py-1 text-[11px] text-muted">
+          <svg aria-hidden viewBox="0 0 16 16" className="size-3 fill-subtle"><path d="M5 7V5a3 3 0 1 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z" /></svg>
+          {lockedNotice}
+        </p>
+      )}
     <div className="overflow-x-auto">
       <div className="relative" style={{ width, height }}>
         <svg width={width} height={height} className="absolute inset-0">
@@ -83,7 +91,7 @@ export function NetworkView({ features, hiddenLayers, activation, snapshot, disa
           const on = features.includes(f);
           return (
             <button key={f} type="button" disabled={disabled || featuresLocked} onClick={() => onToggleFeature(f)} title={featureLabel(f)}
-              className={`absolute flex items-center gap-2 transition ${on ? '' : 'opacity-35 hover:opacity-70'} disabled:cursor-default`}
+              className={`absolute flex items-center gap-2 transition ${on ? '' : featuresLocked ? 'opacity-25' : 'opacity-35 hover:opacity-70'} ${featuresLocked ? 'cursor-not-allowed' : ''} disabled:cursor-not-allowed`}
               style={{ left: xOf(0) - 26 - 4, top: yOf(columns[0]!, i) }}>
               <span className="w-6 text-right font-mono text-[10px] text-muted">{featureLabel(f)}</span>
               <Heatmap values={thumbs[f]} size={NODE} className={`rounded-md border-2 ${on ? 'border-accent' : 'border-line'}`} />
@@ -112,6 +120,7 @@ export function NetworkView({ features, hiddenLayers, activation, snapshot, disa
           <Heatmap values={snapshot?.neurons.at(-1)?.[0]?.map((v) => (v - 0.5) * 2) ?? null} size={NODE} className="rounded-md border-2 border-ink/70" />
         </div>
       </div>
+    </div>
     </div>
   );
 }

@@ -152,8 +152,13 @@
       "testLoss": "test loss",
       "testAcc": "accuracy",
       "hiddenLayersCount": "hidden layers",
-      "params": "parameters"
-    }
+      "params": "parameters",
+      "dataset": "dataset",
+      "features": "features",
+      "hiddenLayers": "hidden layers",
+      "epochsUsed": "epochs"
+    },
+    "featuresLocked": "Bài này khoá đặc trưng đầu vào: chỉ dùng x₁, x₂ để buộc mạng tự học ranh giới bằng lớp ẩn."
   },
   "Lab": {
     "home": "Trang chủ",
@@ -223,6 +228,81 @@
       "no": "không",
       "error": "lỗi:",
       "unavailable": "không khả dụng"
+    }
+  },
+  "Help": {
+    "infoLabel": "Giải thích: {name}",
+    "fields": {
+      "dataset": {
+        "text": "Tập điểm 2D cần phân loại thành hai lớp: xanh và cam. Mỗi bộ dữ liệu có hình dạng khác nhau, nên độ khó cũng khác nhau.",
+        "tip": "Gauss tách được bằng một đường thẳng; Vòng tròn, XOR và Xoắn ốc thì không, cần lớp ẩn hoặc đặc trưng phi tuyến."
+      },
+      "trainRatio": {
+        "text": "Phần trăm điểm dùng để huấn luyện. Phần còn lại là dữ liệu kiểm tra: mô hình không được học trên đó, chỉ dùng để đo khả năng tổng quát hoá.",
+        "tip": "Tỉ lệ thấp làm mô hình dễ học thuộc lòng (overfitting) vì có ít dữ liệu."
+      },
+      "noise": {
+        "text": "Mức nhiễu ngẫu nhiên thêm vào toạ độ các điểm. Nhiễu cao khiến hai lớp chồng lấn nhau.",
+        "tip": "Với dữ liệu nhiễu, đừng kỳ vọng độ chính xác 100%; ép mô hình khớp hết sẽ gây overfitting."
+      },
+      "batchSize": {
+        "text": "Số điểm dữ liệu dùng để tính gradient trước mỗi lần cập nhật trọng số.",
+        "tip": "Lô nhỏ cập nhật nhiều lần, đường lỗi gồ ghề hơn; lô lớn mượt hơn nhưng mỗi vòng cập nhật ít lần hơn."
+      },
+      "learningRate": {
+        "text": "Độ lớn mỗi bước cập nhật trọng số theo hướng ngược gradient.",
+        "tip": "Quá lớn: lỗi dao động hoặc tăng vọt. Quá nhỏ: học rất chậm. Thường bắt đầu với 0.01 đến 0.03."
+      },
+      "activation": {
+        "text": "Hàm phi tuyến áp dụng lên đầu ra mỗi nơ-ron ẩn. Không có nó, nhiều lớp chồng lên nhau vẫn chỉ tương đương một phép biến đổi tuyến tính.",
+        "tip": "ReLU nhanh và phổ biến; Tanh cho ranh giới mượt; Tuyến tính không thể học ranh giới cong."
+      },
+      "optimizer": {
+        "text": "Thuật toán dùng gradient để cập nhật trọng số.",
+        "tip": "SGD: bước đơn giản. Momentum: có quán tính, đi nhanh hơn qua vùng phẳng. Adam: tự điều chỉnh bước cho từng trọng số, thường hội tụ nhanh nhất."
+      },
+      "regularization": {
+        "text": "Thêm vào hàm lỗi một khoản phạt dựa trên độ lớn trọng số, để mô hình đơn giản hơn và tổng quát tốt hơn.",
+        "tip": "L2 kéo mọi trọng số nhỏ lại; L1 đẩy nhiều trọng số về đúng 0, giúp bỏ bớt đặc trưng thừa."
+      },
+      "regRate": {
+        "text": "Mức độ mạnh của khoản phạt chính quy hoá.",
+        "tip": "Quá lớn sẽ khiến mô hình quá đơn giản (underfitting): cả lỗi huấn luyện và lỗi kiểm tra đều cao."
+      },
+      "epochs": {
+        "text": "Một vòng là một lần mô hình duyệt qua toàn bộ dữ liệu huấn luyện.",
+        "tip": "Nếu lỗi kiểm tra bắt đầu tăng trong khi lỗi huấn luyện vẫn giảm, mô hình đang overfitting: nên dừng sớm hơn."
+      },
+      "features": {
+        "text": "Các giá trị đưa vào mạng, tính từ toạ độ (x₁, x₂) của điểm. Ô nhỏ bên trái cho thấy giá trị của từng đặc trưng trên toàn mặt phẳng.",
+        "tip": "Đặc trưng phù hợp (ví dụ x₁² và x₂² cho dữ liệu vòng tròn) giúp mạng nhỏ vẫn giải được bài toán khó."
+      },
+      "hiddenLayers": {
+        "text": "Các lớp nơ-ron nằm giữa đầu vào và đầu ra. Mỗi ô là một nơ-ron; hình bên trong cho thấy nơ-ron đó phản ứng thế nào trên toàn mặt phẳng.",
+        "tip": "Thêm lớp hoặc nơ-ron giúp mạng học ranh giới phức tạp hơn, nhưng cũng tăng số tham số và nguy cơ overfitting."
+      }
+    },
+    "metrics": {
+      "testLoss": {
+        "text": "Lỗi trung bình (cross-entropy) trên dữ liệu kiểm tra, phần mô hình chưa từng thấy khi học. Càng thấp càng tốt.",
+        "tip": "Đây là chỉ số quan trọng nhất để biết mô hình có tổng quát hoá tốt hay không."
+      },
+      "trainLoss": {
+        "text": "Lỗi trung bình (cross-entropy) trên dữ liệu huấn luyện, phần mô hình được học.",
+        "tip": "Lỗi huấn luyện thấp nhưng lỗi kiểm tra cao nghĩa là mô hình đang học thuộc lòng (overfitting)."
+      },
+      "testAcc": {
+        "text": "Tỉ lệ điểm kiểm tra được phân loại đúng lớp, với ngưỡng 0.5.",
+        "tip": "Độ chính xác có thể cao mà lỗi vẫn lớn nếu mô hình đoán đúng nhưng chưa chắc chắn."
+      },
+      "params": {
+        "text": "Tổng số trọng số và hệ số chệch (bias) mà mạng cần học.",
+        "tip": "Mạng ít tham số hơn mà vẫn đạt mục tiêu thường tổng quát tốt hơn và chạy nhanh hơn."
+      },
+      "epochsUsed": {
+        "text": "Số vòng huấn luyện đã chạy để đạt kết quả.",
+        "tip": "Bộ tối ưu và tốc độ học tốt giúp đạt mục tiêu với ít vòng hơn."
+      }
     }
   }
 }

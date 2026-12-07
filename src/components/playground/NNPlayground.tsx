@@ -8,7 +8,9 @@ import type { EpochMetrics, FinalMetrics, NetworkSnapshot } from '@/engine/train
 import type { TrainerApi } from '@/engine/worker';
 import { Card } from '../ui/Card';
 import { IconButton, Select, Slider } from '../ui/Controls';
+import { type Help, InfoTip } from '../ui/InfoTip';
 import { Switch } from '../ui/Switch';
+import { useHelp } from '../ui/useHelp';
 import { DecisionBoundary } from '../viz/DecisionBoundary';
 import { LossChart } from '../viz/LossChart';
 import { NetworkView } from '../viz/NetworkView';
@@ -90,13 +92,7 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
   };
 
   const isLocked = (k: keyof NN2DConfig) => locked.includes(k);
-  // English term for the tooltip; hidden when it would just repeat the label.
-  const term = (k: string) => {
-    const key = `terms.${k}` as 'terms.learningRate';
-    if (!t.has(key)) return undefined;
-    const v = t(key);
-    return v.toLowerCase() === t(`fields.${k}` as 'fields.dataset').toLowerCase() ? undefined : v;
-  };
+  const { help, infoLabel } = useHelp();
   const set = <K extends keyof NN2DConfig>(k: K, v: NN2DConfig[K]) => setCfg((c) => ({ ...c, [k]: v }));
   const last = history.at(-1);
   const busy = running;
@@ -123,31 +119,31 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             <span className="font-mono text-2xl tabular-nums">{String(final?.epochs ?? 0).padStart(3, '0')}<span className="text-base text-subtle"> / {cfg.epochs}</span></span>
           </div>
           <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <Select label={t('fields.learningRate')} hint={term('learningRate')} value={cfg.learningRate} options={[0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1]} onChange={(v) => set('learningRate', v)} disabled={busy} locked={isLocked('learningRate')} />
-            <Select label={t('fields.activation')} hint={term('activation')} value={cfg.activation} options={['relu', 'tanh', 'sigmoid', 'linear'] as const} onChange={(v) => set('activation', v)} disabled={busy} locked={isLocked('activation')} format={(v) => t(`activation.${v}`)} />
-            <Select label={t('fields.optimizer')} hint={term('optimizer')} value={cfg.optimizer} options={['sgd', 'momentum', 'adam'] as const} onChange={(v) => set('optimizer', v)} disabled={busy} locked={isLocked('optimizer')} format={(v) => t(`optimizer.${v}`)} />
-            <Select label={t('fields.regularization')} hint={term('regularization')} value={cfg.regularization} options={['none', 'l1', 'l2'] as const} onChange={(v) => set('regularization', v)} disabled={busy} locked={isLocked('regularization')} format={(v) => t(`regularization.${v}`)} />
-            <Select label={t('fields.regRate')} hint={term('regRate')} value={cfg.regRate} options={[0, 0.001, 0.003, 0.01, 0.03, 0.1]} onChange={(v) => set('regRate', v)} disabled={busy || cfg.regularization === 'none'} locked={isLocked('regRate')} />
-            <Select label={t('fields.epochs')} hint={term('epochs')} value={cfg.epochs} options={[25, 50, 100, 200, 500]} onChange={(v) => set('epochs', v)} disabled={busy} locked={isLocked('epochs')} />
+            <Select label={t('fields.learningRate')} help={help('fields', 'learningRate')} value={cfg.learningRate} options={[0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1]} onChange={(v) => set('learningRate', v)} disabled={busy} locked={isLocked('learningRate')} />
+            <Select label={t('fields.activation')} help={help('fields', 'activation')} value={cfg.activation} options={['relu', 'tanh', 'sigmoid', 'linear'] as const} onChange={(v) => set('activation', v)} disabled={busy} locked={isLocked('activation')} format={(v) => t(`activation.${v}`)} />
+            <Select label={t('fields.optimizer')} help={help('fields', 'optimizer')} value={cfg.optimizer} options={['sgd', 'momentum', 'adam'] as const} onChange={(v) => set('optimizer', v)} disabled={busy} locked={isLocked('optimizer')} format={(v) => t(`optimizer.${v}`)} />
+            <Select label={t('fields.regularization')} help={help('fields', 'regularization')} value={cfg.regularization} options={['none', 'l1', 'l2'] as const} onChange={(v) => set('regularization', v)} disabled={busy} locked={isLocked('regularization')} format={(v) => t(`regularization.${v}`)} />
+            <Select label={t('fields.regRate')} help={help('fields', 'regRate')} value={cfg.regRate} options={[0, 0.001, 0.003, 0.01, 0.03, 0.1]} onChange={(v) => set('regRate', v)} disabled={busy || cfg.regularization === 'none'} locked={isLocked('regRate')} />
+            <Select label={t('fields.epochs')} help={help('fields', 'epochs')} value={cfg.epochs} options={[25, 50, 100, 200, 500]} onChange={(v) => set('epochs', v)} disabled={busy} locked={isLocked('epochs')} />
           </div>
         </div>
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)_336px]">
-        <Card title={t('data')}>
+        <Card title={<TitleWithHelp title={t('data')} help={help('fields', 'dataset')} label={infoLabel(t('data'))} />}>
           <div className="flex flex-col gap-5">
             <DatasetPicker value={cfg.dataset} onChange={(d) => set('dataset', d)} disabled={busy || isLocked('dataset')} label={(d) => t(`dataset.${d}`)} />
-            <Slider label={t('fields.trainRatio')} hint={term('trainRatio')} value={cfg.trainRatio} min={0.1} max={0.9} step={0.1} format={pct} onChange={(v) => set('trainRatio', v)} disabled={busy} locked={isLocked('trainRatio')} />
-            <Slider label={t('fields.noise')} hint={term('noise')} value={cfg.noise} min={0} max={1} step={0.05} format={pct} onChange={(v) => set('noise', v)} disabled={busy} locked={isLocked('noise')} />
-            <Slider label={t('fields.batchSize')} hint={term('batchSize')} value={cfg.batchSize} min={1} max={50} step={1} onChange={(v) => set('batchSize', v)} disabled={busy} locked={isLocked('batchSize')} />
+            <Slider label={t('fields.trainRatio')} help={help('fields', 'trainRatio')} value={cfg.trainRatio} min={0.1} max={0.9} step={0.1} format={pct} onChange={(v) => set('trainRatio', v)} disabled={busy} locked={isLocked('trainRatio')} />
+            <Slider label={t('fields.noise')} help={help('fields', 'noise')} value={cfg.noise} min={0} max={1} step={0.05} format={pct} onChange={(v) => set('noise', v)} disabled={busy} locked={isLocked('noise')} />
+            <Slider label={t('fields.batchSize')} help={help('fields', 'batchSize')} value={cfg.batchSize} min={1} max={50} step={1} onChange={(v) => set('batchSize', v)} disabled={busy} locked={isLocked('batchSize')} />
           </div>
         </Card>
 
         <Card
-          title={t('hiddenLayersCount', { count: cfg.hiddenLayers.length })}
+          title={<TitleWithHelp title={t('hiddenLayersCount', { count: cfg.hiddenLayers.length })} help={help('fields', 'hiddenLayers')} label={infoLabel(t('fields.hiddenLayers'))} />}
           aside={
             <div className="flex items-center gap-2">
-              <span className="text-xs text-muted">{t('params')}: <span className="font-mono text-ink">{final?.params ?? '–'}</span></span>
+              <span className="flex items-center gap-1 text-xs text-muted">{t('params')}: <span className="font-mono text-ink">{final?.params ?? '–'}</span><InfoTip help={help('metrics', 'params')} label={infoLabel(t('params'))} /></span>
               <IconButton size="sm" label={t('addLayer')} disabled={busy || cfg.hiddenLayers.length >= 6 || isLocked('hiddenLayers')} onClick={() => set('hiddenLayers', [...cfg.hiddenLayers, 4])}><span className="text-sm leading-none">+</span></IconButton>
               <IconButton size="sm" label={t('removeLayer')} disabled={busy || !cfg.hiddenLayers.length || isLocked('hiddenLayers')} onClick={() => set('hiddenLayers', cfg.hiddenLayers.slice(0, -1))}><span className="text-sm leading-none">−</span></IconButton>
             </div>
@@ -160,6 +156,7 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             snapshot={network}
             disabled={busy}
             featuresLocked={isLocked('features')}
+            lockedNotice={t('featuresLocked')}
             featureLabel={(f) => t(`feature.${f}`)}
             neuronsLabel={(n) => t('neurons', { count: n })}
             addNeuronLabel={t('addNeuron')}
@@ -170,15 +167,15 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             }}
             onNeurons={(l, d) => set('hiddenLayers', cfg.hiddenLayers.map((v, i) => (i === l ? v + d : v)))}
           />
-          <p className="mt-3 text-xs text-muted">{t('networkHint')}</p>
+          <p className="mt-3 flex items-start gap-1.5 text-xs text-muted"><InfoTip help={help('fields', 'features')} label={infoLabel(t('fields.features'))} />{t('networkHint')}</p>
         </Card>
 
         <Card title={t('output')}>
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-3 gap-2">
-              <Metric label={t('testLoss')} value={(last?.testLoss ?? final?.test_loss)?.toFixed(3)} tone="test" />
-              <Metric label={t('trainLoss')} value={(last?.trainLoss ?? final?.train_loss)?.toFixed(3)} tone="train" />
-              <Metric label={t('testAcc')} value={final ? pct(final.test_accuracy) : undefined} />
+              <Metric label={t('testLoss')} value={(last?.testLoss ?? final?.test_loss)?.toFixed(3)} tone="test" help={help('metrics', 'testLoss')} />
+              <Metric label={t('trainLoss')} value={(last?.trainLoss ?? final?.train_loss)?.toFixed(3)} tone="train" help={help('metrics', 'trainLoss')} />
+              <Metric label={t('testAcc')} value={final ? pct(final.test_accuracy) : undefined} help={help('metrics', 'testAcc')} />
             </div>
             <DecisionBoundary grid={grid} train={data.train} test={data.test} showTest={showTest} label={t('a11yBoundary')} />
             <Switch checked={showTest} onChange={setShowTest} label={t('showTest')} />
@@ -190,12 +187,25 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
   );
 }
 
-function Metric({ label, value, tone }: { label: string; value?: string; tone?: 'train' | 'test' }) {
+function Metric({ label, value, tone, help }: { label: string; value?: string; tone?: 'train' | 'test'; help: Help }) {
+  const { infoLabel } = useHelp();
   const color = tone === 'train' ? 'text-train' : tone === 'test' ? 'text-test' : 'text-ink';
   return (
     <div className="rounded-lg bg-canvas px-2.5 py-2">
-      <div title={label} className="min-h-[2lh] text-[10px] leading-tight font-medium tracking-wide text-muted uppercase">{label}</div>
+      <div className="flex min-h-[2lh] items-start justify-between gap-1 text-[10px] leading-tight font-medium tracking-wide text-muted uppercase">
+        <span>{label}</span>
+        <InfoTip help={help} label={infoLabel(label)} />
+      </div>
       <div className={`font-mono text-base tabular-nums ${color}`}>{value ?? '–'}</div>
     </div>
+  );
+}
+
+function TitleWithHelp({ title, help, label }: { title: string; help: Help; label: string }) {
+  return (
+    <span className="flex items-center gap-1.5">
+      {title}
+      <InfoTip help={help} label={label} />
+    </span>
   );
 }

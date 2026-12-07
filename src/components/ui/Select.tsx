@@ -1,6 +1,7 @@
 'use client';
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { FieldLabel } from './FieldLabel';
+import type { Help } from './InfoTip';
 
 type Props<T extends string | number> = {
   label: string;
@@ -10,7 +11,7 @@ type Props<T extends string | number> = {
   disabled?: boolean;
   locked?: boolean;
   format?: (v: T) => string;
-  hint?: string;
+  help?: Help;
 };
 
 /**
@@ -18,7 +19,7 @@ type Props<T extends string | number> = {
  * Enter/Space/ArrowDown opens, arrows move, Home/End jump, Enter selects, Escape/Tab closes,
  * typing a letter jumps to the next matching option.
  */
-export function Select<T extends string | number>({ label, value, options, onChange, disabled, locked, format, hint }: Props<T>) {
+export function Select<T extends string | number>({ label, value, options, onChange, disabled, locked, format, help }: Props<T>) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -97,7 +98,7 @@ export function Select<T extends string | number>({ label, value, options, onCha
 
   return (
     <div ref={root} className="relative flex min-w-0 flex-col gap-1.5">
-      <FieldLabel locked={locked} htmlId={`${id}-btn`} hint={hint}>{label}</FieldLabel>
+      <FieldLabel locked={locked} htmlId={`${id}-btn`} help={help}>{label}</FieldLabel>
       <button
         ref={button}
         id={`${id}-btn`}

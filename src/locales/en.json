@@ -152,8 +152,13 @@
       "testLoss": "test loss",
       "testAcc": "accuracy",
       "hiddenLayersCount": "hidden layers",
-      "params": "parameters"
-    }
+      "params": "parameters",
+      "dataset": "dataset",
+      "features": "features",
+      "hiddenLayers": "hidden layers",
+      "epochsUsed": "epochs"
+    },
+    "featuresLocked": "Input features are locked in this lab: only x₁ and x₂, so the network must learn the boundary with hidden layers."
   },
   "Lab": {
     "home": "Home",
@@ -223,6 +228,81 @@
       "no": "no",
       "error": "error:",
       "unavailable": "unavailable"
+    }
+  },
+  "Help": {
+    "infoLabel": "Explain: {name}",
+    "fields": {
+      "dataset": {
+        "text": "A set of 2D points to classify into two classes: blue and orange. Each dataset has a different shape and difficulty.",
+        "tip": "Gaussian is linearly separable; Circle, XOR and Spiral are not, so they need hidden layers or nonlinear features."
+      },
+      "trainRatio": {
+        "text": "Share of points used for training. The rest is test data: the model never learns from it, it only measures generalization.",
+        "tip": "A low ratio means little data, so the model overfits more easily."
+      },
+      "noise": {
+        "text": "Random noise added to point coordinates. High noise makes the two classes overlap.",
+        "tip": "With noisy data, don't expect 100% accuracy; forcing a perfect fit leads to overfitting."
+      },
+      "batchSize": {
+        "text": "Number of points used to compute the gradient before each weight update.",
+        "tip": "Small batches update often with a noisier loss curve; large batches are smoother but update fewer times per epoch."
+      },
+      "learningRate": {
+        "text": "Size of each weight update step, taken against the gradient.",
+        "tip": "Too large: loss oscillates or explodes. Too small: learning is very slow. 0.01 to 0.03 is a common start."
+      },
+      "activation": {
+        "text": "Nonlinear function applied to each hidden neuron's output. Without it, stacked layers collapse into a single linear transform.",
+        "tip": "ReLU is fast and popular; Tanh gives smooth boundaries; Linear cannot learn curved boundaries."
+      },
+      "optimizer": {
+        "text": "The algorithm that uses gradients to update weights.",
+        "tip": "SGD: plain steps. Momentum: adds inertia to cross flat regions faster. Adam: adapts the step per weight and usually converges fastest."
+      },
+      "regularization": {
+        "text": "Adds a penalty on weight size to the loss, pushing the model to stay simple and generalize better.",
+        "tip": "L2 shrinks all weights; L1 drives many weights to exactly 0, effectively dropping unneeded features."
+      },
+      "regRate": {
+        "text": "How strong the regularization penalty is.",
+        "tip": "Too strong makes the model too simple (underfitting): both train and test loss stay high."
+      },
+      "epochs": {
+        "text": "One epoch is one full pass over the training data.",
+        "tip": "If test loss starts rising while train loss keeps falling, the model is overfitting: stop earlier."
+      },
+      "features": {
+        "text": "Values fed into the network, computed from each point's (x₁, x₂). The small square shows each feature's value over the whole plane.",
+        "tip": "The right features (e.g. x₁² and x₂² for the circle) let a tiny network solve a hard problem."
+      },
+      "hiddenLayers": {
+        "text": "Layers of neurons between input and output. Each square is a neuron; its picture shows how it responds across the plane.",
+        "tip": "More layers or neurons can learn more complex boundaries, but add parameters and overfitting risk."
+      }
+    },
+    "metrics": {
+      "testLoss": {
+        "text": "Average loss (cross-entropy) on test data the model never saw while training. Lower is better.",
+        "tip": "The most important number for judging whether the model generalizes."
+      },
+      "trainLoss": {
+        "text": "Average loss (cross-entropy) on the training data the model learns from.",
+        "tip": "Low train loss with high test loss means the model is memorizing (overfitting)."
+      },
+      "testAcc": {
+        "text": "Share of test points assigned to the correct class, using a 0.5 threshold.",
+        "tip": "Accuracy can be high while loss is still large if predictions are right but not confident."
+      },
+      "params": {
+        "text": "Total number of weights and biases the network learns.",
+        "tip": "A smaller network that still meets the goal usually generalizes better and runs faster."
+      },
+      "epochsUsed": {
+        "text": "Number of training epochs run to reach the result.",
+        "tip": "A good optimizer and learning rate reach the goal in fewer epochs."
+      }
     }
   }
 }

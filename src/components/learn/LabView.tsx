@@ -7,6 +7,10 @@ import type { FinalMetrics } from '@/engine/train';
 import { passes, scoreStars } from '@/labs/evaluate';
 import type { labSchema } from '@/labs/schema';
 import { NNPlayground } from '../playground/NNPlayground';
+import { InfoTip } from '../ui/InfoTip';
+import { useHelp } from '../ui/useHelp';
+
+const metricHelpKey = { test_accuracy: 'testAcc', test_loss: 'testLoss', train_loss: 'trainLoss', params: 'params', epochs: 'epochsUsed' } as const;
 
 type Lab = z.output<typeof labSchema>;
 const storageKey = 'archlab-ai.progress';
@@ -32,6 +36,7 @@ export function LabView({ lab }: { lab: Lab }) {
   const [result, setResult] = useState<FinalMetrics | null>(null);
   const [best, setBest] = useState(0);
   const [showExplain, setShowExplain] = useState(true);
+  const { help, infoLabel } = useHelp();
 
   useEffect(() => {
     const p = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
@@ -69,7 +74,7 @@ export function LabView({ lab }: { lab: Lab }) {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="rounded-xl border border-line bg-surface">
           <button type="button" onClick={() => setShowExplain((v) => !v)} className="flex w-full items-center justify-between px-5 py-3 text-left">
             <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('explain')}</span>
@@ -92,8 +97,10 @@ export function LabView({ lab }: { lab: Lab }) {
                   <Stars value={i + 1} total={i + 1} size="size-3.5" />
                   <div className="flex flex-col gap-0.5 text-sm">
                     {tier.map((c) => (
-                      <span key={c.metric}>
-                        {tc(`metric.${c.metric}`)} <span className="font-mono">{c.op === '>=' ? '≥' : '≤'} {c.value}</span>
+                      <span key={c.metric} className="flex flex-wrap items-center gap-1">
+                        {tc(`metric.${c.metric}`)}
+                        <InfoTip help={help('metrics', metricHelpKey[c.metric])} label={infoLabel(tc(`metric.${c.metric}`))} />
+                        <span className="font-mono">{c.op === '>=' ? '≥' : '≤'} {c.value}</span>
                         {result && <span className={`ml-2 font-mono text-xs ${passes(c, result) ? 'text-train' : 'text-test'}`}>({Number(result[c.metric].toFixed(3))})</span>}
                       </span>
                     ))}
