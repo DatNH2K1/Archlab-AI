@@ -189,6 +189,8 @@
     },
     "explain": "Explanation",
     "challenge": "Challenge",
+    "more": "Show more",
+    "less": "Show less",
     "result": "Earned {stars}/{total} stars!",
     "tryAgain": "No stars yet, try another configuration.",
     "metric": {

@@ -43,7 +43,8 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next }: 
   const t = useTranslations(`Labs.${lab.id.replace('.', '_')}`);
   const tc = useTranslations('Lab');
   const locale = useLocale();
-  const [showExplain, setShowExplain] = useState(true);
+  const [showExplain, setShowExplain] = useState(false);
+  const paragraphs = t('explain').split('\n\n');
 
   return (
     <div className="flex flex-col gap-5">
@@ -62,23 +63,24 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next }: 
         </div>
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="rounded-xl border border-line bg-surface">
-          <button type="button" onClick={() => setShowExplain((v) => !v)} className="flex w-full items-center justify-between px-5 py-3 text-left">
-            <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('explain')}</span>
-            <svg viewBox="0 0 20 20" className={`size-4 fill-muted transition ${showExplain ? 'rotate-180' : ''}`}><path d="M5 7.5l5 5 5-5z" /></svg>
-          </button>
-          {showExplain && (
-            <div className="flex flex-col gap-3 px-5 pb-5 text-[15px] leading-relaxed text-ink/85">
-              {t('explain').split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
-            </div>
-          )}
-        </section>
-        <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+      {/* Explanation and challenge share one compact card so the playground stays near the top. */}
+      <section className="grid gap-4 rounded-xl border border-line bg-surface p-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('explain')}</h2>
+          <div className={`flex flex-col gap-2 text-sm leading-relaxed text-ink/85 ${showExplain ? '' : 'line-clamp-3'}`}>
+            {(showExplain ? paragraphs : paragraphs.slice(0, 1)).map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+          {paragraphs.length > 1 || paragraphs[0]!.length > 220 ? (
+            <button type="button" onClick={() => setShowExplain((v) => !v)} className="self-start text-xs font-medium text-accent hover:underline">
+              {showExplain ? tc('less') : tc('more')}
+            </button>
+          ) : null}
+        </div>
+        <div className="flex flex-col gap-2 border-line lg:border-l lg:pl-4">
           <h2 className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('challenge')}</h2>
           {side}
-        </section>
-      </div>
+        </div>
+      </section>
 
       {children}
 
@@ -105,9 +107,9 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next }: 
 /** One star tier row in a challenge list; `ok` is null before the first attempt. */
 export function StarTier({ tier, ok, children }: { tier: number; ok: boolean | null; children: ReactNode }) {
   return (
-    <li className={`flex items-start gap-3 rounded-lg border px-3 py-2 ${ok ? 'border-train/40 bg-train/5' : ok === false ? 'border-test/30 bg-test/5' : 'border-line'}`}>
+    <li className={`flex items-start gap-2.5 rounded-lg border px-2.5 py-1.5 ${ok ? 'border-train/40 bg-train/5' : ok === false ? 'border-test/30 bg-test/5' : 'border-line'}`}>
       <Stars value={tier} total={tier} size="size-3.5" />
-      <div className="flex flex-col gap-0.5 text-sm">{children}</div>
+      <div className="flex flex-col gap-0.5 text-[13px]">{children}</div>
     </li>
   );
 }

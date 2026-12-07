@@ -133,7 +133,10 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
       <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)_336px]">
         <Card title={<TitleWithHelp title={t('data')} help={help('fields', 'dataset')} label={infoLabel(t('data'))} />}>
           <div className="flex flex-col gap-5">
-            <DatasetPicker value={cfg.dataset} onChange={(d) => set('dataset', d)} disabled={busy || isLocked('dataset')} label={(d) => t(`dataset.${d}`)} />
+            {/* A lab that fixes the dataset only needs its name, not the full picker. */}
+            {isLocked('dataset')
+              ? <span className="rounded-md bg-canvas px-2.5 py-1.5 text-sm font-medium">{t(`dataset.${cfg.dataset}`)}</span>
+              : <DatasetPicker value={cfg.dataset} onChange={(d) => set('dataset', d)} disabled={busy} label={(d) => t(`dataset.${d}`)} />}
             <Slider label={t('fields.trainRatio')} help={help('fields', 'trainRatio')} value={cfg.trainRatio} min={0.1} max={0.9} step={0.1} format={pct} onChange={(v) => set('trainRatio', v)} disabled={busy} locked={isLocked('trainRatio')} />
             <Slider label={t('fields.noise')} help={help('fields', 'noise')} value={cfg.noise} min={0} max={1} step={0.05} format={pct} onChange={(v) => set('noise', v)} disabled={busy} locked={isLocked('noise')} />
             <Slider label={t('fields.batchSize')} help={help('fields', 'batchSize')} value={cfg.batchSize} min={1} max={50} step={1} onChange={(v) => set('batchSize', v)} disabled={busy} locked={isLocked('batchSize')} />

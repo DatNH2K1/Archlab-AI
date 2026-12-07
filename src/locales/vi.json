@@ -189,6 +189,8 @@
     },
     "explain": "Giải thích",
     "challenge": "Thử thách",
+    "more": "Xem thêm",
+    "less": "Thu gọn",
     "result": "Đạt {stars}/{total} sao!",
     "tryAgain": "Chưa đạt sao nào, hãy thử cấu hình khác.",
     "metric": {
