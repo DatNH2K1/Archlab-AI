@@ -6,13 +6,13 @@
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
     "title": "Hiểu AI từ bên trong, ngay trên trình duyệt",
-    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng nơ-ron thay đổi. Từ hồi quy tuyến tính tới tinh chỉnh LLM, mỗi bài là một thử thách có chấm điểm.",
+    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng thay đổi. Đã có hồi quy, phân loại và mạng nơ-ron; sắp tới là ảnh, âm thanh, văn bản và LLM. Mỗi bài là một thử thách có chấm điểm.",
     "startLab": "Bắt đầu bài học đầu tiên",
     "openPlayground": "Mở trang thực hành",
     "points": {
       "p1": "Chạy 100% trên trình duyệt",
       "p2": "Không cần GPU hay cài đặt",
-      "p3": "Mã nguồn mở"
+      "p3": "{count} bài thực hành có chấm sao"
     },
     "modalitiesTitle": "Học qua mọi loại dữ liệu",
     "ready": "Đã có",
@@ -65,7 +65,9 @@
       "ch09": "Xử lý ngôn ngữ tự nhiên",
       "ch10": "Transformer & LLM",
       "ch11": "Mô hình sinh"
-    }
+    },
+    "labCount": "{count} bài",
+    "roadmapAll": "Xem cả {count} bài"
   },
   "Playground": {
     "title": "Sân chơi mạng nơ-ron",
@@ -158,7 +160,16 @@
       "features": "features",
       "hiddenLayers": "hidden layers",
       "epochsUsed": "epochs",
-      "init": "weight initialization"
+      "init": "weight initialization",
+      "lambda": "regularization strength (λ)",
+      "threshold": "decision threshold",
+      "precision": "precision",
+      "recall": "recall",
+      "f1": "F1 score",
+      "positiveWeight": "class weight",
+      "kernel": "kernel",
+      "k": "k nearest neighbors",
+      "surface": "loss surface"
     },
     "featuresLocked": "Bài này khoá đặc trưng đầu vào: chỉ dùng các đặc trưng đang bật.",
     "init": {
@@ -185,7 +196,26 @@
       "test_loss": "Lỗi kiểm tra",
       "train_loss": "Lỗi huấn luyện",
       "params": "Số tham số",
-      "epochs": "Số vòng"
+      "epochs": "Số vòng",
+      "train_mse": "MSE huấn luyện",
+      "test_mse": "MSE kiểm tra",
+      "test_r2": "R² kiểm tra",
+      "degree": "Bậc",
+      "final_loss": "Lỗi cuối",
+      "converge_steps": "Số bước hội tụ",
+      "train_accuracy": "Độ chính xác huấn luyện",
+      "precision": "Độ chuẩn xác",
+      "recall": "Độ phủ",
+      "f1": "F1",
+      "support_vectors": "Số vector hỗ trợ",
+      "depth": "Độ sâu cây",
+      "matrix_error": "Sai lệch ma trận",
+      "determinant": "Định thức",
+      "gap": "Khoảng cách tới cực tiểu thấp nhất",
+      "slope": "Độ dốc",
+      "abs_skew": "Độ lệch của phân bố trung bình",
+      "std_error": "Sai số chuẩn",
+      "correct_picks": "Số yếu tố chọn đúng"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -220,6 +250,66 @@
     "ch03_backprop": {
       "title": "3.3 Lan truyền ngược từng bước",
       "explain": "Làm sao mạng biết nên chỉnh mỗi trọng số theo hướng nào? Nhờ lan truyền ngược: tính lỗi, rồi đi ngược từ đầu ra về đầu vào, áp dụng quy tắc chuỗi qua từng lớp.\n\nĐây là một mạng đủ nhỏ để theo dõi bằng tay: 2 đầu vào, 2 nơ-ron ẩn dùng tanh, 1 đầu ra dùng sigmoid, và một mẫu huấn luyện. Mỗi bước đều hiện công thức kèm con số thật.\n\nTrước khi xem mỗi nhóm gradient, hãy đoán dấu của nó: dấu + nghĩa là tăng trọng số đó sẽ làm lỗi tăng, nên gradient descent sẽ giảm nó. Bạn chỉ cần xét dấu của các thừa số trong công thức."
+    },
+    "ch01_linear-regression": {
+      "title": "1.1 Hồi quy tuyến tính",
+      "explain": "Hồi quy dự đoán một con số. Mô hình đơn giản nhất là đường thẳng ŷ = w·x + b: w quyết định độ dốc, b dịch đường lên hoặc xuống.\n\nĐường thẳng tốt đến đâu? Với mỗi điểm, lấy sai số (nét đứt), bình phương lên để sai số âm và dương không triệt tiêu nhau, rồi lấy trung bình: đó là sai số bình phương trung bình (MSE).\n\nKéo hai thanh trượt và xem MSE thay đổi. Dữ liệu có nhiễu nên ngay cả đường tốt nhất cũng không đạt 0; hãy đến gần nhất có thể."
+    },
+    "ch01_gradient-descent": {
+      "title": "1.2 Gradient descent",
+      "explain": "Thay vì chỉnh trọng số bằng tay, hãy để độ dốc của hàm lỗi làm việc đó: tính gradient (hướng lỗi tăng nhanh nhất) rồi bước theo chiều ngược lại. Lặp lại.\n\nTốc độ học quyết định độ dài mỗi bước. Quá nhỏ thì bò chậm; quá lớn thì nhảy vượt qua cực tiểu, lắc qua lắc lại, thậm chí văng ra ngoài.\n\nBản đồ thể hiện lỗi theo hai trọng số. Thử nhiều tốc độ học trên chiếc bát này và tìm giá trị hội tụ chỉ sau vài bước."
+    },
+    "ch01_optimizers": {
+      "title": "1.3 SGD, Momentum, Adam",
+      "explain": "Mặt hàm lỗi thực tế không tròn như cái bát. Mặt này là một thung lũng dài và cong: rất dốc theo chiều ngang, gần như phẳng theo chiều dọc. Gradient descent thuần phải dùng bước nhỏ để không bị bật khỏi vách dốc, nên bò rất chậm dọc đáy thung lũng.\n\nMomentum giữ một vận tốc tích luỹ: các bước lắc ngang triệt tiêu nhau, còn lực đẩy đều đặn dọc thung lũng cộng dồn lại. Adam tự điều chỉnh độ dài bước cho từng trọng số riêng.\n\nSo sánh ba bộ tối ưu cùng tốc độ học của chúng. Bộ nào đến cực tiểu (1, 1) nhanh nhất?"
+    },
+    "ch01_polynomial": {
+      "title": "1.4 Đặc trưng đa thức",
+      "explain": "Đường thẳng không thể bám theo một làn sóng. Thêm các lũy thừa của x làm đặc trưng mới (x², x³, …) thì cùng phương pháp tuyến tính đó khớp được đường cong: đây là kỹ thuật tạo đặc trưng.\n\nTăng bậc và theo dõi cả hai loại lỗi. Lỗi huấn luyện giảm mãi, nhưng quá một bậc nào đó đường cong bắt đầu uốn qua cả nhiễu và lỗi kiểm tra tăng vọt: mô hình học thuộc thay vì học quy luật.\n\nBiểu đồ bên dưới đã quét sẵn mọi bậc. Hãy tìm bậc nhỏ nhất giải thích tốt dữ liệu kiểm tra."
+    },
+    "ch01_bias-variance": {
+      "title": "1.5 Độ lệch – phương sai & chính quy hoá",
+      "explain": "Ở đây mô hình cố định bậc 12 và chỉ có 12 điểm huấn luyện. Không chính quy hoá, đường cong đi qua mọi điểm huấn luyện và dao động dữ dội ở giữa: phương sai cao.\n\nChính quy hoá (λ) phạt các hệ số lớn, đổi một chút độ khớp trên tập huấn luyện lấy đường cong mượt hơn nhiều. λ quá lớn lại ép đường cong phẳng đến mức không theo được dữ liệu: độ lệch cao.\n\nBiểu đồ cho thấy lỗi huấn luyện và lỗi kiểm tra theo từng λ. Điểm tốt nhất nằm giữa hai thái cực."
+    },
+    "ch02_logistic-regression": {
+      "title": "2.1 Hồi quy logistic",
+      "explain": "Phân loại dự đoán một lớp thay vì một con số. Hồi quy logistic tính w₁x₁ + w₂x₂ + b như mô hình tuyến tính, rồi nén qua hàm sigmoid thành xác suất từ 0 đến 1.\n\nNó chính là một mạng nơ-ron không có lớp ẩn, nên được huấn luyện ngay trên sân chơi mạng nơ-ron. Ranh giới nơi xác suất bằng 0,5 luôn là đường thẳng, đủ dùng cho hai cụm điểm này.\n\nTốc độ học ban đầu quá nhỏ. Hãy chỉnh để mô hình vừa chính xác, vừa tự tin (lỗi thấp), vừa nhanh."
+    },
+    "ch02_precision-recall": {
+      "title": "2.2 Độ chuẩn xác, độ phủ & ngưỡng",
+      "explain": "Hãy hình dung một xét nghiệm sàng lọc bệnh hiếm: chỉ 5% số người dương tính. Mô hình luôn trả lời \"khoẻ mạnh\" đạt độ chính xác 95% mà hoàn toàn vô dụng, nên độ chính xác thôi là chưa đủ.\n\nMa trận nhầm lẫn đếm bốn kết quả. Độ phủ = số ca tìm được / tổng số ca thật; độ chuẩn xác = số ca thật / tổng số lần báo động. Hạ ngưỡng quyết định giúp tìm được nhiều ca hơn (độ phủ tăng) nhưng phải trả giá bằng nhiều báo động nhầm hơn (độ chuẩn xác giảm). Đường ROC thể hiện mọi lựa chọn đánh đổi có thể.\n\nVới sàng lọc, bỏ sót người bệnh là tệ nhất. Hãy dịch ngưỡng để bắt được ít nhất 90% số ca mà vẫn giữ báo động nhầm ở mức chấp nhận được."
+    },
+    "ch02_knn": {
+      "title": "2.3 k láng giềng gần nhất",
+      "explain": "k-NN thực ra không huấn luyện gì: nó ghi nhớ mọi điểm huấn luyện. Để phân loại một điểm mới, nó xem k điểm gần nhất và bỏ phiếu.\n\nVới k = 1, ranh giới bám theo từng điểm nhiễu (độ chính xác huấn luyện đạt 100% tròn trịa, một dấu hiệu đáng ngờ). Với k rất lớn, nó lấy trung bình trên nửa tập dữ liệu và làm nhoè hai mặt trăng vào nhau.\n\nDữ liệu ở đây rất nhiễu. Hãy tìm k cho kết quả tốt nhất trên các điểm kiểm tra."
+    },
+    "ch02_trees": {
+      "title": "2.4 Cây quyết định & rừng ngẫu nhiên",
+      "explain": "Cây quyết định đặt một chuỗi câu hỏi có/không như \"x₁ < 1,3 không?\". Mỗi câu hỏi cắt mặt phẳng theo một trục, nên ranh giới được ghép từ các hình chữ nhật. Cây chọn từng câu hỏi sao cho các nhóm thu được thuần nhất có thể (độ vẩn đục Gini).\n\nCây nông quá thô để vẽ được hình tròn; cây sâu lại học thuộc nhiễu. Rừng ngẫu nhiên huấn luyện nhiều cây trên các mẫu lấy lại ngẫu nhiên rồi cho chúng bỏ phiếu, làm mượt các khối vuông và giảm phương sai.\n\nĐạt độ chính xác kiểm tra cao mà mỗi cây sâu tối đa 4 tầng."
+    },
+    "ch02_svm": {
+      "title": "2.5 Máy vector hỗ trợ (SVM)",
+      "explain": "SVM tìm ranh giới có lề rộng nhất có thể giữa hai lớp. Chỉ các điểm nằm trên hoặc trong lề, gọi là vector hỗ trợ, quyết định ranh giới; mọi điểm khác có dịch chuyển cũng không thay đổi gì.\n\nSVM tuyến tính vẽ một đường thẳng. Hàm nhân RBF đo độ giống nhau theo khoảng cách, cho phép ranh giới uốn quanh hai mặt trăng. C quyết định mức phạt điểm bị phân loại sai; γ quyết định tầm ảnh hưởng của mỗi vector hỗ trợ.\n\nHãy tìm ranh giới chính xác mà được xác định bởi càng ít vector hỗ trợ càng tốt."
+    },
+    "ch02_imbalanced": {
+      "title": "2.6 Dữ liệu mất cân bằng",
+      "explain": "Vẫn là dữ liệu sàng lọc với 5% dương tính. Huấn luyện bình thường, mô hình chủ yếu học lớp đa số vì bỏ qua các ca hiếm chẳng tốn bao nhiêu. Độ chính xác trông rất đẹp trong khi nhiều người bệnh bị bỏ sót.\n\nTrọng số lớp sửa lại động cơ đó: mỗi mẫu dương tính được tính nhiều lần trong hàm lỗi, nên bỏ sót một ca đau như nhiều lần báo động nhầm. Ở bài này ngưỡng quyết định giữ nguyên 0,5; chỉ cách huấn luyện thay đổi.\n\nTăng trọng số đến khi độ phủ cao, nhưng đừng tăng quá đến mức độ chuẩn xác sụp đổ."
+    },
+    "ch00_vectors-matrices": {
+      "title": "0.1 Vector và ma trận",
+      "explain": "Ma trận 2×2 là một phép biến đổi mặt phẳng: nó đưa mỗi vector (x, y) tới (a·x + b·y, c·x + d·y). Lưới vuông bị kéo giãn, xoay, lật hoặc ép dẹt, nhưng các đường thẳng vẫn thẳng và song song.\n\nMẹo: chỉ cần nhìn nơi hai vector cơ sở î và ĵ bị đưa tới. Cột đầu của ma trận chính là ảnh của î, cột sau là ảnh của ĵ.\n\nNhiệm vụ: chỉnh a, b, c, d để hình vuông đơn vị trùng với hình nét đứt (xoay 45° và phóng to)."
+    },
+    "ch00_derivatives": {
+      "title": "0.2 Đạo hàm và gradient",
+      "explain": "Đạo hàm f′(x) cho biết hàm tăng nhanh thế nào tại x: đó là độ dốc của tiếp tuyến. Muốn đi xuống, hãy bước ngược chiều độ dốc: x ← x − η·f′(x), với η là tốc độ học.\n\nĐây chính là ý tưởng của mọi thuật toán huấn luyện mô hình. Khi có nhiều biến, các đạo hàm riêng ghép lại thành vector gradient.\n\nHàm ở đây có hai thung lũng. Chọn điểm xuất phát và tốc độ học để tới đáy thấp nhất thật nhanh, mà không nhảy vọt ra ngoài."
+    },
+    "ch00_probability": {
+      "title": "0.3 Xác suất và định lý giới hạn trung tâm",
+      "explain": "Phân phối mũ lệch hẳn về một phía. Nhưng nếu lấy trung bình của n giá trị rút từ nó, rồi lặp lại nhiều lần, các trung bình đó lại xếp thành hình chuông (phân phối chuẩn). Đó là định lý giới hạn trung tâm, lý do phân phối chuẩn xuất hiện khắp nơi.\n\nĐồng thời, trung bình dao động ít hơn khi n lớn: sai số chuẩn bằng σ/√n.\n\nTăng cỡ mẫu và số lần lặp để phân bố trung bình cân đối và hẹp lại."
+    },
+    "ch00_data-exploration": {
+      "title": "0.4 Khám phá dữ liệu",
+      "explain": "Trước khi huấn luyện mô hình, hãy nhìn dữ liệu. Biểu đồ tán xạ cho thấy hai đại lượng có đi cùng nhau không; hệ số tương quan r tóm tắt điều đó trong một con số (1 = cùng chiều hoàn hảo, −1 = ngược chiều, 0 = không liên hệ tuyến tính).\n\nTương quan âm cũng hữu ích như tương quan dương. Và tương quan không phải là nhân quả.\n\nNhiệm vụ: tìm 3 yếu tố liên quan mạnh nhất tới điểm thi rồi bấm Kiểm tra."
     }
   },
   "Theme": {
@@ -321,6 +411,80 @@
       "init": {
         "text": "Cách chọn trọng số ban đầu. Xavier/He điều chỉnh độ lớn theo số nơ-ron của lớp, để tín hiệu và gradient giữ được độ lớn hợp lý qua mọi lớp (He cho ReLU, Xavier cho các hàm khác).",
         "tip": "Trọng số quá nhỏ làm tín hiệu teo dần qua từng lớp (gradient biến mất); quá lớn đẩy sigmoid/tanh vào vùng bão hoà, nơi gradient gần bằng 0."
+      },
+      "w": {
+        "text": "Độ dốc của đường thẳng: ŷ thay đổi bao nhiêu khi x tăng 1.",
+        "tip": "w dương làm đường nghiêng lên bên phải, w âm nghiêng xuống."
+      },
+      "b": {
+        "text": "Hệ số chặn: giá trị của ŷ tại x = 0. Nó dịch cả đường lên hoặc xuống.",
+        "tip": "Chỉnh độ nghiêng bằng w trước, rồi trượt đường bằng b."
+      },
+      "degree": {
+        "text": "Lũy thừa cao nhất của x trong mô hình: bậc 1 là đường thẳng, bậc 2 là parabol, bậc cao hơn uốn lượn được nhiều hơn.",
+        "tip": "Quá thấp thì chưa khớp (độ lệch cao); quá cao thì đuổi theo nhiễu (phương sai cao)."
+      },
+      "lambda": {
+        "text": "Độ mạnh của phạt L2 lên các hệ số. λ càng lớn, đường cong càng bị ép mượt.",
+        "tip": "λ = 0 cho phép đa thức bậc cao đi qua mọi điểm huấn luyện; chỉ cần một chút λ thường đã cải thiện nhiều."
+      },
+      "surface": {
+        "text": "Hàm cần cực tiểu hoá, vẽ thành bản đồ theo hai trọng số.",
+        "tip": "Khe hẹp hay thung lũng cong khó hơn nhiều so với bát tròn khi dùng gradient descent thuần."
+      },
+      "steps": {
+        "text": "Số bước cập nhật tối đa bộ tối ưu được phép đi.",
+        "tip": "Nếu chưa hội tụ, hãy đổi tốc độ học hoặc bộ tối ưu thay vì tăng số bước."
+      },
+      "model": {
+        "text": "Thuật toán học biến các điểm huấn luyện thành ranh giới quyết định.",
+        "tip": "Mỗi mô hình tạo kiểu ranh giới khác nhau: hình chữ nhật, đường cong mượt hay đường thẳng."
+      },
+      "k": {
+        "text": "Số điểm huấn luyện gần nhất được bỏ phiếu cho nhãn của một điểm mới.",
+        "tip": "k lẻ tránh hoà phiếu. Thử vài giá trị và theo dõi độ chính xác kiểm tra."
+      },
+      "maxDepth": {
+        "text": "Số câu hỏi (lần chia) tối đa từ gốc cây đến một lá.",
+        "tip": "Cây sâu học thuộc tập huấn luyện; một rừng cây nông thường tổng quát hoá tốt hơn."
+      },
+      "nTrees": {
+        "text": "Số cây cùng bỏ phiếu trong rừng ngẫu nhiên.",
+        "tip": "Nhiều cây hơn thì kết quả bỏ phiếu ổn định hơn; quá vài chục cây thì ít thay đổi."
+      },
+      "kernel": {
+        "text": "Cách SVM đo độ giống nhau. Tuyến tính cho ranh giới thẳng; RBF có thể uốn quanh các cụm.",
+        "tip": "RBF với γ hợp lý xử lý được hầu hết dữ liệu dạng cong."
+      },
+      "C": {
+        "text": "Mức phạt cho các điểm nằm sai phía lề. C nhỏ cho lề rộng và mềm; C lớn cố phân loại đúng mọi điểm.",
+        "tip": "C rất nhỏ khiến gần như mọi điểm đều thành vector hỗ trợ."
+      },
+      "gamma": {
+        "text": "Tầm ảnh hưởng của mỗi vector hỗ trợ với hàm nhân RBF. γ lớn nghĩa là mỗi điểm chỉ ảnh hưởng vùng rất gần nó.",
+        "tip": "γ lớn cho ranh giới ngoằn ngoèo và nhiều vector hỗ trợ; γ nhỏ cho ranh giới mượt."
+      },
+      "positiveWeight": {
+        "text": "Mỗi mẫu của lớp hiếm (dương tính) được tính nặng gấp bao nhiêu lần trong hàm lỗi so với mẫu thường.",
+        "tip": "Với 5% dương tính, trọng số gần bằng tỉ lệ giữa hai lớp giúp mô hình không bỏ qua chúng."
+      },
+      "threshold": {
+        "text": "Xác suất từ mức này trở lên thì điểm được dự đoán là dương tính.",
+        "tip": "Hạ ngưỡng: tìm được nhiều ca dương tính hơn (độ phủ tăng) nhưng báo động nhầm nhiều hơn (độ chuẩn xác giảm)."
+      },
+      "x0": {
+        "text": "Vị trí bắt đầu đi xuống dốc.",
+        "tip": "Với hàm có nhiều thung lũng, điểm xuất phát quyết định bạn rơi vào thung lũng nào."
+      },
+      "distribution": {
+        "text": "Phân phối mà mỗi giá trị được rút ra."
+      },
+      "sampleSize": {
+        "text": "Số giá trị lấy trung bình trong mỗi lần lặp.",
+        "tip": "n càng lớn, phân bố trung bình càng giống hình chuông và càng hẹp."
+      },
+      "repeats": {
+        "text": "Số lần lặp lại thí nghiệm lấy mẫu; càng nhiều thì biểu đồ càng mịn."
       }
     },
     "metrics": {
@@ -343,6 +507,82 @@
       "epochsUsed": {
         "text": "Số vòng huấn luyện đã chạy để đạt kết quả.",
         "tip": "Bộ tối ưu và tốc độ học tốt giúp đạt mục tiêu với ít vòng hơn."
+      },
+      "train_mse": {
+        "text": "Sai số bình phương trung bình trên các điểm huấn luyện: trung bình của (dự đoán − thực tế)².",
+        "tip": "Mô hình linh hoạt hơn luôn đẩy được nó xuống; chỉ riêng điều đó không có nghĩa mô hình tốt hơn."
+      },
+      "test_mse": {
+        "text": "Sai số bình phương trung bình trên các điểm kiểm tra mà mô hình chưa từng thấy.",
+        "tip": "Đây là con số cho biết mô hình tổng quát hoá tốt đến đâu."
+      },
+      "test_r2": {
+        "text": "Tỉ lệ biến thiên của y được mô hình giải thích trên dữ liệu kiểm tra. 1 là hoàn hảo, 0 là không hơn việc đoán bằng giá trị trung bình.",
+        "tip": "R² có thể âm khi mô hình còn tệ hơn một đường nằm ngang."
+      },
+      "degree": {
+        "text": "Bậc đa thức của mô hình.",
+        "tip": "Mô hình đơn giản nhất mà vẫn làm tốt thường là lựa chọn tốt nhất."
+      },
+      "final_loss": {
+        "text": "Giá trị lỗi ở bước cuối cùng.",
+        "tip": "∞ nghĩa là quá trình đã phân kỳ."
+      },
+      "converge_steps": {
+        "text": "Số bước cho đến khi lỗi lần đầu xuống dưới ngưỡng dung sai.",
+        "tip": "∞ nghĩa là chưa đạt được trong số bước cho phép."
+      },
+      "train_accuracy": {
+        "text": "Tỉ lệ điểm huấn luyện được phân loại đúng.",
+        "tip": "Cao hơn nhiều so với độ chính xác kiểm tra là dấu hiệu quá khớp."
+      },
+      "precision": {
+        "text": "Trong các điểm được dự đoán dương tính, tỉ lệ thật sự dương tính: TP / (TP + FP).",
+        "tip": "Độ chuẩn xác cao nghĩa là ít báo động nhầm."
+      },
+      "recall": {
+        "text": "Trong các điểm thật sự dương tính, tỉ lệ mô hình tìm ra được: TP / (TP + FN).",
+        "tip": "Khi sàng lọc bệnh, độ phủ quan trọng nhất: bỏ sót một ca rất đắt."
+      },
+      "f1": {
+        "text": "Trung bình điều hoà của độ chuẩn xác và độ phủ. Chỉ cao khi cả hai cùng cao.",
+        "tip": "Hữu ích khi dữ liệu mất cân bằng và độ chính xác dễ gây hiểu lầm."
+      },
+      "support_vectors": {
+        "text": "Số điểm huấn luyện quyết định ranh giới của SVM.",
+        "tip": "Ít vector hỗ trợ hơn nghĩa là mô hình đơn giản hơn và dự đoán nhanh hơn."
+      },
+      "depth": {
+        "text": "Độ sâu của cây quyết định (với rừng: giới hạn độ sâu của mỗi cây).",
+        "tip": "Cây nông dễ đọc hơn và ít quá khớp hơn."
+      },
+      "auc": {
+        "text": "Diện tích dưới đường ROC: xác suất một điểm dương tính ngẫu nhiên được chấm điểm cao hơn một điểm âm tính ngẫu nhiên. 1 là xếp hạng hoàn hảo, 0,5 là đoán bừa.",
+        "tip": "AUC không phụ thuộc ngưỡng; nó đánh giá điểm số của mô hình chứ không phải một mức cắt cụ thể."
+      },
+      "matrix_error": {
+        "text": "Khoảng cách giữa ma trận của bạn và ma trận đích (căn tổng bình phương chênh lệch 4 ô)."
+      },
+      "determinant": {
+        "text": "ad − bc: hệ số phóng to diện tích của phép biến đổi.",
+        "tip": "Âm: hình bị lật. Bằng 0: hình bị ép dẹt."
+      },
+      "gap": {
+        "text": "f(x) tại điểm dừng trừ giá trị nhỏ nhất của hàm. Bằng 0 nghĩa là đã tới đáy thấp nhất.",
+        "tip": "Hàm có hai thung lũng; gradient chỉ nhìn thấy độ dốc tại chỗ nên có thể kẹt ở thung lũng nông hơn."
+      },
+      "slope": {
+        "text": "Đạo hàm f′(x) tại vị trí hiện tại."
+      },
+      "abs_skew": {
+        "text": "Độ lệch (skewness) của các trung bình mẫu, lấy trị tuyệt đối. Gần 0 nghĩa là phân bố cân đối như hình chuông."
+      },
+      "std_error": {
+        "text": "Độ lệch chuẩn của các trung bình mẫu: trung bình dao động bao nhiêu giữa các lần lấy mẫu.",
+        "tip": "Giảm theo √n: muốn sai số giảm một nửa cần mẫu lớn gấp 4."
+      },
+      "correct_picks": {
+        "text": "Số yếu tố bạn chọn nằm trong 3 yếu tố có |r| với điểm thi lớn nhất."
       }
     }
   },
@@ -410,6 +650,173 @@
         "title": "Cập nhật",
         "text": "Gradient descent dịch mỗi trọng số một bước nhỏ ngược chiều gradient. Chạy lại cùng mẫu đó thì lỗi đã thấp hơn: đó là một bước học."
       }
+    }
+  },
+  "Regression": {
+    "controls": "Mô hình",
+    "w": "Độ dốc w",
+    "b": "Hệ số chặn b",
+    "degree": "Bậc đa thức",
+    "lambda": "Chính quy hoá λ",
+    "showResiduals": "Hiện sai số (phần dư)",
+    "showTest": "Hiện điểm kiểm tra",
+    "hintManual": "Kéo w và b cho đến khi đường thẳng đi qua giữa các điểm. Các nét đứt là sai số; MSE là trung bình bình phương của chúng.",
+    "hintFit": "Đường cong được khớp bằng bình phương tối thiểu trên các điểm huấn luyện. Hãy theo dõi lỗi kiểm tra, không chỉ lỗi huấn luyện.",
+    "plot": "Dữ liệu và mô hình",
+    "trainPoints": "Điểm huấn luyện",
+    "testPoints": "Điểm kiểm tra",
+    "results": "Kết quả",
+    "trainMse": "MSE huấn luyện",
+    "testMse": "MSE kiểm tra",
+    "testR2": "R² kiểm tra"
+  },
+  "Descent": {
+    "controls": "Bộ tối ưu",
+    "run": "Chạy",
+    "step": "Bước {n} / {total}",
+    "surface": "Mặt hàm lỗi",
+    "surfaces": {
+      "bowl": "Bát tròn",
+      "ravine": "Khe hẹp",
+      "rosenbrock": "Thung lũng cong (Rosenbrock)"
+    },
+    "optimizers": {
+      "gd": "Gradient descent",
+      "momentum": "Momentum",
+      "adam": "Adam"
+    },
+    "steps": "Số bước tối đa",
+    "hint": "Mỗi bước dịch hai trọng số ngược chiều gradient. Hội tụ = lỗi nhỏ hơn {tol}.",
+    "surfaceMap": "Bản đồ hàm lỗi",
+    "mapLegend": "Xanh = lỗi thấp, cam = lỗi cao. ○ điểm xuất phát · ○ nét đứt là cực tiểu · ● vị trí hiện tại.",
+    "results": "Kết quả",
+    "loss": "Lỗi",
+    "convergeSteps": "Số bước hội tụ",
+    "status": {
+      "converged": "Hội tụ sau {n} bước.",
+      "diverged": "Phân kỳ: bước nhảy lớn dần cho đến khi lỗi bùng nổ.",
+      "notYet": "Chưa hội tụ trong số bước cho phép."
+    }
+  },
+  "Classic": {
+    "controls": "Mô hình",
+    "model": "Mô hình",
+    "models": {
+      "knn": "k láng giềng gần nhất",
+      "tree": "Cây quyết định",
+      "forest": "Rừng ngẫu nhiên",
+      "svm": "SVM",
+      "logistic": "Hồi quy logistic"
+    },
+    "k": "Số láng giềng k",
+    "maxDepth": "Độ sâu tối đa",
+    "nTrees": "Số cây",
+    "kernel": "Hàm nhân",
+    "kernels": {
+      "linear": "Tuyến tính",
+      "rbf": "RBF (Gauss)"
+    },
+    "positiveWeight": "Trọng số lớp hiếm",
+    "threshold": "Ngưỡng quyết định",
+    "hints": {
+      "knn": "Một điểm nhận nhãn của đa số trong k điểm huấn luyện gần nhất. k nhỏ bám theo từng điểm nhiễu; k lớn làm nhoè ranh giới.",
+      "tree": "Mỗi lần chia cắt mặt phẳng theo x₁ hoặc x₂, nên ranh giới được ghép từ các hình chữ nhật. Cây càng sâu cắt càng mịn.",
+      "forest": "Nhiều cây, mỗi cây học trên một mẫu lấy lại ngẫu nhiên và chọn đặc trưng ngẫu nhiên, cùng bỏ phiếu: mượt và ổn định hơn một cây đơn lẻ.",
+      "svm": "SVM tìm ranh giới có lề rộng nhất. Chỉ các điểm nằm trên hoặc trong lề (vector hỗ trợ) quyết định ranh giới.",
+      "logistic": "Ranh giới thẳng kèm xác suất cho mỗi điểm. Ngưỡng quyết định từ xác suất bao nhiêu thì một điểm được coi là dương tính."
+    },
+    "boundary": "Ranh giới quyết định",
+    "dataset": "Dữ liệu: {name}",
+    "datasets": {
+      "circle": "Vòng tròn",
+      "xor": "XOR",
+      "gauss": "Gauss",
+      "spiral": "Xoắn ốc",
+      "moons": "Hai mặt trăng",
+      "imbalanced": "Mất cân bằng (5% dương tính)"
+    },
+    "results": "Kết quả",
+    "trainAcc": "Độ chính xác huấn luyện",
+    "supportVectors": "Vector hỗ trợ",
+    "depth": "Độ sâu",
+    "precision": "Độ chuẩn xác",
+    "recall": "Độ phủ",
+    "confusion": "Ma trận nhầm lẫn (kiểm tra)",
+    "actual": "Thực tế",
+    "predicted": "Dự đoán",
+    "pos": "+",
+    "neg": "−",
+    "roc": "Đường ROC; chấm tròn là ngưỡng hiện tại."
+  },
+  "Matrix": {
+    "matrix": "Ma trận",
+    "hint": "Cột thứ nhất (a, c) là nơi vector î = (1, 0) bị đưa tới; cột thứ hai (b, d) là nơi ĵ = (0, 1) bị đưa tới. Biết hai cột là biết cả phép biến đổi.",
+    "plane": "Mặt phẳng",
+    "legend": "Lưới mờ = lưới sau biến đổi · ô tô màu = hình vuông đơn vị sau biến đổi · nét đứt = hình đích · mũi tên xanh = î, đỏ = ĵ.",
+    "results": "Kết quả",
+    "error": "Sai lệch",
+    "det": "Định thức",
+    "detHint": "Định thức cho biết diện tích bị phóng to bao nhiêu lần. Âm nghĩa là mặt phẳng bị lật; bằng 0 nghĩa là mọi điểm bị ép xuống một đường thẳng."
+  },
+  "Derivative": {
+    "controls": "Điều khiển",
+    "run": "Chạy",
+    "stepOnce": "Đi một bước",
+    "step": "Bước {n}",
+    "x0": "Điểm xuất phát x₀",
+    "hint": "Đạo hàm f′(x) là độ dốc của tiếp tuyến. Dốc dương thì đi sang trái, dốc âm thì đi sang phải, bước đi tỉ lệ với độ dốc.",
+    "plot": "Đồ thị hàm số",
+    "legend": "Đường đen = f(x) · đoạn đỏ = tiếp tuyến tại vị trí hiện tại · chấm = các bước đã đi.",
+    "results": "Kết quả",
+    "goLeft": "Độ dốc dương: bước tiếp theo đi sang trái.",
+    "goRight": "Độ dốc âm: bước tiếp theo đi sang phải.",
+    "flat": "Gần như bằng phẳng: đã ở đáy một thung lũng.",
+    "status": {
+      "diverged": "Phân kỳ: bước quá lớn khiến x nhảy ra xa dần.",
+      "flat": "Dừng ở chỗ bằng phẳng sau {n} bước. Đây có phải đáy thấp nhất không?",
+      "notYet": "Chưa tới chỗ bằng phẳng sau {n} bước."
+    }
+  },
+  "Sampling": {
+    "controls": "Thí nghiệm",
+    "distribution": "Phân phối gốc",
+    "dist": {
+      "uniform": "Đều trên [0, 1]",
+      "exponential": "Mũ (lệch phải)",
+      "dice": "Xúc xắc",
+      "coin": "Tung đồng xu"
+    },
+    "sampleSize": "Cỡ mẫu n",
+    "repeats": "Số lần lặp",
+    "hint": "Mỗi lần lặp lấy n giá trị rồi tính trung bình. Biểu đồ dưới cho thấy các trung bình đó phân bố thế nào.",
+    "plot": "Phân bố",
+    "rawLabel": "Các giá trị gốc",
+    "meansLabel": "Trung bình của mẫu cỡ {n} (đường đỏ: phân phối chuẩn dự đoán)",
+    "results": "Kết quả",
+    "mean": "Trung bình",
+    "expected": "Kỳ vọng",
+    "skew": "Độ lệch",
+    "stdError": "Sai số chuẩn",
+    "formula": "Lý thuyết: sai số chuẩn = σ / √n = {sd} / √{n} ≈ {se}"
+  },
+  "Explore": {
+    "controls": "Trục đồ thị",
+    "xAxis": "Trục ngang",
+    "yAxis": "Trục dọc",
+    "hint": "Dữ liệu giả lập {n} học sinh. Mỗi chấm là một học sinh; r là hệ số tương quan, từ −1 đến 1.",
+    "scatter": "Biểu đồ tán xạ",
+    "matrixHint": "Ma trận tương quan: xanh = cùng chiều, đỏ = ngược chiều. Bấm một ô để vẽ cặp đó.",
+    "answer": "Câu trả lời",
+    "pickHint": "Chọn 3 yếu tố liên quan mạnh nhất (cùng hoặc ngược chiều) tới điểm thi.",
+    "check": "Kiểm tra",
+    "feature": {
+      "study": "Giờ học",
+      "sleep": "Giờ ngủ",
+      "absences": "Số buổi vắng",
+      "phone": "Giờ dùng điện thoại",
+      "commute": "Thời gian đi học",
+      "shoe": "Cỡ giày",
+      "score": "Điểm thi"
     }
   }
 }

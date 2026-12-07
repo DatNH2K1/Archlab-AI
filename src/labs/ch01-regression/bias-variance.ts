@@ -1,0 +1,50 @@
+import type { LabDefinition } from '../schema';
+
+/** Lab 1.5 Bias–variance: tame a degree-12 polynomial on little data with regularization. */
+export const biasVarianceLab: LabDefinition = {
+  id: 'ch01.bias-variance',
+  slug: 'bias-variance',
+  chapter: 'ch01',
+  modality: 'tabular',
+  playground: 'regression',
+  seed: 7,
+  initialConfig: {
+    dataset: 'sine',
+    numPoints: 24,
+    noise: 0.25,
+    trainRatio: 0.5,
+    mode: 'fit',
+    w: 0,
+    b: 0,
+    degree: 12,
+    lambda: 0,
+  },
+  locked: ['dataset', 'numPoints', 'noise', 'trainRatio', 'mode', 'degree', 'w', 'b'],
+  stars: [
+    [{ metric: 'test_mse', op: '<=', value: 1 }],
+    [{ metric: 'test_mse', op: '<=', value: 0.3 }],
+    [{ metric: 'test_mse', op: '<=', value: 0.2 }],
+  ],
+  solution: {
+    dataset: 'sine',
+    numPoints: 24,
+    noise: 0.25,
+    trainRatio: 0.5,
+    mode: 'fit',
+    w: 0,
+    b: 0,
+    degree: 12,
+    lambda: 0.003,
+  },
+  naive: [{
+    dataset: 'sine',
+    numPoints: 24,
+    noise: 0.25,
+    trainRatio: 0.5,
+    mode: 'fit',
+    w: 0,
+    b: 0,
+    degree: 12,
+    lambda: 0,
+  }],
+};

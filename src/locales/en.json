@@ -6,13 +6,13 @@
   "Home": {
     "badge": "Learn AI/ML by doing",
     "title": "Understand AI from the inside, right in your browser",
-    "subtitle": "Tweak models, train them and watch every neuron change. From linear regression to fine-tuning LLMs, every lesson is a scored challenge.",
+    "subtitle": "Tweak a model, train it and watch every change. Regression, classification and neural networks are here; images, audio, text and LLMs are next. Every lab is a graded challenge.",
     "startLab": "Start the first lab",
     "openPlayground": "Open Playground",
     "points": {
       "p1": "Runs 100% in the browser",
       "p2": "No GPU or install needed",
-      "p3": "Open source"
+      "p3": "{count} graded hands-on labs"
     },
     "modalitiesTitle": "Learn across every kind of data",
     "ready": "Available",
@@ -65,7 +65,9 @@
       "ch09": "NLP foundations",
       "ch10": "Transformers & LLMs",
       "ch11": "Generative"
-    }
+    },
+    "labCount": "{count, plural, one {# lab} other {# labs}}",
+    "roadmapAll": "See all {count} labs"
   },
   "Playground": {
     "title": "Neural Net Playground",
@@ -158,7 +160,16 @@
       "features": "features",
       "hiddenLayers": "hidden layers",
       "epochsUsed": "epochs",
-      "init": "weight initialization"
+      "init": "weight initialization",
+      "lambda": "regularization strength (λ)",
+      "threshold": "decision threshold",
+      "precision": "precision",
+      "recall": "recall",
+      "f1": "F1 score",
+      "positiveWeight": "class weight",
+      "kernel": "kernel",
+      "k": "k nearest neighbors",
+      "surface": "loss surface"
     },
     "featuresLocked": "Input features are locked in this lab: only the highlighted ones are used.",
     "init": {
@@ -185,7 +196,26 @@
       "test_loss": "Test loss",
       "train_loss": "Train loss",
       "params": "Parameters",
-      "epochs": "Epochs"
+      "epochs": "Epochs",
+      "train_mse": "Train MSE",
+      "test_mse": "Test MSE",
+      "test_r2": "Test R²",
+      "degree": "Degree",
+      "final_loss": "Final loss",
+      "converge_steps": "Steps to converge",
+      "train_accuracy": "Train accuracy",
+      "precision": "Precision",
+      "recall": "Recall",
+      "f1": "F1",
+      "support_vectors": "Support vectors",
+      "depth": "Tree depth",
+      "matrix_error": "Matrix error",
+      "determinant": "Determinant",
+      "gap": "Gap to the lowest minimum",
+      "slope": "Slope",
+      "abs_skew": "Skew of the means",
+      "std_error": "Standard error",
+      "correct_picks": "Correct picks"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -220,6 +250,66 @@
     "ch03_backprop": {
       "title": "3.3 Backpropagation step by step",
       "explain": "How does a network know which way to move each weight? Backpropagation: compute the loss, then walk backwards applying the chain rule, layer by layer.\n\nHere is a network small enough to follow by hand: 2 inputs, 2 tanh hidden neurons, 1 sigmoid output, one training sample. Every step shows its formula with the real numbers.\n\nBefore each set of gradients is revealed, predict its sign: + means increasing that weight would increase the loss, so gradient descent will lower it. You only need the signs of the factors in the formula."
+    },
+    "ch01_linear-regression": {
+      "title": "1.1 Linear regression",
+      "explain": "Regression predicts a number. The simplest model is a straight line, ŷ = w·x + b: w sets the slope, b shifts the line up or down.\n\nHow good is a line? For each point take the error (the dashed line), square it so negative and positive errors don't cancel, and average: that is the mean squared error (MSE).\n\nDrag the two sliders and watch the MSE react. The data has noise, so even the best line can't reach 0; get as close as you can."
+    },
+    "ch01_gradient-descent": {
+      "title": "1.2 Gradient descent",
+      "explain": "Instead of tuning weights by hand, let the slope of the loss do it: compute the gradient (the direction of steepest increase) and step the other way. Repeat.\n\nThe learning rate sets the step size. Too small and you crawl; too big and you jump over the minimum, back and forth, or even fly off.\n\nThe map shows the loss over two weights. Try several learning rates on this bowl and find one that converges in only a handful of steps."
+    },
+    "ch01_optimizers": {
+      "title": "1.3 SGD, Momentum, Adam",
+      "explain": "Real loss surfaces aren't round bowls. This one is a long curved valley: very steep across, almost flat along. Plain gradient descent must use a small step to avoid bouncing off the steep walls, so it crawls along the flat floor.\n\nMomentum keeps a running velocity: the zig-zag across the valley cancels out while the steady push along it adds up. Adam adapts the step size of each weight separately.\n\nCompare the three optimizers and their learning rates. Which reaches the minimum (1, 1) fastest?"
+    },
+    "ch01_polynomial": {
+      "title": "1.4 Polynomial features",
+      "explain": "A straight line can't follow a wave. Add powers of x as extra features (x², x³, …) and the same linear method fits a curve: that is feature engineering.\n\nRaise the degree and watch both errors. Train error keeps falling, but past some degree the curve starts to wiggle through the noise and the test error jumps: the model memorizes instead of learning.\n\nThe chart below sweeps every degree for you. Find the smallest degree that explains the test data well."
+    },
+    "ch01_bias-variance": {
+      "title": "1.5 Bias–variance & regularization",
+      "explain": "Here the model is fixed at degree 12 and there are only 12 training points. With no regularization the curve passes through every training point and swings wildly in between: high variance.\n\nRegularization (λ) penalizes large coefficients, trading a bit of training fit for a much smoother curve. Too much λ flattens it into a model that can't follow the data: high bias.\n\nThe chart shows train and test error for each λ. The sweet spot lies between the two extremes."
+    },
+    "ch02_logistic-regression": {
+      "title": "2.1 Logistic regression",
+      "explain": "Classification predicts a class instead of a number. Logistic regression computes w₁x₁ + w₂x₂ + b like a linear model, then squashes it with a sigmoid into a probability between 0 and 1.\n\nIt is exactly a neural network with no hidden layer, so it is trained on the same playground. The boundary where the probability is 0.5 is always a straight line, which is fine for these two clusters.\n\nThe starting learning rate is far too small. Tune it so the model is accurate, confident (low loss) and fast."
+    },
+    "ch02_precision-recall": {
+      "title": "2.2 Precision, recall & the threshold",
+      "explain": "Picture a screening test for a rare disease: only 5% of people are positive. A model that always says \"healthy\" is 95% accurate and completely useless, so accuracy isn't enough.\n\nThe confusion matrix counts the four outcomes. Recall = cases found / all real cases; precision = real cases / all alarms raised. Lowering the decision threshold finds more cases (recall up) at the price of more false alarms (precision down). The ROC curve shows every possible trade-off.\n\nFor screening, missing a sick person is the worst outcome. Move the threshold to catch at least 90% of them while keeping false alarms in check."
+    },
+    "ch02_knn": {
+      "title": "2.3 k-nearest neighbors",
+      "explain": "k-NN doesn't really train: it remembers every training point. To classify a new point it looks at the k closest ones and takes a vote.\n\nWith k = 1 the boundary follows every noisy point (the training accuracy is a perfect 100%, a warning sign). With a very large k it averages over half the dataset and blurs the two moons together.\n\nThe data here is very noisy. Find the k that does best on the test points."
+    },
+    "ch02_trees": {
+      "title": "2.4 Decision trees & random forests",
+      "explain": "A decision tree asks a series of yes/no questions such as \"is x₁ < 1.3?\". Each question cuts the plane along an axis, so the boundary is made of rectangles. The tree picks each question to make the groups as pure as possible (Gini impurity).\n\nA shallow tree is too blocky to draw a circle; a deep one memorizes noise. A random forest trains many trees on random resamples and lets them vote, which smooths the blocks and cuts the variance.\n\nGet a high test accuracy while keeping each tree at most 4 levels deep."
+    },
+    "ch02_svm": {
+      "title": "2.5 Support vector machines",
+      "explain": "An SVM looks for the boundary with the widest possible margin between the classes. Only the points on or inside the margin, the support vectors, determine it; every other point could move without changing anything.\n\nA linear SVM draws a straight line. The RBF kernel measures similarity by distance, letting the boundary bend around the moons. C sets how hard misclassified points are punished; γ sets how far each support vector's influence reaches.\n\nAim for an accurate boundary defined by as few support vectors as possible."
+    },
+    "ch02_imbalanced": {
+      "title": "2.6 Imbalanced data",
+      "explain": "Same screening data: 5% positives. Trained normally, the model mostly learns the majority class, because ignoring the rare cases costs it little. Accuracy looks great while many sick people are missed.\n\nClass weights fix the incentive: each positive example counts several times in the loss, so missing one hurts as much as many false alarms. The decision threshold stays at 0.5 here; only the training changes.\n\nRaise the weight until recall is high, but not so far that precision collapses."
+    },
+    "ch00_vectors-matrices": {
+      "title": "0.1 Vectors and matrices",
+      "explain": "A 2×2 matrix is a transformation of the plane: it sends each vector (x, y) to (a·x + b·y, c·x + d·y). The grid gets stretched, rotated, flipped or squashed, but lines stay straight and parallel.\n\nTip: just watch where the basis vectors î and ĵ land. The first column of the matrix is the image of î, the second is the image of ĵ.\n\nTask: tune a, b, c, d so the unit square matches the dashed shape (rotated 45° and scaled up)."
+    },
+    "ch00_derivatives": {
+      "title": "0.2 Derivatives and gradients",
+      "explain": "The derivative f′(x) says how fast the function rises at x: it is the slope of the tangent. To go downhill, step against the slope: x ← x − η·f′(x), where η is the learning rate.\n\nThis is the idea behind every model training algorithm. With many variables, the partial derivatives together form the gradient vector.\n\nThis function has two valleys. Choose a starting point and learning rate to reach the deepest one quickly without overshooting."
+    },
+    "ch00_probability": {
+      "title": "0.3 Probability and the central limit theorem",
+      "explain": "The exponential distribution is heavily lopsided. But average n draws from it, repeat many times, and the averages line up in a bell curve (the normal distribution). That is the central limit theorem, and why the normal distribution shows up everywhere.\n\nAverages also wobble less as n grows: the standard error is σ/√n.\n\nRaise the sample size and repetitions so the distribution of means becomes symmetric and narrow."
+    },
+    "ch00_data-exploration": {
+      "title": "0.4 Data exploration",
+      "explain": "Before training a model, look at the data. A scatter plot shows whether two quantities move together; the correlation coefficient r sums that up in one number (1 = perfectly together, −1 = perfectly opposite, 0 = no linear relation).\n\nA negative correlation is as useful as a positive one. And correlation is not causation.\n\nTask: find the 3 factors most strongly related to the exam score, then press Check."
     }
   },
   "Theme": {
@@ -321,6 +411,80 @@
       "init": {
         "text": "How starting weights are drawn. Xavier/He scale them to the layer size so signals and gradients keep a healthy size through every layer (He for ReLU, Xavier otherwise).",
         "tip": "Very small weights shrink the signal layer after layer (vanishing gradients); very large ones push sigmoid/tanh into saturation where the gradient is ~0."
+      },
+      "w": {
+        "text": "Slope of the line: how much ŷ changes when x increases by 1.",
+        "tip": "Positive w tilts the line up to the right, negative tilts it down."
+      },
+      "b": {
+        "text": "Intercept: the value of ŷ at x = 0. It shifts the whole line up or down.",
+        "tip": "Fix the tilt with w first, then slide the line with b."
+      },
+      "degree": {
+        "text": "Highest power of x in the model: degree 1 is a line, 2 a parabola, higher degrees can wiggle more.",
+        "tip": "Too low underfits (high bias); too high chases noise (high variance)."
+      },
+      "lambda": {
+        "text": "Strength of the L2 penalty on the coefficients. Larger λ pushes the curve to be smoother.",
+        "tip": "λ = 0 lets a high-degree polynomial pass through every training point; a little λ often helps a lot."
+      },
+      "surface": {
+        "text": "The function being minimized, drawn as a map over the two weights.",
+        "tip": "A narrow ravine or a curved valley is much harder for plain gradient descent than a round bowl."
+      },
+      "steps": {
+        "text": "Maximum number of update steps the optimizer may take.",
+        "tip": "If it hasn't converged by then, try a different learning rate or optimizer rather than more steps."
+      },
+      "model": {
+        "text": "The learning algorithm that turns the training points into a decision boundary.",
+        "tip": "Each model makes a different kind of boundary: rectangles, smooth curves, or straight lines."
+      },
+      "k": {
+        "text": "How many nearest training points vote on the label of a new point.",
+        "tip": "Odd k avoids ties. Try a few values and watch the test accuracy."
+      },
+      "maxDepth": {
+        "text": "Maximum number of questions (splits) from the root of the tree to a leaf.",
+        "tip": "Deep trees memorize the training set; a forest of shallow trees often generalizes better."
+      },
+      "nTrees": {
+        "text": "How many trees vote in the random forest.",
+        "tip": "More trees make the vote more stable; beyond a few dozen it rarely changes much."
+      },
+      "kernel": {
+        "text": "How the SVM measures similarity. Linear gives a straight boundary; RBF can bend around clusters.",
+        "tip": "RBF with a sensible γ handles most curved data."
+      },
+      "C": {
+        "text": "Penalty for points on the wrong side of the margin. Small C allows a wide, soft margin; large C tries to classify every point.",
+        "tip": "Very small C makes almost every point a support vector."
+      },
+      "gamma": {
+        "text": "Reach of each support vector under the RBF kernel. Large γ means each point only influences its close neighborhood.",
+        "tip": "Large γ gives wiggly boundaries and many support vectors; small γ gives smooth ones."
+      },
+      "positiveWeight": {
+        "text": "How much each rare-class (positive) example counts in the loss compared with a common one.",
+        "tip": "With 5% positives, a weight around the class ratio stops the model from ignoring them."
+      },
+      "threshold": {
+        "text": "Probability above which a point is predicted positive.",
+        "tip": "Lower threshold: more positives found (recall up) but more false alarms (precision down)."
+      },
+      "x0": {
+        "text": "Where the descent starts.",
+        "tip": "With several valleys, the starting point decides which one you fall into."
+      },
+      "distribution": {
+        "text": "The distribution each value is drawn from."
+      },
+      "sampleSize": {
+        "text": "How many values are averaged in each repetition.",
+        "tip": "Larger n gives a narrower, more bell-shaped distribution of means."
+      },
+      "repeats": {
+        "text": "How many times the sampling experiment is repeated; more gives a smoother chart."
       }
     },
     "metrics": {
@@ -343,6 +507,82 @@
       "epochsUsed": {
         "text": "Number of training epochs run to reach the result.",
         "tip": "A good optimizer and learning rate reach the goal in fewer epochs."
+      },
+      "train_mse": {
+        "text": "Mean squared error on the training points: the average of (prediction − truth)².",
+        "tip": "It can always be pushed down with a more flexible model; that alone doesn't mean a better model."
+      },
+      "test_mse": {
+        "text": "Mean squared error on held-out test points that the model never saw.",
+        "tip": "This is the number that tells you how well the model generalizes."
+      },
+      "test_r2": {
+        "text": "Share of the variance of y explained by the model on test data. 1 is perfect, 0 is no better than predicting the average.",
+        "tip": "R² can be negative when the model is worse than a flat line."
+      },
+      "degree": {
+        "text": "Polynomial degree of the model.",
+        "tip": "The simplest model that does the job is usually the best."
+      },
+      "final_loss": {
+        "text": "Loss value at the last step.",
+        "tip": "∞ means the run diverged."
+      },
+      "converge_steps": {
+        "text": "Number of steps until the loss first dropped below the tolerance.",
+        "tip": "∞ means it never got there within the step budget."
+      },
+      "train_accuracy": {
+        "text": "Share of training points classified correctly.",
+        "tip": "Much higher than test accuracy means overfitting."
+      },
+      "precision": {
+        "text": "Of the points predicted positive, the share that really are positive: TP / (TP + FP).",
+        "tip": "High precision means few false alarms."
+      },
+      "recall": {
+        "text": "Of the truly positive points, the share the model finds: TP / (TP + FN).",
+        "tip": "In screening for a disease, recall matters most: a missed case is costly."
+      },
+      "f1": {
+        "text": "Harmonic mean of precision and recall. High only when both are high.",
+        "tip": "Useful when classes are imbalanced and accuracy is misleading."
+      },
+      "support_vectors": {
+        "text": "Number of training points that define the SVM boundary.",
+        "tip": "Fewer support vectors means a simpler model that is faster to evaluate."
+      },
+      "depth": {
+        "text": "Depth of the decision tree (for a forest: the depth limit of each tree).",
+        "tip": "Shallow trees are easier to read and overfit less."
+      },
+      "auc": {
+        "text": "Area under the ROC curve: the chance that a random positive point gets a higher score than a random negative one. 1 is a perfect ranking, 0.5 is guessing.",
+        "tip": "AUC doesn't depend on the threshold; it judges the model's scores, not one particular cut-off."
+      },
+      "matrix_error": {
+        "text": "Distance between your matrix and the target (root of the summed squared differences of the 4 entries)."
+      },
+      "determinant": {
+        "text": "ad − bc: the factor by which the transformation scales area.",
+        "tip": "Negative: flipped. Zero: squashed flat."
+      },
+      "gap": {
+        "text": "f(x) where you stopped minus the lowest value of the function. Zero means you reached the deepest valley.",
+        "tip": "The function has two valleys; the gradient only sees the local slope, so it can get stuck in the shallower one."
+      },
+      "slope": {
+        "text": "The derivative f′(x) at the current point."
+      },
+      "abs_skew": {
+        "text": "Absolute skewness of the sample means. Close to 0 means a symmetric, bell-shaped distribution."
+      },
+      "std_error": {
+        "text": "Standard deviation of the sample means: how much the average varies between samples.",
+        "tip": "Shrinks with √n: halving it takes a 4× larger sample."
+      },
+      "correct_picks": {
+        "text": "How many of your picks are among the 3 features with the largest |r| to the exam score."
       }
     }
   },
@@ -410,6 +650,173 @@
         "title": "Update",
         "text": "Gradient descent moves every weight a small step against its gradient. Run the same sample again and the loss is lower: that is one step of learning."
       }
+    }
+  },
+  "Regression": {
+    "controls": "Model",
+    "w": "Slope w",
+    "b": "Intercept b",
+    "degree": "Polynomial degree",
+    "lambda": "Regularization λ",
+    "showResiduals": "Show errors (residuals)",
+    "showTest": "Show test points",
+    "hintManual": "Drag w and b until the line runs through the middle of the points. The dashed lines are the errors; MSE is the mean of their squares.",
+    "hintFit": "The curve is fitted by least squares on the training points. Watch the test error, not just the train error.",
+    "plot": "Data and model",
+    "trainPoints": "Training points",
+    "testPoints": "Test points",
+    "results": "Results",
+    "trainMse": "Train MSE",
+    "testMse": "Test MSE",
+    "testR2": "Test R²"
+  },
+  "Descent": {
+    "controls": "Optimizer",
+    "run": "Run",
+    "step": "Step {n} / {total}",
+    "surface": "Loss surface",
+    "surfaces": {
+      "bowl": "Round bowl",
+      "ravine": "Narrow ravine",
+      "rosenbrock": "Curved valley (Rosenbrock)"
+    },
+    "optimizers": {
+      "gd": "Gradient descent",
+      "momentum": "Momentum",
+      "adam": "Adam"
+    },
+    "steps": "Max steps",
+    "hint": "Each step moves the two weights against the gradient. Converged = loss below {tol}.",
+    "surfaceMap": "Loss map",
+    "mapLegend": "Blue = low loss, orange = high. ○ start · dashed ○ minimum · ● current position.",
+    "results": "Results",
+    "loss": "Loss",
+    "convergeSteps": "Steps to converge",
+    "status": {
+      "converged": "Converged after {n} steps.",
+      "diverged": "Diverged: the steps grew until the loss exploded.",
+      "notYet": "Did not converge within the step budget."
+    }
+  },
+  "Classic": {
+    "controls": "Model",
+    "model": "Model",
+    "models": {
+      "knn": "k-nearest neighbors",
+      "tree": "Decision tree",
+      "forest": "Random forest",
+      "svm": "SVM",
+      "logistic": "Logistic regression"
+    },
+    "k": "Number of neighbors k",
+    "maxDepth": "Max depth",
+    "nTrees": "Number of trees",
+    "kernel": "Kernel",
+    "kernels": {
+      "linear": "Linear",
+      "rbf": "RBF (Gaussian)"
+    },
+    "positiveWeight": "Weight of the rare class",
+    "threshold": "Decision threshold",
+    "hints": {
+      "knn": "A point takes the majority label of its k nearest training points. Small k follows every noisy point; large k blurs the boundary.",
+      "tree": "Each split cuts the plane along x₁ or x₂, so the boundary is made of rectangles. Deeper trees cut finer.",
+      "forest": "Many trees, each trained on a random resample and random split features, vote together: smoother and more stable than one tree.",
+      "svm": "SVM finds the boundary with the widest margin. Only the points on or inside the margin (support vectors) define it.",
+      "logistic": "A straight boundary with a probability for each point. The threshold decides from which probability a point is called positive."
+    },
+    "boundary": "Decision boundary",
+    "dataset": "Dataset: {name}",
+    "datasets": {
+      "circle": "Circle",
+      "xor": "XOR",
+      "gauss": "Gaussian",
+      "spiral": "Spiral",
+      "moons": "Two moons",
+      "imbalanced": "Imbalanced (5% positive)"
+    },
+    "results": "Results",
+    "trainAcc": "Train accuracy",
+    "supportVectors": "Support vectors",
+    "depth": "Depth",
+    "precision": "Precision",
+    "recall": "Recall",
+    "confusion": "Confusion matrix (test)",
+    "actual": "Actual",
+    "predicted": "Predicted",
+    "pos": "+",
+    "neg": "−",
+    "roc": "ROC curve; the dot is the current threshold."
+  },
+  "Matrix": {
+    "matrix": "Matrix",
+    "hint": "The first column (a, c) is where the vector î = (1, 0) lands; the second column (b, d) is where ĵ = (0, 1) lands. Know the columns and you know the whole transformation.",
+    "plane": "Plane",
+    "legend": "Faint grid = transformed grid · shaded = transformed unit square · dashed = target · green arrow = î, red = ĵ.",
+    "results": "Results",
+    "error": "Error",
+    "det": "Determinant",
+    "detHint": "The determinant is how much areas are scaled. Negative means the plane is flipped; zero means everything is squashed onto a line."
+  },
+  "Derivative": {
+    "controls": "Controls",
+    "run": "Run",
+    "stepOnce": "Take one step",
+    "step": "Step {n}",
+    "x0": "Starting point x₀",
+    "hint": "The derivative f′(x) is the slope of the tangent. Positive slope: step left; negative slope: step right; the step size is proportional to the slope.",
+    "plot": "Function plot",
+    "legend": "Black = f(x) · red segment = tangent at the current point · dots = steps taken.",
+    "results": "Results",
+    "goLeft": "Positive slope: the next step goes left.",
+    "goRight": "Negative slope: the next step goes right.",
+    "flat": "Almost flat: at the bottom of a valley.",
+    "status": {
+      "diverged": "Diverged: steps are too big and x keeps flying further away.",
+      "flat": "Stopped on flat ground after {n} steps. Is this the lowest valley?",
+      "notYet": "Not flat yet after {n} steps."
+    }
+  },
+  "Sampling": {
+    "controls": "Experiment",
+    "distribution": "Source distribution",
+    "dist": {
+      "uniform": "Uniform on [0, 1]",
+      "exponential": "Exponential (right-skewed)",
+      "dice": "Die roll",
+      "coin": "Coin flip"
+    },
+    "sampleSize": "Sample size n",
+    "repeats": "Repetitions",
+    "hint": "Each repetition draws n values and averages them. The lower chart shows how those averages are distributed.",
+    "plot": "Distributions",
+    "rawLabel": "Raw draws",
+    "meansLabel": "Means of samples of size {n} (red: predicted normal curve)",
+    "results": "Results",
+    "mean": "Mean",
+    "expected": "Expected",
+    "skew": "Skew",
+    "stdError": "Standard error",
+    "formula": "Theory: standard error = σ / √n = {sd} / √{n} ≈ {se}"
+  },
+  "Explore": {
+    "controls": "Chart axes",
+    "xAxis": "Horizontal axis",
+    "yAxis": "Vertical axis",
+    "hint": "Synthetic data for {n} students. Each dot is a student; r is the correlation coefficient, from −1 to 1.",
+    "scatter": "Scatter plot",
+    "matrixHint": "Correlation matrix: green = move together, red = move opposite. Click a cell to plot that pair.",
+    "answer": "Your answer",
+    "pickHint": "Pick the 3 factors most strongly related (either direction) to the exam score.",
+    "check": "Check",
+    "feature": {
+      "study": "Study hours",
+      "sleep": "Sleep hours",
+      "absences": "Absences",
+      "phone": "Phone hours",
+      "commute": "Commute time",
+      "shoe": "Shoe size",
+      "score": "Exam score"
     }
   }
 }

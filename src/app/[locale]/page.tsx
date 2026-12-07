@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HeroArt } from '@/components/layout/HeroArt';
-import { firstLab, labPath } from '@/labs/registry';
+import { firstLab, labCount, labPath, totalLabs } from '@/labs/registry';
 
 const modalities = [
   { key: 'tabular', icon: 'M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14', ready: true },
@@ -33,7 +33,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             {(['p1', 'p2', 'p3'] as const).map((k) => (
-              <li key={k} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-train" />{t(`points.${k}`)}</li>
+              <li key={k} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-train" />{t(`points.${k}`, { count: totalLabs })}</li>
             ))}
           </ul>
         </div>
@@ -63,14 +63,30 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       <section className="flex flex-col gap-5">
-        <h2 className="text-xl font-semibold tracking-tight">{t('roadmapTitle')}</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-semibold tracking-tight">{t('roadmapTitle')}</h2>
+          <Link href={`/${locale}/learn/`} className="text-sm text-accent hover:underline">{t('roadmapAll', { count: totalLabs })} →</Link>
+        </div>
         <ol className="grid gap-2 md:grid-cols-3">
-          {chapters.map((c, i) => (
-            <li key={c} className="flex items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm">
-              <span className="font-mono text-xs text-subtle">{String(i).padStart(2, '0')}</span>
-              <span className={c === 'ch03' ? 'font-medium text-accent' : ''}>{t(`chapters.${c}`)}</span>
-            </li>
-          ))}
+          {chapters.map((c, i) => {
+            const n = labCount(c);
+            const body = (
+              <>
+                <span className="font-mono text-xs text-subtle">{String(i).padStart(2, '0')}</span>
+                <span className={n ? 'font-medium' : 'text-muted'}>{t(`chapters.${c}`)}</span>
+                <span className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${n ? 'bg-train/10 text-train' : 'bg-canvas text-subtle'}`}>{n ? t('labCount', { count: n }) : t('soon')}</span>
+              </>
+            );
+            return (
+              <li key={c}>
+                {n ? (
+                  <Link href={`/${locale}/learn/#${c}`} className="flex items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm transition hover:border-accent/50 hover:bg-accent-soft/40">{body}</Link>
+                ) : (
+                  <div className="flex items-center gap-3 rounded-lg border border-dashed border-line px-4 py-3 text-sm">{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </section>
     </div>

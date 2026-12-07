@@ -10,7 +10,7 @@ export function useHelp() {
     help: (group: 'fields' | 'metrics', key: string): Help => ({
       term: terms.has(key as 'learningRate') ? terms(key as 'learningRate') : undefined,
       text: t(`${group}.${key}.text` as 'fields.dataset.text'),
-      tip: t(`${group}.${key}.tip` as 'fields.dataset.tip'),
+      tip: t.has(`${group}.${key}.tip` as 'fields.dataset.tip') ? t(`${group}.${key}.tip` as 'fields.dataset.tip') : undefined,
     }),
     infoLabel: (name: string) => t('infoLabel', { name }),
   };

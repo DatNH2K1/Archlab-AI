@@ -1,3 +1,18 @@
+import { vectorsMatricesLab } from './ch00-foundations/vectors-matrices';
+import { derivativesLab } from './ch00-foundations/derivatives';
+import { probabilityLab } from './ch00-foundations/probability';
+import { dataExplorationLab } from './ch00-foundations/data-exploration';
+import { linearRegressionLab } from './ch01-regression/linear-regression';
+import { gradientDescentLab } from './ch01-regression/gradient-descent';
+import { optimizersLab } from './ch01-regression/optimizers';
+import { polynomialLab } from './ch01-regression/polynomial';
+import { biasVarianceLab } from './ch01-regression/bias-variance';
+import { logisticRegressionLab } from './ch02-classification/logistic-regression';
+import { precisionRecallLab } from './ch02-classification/precision-recall';
+import { knnLab } from './ch02-classification/knn';
+import { treesLab } from './ch02-classification/trees';
+import { svmLab } from './ch02-classification/svm';
+import { imbalancedLab } from './ch02-classification/imbalanced';
 import { backpropLab } from './ch03-neural-networks/backprop';
 import { hiddenActivationLab } from './ch03-neural-networks/hidden-activation';
 import { initializationLab } from './ch03-neural-networks/initialization';
@@ -9,7 +24,11 @@ import { type ChapterId, chapterSlugs } from './chapters';
 import { type LabDefinition, labSchema, starCount } from './schema';
 
 /** In course order; the lab page links each lab to its neighbours. */
-export const labs: LabDefinition[] = [xorLab, hiddenActivationLab, backpropLab, spiralLab, overfittingLab, initializationLab, tuningLab];
+export const labs: LabDefinition[] = [
+  vectorsMatricesLab, derivativesLab, probabilityLab, dataExplorationLab,
+  linearRegressionLab, gradientDescentLab, optimizersLab, polynomialLab, biasVarianceLab,
+  logisticRegressionLab, precisionRecallLab, knnLab, treesLab, svmLab, imbalancedLab,
+  xorLab, hiddenActivationLab, backpropLab, spiralLab, overfittingLab, initializationLab, tuningLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));
 
@@ -35,3 +54,7 @@ export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', '
   chapter,
   labs: parsed.filter((l) => l.chapter === chapter).map((l) => ({ id: l.id, path: labPath(l), stars: starCount(l) })),
 }));
+
+/** Number of built labs per chapter, for the home page roadmap. */
+export const labCount = (chapter: ChapterId) => parsed.filter((l) => l.chapter === chapter).length;
+export const totalLabs = parsed.length;

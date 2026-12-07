@@ -21,7 +21,7 @@ export function LearnIndex() {
         <p className="max-w-2xl text-muted">{t('subtitle')}</p>
       </div>
       {outline.map(({ chapter, labs }) => (
-        <section key={chapter} className="flex flex-col gap-3">
+        <section key={chapter} id={chapter} className="flex scroll-mt-20 flex-col gap-3">
           <div className="flex items-center gap-3">
             <h2 className="text-lg font-semibold tracking-tight">{tc(`chapter.${chapter}`)}</h2>
             {labs.length === 0 && <span className="rounded-full bg-canvas px-2 py-0.5 text-[10px] font-medium text-subtle">{t('soon')}</span>}

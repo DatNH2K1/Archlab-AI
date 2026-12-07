@@ -1,0 +1,56 @@
+import type { LabDefinition } from '../schema';
+
+/** Lab 0.1 Vectors & matrices: a matrix is a transformation of the plane. */
+export const vectorsMatricesLab: LabDefinition = {
+  id: 'ch00.vectors-matrices',
+  slug: 'vectors-matrices',
+  chapter: 'ch00',
+  modality: 'tabular',
+  playground: 'matrix',
+  seed: 7,
+  initialConfig: {
+    a: 1,
+    b: 0,
+    c: 0,
+    d: 1,
+    ta: 1,
+    tb: 1,
+    tc: -1,
+    td: 1,
+  },
+  locked: ['ta', 'tb', 'tc', 'td'],
+  stars: [
+    [{ metric: 'matrix_error', op: '<=', value: 1 }],
+    [{ metric: 'matrix_error', op: '<=', value: 0.3 }],
+    [{ metric: 'matrix_error', op: '<=', value: 0.05 }],
+  ],
+  solution: {
+    a: 1,
+    b: 1,
+    c: -1,
+    d: 1,
+    ta: 1,
+    tb: 1,
+    tc: -1,
+    td: 1,
+  },
+  naive: [{
+    a: 1,
+    b: 0,
+    c: 0,
+    d: 1,
+    ta: 1,
+    tb: 1,
+    tc: -1,
+    td: 1,
+  }, {
+    a: 1,
+    b: -1,
+    c: 1,
+    d: 1,
+    ta: 1,
+    tb: 1,
+    tc: -1,
+    td: 1,
+  }],
+};
