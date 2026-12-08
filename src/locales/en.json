@@ -70,6 +70,7 @@
     "roadmapAll": "See all {count} labs"
   },
   "Playground": {
+    "resetConfirm": "Reset the playground to its default config?",
     "title": "Neural Net Playground",
     "subtitle": "Pick a dataset, build a network and press ▶ to watch it learn.",
     "train": "Train",

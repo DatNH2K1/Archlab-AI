@@ -16,7 +16,7 @@ import { InfoTip } from '../ui/InfoTip';
 import { fmtMetric } from '../ui/MetricTile';
 import { useHelp } from '../ui/useHelp';
 import { LabShell, type Neighbor, StarTier, useBestStars } from './LabShell';
-import { loadConfig, saveConfig, useProgressReady } from './progress';
+import { restoreConfig, saveConfig, useProgressReady } from './progress';
 
 // Live playgrounds train their model while rendering. Server (Node) and browser floating-point math can differ in
 // the last digit, enough to change an SVM or a tree and break hydration, so they render on the client only.
@@ -29,22 +29,6 @@ const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayg
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
 const legacyHelpKey: Record<string, string> = { test_accuracy: 'testAcc', test_loss: 'testLoss', train_loss: 'trainLoss', params: 'params', epochs: 'epochsUsed' };
-
-/**
- * Starting config for a lab: the one saved last time, keeping only keys of the lab's config whose type still matches
- * (configs can change between versions), with locked keys always taken from the lab.
- */
-function restoreConfig(lab: MetricLab): MetricLab['initialConfig'] {
-  const base = lab.initialConfig as Record<string, unknown>;
-  const saved = loadConfig<Record<string, unknown>>(lab.id);
-  if (!saved || typeof saved !== 'object') return lab.initialConfig;
-  const locked = new Set<string>(lab.locked as string[]);
-  const merged = { ...base };
-  for (const key of Object.keys(base)) {
-    if (!locked.has(key) && key in saved && typeof saved[key] === typeof base[key] && Array.isArray(saved[key]) === Array.isArray(base[key])) merged[key] = saved[key];
-  }
-  return merged as MetricLab['initialConfig'];
-}
 
 /** Lab scored on the final metrics of a playground run: challenge checklist plus the lab's playground. */
 export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; next: Neighbor }) {
@@ -65,9 +49,9 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
   // Read the saved config once IndexedDB is loaded; the playground mounts only then, so it starts from it.
   // Bumped by the reset button: the playground remounts from the lab's starting config and saves that over the old one.
   const [resets, setResets] = useState(0);
-  const initialConfig = useMemo(() => (ready && resets === 0 ? restoreConfig(lab) : lab.initialConfig), [ready, resets, lab]);
+  const initialConfig = useMemo(() => (ready && resets === 0 ? restoreConfig(lab.id, lab.initialConfig, lab.locked as string[]) : lab.initialConfig), [ready, resets, lab]);
   // "Worked on" means stars earned or a config changed from the start; just opening the lab saves the start config.
-  const done = useMemo(() => best > 0 || (ready && JSON.stringify(restoreConfig(lab)) !== JSON.stringify(lab.initialConfig)), [best, ready, lab]);
+  const done = useMemo(() => best > 0 || (ready && JSON.stringify(restoreConfig(lab.id, lab.initialConfig, lab.locked as string[])) !== JSON.stringify(lab.initialConfig)), [best, ready, lab]);
   const reset = useCallback(() => {
     setResult(null);
     setResets((n) => n + 1);

@@ -156,6 +156,21 @@ export const recordStars = (labId: string, stars: number) => {
 /** The playground config last used in a lab; read it once `useProgressReady` is true. */
 export const loadConfig = <T>(labId: string) => configs[labId] as T | undefined;
 
+/**
+ * Starting config for a playground: the one saved last time, keeping only keys of `base` whose type still matches
+ * (configs can change between versions), with `locked` keys always taken from `base`.
+ */
+export const restoreConfig = <T extends object>(id: string, base: T, locked: readonly string[] = []): T => {
+  const saved = loadConfig<Record<string, unknown>>(id);
+  if (!saved || typeof saved !== 'object') return base;
+  const from = base as Record<string, unknown>;
+  const merged = { ...from };
+  for (const key of Object.keys(from)) {
+    if (!locked.includes(key) && key in saved && typeof saved[key] === typeof from[key] && Array.isArray(saved[key]) === Array.isArray(from[key])) merged[key] = saved[key];
+  }
+  return merged as T;
+};
+
 const pending = new Map<string, ReturnType<typeof setTimeout>>();
 
 /** Keeps the playground config of a lab; writes are debounced so dragging a slider stays cheap. */

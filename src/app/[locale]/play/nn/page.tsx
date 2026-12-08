@@ -1,5 +1,5 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { NNPlayground } from '@/components/playground/NNPlayground';
+import { setRequestLocale } from 'next-intl/server';
+import { NNSandbox } from '@/components/playground/NNSandbox';
 import type { NN2DConfig } from '@/engine/config';
 
 const defaultConfig: NN2DConfig = {
@@ -11,14 +11,5 @@ const defaultConfig: NN2DConfig = {
 export default async function NNPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('Playground');
-  return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-1 text-muted">{t('subtitle')}</p>
-      </div>
-      <NNPlayground initialConfig={defaultConfig} seed={1} />
-    </div>
-  );
+  return <NNSandbox defaultConfig={defaultConfig} />;
 }

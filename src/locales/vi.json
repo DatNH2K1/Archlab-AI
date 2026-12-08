@@ -70,6 +70,7 @@
     "roadmapAll": "Xem cả {count} bài"
   },
   "Playground": {
+    "resetConfirm": "Đặt lại sân chơi về cấu hình mặc định?",
     "title": "Sân chơi mạng nơ-ron",
     "subtitle": "Chọn dữ liệu, dựng mạng và nhấn ▶ để xem mạng học như thế nào.",
     "train": "Huấn luyện",
