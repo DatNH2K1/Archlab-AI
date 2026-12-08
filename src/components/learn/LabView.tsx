@@ -7,6 +7,10 @@ import type { NN2DConfig } from '@/engine/config';
 import type { DescentLabConfig } from '@/engine/descent';
 import type { DerivativeConfig, ExploreConfig, MatrixConfig, SamplingConfig } from '@/engine/foundations';
 import type { RegressionConfig } from '@/engine/regression';
+import type { AttentionConfig, TokenizeConfig } from '@/engine/language';
+import type { DecomposeConfig, ForecastConfig } from '@/engine/timeseries';
+import type { AnomalyConfig, ClusterConfig, EmbedConfig, PcaConfig } from '@/engine/unsupervised';
+import type { CnnConfig, ConvolveConfig, PixelsConfig } from '@/engine/vision';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
 import { DescentPlayground } from '../playground/DescentPlayground';
@@ -25,6 +29,18 @@ const ClassicPlayground = dynamic(() => import('../playground/ClassicPlayground'
 const MatrixPlayground = dynamic(() => import('../playground/foundations/MatrixPlayground').then((m) => m.MatrixPlayground), { ssr: false, loading: placeholder });
 const SamplingPlayground = dynamic(() => import('../playground/foundations/SamplingPlayground').then((m) => m.SamplingPlayground), { ssr: false, loading: placeholder });
 const ExplorePlayground = dynamic(() => import('../playground/foundations/ExplorePlayground').then((m) => m.ExplorePlayground), { ssr: false, loading: placeholder });
+const ClusterPlayground = dynamic(() => import('../playground/UnsupervisedPlayground').then((m) => m.ClusterPlayground), { ssr: false, loading: placeholder });
+const PcaPlayground = dynamic(() => import('../playground/UnsupervisedPlayground').then((m) => m.PcaPlayground), { ssr: false, loading: placeholder });
+const EmbedPlayground = dynamic(() => import('../playground/UnsupervisedPlayground').then((m) => m.EmbedPlayground), { ssr: false, loading: placeholder });
+const AnomalyPlayground = dynamic(() => import('../playground/UnsupervisedPlayground').then((m) => m.AnomalyPlayground), { ssr: false, loading: placeholder });
+const DecomposePlayground = dynamic(() => import('../playground/TimeSeriesPlayground').then((m) => m.DecomposePlayground), { ssr: false, loading: placeholder });
+const ForecastPlayground = dynamic(() => import('../playground/TimeSeriesPlayground').then((m) => m.ForecastPlayground), { ssr: false, loading: placeholder });
+const TokenizePlayground = dynamic(() => import('../playground/LanguagePlayground').then((m) => m.TokenizePlayground), { ssr: false, loading: placeholder });
+const AttentionPlayground = dynamic(() => import('../playground/LanguagePlayground').then((m) => m.AttentionPlayground), { ssr: false, loading: placeholder });
+const PixelsPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.PixelsPlayground), { ssr: false, loading: placeholder });
+const ConvolvePlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.ConvolvePlayground), { ssr: false, loading: placeholder });
+const CnnPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.CnnPlayground), { ssr: false, loading: placeholder });
+const InspectPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.InspectPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -44,7 +60,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   const stars = result ? scoreStars(lab, result) : 0;
   // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything.
-  const live = ['regression', 'classic', 'matrix', 'sampling'].includes(lab.playground);
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect'].includes(lab.playground);
   const ready = useProgressReady();
   // Read the saved config once IndexedDB is loaded; the playground mounts only then, so it starts from it.
   // Bumped by the reset button: the playground remounts from the lab's starting config and saves that over the old one.
@@ -96,6 +112,18 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'derivative' && <DerivativePlayground {...props} initialConfig={initialConfig as DerivativeConfig} locked={lab.locked as (keyof DerivativeConfig)[]} />}
       {lab.playground === 'sampling' && <SamplingPlayground {...props} initialConfig={initialConfig as SamplingConfig} locked={lab.locked as (keyof SamplingConfig)[]} />}
       {lab.playground === 'explore' && <ExplorePlayground {...props} initialConfig={initialConfig as ExploreConfig} locked={lab.locked as (keyof ExploreConfig)[]} />}
+      {lab.playground === 'cluster' && <ClusterPlayground {...props} initialConfig={initialConfig as ClusterConfig} locked={lab.locked as (keyof ClusterConfig)[]} algorithms={lab.algorithms} />}
+      {lab.playground === 'pca' && <PcaPlayground {...props} initialConfig={initialConfig as PcaConfig} locked={lab.locked as (keyof PcaConfig)[]} />}
+      {lab.playground === 'embed' && <EmbedPlayground {...props} initialConfig={initialConfig as EmbedConfig} locked={lab.locked as (keyof EmbedConfig)[]} />}
+      {lab.playground === 'anomaly' && <AnomalyPlayground {...props} initialConfig={initialConfig as AnomalyConfig} locked={lab.locked as (keyof AnomalyConfig)[]} />}
+      {lab.playground === 'decompose' && <DecomposePlayground {...props} initialConfig={initialConfig as DecomposeConfig} locked={lab.locked as (keyof DecomposeConfig)[]} />}
+      {lab.playground === 'forecast' && <ForecastPlayground {...props} initialConfig={initialConfig as ForecastConfig} locked={lab.locked as (keyof ForecastConfig)[]} models={lab.models} />}
+      {lab.playground === 'tokenize' && <TokenizePlayground {...props} initialConfig={initialConfig as TokenizeConfig} locked={lab.locked as (keyof TokenizeConfig)[]} />}
+      {lab.playground === 'attention' && <AttentionPlayground {...props} initialConfig={initialConfig as AttentionConfig} locked={lab.locked as (keyof AttentionConfig)[]} />}
+      {lab.playground === 'pixels' && <PixelsPlayground {...props} initialConfig={initialConfig as PixelsConfig} locked={lab.locked as (keyof PixelsConfig)[]} />}
+      {lab.playground === 'convolve' && <ConvolvePlayground {...props} initialConfig={initialConfig as ConvolveConfig} locked={lab.locked as (keyof ConvolveConfig)[]} />}
+      {lab.playground === 'cnn' && <CnnPlayground {...props} initialConfig={initialConfig as CnnConfig} locked={lab.locked as (keyof CnnConfig)[]} />}
+      {lab.playground === 'inspect' && <InspectPlayground {...props} initialConfig={initialConfig as CnnConfig} locked={lab.locked as (keyof CnnConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

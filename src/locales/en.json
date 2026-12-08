@@ -8,7 +8,7 @@
   "Home": {
     "badge": "Learn AI/ML by doing",
     "title": "Understand AI from the inside, right in your browser",
-    "subtitle": "Tweak a model, train it and watch every change. Regression, classification and neural networks are here; images, audio, text and LLMs are next. Every lab is a graded challenge.",
+    "subtitle": "Tweak a model, train it and watch every change. Regression, classification, neural networks, unsupervised learning and time series are here; images, audio, text and LLMs are next. Every lab is a graded challenge.",
     "startLab": "Start the first lab",
     "openPlayground": "Open Playground",
     "points": {
@@ -189,7 +189,12 @@
       "ch03": "Chapter 3 · Neural networks",
       "ch00": "Chapter 0 · Math & data foundations",
       "ch01": "Chapter 1 · Regression",
-      "ch02": "Chapter 2 · Classification"
+      "ch02": "Chapter 2 · Classification",
+      "ch04": "Chapter 4 · Unsupervised learning",
+      "ch05": "Chapter 5 · Time series",
+      "ch09": "Chapter 9 · Natural language processing",
+      "ch10": "Chapter 10 · Transformers & LLMs",
+      "ch06": "Chapter 6 · Computer vision"
     },
     "explain": "Explanation",
     "challenge": "Challenge",
@@ -224,7 +229,29 @@
       "slope": "Slope",
       "abs_skew": "Skew of the means",
       "std_error": "Standard error",
-      "correct_picks": "Correct picks"
+      "correct_picks": "Correct picks",
+      "ari": "Adjusted Rand index (ARI)",
+      "n_clusters": "Clusters",
+      "noise_ratio": "Noise ratio",
+      "explained_variance": "Explained variance",
+      "components": "Components",
+      "neighbour_accuracy": "Neighbour accuracy",
+      "season_error": "Seasonal error",
+      "resid_std": "Residual std",
+      "mae": "MAE",
+      "mase": "MASE",
+      "leak": "Data leakage",
+      "coverage": "Coverage",
+      "width": "Interval width",
+      "guess_error": "Guess error",
+      "attention_correct": "Correct predictions",
+      "mean_entropy": "Mean entropy",
+      "max_value": "Max pixel value",
+      "abs_mean": "|Mean| of pixels",
+      "std_dev": "Std deviation of pixels",
+      "selectivity": "Vertical-edge selectivity",
+      "kernel_sum": "|Kernel sum|",
+      "mistakes_found": "Mistakes found"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -367,6 +394,74 @@
     "ch00_data-exploration": {
       "title": "0.4 Data exploration",
       "explain": "Before training a model, look at the data. A scatter plot shows whether two quantities move together; the correlation coefficient r sums that up in one number (1 = perfectly together, −1 = perfectly opposite, 0 = no linear relation).\n\nA negative correlation is as useful as a positive one. And correlation is not causation.\n\nTask: find the 3 factors most strongly related to the exam score, then press Check."
+    },
+    "ch04_kmeans": {
+      "title": "4.1 k-Means",
+      "explain": "Unsupervised learning has no labels: the model must find structure on its own. k-Means splits the data into k clusters, each with a centre. It repeats two steps: assign every point to its nearest centre, then move each centre to the mean of its points.\n\nBut what should k be? This data has a hidden number of clusters you are not told. The elbow curve shows how the distance to the centres drops as k grows: where the curve bends is a good hint.\n\nWatch the initialization too: randomly chosen starting centres can get stuck in a poor solution."
+    },
+    "ch04_dbscan": {
+      "title": "4.2 DBSCAN & non-convex clusters",
+      "explain": "k-Means assumes round clusters around a centre. On two interleaving moons it cuts them wrongly even with the right k = 2.\n\nDBSCAN looks at density instead: a point with at least minPts neighbours within eps is a core point; nearby core points join into one cluster of any shape. Points in sparse areas are noise.\n\nToo small an eps shatters the data into many pieces and lots of noise; too large merges both moons. Separate the two moons cleanly."
+    },
+    "ch04_pca": {
+      "title": "4.3 PCA",
+      "explain": "Real data often has many columns but few real degrees of freedom: the columns are correlated. PCA finds the directions where the data varies most (principal components), ordered from most to least important.\n\nKeeping the first k components compresses the data to k dimensions. The chart shows how much variance each component holds; the dashed line is the running total.\n\nThe data has 10 dimensions. Keep at least 95% of the variance with as few components as possible."
+    },
+    "ch04_tsne": {
+      "title": "4.4 t-SNE",
+      "explain": "How do you look at 12-dimensional data? Project it onto a plane. PCA projects linearly: it keeps the directions of largest variance but can stack groups on top of each other.\n\nt-SNE is non-linear: it tries to keep points that were close still close on the map, ignoring large distances. Perplexity sets how many neighbours each point cares about: too small shatters the map, a moderate value reveals the groups.\n\nNote: distances between clusters on a t-SNE map mean little. Colours are the true groups, which the algorithm never sees. Make the groups as distinct as you can."
+    },
+    "ch04_anomaly": {
+      "title": "4.5 Anomaly detection",
+      "explain": "Card fraud, failing machines, odd transactions: anomalies are rare and usually unlabelled. Isolation Forest rests on a simple idea: anomalies lie far from the crowd, so they are easy to isolate.\n\nEach tree cuts space at random until every point stands alone. Points isolated after few cuts get a high anomaly score. More trees give steadier scores.\n\nChoose the number of trees, sample size and threshold to catch most anomalies with few false alarms."
+    },
+    "ch05_decomposition": {
+      "title": "5.1 Time series decomposition",
+      "explain": "Daily sales are a sum of layers: a long-term trend (slowly rising), seasonality (weekends sell more) and random residual. Separating them is the first step to understanding and forecasting a series.\n\nClassical decomposition takes two steps: a moving average gives the trend, then averaging what is left at each position in the cycle gives the seasonal pattern.\n\nChoose the period and moving-average width so the seasonal component you find matches the true one."
+    },
+    "ch05_baselines": {
+      "title": "5.2 Forecasting baselines",
+      "explain": "Before reaching for a complex model, ask: does it beat the simplest one? The naive \"tomorrow equals today\" forecast is the yardstick. MASE divides your error by its error: below 1 means you win.\n\nHere you forecast the next 30 days from the past. You can repeat last week, take a moving average, use exponential smoothing, or Holt-Winters, which tracks level, trend and season separately.\n\nFind the best baseline for this data with its clear weekly rhythm."
+    },
+    "ch05_sliding-window": {
+      "title": "5.3 Sliding window + MLP",
+      "explain": "Standard machine learning needs (input, label) pairs. For a time series we slide a window: N past days are the input, the next day is the label. Now it is a supervised problem.\n\nBut be careful splitting train and test! Shuffle randomly as with tabular data, and the model trains on days after the test days: it has seen the future. The score looks great but is meaningless in real use. That is data leakage.\n\nSplit by time and choose enough past days for the model to see the weekly rhythm."
+    },
+    "ch05_rnn": {
+      "title": "5.4 Recurrent networks (RNN)",
+      "explain": "An RNN reads a sequence one step at a time and carries a hidden state, a short-term memory summarising what it has seen. At each step the new state is computed from the old state and the current value.\n\nTo forecast 30 days, the RNN feeds its own forecast back as the next input, so errors can pile up. LSTM and GRU are gated variants that remember longer; here we use a plain RNN so the mechanism is visible.\n\nChoose the hidden size and training settings to forecast 30 days clearly better than the naive baseline."
+    },
+    "ch05_intervals": {
+      "title": "5.5 Prediction intervals",
+      "explain": "A single forecast number is always a bit wrong. Users need to know by how much: \"15 ± 2 sales tomorrow\" is far more useful than \"15 sales tomorrow\".\n\nThe simple way: take the standard deviation σ of the training errors and add ± k·σ. But errors on data the model has learned are usually smaller than real ones, so the interval tends to be too narrow. Another way trains networks with the quantile loss to predict the lower and upper bounds directly.\n\nGoal: the 80% interval should contain about 80% of actual days (75–85%), and be as narrow as possible."
+    },
+    "ch09_tokenization": {
+      "title": "9.1 Tokenization",
+      "explain": "Language models do not read letters; they read sequences of numbers. A tokenizer cuts text into pieces (tokens) and numbers each piece. Cutting into characters makes very long sequences; cutting into words needs a huge vocabulary.\n\nModern LLMs use BPE: start from bytes, then repeatedly merge the pairs that occur together most often in the training data. Common words become one token, rare words break into pieces.\n\nBecause the training data is mostly English, Vietnamese usually needs more tokens for the same meaning, which costs more and uses more context. Explore the methods, then guess the token count of the Vietnamese sentence."
+    },
+    "ch10_attention": {
+      "title": "10.1 Attention",
+      "explain": "In \"The animal didn't cross the street because it was too tired\", does \"it\" mean the animal or the street? Attention is how a Transformer answers that.\n\nEvery word produces three vectors: a query (what am I looking for), a key (what do I contain) and a value (what information do I carry). The scores between one word's query and every key go through softmax into weights that sum to 100%; the output is the weighted mean of the values. Dividing by √d keeps scores from growing too large for long vectors.\n\nHere the vectors are set by hand so they are easy to follow: a pronoun looks for a living noun, a verb looks for a place, a state adjective looks for its subject. Guess which word gets the most attention."
+    },
+    "ch06_pixels": {
+      "title": "6.1 Image as numbers",
+      "explain": "To a computer an image is a grid of numbers. A grayscale pixel is usually a byte: 0 is black, 255 is white. A colour image has three such grids (red, green, blue).\n\nNeural networks learn best when inputs are small and centred around 0. Dividing by 255 maps pixels into 0..1; standardizing subtracts the mean and divides by the standard deviation.\n\nLook at the pixel grid, try inverting the image, and find the normalization that gives mean 0 and standard deviation 1."
+    },
+    "ch06_convolution": {
+      "title": "6.2 Convolution and pooling",
+      "explain": "A convolution slides a small kernel (here 3×3) over the image. Each output pixel is the weighted sum of the pixels under the kernel, so the same pattern detector is applied everywhere in the image.\n\nThe weights decide what the kernel reacts to: all equal weights blur, a centre-minus-neighbours kernel sharpens, a left-minus-right kernel finds vertical edges. Max pooling then keeps the strongest response in each 2×2 block, halving the size.\n\nDesign a kernel that reacts strongly to the vertical sides of the square and not at all to its top and bottom."
+    },
+    "ch06_mnist-cnn": {
+      "title": "6.3 CNN on MNIST",
+      "explain": "MNIST is 70,000 handwritten digits, 28×28 pixels. A plain dense network flattens the image and loses the fact that neighbouring pixels belong together; it also needs a weight for every pixel per neuron.\n\nA CNN stacks convolution blocks: each learns small filters (strokes, curves) and pooling shrinks the map, so later layers see larger shapes. Because filters are shared across the image, a CNN needs far fewer parameters.\n\nStart from the dense network, then build a CNN that reaches 98% test accuracy with at most 20,000 parameters."
+    },
+    "ch06_fashion-augment": {
+      "title": "6.4 Fashion-MNIST and augmentation",
+      "explain": "Fashion-MNIST has the same format as MNIST but shows clothes: shirts, coats and pullovers look alike, so it is much harder.\n\nWith few training images a CNN memorizes them and test accuracy stalls. Data augmentation creates new training images by shifting and mirroring the existing ones, so the model learns that a shirt moved by two pixels is still a shirt. Dropout randomly switches off neurons during training, which also fights overfitting.\n\nTrain a model that reaches 87% test accuracy."
+    },
+    "ch06_what-model-sees": {
+      "title": "6.5 What the model sees",
+      "explain": "A trained CNN is not a black box. The first-layer filters are small images you can look at: most become edge and blob detectors.\n\nA saliency map asks: if this pixel changed a little, how much would the score of the predicted class change? The gradient of the score with respect to the input answers it, so bright areas are where the model looks.\n\nTrain a small model, then search the test images for its mistakes and look at where it was looking when it got them wrong."
     }
   },
   "Theme": {
@@ -640,6 +735,72 @@
       },
       "correct_picks": {
         "text": "How many of your picks are among the 3 features with the largest |r| to the exam score."
+      },
+      "ari": {
+        "text": "How well the clusters found match the true groups: 1 is a perfect match, about 0 is no better than random. Cluster numbering does not matter."
+      },
+      "n_clusters": {
+        "text": "Number of clusters found (noise points not counted)."
+      },
+      "noise_ratio": {
+        "text": "Share of points DBSCAN leaves out of every cluster because their neighbourhood is too sparse."
+      },
+      "explained_variance": {
+        "text": "Share of the original data variance kept by the chosen principal components."
+      },
+      "components": {
+        "text": "Number of principal components kept, i.e. dimensions after compression."
+      },
+      "neighbour_accuracy": {
+        "text": "Share of points whose nearest neighbour on the 2D map is in the same group. High means the map keeps groups apart."
+      },
+      "season_error": {
+        "text": "RMSE between the estimated seasonal component and the true one used to generate the data."
+      },
+      "resid_std": {
+        "text": "Standard deviation of what is left after removing trend and seasonality. Good residuals look like random noise."
+      },
+      "mae": {
+        "text": "Mean absolute error between forecast and actual values, in the data's own units."
+      },
+      "mase": {
+        "text": "MAE divided by the MAE of the naive forecast (repeat the last value). Below 1 means better than the naive baseline."
+      },
+      "leak": {
+        "text": "1 if the model was trained on data from after the test period, i.e. it has seen the future."
+      },
+      "coverage": {
+        "text": "Share of actual values that fall inside the prediction interval. An 80% interval should cover about 80% of days."
+      },
+      "width": {
+        "text": "Average width of the prediction interval. Narrow while still covering enough is what makes it useful."
+      },
+      "guess_error": {
+        "text": "Relative difference between your guessed token count and the real one."
+      },
+      "attention_correct": {
+        "text": "Number of query words for which you guessed the most-attended word correctly."
+      },
+      "mean_entropy": {
+        "text": "How spread out attention rows are on average: 0 puts everything on one word, larger spreads it evenly."
+      },
+      "max_value": {
+        "text": "Largest pixel value after the transform. Raw images reach 255."
+      },
+      "abs_mean": {
+        "text": "Distance of the average pixel value from 0. Standardized inputs are centred on 0."
+      },
+      "std_dev": {
+        "text": "Spread of pixel values. Standardization makes it exactly 1."
+      },
+      "selectivity": {
+        "text": "Mean response on vertical edges divided by mean response on horizontal edges (capped at 100). High means the kernel sees vertical edges and ignores horizontal ones."
+      },
+      "kernel_sum": {
+        "text": "Absolute sum of the kernel weights. A sum of 0 means flat areas give 0: the kernel only reacts to changes."
+      },
+      "mistakes_found": {
+        "text": "Test images you opened that the model classified wrongly."
       }
     }
   },
@@ -650,7 +811,12 @@
     "chapterDesc": {
       "ch00": "Vectors and matrices, derivatives and gradients, probability, exploring data.",
       "ch01": "Linear regression, gradient descent, SGD/Momentum/Adam, polynomial features, bias–variance.",
-      "ch02": "Logistic regression, metrics, k-NN, decision trees, SVM, imbalanced data."
+      "ch02": "Logistic regression, metrics, k-NN, decision trees, SVM, imbalanced data.",
+      "ch04": "k-Means, DBSCAN, PCA, t-SNE and anomaly detection.",
+      "ch05": "Decomposition, baselines, sliding windows, RNNs and prediction intervals.",
+      "ch09": "Tokenization; TF-IDF, word embeddings and text RNNs are coming.",
+      "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
+      "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps."
     }
   },
   "Backprop": {
@@ -1178,6 +1344,176 @@
         "name": "Hyperparameter",
         "en": "Hyperparameter",
         "def": "A setting chosen before training (learning rate, layers, batch size…), unlike the weights the model learns."
+      },
+      "clustering": {
+        "name": "Clustering",
+        "en": "Clustering",
+        "def": "Grouping similar points together without labels."
+      },
+      "kmeans": {
+        "name": "k-Means",
+        "en": "k-Means",
+        "def": "An iterative clustering algorithm: assign points to the nearest centre, then move each centre to its cluster mean. k must be chosen up front."
+      },
+      "elbow": {
+        "name": "Elbow method",
+        "en": "Elbow method",
+        "def": "Plot the within-cluster sum of squares against k and pick k where the curve bends, beyond which more clusters gain little."
+      },
+      "dbscan": {
+        "name": "DBSCAN",
+        "en": "DBSCAN",
+        "def": "Density-based clustering: joins dense regions into clusters of any shape and marks points in sparse regions as noise."
+      },
+      "pca": {
+        "name": "Principal component analysis (PCA)",
+        "en": "Principal component analysis (PCA)",
+        "def": "Finds the orthogonal directions of largest variance; keeping the first few reduces dimensions while losing little information."
+      },
+      "dimensionReduction": {
+        "name": "Dimensionality reduction",
+        "en": "Dimensionality reduction",
+        "def": "Representing many-column data with fewer columns, to compress, denoise or visualise it."
+      },
+      "tsne": {
+        "name": "t-SNE",
+        "en": "t-SNE",
+        "def": "A non-linear projection to 2–3 dimensions that keeps close points close; good for seeing clusters, not for measuring distances."
+      },
+      "anomaly": {
+        "name": "Anomaly detection",
+        "en": "Anomaly detection",
+        "def": "Finding points that differ from most of the data, such as fraud or faults, usually without labels."
+      },
+      "isolationForest": {
+        "name": "Isolation Forest",
+        "en": "Isolation Forest",
+        "def": "A forest of random cutting trees; the fewer cuts needed to isolate a point, the more likely it is an anomaly."
+      },
+      "timeSeries": {
+        "name": "Time series",
+        "en": "Time series",
+        "def": "Values measured over time, such as daily sales. The order carries information and must not be shuffled."
+      },
+      "seasonality": {
+        "name": "Seasonality",
+        "en": "Seasonality",
+        "def": "A pattern repeating over a fixed period, such as weekends or holidays."
+      },
+      "trend": {
+        "name": "Trend",
+        "en": "Trend",
+        "def": "The long-term direction of a series once short-term swings are removed."
+      },
+      "naiveForecast": {
+        "name": "Naive forecast",
+        "en": "Naive forecast",
+        "def": "Forecasting the future as the latest value. The baseline any model must beat."
+      },
+      "exponentialSmoothing": {
+        "name": "Exponential smoothing",
+        "en": "Exponential smoothing",
+        "def": "Forecasting with a weighted mean whose weights shrink with age; Holt-Winters adds trend and seasonality."
+      },
+      "slidingWindow": {
+        "name": "Sliding window",
+        "en": "Sliding window",
+        "def": "Turning a series into (N past values, next value) pairs so supervised models can be used."
+      },
+      "dataLeakage": {
+        "name": "Data leakage",
+        "en": "Data leakage",
+        "def": "When information unavailable at prediction time (such as future data) slips into training, making evaluation look falsely good."
+      },
+      "rnn": {
+        "name": "Recurrent neural network (RNN)",
+        "en": "Recurrent neural network (RNN)",
+        "def": "A network that processes a sequence step by step, passing a hidden state along. LSTM and GRU are variants that remember longer."
+      },
+      "predictionInterval": {
+        "name": "Prediction interval",
+        "en": "Prediction interval",
+        "def": "A range the actual value is expected to fall into with a given probability, e.g. 80%."
+      },
+      "quantileLoss": {
+        "name": "Quantile (pinball) loss",
+        "en": "Quantile (pinball) loss",
+        "def": "A loss that penalises errors on each side unequally, so the model predicts a quantile (say 10% or 90%) instead of the mean."
+      },
+      "token": {
+        "name": "Token",
+        "en": "Token",
+        "def": "The smallest unit a language model reads and writes: a character, part of a word or a whole word. LLM prices and context lengths are counted in tokens."
+      },
+      "bpe": {
+        "name": "Byte Pair Encoding (BPE)",
+        "en": "Byte Pair Encoding (BPE)",
+        "def": "An algorithm that builds a token vocabulary by repeatedly merging the symbol pairs that occur together most often."
+      },
+      "vocabulary": {
+        "name": "Vocabulary",
+        "en": "Vocabulary",
+        "def": "The set of all tokens a tokenizer knows; each has its own id."
+      },
+      "attention": {
+        "name": "Attention",
+        "en": "Attention",
+        "def": "How each token gathers information from other tokens, weighted by how well its query matches their keys."
+      },
+      "qkv": {
+        "name": "Query, Key, Value",
+        "en": "Query, Key, Value",
+        "def": "The three vectors each token makes in attention: the query asks, the key is matched against, the value is the content passed on."
+      },
+      "softmax": {
+        "name": "Softmax",
+        "en": "Softmax",
+        "def": "Turns any list of numbers into positive probabilities summing to 1, strongly favouring the largest."
+      },
+      "causalMask": {
+        "name": "Causal mask",
+        "en": "Causal mask",
+        "def": "Stops each token from looking at later tokens, so a text generator cannot peek at the next word."
+      },
+      "pixel": {
+        "name": "Pixel",
+        "en": "Pixel",
+        "def": "The smallest dot of an image, stored as a number (grayscale) or three numbers (red, green, blue)."
+      },
+      "normalization": {
+        "name": "Normalization",
+        "en": "Normalization",
+        "def": "Rescaling inputs to a small, centred range (e.g. 0..1, or mean 0 and std 1) so training is stable and fast."
+      },
+      "convolution": {
+        "name": "Convolution",
+        "en": "Convolution",
+        "def": "Sliding a small kernel over an image and taking the weighted sum under it at every position; detects the same pattern anywhere."
+      },
+      "pooling": {
+        "name": "Pooling",
+        "en": "Pooling",
+        "def": "Shrinking a feature map by keeping the maximum (or mean) of each small block, which makes features robust to small shifts."
+      },
+      "cnn": {
+        "name": "Convolutional neural network (CNN)",
+        "en": "CNN",
+        "def": "A neural network built from convolution and pooling layers; the standard architecture for images."
+      },
+      "dataAugmentation": {
+        "name": "Data augmentation",
+        "en": "Data augmentation",
+        "def": "Creating extra training examples by transforming existing ones (shift, flip, rotate) without changing their label."
+      },
+      "saliencyMap": {
+        "name": "Saliency map",
+        "en": "Saliency map",
+        "def": "An image of how strongly each input pixel affects the model's prediction, computed from the gradient of the class score."
+      },
+      "convKernel": {
+        "name": "Kernel (filter)",
+        "en": "Kernel",
+        "def": "The small grid of weights a convolution slides over the image. In a CNN the kernel values are learned."
       }
     }
   },
@@ -1215,6 +1551,266 @@
       "xor": "XOR (2 classes)",
       "gauss": "Two Gaussian blobs",
       "spiral": "Spiral (2 classes)"
+    }
+  },
+  "Unsupervised": {
+    "controls": "Controls",
+    "results": "Results",
+    "clusters": "Clusters",
+    "algorithm": "Algorithm",
+    "init": "Centroid initialization",
+    "iteration": "Iteration {n}/{total}",
+    "noiseHint": "Grey points are noise: DBSCAN puts them in no cluster.",
+    "nClusters": "Clusters",
+    "noise": "Noise",
+    "elbow": "Elbow curve: within-cluster sum of squares by k",
+    "inertia": "Within-cluster sum of squares: {v}",
+    "projection": "Projection on the first 2 components",
+    "projectionHint": "Colours are the true groups; PCA never sees these labels.",
+    "components": "Components",
+    "explained": "Variance kept",
+    "scree": "Variance per component (dashed: cumulative, red line: 95%)",
+    "map": "2D map",
+    "method": "Method",
+    "perplexity": "Perplexity",
+    "neighbourAcc": "Neighbour accuracy",
+    "anomalies": "Flagged points",
+    "anomalyLegend": "Red: flagged by the model. Dark ring: true anomaly.",
+    "nTrees": "Trees",
+    "sampleSize": "Sample size per tree",
+    "threshold": "Anomaly score threshold",
+    "recall": "Recall",
+    "precision": "Precision",
+    "algorithms": {
+      "kmeans": "k-Means",
+      "dbscan": "DBSCAN"
+    },
+    "inits": {
+      "random": "Random",
+      "kmeans++": "k-means++ (spread-out centres)"
+    },
+    "methods": {
+      "pca": "PCA (linear)",
+      "tsne": "t-SNE (non-linear)"
+    },
+    "hints": {
+      "kmeans": "Each round: assign points to the nearest centre, then move each centre to the mean of its points. Drag the iteration slider to watch each step.",
+      "dbscan": "A point is a core point if at least minPts points lie within eps of it. Neighbouring core points join into clusters of any shape.",
+      "pca": "The data has {dims} dimensions. Drop components until the variance kept is about to fall below 95%.",
+      "tsne": "t-SNE keeps points that are close in {dims} dimensions close on the plane. Perplexity ≈ how many neighbours each point cares about.",
+      "anomaly": "Trees cut space at random until every point is alone. Anomalies are isolated after very few cuts, so they score high.",
+      "pcaMap": "PCA projects the {dims} dimensions onto the 2 directions of largest variance. Fast and easy to read, but groups may overlap."
+    }
+  },
+  "TimeSeries": {
+    "controls": "Controls",
+    "results": "Results",
+    "decomposition": "Decomposition",
+    "forecast": "Forecast",
+    "period": "Seasonal period",
+    "trendWidth": "Moving-average width",
+    "days": "{n} days",
+    "truthHint": "Dashed: the true component used to generate the data, for comparison.",
+    "seasonError": "Seasonal error",
+    "residStd": "Residual std",
+    "model": "Model",
+    "window": "Averaging window",
+    "lags": "Past days as input",
+    "split": "Train/test split",
+    "hidden": "Hidden units",
+    "epochs": "Training epochs",
+    "learningRate": "Learning rate",
+    "interval": "Prediction interval",
+    "k": "Width (multiple of σ)",
+    "level": "Confidence level",
+    "coverage": "Coverage",
+    "width": "Width",
+    "leakWarning": "Data leakage! The model learned from days after the test period, so this nice score cannot be trusted.",
+    "shuffleHint": "Random split: test days are scattered between days used for training.",
+    "maseHint": "MASE < 1 means beating the naive \"tomorrow equals today\" forecast.",
+    "parts": {
+      "observed": "Data and estimated trend",
+      "trend": "Trend",
+      "season": "Seasonality (first 8 weeks)",
+      "resid": "Residual"
+    },
+    "models": {
+      "naive": "Naive (same as yesterday)",
+      "seasonalNaive": "Seasonal naive (same as last week)",
+      "movingAverage": "Moving average",
+      "expSmoothing": "Exponential smoothing",
+      "holtWinters": "Holt-Winters (level + trend + season)",
+      "mlp": "MLP on a sliding window",
+      "rnn": "Recurrent network (RNN)"
+    },
+    "splits": {
+      "time": "By time (correct)",
+      "shuffle": "Random shuffle"
+    },
+    "intervals": {
+      "none": "None",
+      "residual": "± k·σ of training residuals",
+      "quantile": "Quantile networks (quantile loss)"
+    },
+    "evaluations": {
+      "multi": "Right of the dashed line: all {h} days forecast at once from the end of the training data.",
+      "rolling": "Right of the dashed line: one step ahead each day, using actual values up to the day before ({h} test days)."
+    },
+    "hints": {
+      "decompose": "The trend is a moving average; the seasonal pattern averages what is left at each position in the cycle. With the right period, the residual is just noise.",
+      "naive": "Forecasts every future day as the last value. Simple, but harder to beat than you might think.",
+      "seasonalNaive": "Each future day repeats the same weekday of last week.",
+      "movingAverage": "The mean of the last few days: removes noise but also removes seasonality.",
+      "expSmoothing": "A weighted mean with weights decaying over time; a large α trusts recent days more.",
+      "holtWinters": "Updates level, trend (β) and weekly season (γ) separately. Try γ > 0 to capture the weekend pattern.",
+      "mlp": "Each training sample is N past days, the label is the next day. At least a week of history is needed to see the weekly rhythm.",
+      "rnn": "The RNN reads one day at a time keeping a hidden state, then feeds its own forecasts back in for 30 steps. Too few units cannot remember the weekly rhythm."
+    }
+  },
+  "Language": {
+    "controls": "Controls",
+    "challenge": "Challenge",
+    "text": "Sample sentence",
+    "method": "Tokenization method",
+    "tokens": "Tokens",
+    "hiddenTokens": "The BPE token count of the Vietnamese sentence is hidden. Make your guess, then press Check.",
+    "guessPrompt": "This BPE tokenizer learned {merges} merges on mostly English text. How many tokens will the Vietnamese sentence take?",
+    "guess": "Your guess (tokens)",
+    "check": "Check",
+    "actual": "Actual tokens",
+    "error": "Error",
+    "scale": "Divide by √d (scaled dot-product)",
+    "temperature": "Softmax temperature",
+    "causal": "Causal mask (only look back)",
+    "entropy": "Mean entropy",
+    "attentionHint": "Each row is a word asking (query); a cell shows what % of its attention goes to each word (key). Low temperature sharpens attention, high temperature spreads it.",
+    "heatmap": "Attention map",
+    "queryKey": "query ↓ / key →",
+    "focusLine": "\"{word}\" attends most to:",
+    "attentionPrompt": "Three rows are covered. For each word, guess which word it attends to most, then press Check.",
+    "question": "\"{word}\" attends to…",
+    "pick": "Pick a word",
+    "right": "Correct!",
+    "wrong": "Not quite: the answer is \"{word}\".",
+    "texts": {
+      "en": "English",
+      "vi": "Vietnamese"
+    },
+    "methods": {
+      "char": "Characters",
+      "word": "Words",
+      "byte": "UTF-8 bytes",
+      "bpe": "Byte-level BPE (GPT-style)"
+    },
+    "methodsShort": {
+      "char": "Chars",
+      "word": "Words",
+      "byte": "Bytes",
+      "bpe": "BPE"
+    },
+    "hints": {
+      "char": "Every character is a token: a tiny vocabulary but very long sequences.",
+      "word": "Every word is a token: short sequences but a huge vocabulary, and unknown words break it.",
+      "byte": "Every UTF-8 byte is a token. An accented letter like \"ế\" takes up to 3 bytes.",
+      "bpe": "BPE starts from bytes and merges the most frequent pairs ({merges} times). Common words become one token; rare ones break into pieces."
+    }
+  },
+  "Vision": {
+    "controls": "Controls",
+    "results": "Results",
+    "invert": "Invert colours",
+    "normalization": "Normalization",
+    "norm": {
+      "none": "None (0–255)",
+      "divide255": "Divide by 255",
+      "standardize": "Standardize (mean 0, std 1)"
+    },
+    "normHint": {
+      "none": "Raw values as stored in an image file: 0 is black, 255 is white. Large inputs make gradients large and training unstable.",
+      "divide255": "Scales every pixel into 0..1. Simple and the most common choice for images.",
+      "standardize": "Subtracts the mean and divides by the standard deviation, so inputs are centred on 0 with spread 1."
+    },
+    "image": "Image",
+    "pixelGrid": "Pixel values (16×16)",
+    "hoverHint": "Hover a cell to see its position and exact value.",
+    "pixelAt": "Pixel (x={x}, y={y}) = {v}",
+    "maxValue": "Max value",
+    "absMean": "|Mean|",
+    "stdDev": "Std deviation",
+    "kernel": "3×3 kernel",
+    "kernelCell": "Kernel cell {i}",
+    "presets": {
+      "identity": "Identity",
+      "blur": "Blur",
+      "sharpen": "Sharpen"
+    },
+    "maxPool": "Max-pool 2×2 after",
+    "kernelHint": "The kernel slides over the image; each output pixel is the weighted sum of the 3×3 pixels under it. A vertical edge is where brightness changes from left to right.",
+    "featureMaps": "Input and feature maps",
+    "input": "Input",
+    "output": "Output",
+    "pooled": "Pooled",
+    "divergingHint": "Output colours: orange = positive response, blue = negative, white = zero.",
+    "verticalResponse": "Response on vertical edges",
+    "horizontalResponse": "Response on horizontal edges",
+    "selectivity": "Selectivity",
+    "kernelSum": "|Kernel sum|",
+    "dataset": "Dataset",
+    "datasets": {
+      "mnist": "MNIST (digits)",
+      "fashion": "Fashion-MNIST (clothes)"
+    },
+    "trainSize": "Training images",
+    "filters1": "Conv block 1 filters",
+    "filters2": "Conv block 2 filters",
+    "dense": "Dense units",
+    "off": "off",
+    "dropout": "Dropout",
+    "epochs": "Epochs",
+    "learningRate": "Learning rate",
+    "augment": "Augmentation (shift, flip)",
+    "architecture": "Architecture",
+    "layer": "Layer",
+    "shape": "Output shape",
+    "params": "Parameters",
+    "total": "Total",
+    "dataNote": "Real data, loaded from the TensorFlow.js data server (about 10–20 MB the first time). Training runs in your browser on the GPU; accuracy is measured on 2,000 test images the model never trained on.",
+    "training": "Training",
+    "train": "Train",
+    "stop": "Stop",
+    "epoch": "Epoch",
+    "loss": "Loss",
+    "testAccuracy": "Test accuracy",
+    "status": {
+      "idle": "Ready",
+      "loading": "Loading data…",
+      "training": "Training…",
+      "done": "Done",
+      "error": "Could not load data or train. Check the connection and try again."
+    },
+    "gallery": "Test images",
+    "foundCount": "{n} mistakes found",
+    "trainFirst": "Train the model first.",
+    "galleryHint": "Open images to see what the model predicts and where it looks. Find the ones it gets wrong: a red frame marks a mistake.",
+    "openImage": "Test image {i}",
+    "inspector": "Inspector",
+    "pickImage": "Pick an image from the gallery.",
+    "saliency": "Saliency",
+    "verdict": "Predicted: {pred} · Truth: {truth}",
+    "filters": "First-layer filters (3×3)",
+    "filterN": "Filter {n}",
+    "mistakesFound": "Mistakes found",
+    "fashion": {
+      "0": "T-shirt",
+      "1": "Trouser",
+      "2": "Pullover",
+      "3": "Dress",
+      "4": "Coat",
+      "5": "Sandal",
+      "6": "Shirt",
+      "7": "Sneaker",
+      "8": "Bag",
+      "9": "Ankle boot"
     }
   }
 }

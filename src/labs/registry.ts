@@ -20,6 +20,23 @@ import { overfittingLab } from './ch03-neural-networks/overfitting';
 import { spiralLab } from './ch03-neural-networks/spiral';
 import { tuningLab } from './ch03-neural-networks/tuning';
 import { xorLab } from './ch03-neural-networks/xor';
+import { kmeansLab } from './ch04-unsupervised/kmeans';
+import { dbscanLab } from './ch04-unsupervised/dbscan';
+import { pcaLab } from './ch04-unsupervised/pca';
+import { tsneLab } from './ch04-unsupervised/tsne';
+import { anomalyLab } from './ch04-unsupervised/anomaly';
+import { decompositionLab } from './ch05-time-series/decomposition';
+import { baselineLab } from './ch05-time-series/baselines';
+import { slidingWindowLab } from './ch05-time-series/sliding-window';
+import { rnnLab } from './ch05-time-series/rnn';
+import { intervalsLab } from './ch05-time-series/intervals';
+import { pixelsLab } from './ch06-vision/pixels';
+import { convolutionLab } from './ch06-vision/convolution';
+import { mnistCnnLab } from './ch06-vision/mnist-cnn';
+import { fashionLab } from './ch06-vision/fashion-augment';
+import { inspectLab } from './ch06-vision/what-model-sees';
+import { tokenizationLab } from './ch09-nlp/tokenization';
+import { attentionLab } from './ch10-llm/attention';
 import { type ChapterId, chapterSlugs } from './chapters';
 import { type LabDefinition, labSchema, starCount } from './schema';
 
@@ -28,7 +45,11 @@ export const labs: LabDefinition[] = [
   vectorsMatricesLab, derivativesLab, probabilityLab, dataExplorationLab,
   linearRegressionLab, gradientDescentLab, optimizersLab, polynomialLab, biasVarianceLab,
   logisticRegressionLab, precisionRecallLab, knnLab, treesLab, svmLab, imbalancedLab,
-  xorLab, hiddenActivationLab, backpropLab, spiralLab, overfittingLab, initializationLab, tuningLab];
+  xorLab, hiddenActivationLab, backpropLab, spiralLab, overfittingLab, initializationLab, tuningLab,
+  kmeansLab, dbscanLab, pcaLab, tsneLab, anomalyLab,
+  decompositionLab, baselineLab, slidingWindowLab, rnnLab, intervalsLab,
+  pixelsLab, convolutionLab, mnistCnnLab, fashionLab, inspectLab,
+  tokenizationLab, attentionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));
 
@@ -50,7 +71,7 @@ export function labNeighbors(id: string) {
 
 /** Chapter outlines for the Learn index; a chapter with no labs yet is shown as coming soon. */
 export type OutlineLab = { id: string; path: string; stars: number };
-export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03'] as const).map((chapter) => ({
+export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch09', 'ch10'] as const).map((chapter) => ({
   chapter,
   labs: parsed.filter((l) => l.chapter === chapter).map((l) => ({ id: l.id, path: labPath(l), stars: starCount(l) })),
 }));

@@ -1,10 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { scoreStars } from './evaluate';
+import { passes, scoreStars } from './evaluate';
 import { labs } from './registry';
 import { runLabConfig } from './runners';
-import { labSchema, type MetricLab } from './schema';
+import { browserOnly, labSchema, type MetricLab } from './schema';
 
-const metricLabs = labs.map((l) => labSchema.parse(l)).filter((l): l is MetricLab => l.playground !== 'backprop');
+const parsedLabs = labs.map((l) => labSchema.parse(l));
+const isBrowserOnly = (l: (typeof parsedLabs)[number]) => (browserOnly as readonly string[]).includes(l.playground);
+const metricLabs = parsedLabs.filter((l): l is MetricLab => l.playground !== 'backprop' && !isBrowserOnly(l));
+const browserLabs = parsedLabs.filter((l): l is MetricLab => isBrowserOnly(l));
+
+// Accuracy of browser-trained labs cannot be computed here; their solutions were checked in the browser. What a
+// headless run can check is every static condition (e.g. the parameter budget) of the solution.
+describe.each(browserLabs.map((l) => [l.id, l] as const))('browser lab %s', (_id, lab) => {
+  it('TC-LAB-ALL: reference solution meets every static condition', () => {
+    const m = runLabConfig(lab, lab.solution);
+    for (const c of lab.stars.flat()) if (c.metric in m) expect(passes(c, m), JSON.stringify(m)).toBe(true);
+  });
+});
 
 describe.each(metricLabs.map((l) => [l.id, l] as const))('lab %s', (_id, lab) => {
   it('TC-LAB-ALL: reference solution earns every star', () => {

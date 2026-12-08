@@ -4,6 +4,10 @@ import { nn2dConfigSchema } from '@/engine/config';
 import { descentConfigSchema } from '@/engine/descent';
 import { derivativeConfigSchema, exploreConfigSchema, matrixConfigSchema, samplingConfigSchema } from '@/engine/foundations';
 import { regressionConfigSchema } from '@/engine/regression';
+import { attentionConfigSchema, tokenizeConfigSchema } from '@/engine/language';
+import { decomposeConfigSchema, forecastConfigSchema } from '@/engine/timeseries';
+import { anomalyConfigSchema, clusterConfigSchema, embedConfigSchema, pcaConfigSchema } from '@/engine/unsupervised';
+import { cnnConfigSchema, convolveConfigSchema, pixelsConfigSchema } from '@/engine/vision';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
 
@@ -17,6 +21,18 @@ export const playgroundMetrics = {
   derivative: ['converge_steps', 'gap', 'slope'],
   sampling: ['abs_skew', 'std_error'],
   explore: ['correct_picks'],
+  cluster: ['ari', 'n_clusters', 'noise_ratio'],
+  pca: ['explained_variance', 'components'],
+  embed: ['neighbour_accuracy'],
+  anomaly: ['precision', 'recall', 'f1'],
+  decompose: ['season_error', 'resid_std'],
+  forecast: ['mae', 'mase', 'leak', 'coverage', 'width'],
+  tokenize: ['guess_error'],
+  attention: ['attention_correct', 'mean_entropy'],
+  pixels: ['max_value', 'abs_mean', 'std_dev'],
+  convolve: ['selectivity', 'kernel_sum'],
+  cnn: ['test_accuracy', 'params'],
+  inspect: ['mistakes_found', 'test_accuracy'],
 } as const;
 export type MetricName = (typeof playgroundMetrics)[keyof typeof playgroundMetrics][number];
 
@@ -61,6 +77,21 @@ export const matrixLabSchema = metricLab('matrix', matrixConfigSchema);
 export const derivativeLabSchema = metricLab('derivative', derivativeConfigSchema);
 export const samplingLabSchema = metricLab('sampling', samplingConfigSchema);
 export const exploreLabSchema = metricLab('explore', exploreConfigSchema);
+export const pcaLabSchema = metricLab('pca', pcaConfigSchema);
+export const embedLabSchema = metricLab('embed', embedConfigSchema);
+export const anomalyLabSchema = metricLab('anomaly', anomalyConfigSchema);
+/** Clustering labs list the algorithms the learner may pick, like classic labs list models. */
+export const tokenizeLabSchema = metricLab('tokenize', tokenizeConfigSchema);
+export const attentionLabSchema = metricLab('attention', attentionConfigSchema);
+export const pixelsLabSchema = metricLab('pixels', pixelsConfigSchema);
+export const convolveLabSchema = metricLab('convolve', convolveConfigSchema);
+/** CNN labs train with TF.js in the browser; the balance tests check only their static metrics. */
+export const cnnLabSchema = metricLab('cnn', cnnConfigSchema);
+export const inspectLabSchema = metricLab('inspect', cnnConfigSchema);
+export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
+/** Forecasting labs list the models the learner may pick. */
+export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
+export const clusterLabSchema = metricLab('cluster', clusterConfigSchema).and(z.object({ algorithms: z.array(clusterConfigSchema.shape.algorithm).min(1) }));
 
 /** Classic labs also list which models the learner may pick (the lesson is about those, not any model that scores). */
 export const classicLabSchema = metricLab('classic', classicConfigSchema).and(z.object({ models: z.array(classicConfigSchema.shape.model).min(1) }));
@@ -78,7 +109,12 @@ export const backpropLabSchema = z.object({
 export const labSchema = z.union([
   nn2dLabSchema, regressionLabSchema, descentLabSchema, classicLabSchema,
   matrixLabSchema, derivativeLabSchema, samplingLabSchema, exploreLabSchema, backpropLabSchema,
+  clusterLabSchema, pcaLabSchema, embedLabSchema, anomalyLabSchema, decomposeLabSchema, forecastLabSchema,
+  tokenizeLabSchema, attentionLabSchema, pixelsLabSchema, convolveLabSchema, cnnLabSchema, inspectLabSchema,
 ]);
+
+/** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */
+export const browserOnly = ['cnn', 'inspect'] as const;
 
 export type LabDefinition = z.input<typeof labSchema>;
 export type Lab = z.output<typeof labSchema>;

@@ -2,7 +2,11 @@ import { trainClassic } from '@/engine/classic';
 import { descentMetrics } from '@/engine/descent';
 import { derivativeMetrics, matrixMetrics, runExplore, runSampling } from '@/engine/foundations';
 import { runRegression } from '@/engine/regression';
+import { runAttention, runTokenize } from '@/engine/language';
+import { runDecompose, runForecast } from '@/engine/timeseries';
 import { runToEnd } from '@/engine/train';
+import { runAnomaly, runCluster, runEmbed, runPca } from '@/engine/unsupervised';
+import { cnnStaticMetrics, runConvolve, runPixels } from '@/engine/vision';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
 
@@ -17,5 +21,16 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'derivative': return derivativeMetrics(cfg as typeof lab.solution);
     case 'sampling': return runSampling(cfg as typeof lab.solution, lab.seed).metrics;
     case 'explore': return runExplore(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'cluster': return runCluster(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'pca': return runPca(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'embed': return runEmbed(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'decompose': return runDecompose(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'forecast': return runForecast(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'tokenize': return runTokenize(cfg as typeof lab.solution).metrics;
+    case 'attention': return runAttention(cfg as typeof lab.solution).metrics;
+    case 'pixels': return runPixels(cfg as typeof lab.solution).metrics;
+    case 'convolve': return runConvolve(cfg as typeof lab.solution).metrics;
+    case 'cnn': case 'inspect': return cnnStaticMetrics(cfg as typeof lab.solution);
+    case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

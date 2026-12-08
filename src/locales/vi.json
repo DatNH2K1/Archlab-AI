@@ -8,7 +8,7 @@
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
     "title": "Hiểu AI từ bên trong, ngay trên trình duyệt",
-    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng thay đổi. Đã có hồi quy, phân loại và mạng nơ-ron; sắp tới là ảnh, âm thanh, văn bản và LLM. Mỗi bài là một thử thách có chấm điểm.",
+    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng thay đổi. Đã có hồi quy, phân loại, mạng nơ-ron học không giám sát và chuỗi thời gian; sắp tới là ảnh, âm thanh, văn bản và LLM. Mỗi bài là một thử thách có chấm điểm.",
     "startLab": "Bắt đầu bài học đầu tiên",
     "openPlayground": "Mở trang thực hành",
     "points": {
@@ -189,7 +189,12 @@
       "ch03": "Chương 3 · Mạng nơ-ron",
       "ch00": "Chương 0 · Nền tảng toán & dữ liệu",
       "ch01": "Chương 1 · Hồi quy",
-      "ch02": "Chương 2 · Phân loại"
+      "ch02": "Chương 2 · Phân loại",
+      "ch04": "Chương 4 · Học không giám sát",
+      "ch05": "Chương 5 · Chuỗi thời gian",
+      "ch09": "Chương 9 · Xử lý ngôn ngữ",
+      "ch10": "Chương 10 · Transformer & LLM",
+      "ch06": "Chương 6 · Thị giác máy tính"
     },
     "explain": "Giải thích",
     "challenge": "Thử thách",
@@ -224,7 +229,29 @@
       "slope": "Độ dốc",
       "abs_skew": "Độ lệch của phân bố trung bình",
       "std_error": "Sai số chuẩn",
-      "correct_picks": "Số yếu tố chọn đúng"
+      "correct_picks": "Số yếu tố chọn đúng",
+      "ari": "Chỉ số Rand hiệu chỉnh (ARI)",
+      "n_clusters": "Số cụm",
+      "noise_ratio": "Tỉ lệ nhiễu",
+      "explained_variance": "Phương sai giữ lại",
+      "components": "Số thành phần",
+      "neighbour_accuracy": "Độ giữ láng giềng",
+      "season_error": "Sai lệch mùa vụ",
+      "resid_std": "Độ lệch phần dư",
+      "mae": "MAE",
+      "mase": "MASE",
+      "leak": "Rò rỉ dữ liệu",
+      "coverage": "Độ bao phủ",
+      "width": "Độ rộng khoảng",
+      "guess_error": "Sai lệch dự đoán",
+      "attention_correct": "Số câu đoán đúng",
+      "mean_entropy": "Entropy trung bình",
+      "max_value": "Giá trị pixel lớn nhất",
+      "abs_mean": "|Trung bình| pixel",
+      "std_dev": "Độ lệch chuẩn pixel",
+      "selectivity": "Độ chọn lọc cạnh dọc",
+      "kernel_sum": "|Tổng kernel|",
+      "mistakes_found": "Số lỗi tìm được"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -367,6 +394,74 @@
     "ch00_data-exploration": {
       "title": "0.4 Khám phá dữ liệu",
       "explain": "Trước khi huấn luyện mô hình, hãy nhìn dữ liệu. Biểu đồ tán xạ cho thấy hai đại lượng có đi cùng nhau không; hệ số tương quan r tóm tắt điều đó trong một con số (1 = cùng chiều hoàn hảo, −1 = ngược chiều, 0 = không liên hệ tuyến tính).\n\nTương quan âm cũng hữu ích như tương quan dương. Và tương quan không phải là nhân quả.\n\nNhiệm vụ: tìm 3 yếu tố liên quan mạnh nhất tới điểm thi rồi bấm Kiểm tra."
+    },
+    "ch04_kmeans": {
+      "title": "4.1 k-Means",
+      "explain": "Học không giám sát không có nhãn: mô hình phải tự tìm cấu trúc. k-Means chia dữ liệu thành k cụm, mỗi cụm có một tâm. Thuật toán lặp hai bước: gán mỗi điểm vào tâm gần nhất, rồi dời tâm về trung bình các điểm của nó.\n\nNhưng k bằng bao nhiêu? Dữ liệu này có một số cụm ẩn mà bạn không được biết. Đường khuỷu tay cho thấy tổng khoảng cách tới tâm giảm thế nào khi tăng k: chỗ đường gãy gập là gợi ý tốt.\n\nĐể ý cả cách khởi tạo: tâm ban đầu chọn ngẫu nhiên có thể kẹt ở lời giải kém."
+    },
+    "ch04_dbscan": {
+      "title": "4.2 DBSCAN & phân cụm phi lồi",
+      "explain": "k-Means giả định cụm có dạng tròn quanh một tâm. Với hai vầng trăng lồng vào nhau, nó cắt sai dù chọn đúng k = 2.\n\nDBSCAN nhìn vào mật độ: một điểm có ít nhất minPts láng giềng trong bán kính eps là điểm lõi; các điểm lõi gần nhau nối thành một cụm, hình dạng nào cũng được. Điểm ở vùng quá thưa bị coi là nhiễu.\n\neps quá nhỏ làm vụn dữ liệu thành nhiều mảnh và nhiều nhiễu; quá lớn thì nối hai vầng trăng làm một. Hãy tách đúng hai vầng trăng."
+    },
+    "ch04_pca": {
+      "title": "4.3 PCA",
+      "explain": "Dữ liệu thật thường có nhiều cột nhưng ít \"bậc tự do\" thật sự: các cột tương quan với nhau. PCA tìm các hướng mà dữ liệu biến thiên nhiều nhất (thành phần chính), xếp từ quan trọng đến ít quan trọng.\n\nGiữ k thành phần đầu là nén dữ liệu xuống k chiều. Biểu đồ cho thấy mỗi thành phần giữ bao nhiêu phương sai; đường nét đứt là tổng cộng dồn.\n\nDữ liệu có 10 chiều. Giữ ít nhất 95% phương sai với ít thành phần nhất có thể."
+    },
+    "ch04_tsne": {
+      "title": "4.4 t-SNE",
+      "explain": "Làm sao nhìn được dữ liệu 12 chiều? Ta chiếu xuống mặt phẳng. PCA chiếu tuyến tính nên giữ được hướng biến thiên lớn nhưng có thể chồng các nhóm lên nhau.\n\nt-SNE thì phi tuyến: nó cố giữ các điểm vốn gần nhau vẫn gần nhau trên bản đồ, mặc kệ khoảng cách xa. Perplexity điều chỉnh mỗi điểm quan tâm tới bao nhiêu láng giềng: quá nhỏ thì bản đồ vụn thành nhiều mảnh, vừa phải thì các nhóm hiện rõ.\n\nLưu ý: khoảng cách giữa các cụm trên bản đồ t-SNE không mang ý nghĩa. Màu là nhóm thật, thuật toán không biết. Hãy làm các nhóm tách bạch nhất có thể."
+    },
+    "ch04_anomaly": {
+      "title": "4.5 Phát hiện bất thường",
+      "explain": "Gian lận thẻ, máy hỏng, giao dịch lạ: điểm bất thường hiếm và thường không có nhãn. Isolation Forest dựa trên một ý đơn giản: điểm bất thường nằm xa đám đông nên dễ bị tách riêng.\n\nMỗi cây cắt không gian ngẫu nhiên cho tới khi mỗi điểm đứng một mình. Điểm bị tách ra sau ít nhát cắt được điểm bất thường cao. Nhiều cây hơn cho điểm số ổn định hơn.\n\nChọn số cây, cỡ mẫu và ngưỡng để bắt được hầu hết bất thường mà ít báo động nhầm."
+    },
+    "ch05_decomposition": {
+      "title": "5.1 Phân rã chuỗi thời gian",
+      "explain": "Doanh số hằng ngày là tổng của nhiều lớp: xu hướng dài hạn (tăng dần), mùa vụ (cuối tuần bán chạy hơn) và phần dư ngẫu nhiên. Tách được các lớp này là bước đầu để hiểu và dự báo chuỗi.\n\nPhân rã cổ điển làm hai bước: lấy trung bình trượt để ra xu hướng, rồi lấy trung bình phần còn lại theo từng vị trí trong chu kỳ để ra mùa vụ.\n\nHãy chọn chu kỳ và độ rộng trung bình trượt sao cho thành phần mùa vụ tìm được khớp với mùa vụ thật."
+    },
+    "ch05_baselines": {
+      "title": "5.2 Baseline dự báo",
+      "explain": "Trước khi dùng mô hình phức tạp, hãy hỏi: nó có hơn cách đơn giản nhất không? Dự báo ngây thơ \"mai giống hôm nay\" là thước đo chuẩn. MASE chia sai số của bạn cho sai số của nó: dưới 1 là bạn thắng.\n\nỞ đây cần dự báo 30 ngày tới từ dữ liệu quá khứ. Có thể lặp lại tuần trước, lấy trung bình trượt, làm trơn hàm mũ, hoặc dùng Holt-Winters theo dõi riêng mức, xu hướng và mùa vụ.\n\nTìm baseline tốt nhất cho dữ liệu có nhịp tuần rõ ràng này."
+    },
+    "ch05_sliding-window": {
+      "title": "5.3 Cửa sổ trượt + MLP",
+      "explain": "Mô hình học máy thông thường cần cặp (đầu vào, nhãn). Với chuỗi thời gian, ta trượt một cửa sổ: N ngày quá khứ là đầu vào, ngày kế tiếp là nhãn. Thế là có bài toán học có giám sát.\n\nNhưng cẩn thận khi chia train/test! Nếu xáo trộn ngẫu nhiên như dữ liệu bảng, mô hình được học cả những ngày nằm sau ngày kiểm tra: nó đã nhìn thấy tương lai. Điểm số trông rất đẹp nhưng hoàn toàn vô nghĩa khi dùng thật. Đó là rò rỉ dữ liệu.\n\nChia đúng theo thời gian và chọn số ngày quá khứ đủ để mô hình thấy nhịp tuần."
+    },
+    "ch05_rnn": {
+      "title": "5.4 Mạng hồi quy RNN",
+      "explain": "RNN đọc chuỗi từng bước một và mang theo một trạng thái ẩn, như một bộ nhớ ngắn hạn tóm tắt những gì đã thấy. Mỗi bước, trạng thái mới được tính từ trạng thái cũ và giá trị hiện tại.\n\nĐể dự báo 30 ngày, RNN đưa chính dự báo của mình vào làm đầu vào cho bước kế tiếp, nên sai số có thể cộng dồn. LSTM và GRU là các biến thể có \"cổng\" giúp nhớ lâu hơn; ở đây ta dùng RNN cơ bản để thấy rõ cơ chế.\n\nChọn kích thước trạng thái ẩn và cách huấn luyện để dự báo 30 ngày tốt hơn hẳn baseline ngây thơ."
+    },
+    "ch05_intervals": {
+      "title": "5.5 Khoảng dự đoán",
+      "explain": "Một con số dự báo đơn lẻ luôn sai một chút. Người dùng cần biết sai bao nhiêu: \"ngày mai bán 15 ± 2\" hữu ích hơn nhiều so với \"ngày mai bán 15\".\n\nCách đơn giản: lấy độ lệch chuẩn σ của sai số trên dữ liệu huấn luyện rồi cộng trừ k·σ. Nhưng sai số trên dữ liệu đã học thường nhỏ hơn thực tế, nên khoảng dễ bị hẹp quá. Cách khác là huấn luyện mạng với hàm mất mát phân vị (quantile loss) để dự đoán trực tiếp cận dưới và cận trên.\n\nMục tiêu: khoảng 80% phải chứa khoảng 80% số ngày thật (75–85%), và càng hẹp càng tốt."
+    },
+    "ch09_tokenization": {
+      "title": "9.1 Tokenization",
+      "explain": "Mô hình ngôn ngữ không đọc chữ mà đọc dãy số. Tokenizer cắt văn bản thành các mảnh (token) rồi đánh số từng mảnh. Cắt theo ký tự thì câu rất dài; cắt theo từ thì bảng từ vựng khổng lồ.\n\nCác LLM hiện đại dùng BPE: bắt đầu từ byte, rồi ghép dần những cặp hay xuất hiện cùng nhau nhất trong dữ liệu huấn luyện. Từ phổ biến thành một token, từ hiếm vỡ thành nhiều mảnh.\n\nVì dữ liệu huấn luyện chủ yếu là tiếng Anh, tiếng Việt thường tốn nhiều token hơn cho cùng một ý, nghĩa là đắt hơn và chiếm nhiều ngữ cảnh hơn. Hãy xem các cách tách rồi đoán số token của câu tiếng Việt."
+    },
+    "ch10_attention": {
+      "title": "10.1 Attention",
+      "explain": "Trong câu \"The animal didn't cross the street because it was too tired\", \"it\" chỉ con vật hay con đường? Attention là cơ chế giúp Transformer trả lời câu hỏi đó.\n\nMỗi từ tạo ra ba vector: query (tôi đang tìm gì), key (tôi chứa gì) và value (tôi mang thông tin gì). Điểm giữa query của một từ và key của các từ khác được đưa qua softmax thành các trọng số cộng bằng 100%; đầu ra là trung bình có trọng số của các value. Chia cho √d giữ cho điểm số không quá lớn khi vector dài.\n\nỞ đây các vector được đặt bằng tay để dễ hiểu: đại từ tìm danh từ chỉ vật sống, động từ tìm nơi chốn, tính từ trạng thái tìm chủ ngữ. Hãy đoán từ nào được chú ý nhiều nhất."
+    },
+    "ch06_pixels": {
+      "title": "6.1 Ảnh là ma trận số",
+      "explain": "Với máy tính, ảnh là một lưới số. Một pixel ảnh xám thường là một byte: 0 là đen, 255 là trắng. Ảnh màu có ba lưới như vậy (đỏ, lục, lam).\n\nMạng nơ-ron học tốt nhất khi đầu vào nhỏ và xoay quanh 0. Chia cho 255 đưa pixel về 0..1; chuẩn hoá z trừ trung bình rồi chia cho độ lệch chuẩn.\n\nHãy xem lưới pixel, thử đảo màu ảnh, và tìm cách chuẩn hoá cho trung bình 0 và độ lệch chuẩn 1."
+    },
+    "ch06_convolution": {
+      "title": "6.2 Tích chập và pooling",
+      "explain": "Tích chập trượt một kernel nhỏ (ở đây 3×3) trên ảnh. Mỗi pixel đầu ra là tổng có trọng số của các pixel dưới kernel, nên cùng một bộ dò mẫu được áp dụng ở mọi vị trí trong ảnh.\n\nTrọng số quyết định kernel phản ứng với gì: trọng số bằng nhau làm mờ, tâm trừ lân cận làm nét, trái trừ phải tìm cạnh dọc. Sau đó max pooling giữ phản hồi mạnh nhất trong mỗi ô 2×2, giảm kích thước một nửa.\n\nHãy thiết kế một kernel phản ứng mạnh với hai cạnh dọc của hình vuông và hoàn toàn không phản ứng với cạnh trên và dưới."
+    },
+    "ch06_mnist-cnn": {
+      "title": "6.3 CNN trên MNIST",
+      "explain": "MNIST gồm 70.000 chữ số viết tay, mỗi ảnh 28×28 pixel. Mạng dense thông thường duỗi phẳng ảnh và đánh mất việc các pixel cạnh nhau thuộc về nhau; nó cũng cần một trọng số cho mỗi pixel ở mỗi nơ-ron.\n\nCNN xếp chồng các khối tích chập: mỗi khối học các filter nhỏ (nét, đường cong) và pooling thu nhỏ bản đồ, nên các lớp sau thấy được hình dạng lớn hơn. Vì filter dùng chung trên toàn ảnh, CNN cần ít tham số hơn nhiều.\n\nBắt đầu từ mạng dense, rồi xây một CNN đạt 98% độ chính xác trên tập kiểm tra với tối đa 20.000 tham số."
+    },
+    "ch06_fashion-augment": {
+      "title": "6.4 Fashion-MNIST và tăng cường dữ liệu",
+      "explain": "Fashion-MNIST có cùng định dạng với MNIST nhưng là ảnh quần áo: áo sơ mi, áo khoác và áo len trông rất giống nhau, nên khó hơn nhiều.\n\nKhi có ít ảnh huấn luyện, CNN học thuộc chúng và độ chính xác trên tập kiểm tra chững lại. Tăng cường dữ liệu tạo ảnh huấn luyện mới bằng cách dịch và lật ảnh có sẵn, để mô hình hiểu rằng chiếc áo dịch đi hai pixel vẫn là chiếc áo. Dropout tắt ngẫu nhiên một số nơ-ron khi huấn luyện, cũng giúp chống overfitting.\n\nHãy huấn luyện một mô hình đạt 87% độ chính xác trên tập kiểm tra."
+    },
+    "ch06_what-model-sees": {
+      "title": "6.5 Mô hình nhìn thấy gì",
+      "explain": "CNN đã huấn luyện không phải hộp đen. Các filter lớp đầu là những ảnh nhỏ bạn có thể nhìn: phần lớn trở thành bộ dò cạnh và đốm.\n\nBản đồ chú ý (saliency) hỏi: nếu pixel này thay đổi một chút, điểm của lớp được dự đoán thay đổi bao nhiêu? Gradient của điểm theo đầu vào trả lời câu đó, nên vùng sáng là nơi mô hình đang nhìn.\n\nHãy huấn luyện một mô hình nhỏ, rồi tìm những ảnh kiểm tra nó đoán sai và xem nó đã nhìn vào đâu khi sai."
     }
   },
   "Theme": {
@@ -640,6 +735,72 @@
       },
       "correct_picks": {
         "text": "Số yếu tố bạn chọn nằm trong 3 yếu tố có |r| với điểm thi lớn nhất."
+      },
+      "ari": {
+        "text": "Mức khớp giữa các cụm tìm được và nhóm thật: 1 là khớp hoàn toàn, khoảng 0 là không hơn chia ngẫu nhiên. Không phụ thuộc vào cách đánh số cụm."
+      },
+      "n_clusters": {
+        "text": "Số cụm thuật toán tìm ra (không tính điểm nhiễu)."
+      },
+      "noise_ratio": {
+        "text": "Phần điểm DBSCAN không xếp vào cụm nào vì quá thưa."
+      },
+      "explained_variance": {
+        "text": "Phần phương sai của dữ liệu gốc mà các thành phần chính đã chọn giữ lại được."
+      },
+      "components": {
+        "text": "Số thành phần chính giữ lại, cũng là số chiều sau khi nén."
+      },
+      "neighbour_accuracy": {
+        "text": "Tỉ lệ điểm có láng giềng gần nhất trên bản đồ 2D cùng nhóm với nó. Cao nghĩa là bản đồ giữ được các nhóm tách biệt."
+      },
+      "season_error": {
+        "text": "Độ lệch (RMSE) giữa thành phần mùa vụ ước lượng và mùa vụ thật đã dùng để tạo dữ liệu."
+      },
+      "resid_std": {
+        "text": "Độ lệch chuẩn của phần còn lại sau khi bỏ xu hướng và mùa vụ. Phần dư tốt trông như nhiễu ngẫu nhiên."
+      },
+      "mae": {
+        "text": "Sai số tuyệt đối trung bình giữa dự báo và giá trị thật, cùng đơn vị với dữ liệu."
+      },
+      "mase": {
+        "text": "MAE chia cho MAE của dự báo ngây thơ (lấy giá trị gần nhất). Dưới 1 nghĩa là tốt hơn baseline ngây thơ."
+      },
+      "leak": {
+        "text": "1 nếu mô hình được huấn luyện bằng dữ liệu xảy ra sau giai đoạn kiểm tra, tức là đã nhìn thấy tương lai."
+      },
+      "coverage": {
+        "text": "Tỉ lệ giá trị thật nằm trong khoảng dự đoán. Khoảng 80% nên bao được khoảng 80% số ngày."
+      },
+      "width": {
+        "text": "Độ rộng trung bình của khoảng dự đoán. Hẹp mà vẫn đủ bao phủ mới hữu ích."
+      },
+      "guess_error": {
+        "text": "Độ lệch tương đối giữa số token bạn đoán và số token thật."
+      },
+      "attention_correct": {
+        "text": "Số từ truy vấn mà bạn đoán đúng từ được chú ý nhiều nhất."
+      },
+      "mean_entropy": {
+        "text": "Độ \"dàn trải\" trung bình của các hàng attention: 0 là dồn hết vào một từ, lớn là chia đều."
+      },
+      "max_value": {
+        "text": "Giá trị pixel lớn nhất sau khi biến đổi. Ảnh gốc lên tới 255."
+      },
+      "abs_mean": {
+        "text": "Khoảng cách từ trung bình pixel tới 0. Đầu vào đã chuẩn hoá z xoay quanh 0."
+      },
+      "std_dev": {
+        "text": "Độ trải của giá trị pixel. Chuẩn hoá z đưa nó về đúng 1."
+      },
+      "selectivity": {
+        "text": "Phản hồi trung bình ở cạnh dọc chia cho phản hồi ở cạnh ngang (tối đa 100). Cao nghĩa là kernel thấy cạnh dọc và bỏ qua cạnh ngang."
+      },
+      "kernel_sum": {
+        "text": "Trị tuyệt đối của tổng trọng số kernel. Tổng bằng 0 nghĩa là vùng phẳng cho ra 0: kernel chỉ phản ứng với sự thay đổi."
+      },
+      "mistakes_found": {
+        "text": "Số ảnh kiểm tra bạn đã mở mà mô hình phân loại sai."
       }
     }
   },
@@ -650,7 +811,12 @@
     "chapterDesc": {
       "ch00": "Vector và ma trận, đạo hàm và gradient, xác suất, khám phá dữ liệu.",
       "ch01": "Hồi quy tuyến tính, gradient descent, SGD/Momentum/Adam, đặc trưng đa thức, đánh đổi bias–variance.",
-      "ch02": "Hồi quy logistic, chỉ số đánh giá, k-NN, cây quyết định, SVM, dữ liệu mất cân bằng."
+      "ch02": "Hồi quy logistic, chỉ số đánh giá, k-NN, cây quyết định, SVM, dữ liệu mất cân bằng.",
+      "ch04": "k-Means, DBSCAN, PCA, t-SNE và phát hiện bất thường.",
+      "ch05": "Phân rã chuỗi, baseline, cửa sổ trượt, RNN và khoảng dự đoán.",
+      "ch09": "Tokenization; sắp có TF-IDF, word embeddings và RNN cho văn bản.",
+      "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
+      "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý."
     }
   },
   "Backprop": {
@@ -1178,6 +1344,176 @@
         "name": "Siêu tham số",
         "en": "Hyperparameter",
         "def": "Thiết lập chọn trước khi huấn luyện (tốc độ học, số lớp, kích thước lô…), khác với trọng số mô hình tự học."
+      },
+      "clustering": {
+        "name": "Phân cụm",
+        "en": "Clustering",
+        "def": "Gom các điểm giống nhau thành nhóm mà không cần nhãn."
+      },
+      "kmeans": {
+        "name": "k-Means",
+        "en": "k-Means",
+        "def": "Thuật toán phân cụm lặp: gán điểm vào tâm gần nhất rồi dời tâm về trung bình cụm. Cần chọn trước k."
+      },
+      "elbow": {
+        "name": "Phương pháp khuỷu tay",
+        "en": "Elbow method",
+        "def": "Vẽ tổng bình phương khoảng cách tới tâm theo k và chọn k ở chỗ đường cong gãy gập, sau đó tăng k không còn lợi nhiều."
+      },
+      "dbscan": {
+        "name": "DBSCAN",
+        "en": "DBSCAN",
+        "def": "Phân cụm dựa trên mật độ: nối các vùng dày điểm thành cụm hình dạng bất kỳ và đánh dấu điểm ở vùng thưa là nhiễu."
+      },
+      "pca": {
+        "name": "Phân tích thành phần chính",
+        "en": "Principal component analysis (PCA)",
+        "def": "Tìm các hướng trực giao mà dữ liệu biến thiên nhiều nhất; giữ vài hướng đầu để giảm chiều mà mất ít thông tin."
+      },
+      "dimensionReduction": {
+        "name": "Giảm chiều",
+        "en": "Dimensionality reduction",
+        "def": "Biểu diễn dữ liệu nhiều cột bằng ít cột hơn, để nén, khử nhiễu hoặc vẽ ra xem."
+      },
+      "tsne": {
+        "name": "t-SNE",
+        "en": "t-SNE",
+        "def": "Phương pháp chiếu phi tuyến xuống 2–3 chiều, giữ các điểm gần nhau vẫn gần nhau; hợp để nhìn cụm, không hợp để đo khoảng cách."
+      },
+      "anomaly": {
+        "name": "Phát hiện bất thường",
+        "en": "Anomaly detection",
+        "def": "Tìm các điểm khác hẳn phần lớn dữ liệu, như gian lận hay lỗi thiết bị, thường khi không có nhãn."
+      },
+      "isolationForest": {
+        "name": "Isolation Forest",
+        "en": "Isolation Forest",
+        "def": "Rừng cây cắt ngẫu nhiên; điểm càng ít nhát cắt đã bị tách riêng thì càng có khả năng là bất thường."
+      },
+      "timeSeries": {
+        "name": "Chuỗi thời gian",
+        "en": "Time series",
+        "def": "Dãy giá trị đo theo thời gian, như doanh số mỗi ngày. Thứ tự là thông tin quan trọng, không được xáo trộn."
+      },
+      "seasonality": {
+        "name": "Tính mùa vụ",
+        "en": "Seasonality",
+        "def": "Mẫu hình lặp lại theo chu kỳ cố định, như cuối tuần hay mùa lễ."
+      },
+      "trend": {
+        "name": "Xu hướng",
+        "en": "Trend",
+        "def": "Hướng thay đổi dài hạn của chuỗi, sau khi bỏ dao động ngắn hạn."
+      },
+      "naiveForecast": {
+        "name": "Dự báo ngây thơ",
+        "en": "Naive forecast",
+        "def": "Dự báo tương lai bằng giá trị gần nhất. Là baseline bắt buộc phải thắng."
+      },
+      "exponentialSmoothing": {
+        "name": "Làm trơn hàm mũ",
+        "en": "Exponential smoothing",
+        "def": "Dự báo bằng trung bình có trọng số giảm dần theo độ cũ của dữ liệu; Holt-Winters mở rộng thêm xu hướng và mùa vụ."
+      },
+      "slidingWindow": {
+        "name": "Cửa sổ trượt",
+        "en": "Sliding window",
+        "def": "Biến chuỗi thành các cặp (N giá trị quá khứ, giá trị kế tiếp) để dùng mô hình học có giám sát."
+      },
+      "dataLeakage": {
+        "name": "Rò rỉ dữ liệu",
+        "en": "Data leakage",
+        "def": "Khi thông tin không có lúc dự đoán thật (như dữ liệu tương lai) lọt vào huấn luyện, làm kết quả đánh giá đẹp giả tạo."
+      },
+      "rnn": {
+        "name": "Mạng nơ-ron hồi quy",
+        "en": "Recurrent neural network (RNN)",
+        "def": "Mạng xử lý chuỗi từng bước và giữ trạng thái ẩn truyền từ bước này sang bước sau. LSTM và GRU là các biến thể nhớ lâu hơn."
+      },
+      "predictionInterval": {
+        "name": "Khoảng dự đoán",
+        "en": "Prediction interval",
+        "def": "Khoảng giá trị mà giá trị thật được kỳ vọng rơi vào với xác suất cho trước, ví dụ 80%."
+      },
+      "quantileLoss": {
+        "name": "Hàm mất mát phân vị",
+        "en": "Quantile (pinball) loss",
+        "def": "Hàm mất mát phạt lệch hai phía không đều nhau, để mô hình dự đoán một phân vị (như 10% hoặc 90%) thay vì giá trị trung bình."
+      },
+      "token": {
+        "name": "Token",
+        "en": "Token",
+        "def": "Đơn vị nhỏ nhất mô hình ngôn ngữ đọc và sinh ra: có thể là ký tự, mảnh từ hoặc cả từ. Giá và độ dài ngữ cảnh của LLM tính theo token."
+      },
+      "bpe": {
+        "name": "Byte Pair Encoding (BPE)",
+        "en": "Byte Pair Encoding (BPE)",
+        "def": "Thuật toán tạo bảng token bằng cách ghép dần các cặp ký hiệu xuất hiện cùng nhau nhiều nhất trong dữ liệu."
+      },
+      "vocabulary": {
+        "name": "Bảng từ vựng",
+        "en": "Vocabulary",
+        "def": "Tập hợp mọi token mà tokenizer biết; mỗi token có một số hiệu riêng."
+      },
+      "attention": {
+        "name": "Cơ chế chú ý",
+        "en": "Attention",
+        "def": "Cách mỗi token tổng hợp thông tin từ các token khác, với trọng số do độ khớp giữa query và key quyết định."
+      },
+      "qkv": {
+        "name": "Query, Key, Value",
+        "en": "Query, Key, Value",
+        "def": "Ba vector mỗi token tạo ra trong attention: query để hỏi, key để được so khớp, value là nội dung được truyền đi."
+      },
+      "softmax": {
+        "name": "Softmax",
+        "en": "Softmax",
+        "def": "Hàm biến một dãy số bất kỳ thành các xác suất dương có tổng bằng 1; số lớn nhất được ưu tiên rõ rệt."
+      },
+      "causalMask": {
+        "name": "Mặt nạ nhân quả",
+        "en": "Causal mask",
+        "def": "Chặn mỗi token nhìn các token phía sau, để mô hình sinh văn bản không \"nhìn trộm\" từ tiếp theo."
+      },
+      "pixel": {
+        "name": "Điểm ảnh (pixel)",
+        "en": "Pixel",
+        "def": "Chấm nhỏ nhất của ảnh, lưu bằng một số (ảnh xám) hoặc ba số (đỏ, lục, lam)."
+      },
+      "normalization": {
+        "name": "Chuẩn hoá",
+        "en": "Normalization",
+        "def": "Đưa đầu vào về khoảng nhỏ và cân đối (ví dụ 0..1, hoặc trung bình 0 và độ lệch 1) để huấn luyện ổn định và nhanh."
+      },
+      "convolution": {
+        "name": "Tích chập",
+        "en": "Convolution",
+        "def": "Trượt một kernel nhỏ trên ảnh và lấy tổng có trọng số tại mọi vị trí; phát hiện cùng một mẫu ở bất kỳ đâu."
+      },
+      "pooling": {
+        "name": "Pooling",
+        "en": "Pooling",
+        "def": "Thu nhỏ bản đồ đặc trưng bằng cách giữ giá trị lớn nhất (hoặc trung bình) của mỗi ô nhỏ, giúp đặc trưng bền với dịch chuyển nhỏ."
+      },
+      "cnn": {
+        "name": "Mạng nơ-ron tích chập (CNN)",
+        "en": "CNN",
+        "def": "Mạng nơ-ron gồm các lớp tích chập và pooling; kiến trúc chuẩn cho ảnh."
+      },
+      "dataAugmentation": {
+        "name": "Tăng cường dữ liệu",
+        "en": "Data augmentation",
+        "def": "Tạo thêm mẫu huấn luyện bằng cách biến đổi mẫu có sẵn (dịch, lật, xoay) mà không đổi nhãn."
+      },
+      "saliencyMap": {
+        "name": "Bản đồ chú ý (saliency)",
+        "en": "Saliency map",
+        "def": "Ảnh cho thấy mỗi pixel đầu vào ảnh hưởng mạnh thế nào tới dự đoán, tính từ gradient của điểm lớp."
+      },
+      "convKernel": {
+        "name": "Kernel (bộ lọc)",
+        "en": "Kernel",
+        "def": "Lưới trọng số nhỏ mà tích chập trượt trên ảnh. Trong CNN, giá trị kernel được học."
       }
     }
   },
@@ -1215,6 +1551,266 @@
       "xor": "XOR (2 lớp)",
       "gauss": "Hai cụm Gauss",
       "spiral": "Xoắn ốc (2 lớp)"
+    }
+  },
+  "Unsupervised": {
+    "controls": "Điều chỉnh",
+    "results": "Kết quả",
+    "clusters": "Các cụm",
+    "algorithm": "Thuật toán",
+    "init": "Khởi tạo tâm",
+    "iteration": "Vòng lặp {n}/{total}",
+    "noiseHint": "Điểm màu xám là nhiễu: DBSCAN không xếp chúng vào cụm nào.",
+    "nClusters": "Số cụm",
+    "noise": "Nhiễu",
+    "elbow": "Đường khuỷu tay: tổng bình phương khoảng cách tới tâm theo k",
+    "inertia": "Tổng bình phương khoảng cách tới tâm: {v}",
+    "projection": "Chiếu lên 2 thành phần đầu",
+    "projectionHint": "Màu là nhóm thật, PCA không hề biết nhãn này.",
+    "components": "Số thành phần",
+    "explained": "Phương sai giữ lại",
+    "scree": "Phương sai theo từng thành phần (nét đứt: cộng dồn, vạch đỏ: 95%)",
+    "map": "Bản đồ 2D",
+    "method": "Phương pháp",
+    "perplexity": "Perplexity",
+    "neighbourAcc": "Độ giữ láng giềng",
+    "anomalies": "Điểm bị gắn cờ",
+    "anomalyLegend": "Màu đỏ: mô hình gắn cờ bất thường. Viền đậm: bất thường thật.",
+    "nTrees": "Số cây",
+    "sampleSize": "Cỡ mẫu mỗi cây",
+    "threshold": "Ngưỡng điểm bất thường",
+    "recall": "Độ phủ",
+    "precision": "Độ chuẩn xác",
+    "algorithms": {
+      "kmeans": "k-Means",
+      "dbscan": "DBSCAN"
+    },
+    "inits": {
+      "random": "Ngẫu nhiên",
+      "kmeans++": "k-means++ (tâm cách xa nhau)"
+    },
+    "methods": {
+      "pca": "PCA (tuyến tính)",
+      "tsne": "t-SNE (phi tuyến)"
+    },
+    "hints": {
+      "kmeans": "Mỗi vòng: gán điểm vào tâm gần nhất, rồi dời tâm về trung bình các điểm của nó. Kéo thanh vòng lặp để xem từng bước.",
+      "dbscan": "Một điểm là lõi nếu có ít nhất minPts điểm trong bán kính eps. Các điểm lõi kề nhau nối thành cụm, hình dạng tuỳ ý.",
+      "pca": "Dữ liệu có {dims} chiều. Bớt thành phần cho tới khi phương sai giữ lại sắp tụt dưới 95%.",
+      "tsne": "t-SNE giữ các điểm gần nhau ở {dims} chiều vẫn gần nhau trên mặt phẳng. Perplexity ≈ số láng giềng mỗi điểm quan tâm.",
+      "anomaly": "Cây cắt ngẫu nhiên cho tới khi tách riêng từng điểm. Điểm bất thường bị tách ra sau rất ít nhát cắt nên có điểm số cao.",
+      "pcaMap": "PCA chiếu {dims} chiều xuống 2 hướng biến thiên lớn nhất. Nhanh và dễ hiểu, nhưng các nhóm có thể chồng lên nhau."
+    }
+  },
+  "TimeSeries": {
+    "controls": "Điều chỉnh",
+    "results": "Kết quả",
+    "decomposition": "Phân rã",
+    "forecast": "Dự báo",
+    "period": "Chu kỳ mùa vụ",
+    "trendWidth": "Độ rộng trung bình trượt",
+    "days": "{n} ngày",
+    "truthHint": "Nét đứt: thành phần thật dùng để tạo dữ liệu, để bạn so sánh.",
+    "seasonError": "Sai lệch mùa vụ",
+    "residStd": "Độ lệch phần dư",
+    "model": "Mô hình",
+    "window": "Cửa sổ trung bình",
+    "lags": "Số ngày quá khứ làm đầu vào",
+    "split": "Cách chia train/test",
+    "hidden": "Số nơ-ron ẩn",
+    "epochs": "Số vòng huấn luyện",
+    "learningRate": "Tốc độ học",
+    "interval": "Khoảng dự đoán",
+    "k": "Bề rộng (bội số σ)",
+    "level": "Mức tin cậy",
+    "coverage": "Độ bao phủ",
+    "width": "Độ rộng",
+    "leakWarning": "Rò rỉ dữ liệu! Mô hình đã học từ những ngày nằm sau giai đoạn kiểm tra, nên điểm số đẹp này không đáng tin.",
+    "shuffleHint": "Chia ngẫu nhiên: các ngày kiểm tra nằm rải rác, xen giữa những ngày dùng để huấn luyện.",
+    "maseHint": "MASE < 1 nghĩa là đánh bại dự báo ngây thơ \"mai giống hôm nay\".",
+    "parts": {
+      "observed": "Dữ liệu và xu hướng ước lượng",
+      "trend": "Xu hướng",
+      "season": "Mùa vụ (8 tuần đầu)",
+      "resid": "Phần dư"
+    },
+    "models": {
+      "naive": "Ngây thơ (giống hôm qua)",
+      "seasonalNaive": "Ngây thơ theo mùa (giống tuần trước)",
+      "movingAverage": "Trung bình trượt",
+      "expSmoothing": "Làm trơn hàm mũ",
+      "holtWinters": "Holt-Winters (mức + xu hướng + mùa vụ)",
+      "mlp": "Mạng MLP trên cửa sổ trượt",
+      "rnn": "Mạng hồi quy RNN"
+    },
+    "splits": {
+      "time": "Theo thời gian (đúng)",
+      "shuffle": "Xáo trộn ngẫu nhiên"
+    },
+    "intervals": {
+      "none": "Không",
+      "residual": "± k·σ phần dư huấn luyện",
+      "quantile": "Mạng phân vị (quantile loss)"
+    },
+    "evaluations": {
+      "multi": "Bên phải vạch đứt: dự báo cả {h} ngày cùng lúc từ cuối dữ liệu huấn luyện.",
+      "rolling": "Bên phải vạch đứt: mỗi ngày dự báo một bước, dùng số liệu thật tới hôm trước ({h} ngày kiểm tra)."
+    },
+    "hints": {
+      "decompose": "Xu hướng là trung bình trượt; mùa vụ là trung bình phần còn lại theo từng vị trí trong chu kỳ. Chọn đúng chu kỳ thì phần dư chỉ còn là nhiễu.",
+      "naive": "Dự báo mọi ngày tới bằng giá trị cuối cùng. Đơn giản nhưng khó đánh bại hơn bạn nghĩ.",
+      "seasonalNaive": "Mỗi ngày tới lặp lại đúng ngày đó của tuần trước.",
+      "movingAverage": "Trung bình của vài ngày gần nhất: khử nhiễu nhưng xoá luôn mùa vụ.",
+      "expSmoothing": "Trung bình có trọng số giảm dần theo thời gian; α lớn thì tin ngày gần đây hơn.",
+      "holtWinters": "Cập nhật riêng mức, xu hướng (β) và mùa vụ theo tuần (γ). Thử γ > 0 để bắt nhịp cuối tuần.",
+      "mlp": "Mỗi mẫu huấn luyện là N ngày quá khứ, nhãn là ngày kế tiếp. Ít nhất một tuần quá khứ mới thấy được nhịp tuần.",
+      "rnn": "RNN đọc từng ngày và giữ một trạng thái ẩn, rồi tự đưa dự báo của mình vào lại để đi tiếp 30 bước. Quá ít nơ-ron thì không nhớ nổi nhịp tuần."
+    }
+  },
+  "Language": {
+    "controls": "Điều chỉnh",
+    "challenge": "Thử thách",
+    "text": "Câu mẫu",
+    "method": "Cách tách token",
+    "tokens": "Các token",
+    "hiddenTokens": "Số token của câu tiếng Việt với BPE đang được giấu. Hãy đoán rồi bấm Kiểm tra.",
+    "guessPrompt": "Bộ tách BPE này học {merges} lần ghép trên văn bản chủ yếu tiếng Anh. Câu tiếng Việt sẽ tốn bao nhiêu token?",
+    "guess": "Số token bạn đoán",
+    "check": "Kiểm tra",
+    "actual": "Số token thật",
+    "error": "Sai lệch",
+    "scale": "Chia cho √d (scaled dot-product)",
+    "temperature": "Nhiệt độ softmax",
+    "causal": "Mặt nạ nhân quả (chỉ nhìn các từ trước)",
+    "entropy": "Entropy trung bình",
+    "attentionHint": "Mỗi hàng là một từ đang hỏi (query); ô cho biết nó chú ý bao nhiêu % vào từng từ (key). Nhiệt độ thấp làm attention sắc nét, cao làm nó dàn đều.",
+    "heatmap": "Bản đồ attention",
+    "queryKey": "query ↓ / key →",
+    "focusLine": "\"{word}\" chú ý nhiều nhất vào:",
+    "attentionPrompt": "Ba hàng đang bị che. Với mỗi từ, đoán xem nó chú ý nhiều nhất vào từ nào, rồi bấm Kiểm tra.",
+    "question": "\"{word}\" chú ý vào…",
+    "pick": "Chọn một từ",
+    "right": "Đúng!",
+    "wrong": "Chưa đúng: đáp án là \"{word}\".",
+    "texts": {
+      "en": "Tiếng Anh",
+      "vi": "Tiếng Việt"
+    },
+    "methods": {
+      "char": "Ký tự",
+      "word": "Từ",
+      "byte": "Byte UTF-8",
+      "bpe": "BPE theo byte (kiểu GPT)"
+    },
+    "methodsShort": {
+      "char": "Ký tự",
+      "word": "Từ",
+      "byte": "Byte",
+      "bpe": "BPE"
+    },
+    "hints": {
+      "char": "Mỗi ký tự là một token: bảng từ vựng nhỏ nhưng câu rất dài.",
+      "word": "Mỗi từ là một token: câu ngắn nhưng bảng từ vựng khổng lồ và không xử lý được từ lạ.",
+      "byte": "Mỗi byte UTF-8 là một token. Chữ có dấu như \"ế\" tốn tới 3 byte.",
+      "bpe": "BPE bắt đầu từ byte rồi ghép dần các cặp hay gặp nhất ({merges} lần). Từ phổ biến thành một token; từ hiếm vỡ thành nhiều mảnh."
+    }
+  },
+  "Vision": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "invert": "Đảo màu",
+    "normalization": "Chuẩn hoá",
+    "norm": {
+      "none": "Không (0–255)",
+      "divide255": "Chia cho 255",
+      "standardize": "Chuẩn hoá z (trung bình 0, độ lệch 1)"
+    },
+    "normHint": {
+      "none": "Giá trị gốc như trong tệp ảnh: 0 là đen, 255 là trắng. Đầu vào lớn khiến gradient lớn và huấn luyện kém ổn định.",
+      "divide255": "Đưa mọi pixel về khoảng 0..1. Đơn giản và phổ biến nhất với ảnh.",
+      "standardize": "Trừ trung bình rồi chia cho độ lệch chuẩn, để đầu vào xoay quanh 0 với độ trải 1."
+    },
+    "image": "Ảnh",
+    "pixelGrid": "Giá trị pixel (16×16)",
+    "hoverHint": "Rê chuột lên một ô để xem vị trí và giá trị chính xác.",
+    "pixelAt": "Pixel (x={x}, y={y}) = {v}",
+    "maxValue": "Giá trị lớn nhất",
+    "absMean": "|Trung bình|",
+    "stdDev": "Độ lệch chuẩn",
+    "kernel": "Kernel 3×3",
+    "kernelCell": "Ô kernel {i}",
+    "presets": {
+      "identity": "Giữ nguyên",
+      "blur": "Làm mờ",
+      "sharpen": "Làm nét"
+    },
+    "maxPool": "Max-pool 2×2 phía sau",
+    "kernelHint": "Kernel trượt trên ảnh; mỗi pixel đầu ra là tổng có trọng số của 3×3 pixel bên dưới. Cạnh dọc là nơi độ sáng thay đổi từ trái sang phải.",
+    "featureMaps": "Ảnh vào và bản đồ đặc trưng",
+    "input": "Đầu vào",
+    "output": "Đầu ra",
+    "pooled": "Sau pooling",
+    "divergingHint": "Màu đầu ra: cam = phản hồi dương, xanh = âm, trắng = 0.",
+    "verticalResponse": "Phản hồi ở cạnh dọc",
+    "horizontalResponse": "Phản hồi ở cạnh ngang",
+    "selectivity": "Độ chọn lọc",
+    "kernelSum": "|Tổng kernel|",
+    "dataset": "Bộ dữ liệu",
+    "datasets": {
+      "mnist": "MNIST (chữ số)",
+      "fashion": "Fashion-MNIST (quần áo)"
+    },
+    "trainSize": "Số ảnh huấn luyện",
+    "filters1": "Số filter khối conv 1",
+    "filters2": "Số filter khối conv 2",
+    "dense": "Số nơ-ron dense",
+    "off": "tắt",
+    "dropout": "Tỉ lệ dropout",
+    "epochs": "Số epoch",
+    "learningRate": "Tốc độ học",
+    "augment": "Tăng cường dữ liệu (dịch, lật)",
+    "architecture": "Kiến trúc",
+    "layer": "Lớp",
+    "shape": "Kích thước đầu ra",
+    "params": "Tham số",
+    "total": "Tổng",
+    "dataNote": "Dữ liệu thật, tải từ máy chủ dữ liệu của TensorFlow.js (khoảng 10–20 MB lần đầu). Việc huấn luyện chạy ngay trong trình duyệt trên GPU; độ chính xác đo trên 2.000 ảnh kiểm tra mà mô hình chưa từng học.",
+    "training": "Huấn luyện",
+    "train": "Huấn luyện",
+    "stop": "Dừng",
+    "epoch": "Vòng",
+    "loss": "Mất mát",
+    "testAccuracy": "Độ chính xác (test)",
+    "status": {
+      "idle": "Sẵn sàng",
+      "loading": "Đang tải dữ liệu…",
+      "training": "Đang huấn luyện…",
+      "done": "Xong",
+      "error": "Không tải được dữ liệu hoặc không huấn luyện được. Kiểm tra kết nối rồi thử lại."
+    },
+    "gallery": "Ảnh kiểm tra",
+    "foundCount": "Đã tìm thấy {n} lỗi",
+    "trainFirst": "Hãy huấn luyện mô hình trước.",
+    "galleryHint": "Mở từng ảnh để xem mô hình đoán gì và nhìn vào đâu. Tìm những ảnh nó đoán sai: khung đỏ là một lỗi.",
+    "openImage": "Ảnh kiểm tra {i}",
+    "inspector": "Soi chi tiết",
+    "pickImage": "Chọn một ảnh trong bộ sưu tập.",
+    "saliency": "Bản đồ chú ý",
+    "verdict": "Dự đoán: {pred} · Thực tế: {truth}",
+    "filters": "Các filter lớp đầu (3×3)",
+    "filterN": "Filter {n}",
+    "mistakesFound": "Số lỗi tìm được",
+    "fashion": {
+      "0": "Áo phông",
+      "1": "Quần dài",
+      "2": "Áo len",
+      "3": "Váy",
+      "4": "Áo khoác",
+      "5": "Dép xăng-đan",
+      "6": "Áo sơ mi",
+      "7": "Giày thể thao",
+      "8": "Túi xách",
+      "9": "Bốt cổ ngắn"
     }
   }
 }

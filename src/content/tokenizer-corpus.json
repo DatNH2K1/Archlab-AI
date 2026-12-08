@@ -1,0 +1,8 @@
+{
+  "note": "Training corpus and sample sentences for lab 9.1. Mostly English on purpose: tokenizers trained on English text cut other languages into more pieces.",
+  "corpus": "The weather is nice today, so we walk in the park and eat ice cream. The children play near the lake while their parents talk about work. In the evening the city lights turn on and the streets fill with people going home. Learning a new skill takes time, but practice every day makes it easier. A good model learns patterns from data and makes predictions about new examples. When the training data is small, the model may memorise noise instead of learning the pattern. We read books, write notes and ask questions to understand the world around us. The market opens early in the morning and sells fresh fruit, vegetables and fish. Hôm nay trời đẹp. Chúng tôi đi học. Cảm ơn bạn.",
+  "samples": {
+    "en": "Today the weather is nice, so we walk in the park and eat ice cream.",
+    "vi": "Hôm nay trời đẹp nên chúng tôi đi dạo trong công viên và ăn kem."
+  }
+}
