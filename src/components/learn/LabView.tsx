@@ -49,7 +49,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   const side = (
     <>
-      <ol className="flex flex-col gap-2">
+      <ol className="flex flex-wrap gap-2">
         {lab.stars.map((tier, i) => (
           <StarTier key={i} tier={i + 1} ok={result ? tier.every((c) => passes(c, result)) && stars > i : null}>
             {tier.map((c) => (
@@ -64,7 +64,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
         ))}
       </ol>
       {result && (stars > 0 || !live) && (
-        <p className={`rounded-lg px-3 py-2 text-sm font-medium ${stars ? 'bg-train/10 text-train' : 'bg-test/10 text-test'}`}>
+        <p className={`rounded-lg px-3 py-1.5 text-sm font-medium ${stars ? 'bg-train/10 text-train' : 'bg-test/10 text-test'}`}>
           {stars ? tc('result', { stars, total: lab.stars.length }) : tc('tryAgain')}
         </p>
       )}

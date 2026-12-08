@@ -124,7 +124,7 @@ export function BackpropLabView({ lab, prev, next }: { lab: BackpropLab; prev: N
 
   const side = (
     <>
-      <ol className="flex flex-col gap-2">
+      <ol className="flex flex-wrap gap-2">
         <StarTier tier={1} ok={finished ? true : null}>{t('tier1')}</StarTier>
         <StarTier tier={2} ok={finished ? correct >= lab.goodPredictions : null}>{t('tier2', { n: lab.goodPredictions, total: TOTAL })}</StarTier>
         <StarTier tier={3} ok={finished ? correct === TOTAL : null}>{t('tier3', { total: TOTAL })}</StarTier>

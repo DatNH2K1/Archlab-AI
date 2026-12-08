@@ -30,76 +30,92 @@ type Props = {
   lab: { id: string; chapter: ChapterId };
   totalStars: number;
   best: number;
-  /** Right-hand panel next to the explanation, usually the challenge. */
+  /** Challenge checklist, shown on the title row. */
   side: ReactNode;
   children: ReactNode;
   prev: Neighbor;
   next: Neighbor;
 };
 
-/** Common lab layout: breadcrumb and title, collapsible explanation, side panel, the lab body, then prev/next links. */
+const iconBtn = 'flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition hover:border-accent/50 hover:text-ink';
+const chevron = (d: string) => <svg viewBox="0 0 20 20" className="size-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
+
+/**
+ * Full-screen lab workspace: a slim top bar (course link, title, challenge, brief, best stars, prev/next),
+ * the brief as a dialog that opens on arrival, and the playground filling the rest of the screen.
+ */
 export function LabShell({ lab, totalStars, best, side, children, prev, next }: Props) {
   const tl = useTranslations('Labs');
   const t = useTranslations(`Labs.${lab.id.replace('.', '_')}`);
   const tc = useTranslations('Lab');
   const locale = useLocale();
-  const [showExplain, setShowExplain] = useState(false);
-  const paragraphs = t('explain').split('\n\n');
+  const [showBrief, setShowBrief] = useState(true);
+  // Titles start with the lesson number ("3.1 Perceptron…"); the bar shows it as a small label above the name.
+  const [, num = '', name = t('title')] = t('title').match(/^(\d+\.\d+)\s+(.*)$/) ?? [];
+
+  useEffect(() => {
+    if (!showBrief) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setShowBrief(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showBrief]);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <nav className="flex items-center gap-1.5 text-xs text-muted">
-            <Link href={`/${locale}/`} className="hover:text-ink">{tc('home')}</Link>
-            <span>/</span>
-            <Link href={`/${locale}/learn/`} className="hover:text-ink">{tc(`chapter.${lab.chapter}`)}</Link>
-          </nav>
-          <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
+    <div className="fixed inset-0 z-40 flex flex-col bg-canvas">
+      <header className="flex h-14 shrink-0 items-center gap-4 border-b border-line bg-surface/80 px-4 backdrop-blur">
+        <Link href={`/${locale}/learn/`} className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-sm hover:border-accent/50">
+          {chevron('M12 5l-5 5 5 5')}
+          <span className="hidden text-muted md:inline">{tc(`chapter.${lab.chapter}`).split(' · ')[0]}</span>
+        </Link>
+        <div className="flex min-w-0 flex-col leading-tight">
+          <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">{tc('lab')} {num}</span>
+          <h1 className="truncate text-sm font-semibold">{name}</h1>
         </div>
-        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface px-3 py-2">
-          <span className="text-xs text-muted">{tc('best')}</span>
-          <Stars value={best} total={totalStars} />
+
+        {/* Challenge stays visible in the bar so the playground keeps the whole screen. */}
+        <section className="hidden min-w-0 flex-1 items-center justify-center gap-3 overflow-hidden lg:flex">
+          <h2 className="sr-only">{tc('challenge')}</h2>
+          {side}
+        </section>
+        <div className="flex-1 lg:hidden" />
+
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={() => setShowBrief(true)} className="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-accent/50">{tc('brief')}</button>
+          <div className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5" title={tc('best')}>
+            <Stars value={best} total={totalStars} />
+          </div>
+          {prev
+            ? <Link href={`/${locale}${prev.path}`} className={iconBtn} title={`${tc('prev')}: ${tl(titleKey(prev.id))}`}>{chevron('M12 5l-5 5 5 5')}</Link>
+            : <span className={`${iconBtn} opacity-40`}>{chevron('M12 5l-5 5 5 5')}</span>}
+          <Link href={`/${locale}${next ? next.path : '/learn/'}`} className={iconBtn} title={next ? `${tc('next')}: ${tl(titleKey(next.id))}` : tc('backToCourse')}>{chevron('M8 5l5 5-5 5')}</Link>
         </div>
+      </header>
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-auto">
+        {/* Playgrounds may grow with h-full to fill the remaining screen height. */}
+        <div className="flex flex-1 flex-col p-4 *:flex-1">{children}</div>
       </div>
 
-      {/* Explanation and challenge share one compact card so the playground stays near the top. */}
-      <section className="grid gap-4 rounded-xl border border-line bg-surface p-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('explain')}</h2>
-          <div className={`flex flex-col gap-2 text-sm leading-relaxed text-ink/85 ${showExplain ? '' : 'line-clamp-3'}`}>
-            {(showExplain ? paragraphs : paragraphs.slice(0, 1)).map((p, i) => <p key={i}>{p}</p>)}
+      {showBrief && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onClick={() => setShowBrief(false)}>
+          <div role="dialog" aria-modal aria-labelledby="lab-brief-title" onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[85vh] w-full max-w-xl flex-col gap-4 overflow-auto rounded-2xl border border-line bg-raised p-6 shadow-2xl shadow-black/40">
+            <div className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold tracking-wider text-accent uppercase">{tc(`chapter.${lab.chapter}`)}</span>
+              <h2 id="lab-brief-title" className="text-xl font-semibold tracking-tight">{t('title')}</h2>
+            </div>
+            <div className="flex flex-col gap-3 text-[15px] leading-relaxed text-ink/85">
+              {t('explain').split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+            <div className="flex flex-col gap-2 rounded-xl border border-line bg-canvas/60 p-3">
+              <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('challenge')}</span>
+              {side}
+            </div>
+            <button type="button" onClick={() => setShowBrief(false)} autoFocus
+              className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">{tc('start')}</button>
           </div>
-          {paragraphs.length > 1 || paragraphs[0]!.length > 220 ? (
-            <button type="button" onClick={() => setShowExplain((v) => !v)} className="self-start text-xs font-medium text-accent hover:underline">
-              {showExplain ? tc('less') : tc('more')}
-            </button>
-          ) : null}
         </div>
-        <div className="flex flex-col gap-2 border-line lg:border-l lg:pl-4">
-          <h2 className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('challenge')}</h2>
-          {side}
-        </div>
-      </section>
-
-      {children}
-
-      <nav className="flex items-center justify-between gap-3 border-t border-line pt-5 text-sm">
-        {prev ? (
-          <Link href={`/${locale}${prev.path}`} className="flex flex-col rounded-lg border border-line bg-surface px-4 py-2.5 hover:border-accent/50">
-            <span className="text-xs text-muted">← {tc('prev')}</span>
-            <span className="font-medium">{tl(titleKey(prev.id))}</span>
-          </Link>
-        ) : <span />}
-        {next ? (
-          <Link href={`/${locale}${next.path}`} className="flex flex-col items-end rounded-lg border border-line bg-surface px-4 py-2.5 text-right hover:border-accent/50">
-            <span className="text-xs text-muted">{tc('next')} →</span>
-            <span className="font-medium">{tl(titleKey(next.id))}</span>
-          </Link>
-        ) : (
-          <Link href={`/${locale}/learn/`} className="rounded-lg border border-line bg-surface px-4 py-2.5 hover:border-accent/50">{tc('backToCourse')} →</Link>
-        )}
-      </nav>
+      )}
     </div>
   );
 }

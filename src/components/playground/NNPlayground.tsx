@@ -96,6 +96,16 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
   const set = <K extends keyof NN2DConfig>(k: K, v: NN2DConfig[K]) => setCfg((c) => ({ ...c, [k]: v }));
   const last = history.at(-1);
   const busy = running;
+  // The decision map fills the results column, whatever width the screen gives it.
+  const outBox = useRef<HTMLDivElement>(null);
+  const [boundarySize, setBoundarySize] = useState(300);
+  useEffect(() => {
+    const el = outBox.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setBoundarySize(Math.max(200, Math.floor(e!.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <div className="flex flex-col gap-4">
@@ -130,7 +140,9 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)_336px]">
+      <div className="grid flex-1 gap-4 lg:grid-cols-[230px_minmax(0,1fr)_336px] 2xl:grid-cols-[260px_minmax(0,1fr)_440px]">
+        {/* Data settings and the loss curve share the narrow left column so no column is left half empty. */}
+        <div className="flex min-w-0 flex-col gap-4">
         <Card title={<TitleWithHelp title={t('data')} help={help('fields', 'dataset')} label={infoLabel(t('data'))} />}>
           <div className="flex flex-col gap-5">
             {/* A lab that fixes the dataset only needs its name, not the full picker. */}
@@ -142,6 +154,12 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             <Slider label={t('fields.batchSize')} help={help('fields', 'batchSize')} value={cfg.batchSize} min={1} max={50} step={1} onChange={(v) => set('batchSize', v)} disabled={busy} locked={isLocked('batchSize')} />
           </div>
         </Card>
+        <Card title={t('lossCurve')} className="flex-1">
+          <div className="flex h-full items-center justify-center">
+            <LossChart history={history} width={196} height={130} labels={{ train: t('trainLoss'), test: t('testLoss'), chart: t('a11yLossChart'), epoch: (n) => t('chartEpoch', { n }) }} />
+          </div>
+        </Card>
+        </div>
 
         <Card
           title={<TitleWithHelp title={t('hiddenLayersCount', { count: cfg.hiddenLayers.length })} help={help('fields', 'hiddenLayers')} label={infoLabel(t('fields.hiddenLayers'))} />}
@@ -153,6 +171,8 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             </div>
           }
         >
+          <div className="flex h-full flex-col">
+          <div className="flex flex-1 flex-col items-center justify-center">
           <NetworkView
             features={cfg.features}
             hiddenLayers={cfg.hiddenLayers}
@@ -160,7 +180,6 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             snapshot={network}
             disabled={busy}
             featuresLocked={isLocked('features')}
-            lockedNotice={t('featuresLocked')}
             featureLabel={(f) => t(`feature.${f}`)}
             neuronsLabel={(n) => t('neurons', { count: n })}
             addNeuronLabel={t('addNeuron')}
@@ -171,19 +190,28 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Pro
             }}
             onNeurons={(l, d) => set('hiddenLayers', cfg.hiddenLayers.map((v, i) => (i === l ? v + d : v)))}
           />
-          <p className="mt-3 flex items-start gap-1.5 text-xs text-muted"><InfoTip help={help('fields', 'features')} label={infoLabel(t('fields.features'))} />{t('networkHint')}</p>
+          </div>
+          {/* Legend docked to the card bottom instead of floating under the diagram. */}
+          <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-muted">
+            {isLocked('features') && (
+              <span className="flex items-center gap-1.5">
+                <svg aria-hidden viewBox="0 0 16 16" className="size-3 fill-subtle"><path d="M5 7V5a3 3 0 1 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z" /></svg>
+                {t('featuresLocked')}
+              </span>
+            )}
+            <span className="flex items-center gap-1.5"><InfoTip help={help('fields', 'features')} label={infoLabel(t('fields.features'))} />{t('networkHint')}</span>
+          </footer>
+          </div>
         </Card>
 
-        <Card title={t('output')}>
-          <div className="flex flex-col gap-4">
+        <Card title={t('output')} aside={<Switch checked={showTest} onChange={setShowTest} label={t('showTest')} />}>
+          <div ref={outBox} className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2">
               <Metric label={t('testLoss')} value={(last?.testLoss ?? final?.test_loss)?.toFixed(3)} tone="test" help={help('metrics', 'testLoss')} />
               <Metric label={t('trainLoss')} value={(last?.trainLoss ?? final?.train_loss)?.toFixed(3)} tone="train" help={help('metrics', 'trainLoss')} />
               <Metric label={t('testAcc')} value={final ? pct(final.test_accuracy) : undefined} help={help('metrics', 'testAcc')} />
             </div>
-            <DecisionBoundary grid={grid} train={data.train} test={data.test} showTest={showTest} label={t('a11yBoundary')} />
-            <Switch checked={showTest} onChange={setShowTest} label={t('showTest')} />
-            <LossChart history={history} labels={{ train: t('trainLoss'), test: t('testLoss'), chart: t('a11yLossChart'), epoch: (n) => t('chartEpoch', { n }) }} />
+            <DecisionBoundary grid={grid} train={data.train} test={data.test} showTest={showTest} size={boundarySize} label={t('a11yBoundary')} />
           </div>
         </Card>
       </div>
