@@ -1,3 +1,4 @@
+import { gradientDescentCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 1.2 Gradient descent: pick a learning rate that converges fast without overshooting. */
@@ -8,6 +9,7 @@ export const gradientDescentLab: LabDefinition = {
   modality: 'tabular',
   playground: 'descent',
   seed: 7,
+  code: gradientDescentCode,
   initialConfig: {
     surface: 'bowl',
     optimizer: 'gd',

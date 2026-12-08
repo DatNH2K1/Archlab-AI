@@ -1,3 +1,4 @@
+import { optimizersCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 1.3 SGD, Momentum, Adam: get through a curved valley where plain gradient descent struggles. */
@@ -8,6 +9,7 @@ export const optimizersLab: LabDefinition = {
   modality: 'tabular',
   playground: 'descent',
   seed: 7,
+  code: optimizersCode,
   initialConfig: {
     surface: 'rosenbrock',
     optimizer: 'gd',

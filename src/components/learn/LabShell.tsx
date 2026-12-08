@@ -1,10 +1,16 @@
 'use client';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import type { ChapterId } from '@/labs/chapters';
+import type { CodeExercise } from '@/labs/code/schema';
+import { GlossaryLinks } from './GlossaryLinks';
 import { recordStars, useProgress, useProgressReady } from './progress';
 import { Stars } from './Stars';
+
+// CodeMirror and the Python runner load only when the learner opens Code mode.
+const CodePanel = dynamic(() => import('../code/CodePanel').then((m) => m.CodePanel), { ssr: false });
 
 export type Neighbor = { id: string; path: string } | null;
 
@@ -18,7 +24,7 @@ export function useBestStars(labId: string) {
 }
 
 type Props = {
-  lab: { id: string; chapter: ChapterId };
+  lab: { id: string; chapter: ChapterId; code?: CodeExercise };
   totalStars: number;
   best: number;
   /** Challenge checklist, shown on the title row. */
@@ -46,6 +52,8 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next, do
   const locale = useLocale();
   const ready = useProgressReady();
   // Decided once saved progress is read: open the brief on arrival only for a lab not worked on yet.
+  const [mode, setMode] = useState<'play' | 'code'>('play');
+  const coded = useProgress()[lab.id]?.coded ?? false;
   const [briefChoice, setShowBrief] = useState<boolean | null>(null);
   const showBrief = briefChoice ?? (ready && !done);
   // Titles start with the lesson number ("3.1 Perceptron…"); the bar shows it as a small label above the name.
@@ -73,8 +81,20 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next, do
         {/* The challenge tiers live in the brief only; the bar keeps just the best stars. */}
         <div className="flex-1" />
 
+        {lab.code && (
+          <div role="tablist" className="flex shrink-0 rounded-lg border border-line p-0.5 text-sm">
+            {(['play', 'code'] as const).map((m) => (
+              <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
+                className={`flex items-center gap-1.5 rounded-md px-3 py-1 transition ${mode === m ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'}`}>
+                {tc(m === 'play' ? 'modeInteractive' : 'modeCode')}
+                {m === 'code' && coded && <span className="text-train" title={tc('codedBadge')}>✓</span>}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="flex shrink-0 items-center gap-2">
-          {onReset && (
+          {onReset && mode === 'play' && (
             <button type="button" onClick={() => window.confirm(tc('resetConfirm')) && onReset()} className={iconBtn} title={tc('reset')} aria-label={tc('reset')}>
               <svg viewBox="0 0 20 20" className="size-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3v3.5h3.5" /></svg>
             </button>
@@ -92,7 +112,8 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next, do
 
       <div className="flex min-h-0 flex-1 flex-col overflow-auto">
         {/* Playgrounds may grow with h-full to fill the remaining screen height. */}
-        <div className="flex flex-1 flex-col p-4 *:flex-1">{children}</div>
+        <div className={`flex-1 flex-col p-4 *:flex-1 ${mode === 'play' ? 'flex' : 'hidden'}`}>{children}</div>
+        {lab.code && mode === 'code' && ready && <div className="flex flex-1 flex-col p-4 *:flex-1"><CodePanel labId={lab.id} exercise={lab.code} /></div>}
       </div>
 
       {showBrief && (
@@ -110,6 +131,7 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next, do
               <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('challenge')}</span>
               {side}
             </div>
+            <GlossaryLinks labId={lab.id} />
             <button type="button" onClick={() => setShowBrief(false)} autoFocus
               className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">{tc('start')}</button>
           </div>

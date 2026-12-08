@@ -24,6 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Code-mode reference solutions are graded on CPython + NumPy in the tests.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
       - run: npm run check:types
       - run: npm test
       # Gives "" for a custom domain or a <user>.github.io repo, "/<repo>" for a project site.

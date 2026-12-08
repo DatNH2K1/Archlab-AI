@@ -4,6 +4,7 @@ import { nn2dConfigSchema } from '@/engine/config';
 import { descentConfigSchema } from '@/engine/descent';
 import { derivativeConfigSchema, exploreConfigSchema, matrixConfigSchema, samplingConfigSchema } from '@/engine/foundations';
 import { regressionConfigSchema } from '@/engine/regression';
+import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
 
 /** Metrics each playground reports; a challenge may only use its playground's metrics. */
@@ -32,6 +33,8 @@ const labBase = {
   chapter: z.enum(Object.keys(chapterSlugs) as [ChapterId, ...ChapterId[]]),
   modality: z.enum(['tabular', 'timeseries', 'image', 'audio', 'video', 'text', 'generative', 'rl']),
   seed: z.number().int(),
+  /** Optional Code mode: the learner implements the lab's core function in Python (FR-C-04). */
+  code: codeExerciseSchema.optional(),
 };
 
 /**

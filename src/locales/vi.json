@@ -1,7 +1,9 @@
 {
   "Nav": {
     "learn": "Học",
-    "playground": "Thực hành"
+    "playground": "Thực hành",
+    "data": "Dữ liệu",
+    "glossary": "Thuật ngữ"
   },
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
@@ -227,7 +229,10 @@
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
     "next": "Bài tiếp",
-    "backToCourse": "Về danh sách bài học"
+    "backToCourse": "Về danh sách bài học",
+    "modeInteractive": "Tương tác",
+    "modeCode": "Viết code",
+    "codedBadge": "Đã tự cài đặt"
   },
   "Labs": {
     "ch03_xor": {
@@ -256,19 +261,42 @@
     },
     "ch03_backprop": {
       "title": "3.3 Lan truyền ngược từng bước",
-      "explain": "Làm sao mạng biết nên chỉnh mỗi trọng số theo hướng nào? Nhờ lan truyền ngược: tính lỗi, rồi đi ngược từ đầu ra về đầu vào, áp dụng quy tắc chuỗi qua từng lớp.\n\nĐây là một mạng đủ nhỏ để theo dõi bằng tay: 2 đầu vào, 2 nơ-ron ẩn dùng tanh, 1 đầu ra dùng sigmoid, và một mẫu huấn luyện. Mỗi bước đều hiện công thức kèm con số thật.\n\nTrước khi xem mỗi nhóm gradient, hãy đoán dấu của nó: dấu + nghĩa là tăng trọng số đó sẽ làm lỗi tăng, nên gradient descent sẽ giảm nó. Bạn chỉ cần xét dấu của các thừa số trong công thức."
+      "explain": "Làm sao mạng biết nên chỉnh mỗi trọng số theo hướng nào? Nhờ lan truyền ngược: tính lỗi, rồi đi ngược từ đầu ra về đầu vào, áp dụng quy tắc chuỗi qua từng lớp.\n\nĐây là một mạng đủ nhỏ để theo dõi bằng tay: 2 đầu vào, 2 nơ-ron ẩn dùng tanh, 1 đầu ra dùng sigmoid, và một mẫu huấn luyện. Mỗi bước đều hiện công thức kèm con số thật.\n\nTrước khi xem mỗi nhóm gradient, hãy đoán dấu của nó: dấu + nghĩa là tăng trọng số đó sẽ làm lỗi tăng, nên gradient descent sẽ giảm nó. Bạn chỉ cần xét dấu của các thừa số trong công thức.",
+      "code": {
+        "task": "Cài đặt lan truyền xuôi và lan truyền ngược cho mạng 1 lớp ẩn (tanh) với đầu ra sigmoid và loss cross-entropy.",
+        "hint1": "Với sigmoid + cross-entropy, đạo hàm theo đầu vào của nơ-ron ra rất gọn: dz2 = p - y.",
+        "hint2": "dW2 = dz2·h, db2 = dz2. Đi ngược qua tanh: dz1 = dz2·W2·(1 - h²).",
+        "hint3": "dW1 = np.outer(dz1, x), db1 = dz1."
+      }
     },
     "ch01_linear-regression": {
       "title": "1.1 Hồi quy tuyến tính",
-      "explain": "Hồi quy dự đoán một con số. Mô hình đơn giản nhất là đường thẳng ŷ = w·x + b: w quyết định độ dốc, b dịch đường lên hoặc xuống.\n\nĐường thẳng tốt đến đâu? Với mỗi điểm, lấy sai số (nét đứt), bình phương lên để sai số âm và dương không triệt tiêu nhau, rồi lấy trung bình: đó là sai số bình phương trung bình (MSE).\n\nKéo hai thanh trượt và xem MSE thay đổi. Dữ liệu có nhiễu nên ngay cả đường tốt nhất cũng không đạt 0; hãy đến gần nhất có thể."
+      "explain": "Hồi quy dự đoán một con số. Mô hình đơn giản nhất là đường thẳng ŷ = w·x + b: w quyết định độ dốc, b dịch đường lên hoặc xuống.\n\nĐường thẳng tốt đến đâu? Với mỗi điểm, lấy sai số (nét đứt), bình phương lên để sai số âm và dương không triệt tiêu nhau, rồi lấy trung bình: đó là sai số bình phương trung bình (MSE).\n\nKéo hai thanh trượt và xem MSE thay đổi. Dữ liệu có nhiễu nên ngay cả đường tốt nhất cũng không đạt 0; hãy đến gần nhất có thể.",
+      "code": {
+        "task": "Viết predict(x, w, b) trả về w·x + b cho cả mảng x, và mse(y_true, y_pred) trả về trung bình bình phương sai số.",
+        "hint1": "NumPy tính trên cả mảng: w * x + b không cần vòng lặp.",
+        "hint2": "MSE = np.mean((y_true - y_pred) ** 2). Đổi đầu vào sang np.asarray trước để list cũng chạy được."
+      }
     },
     "ch01_gradient-descent": {
       "title": "1.2 Gradient descent",
-      "explain": "Thay vì chỉnh trọng số bằng tay, hãy để độ dốc của hàm lỗi làm việc đó: tính gradient (hướng lỗi tăng nhanh nhất) rồi bước theo chiều ngược lại. Lặp lại.\n\nTốc độ học quyết định độ dài mỗi bước. Quá nhỏ thì bò chậm; quá lớn thì nhảy vượt qua cực tiểu, lắc qua lắc lại, thậm chí văng ra ngoài.\n\nBản đồ thể hiện lỗi theo hai trọng số. Thử nhiều tốc độ học trên chiếc bát này và tìm giá trị hội tụ chỉ sau vài bước."
+      "explain": "Thay vì chỉnh trọng số bằng tay, hãy để độ dốc của hàm lỗi làm việc đó: tính gradient (hướng lỗi tăng nhanh nhất) rồi bước theo chiều ngược lại. Lặp lại.\n\nTốc độ học quyết định độ dài mỗi bước. Quá nhỏ thì bò chậm; quá lớn thì nhảy vượt qua cực tiểu, lắc qua lắc lại, thậm chí văng ra ngoài.\n\nBản đồ thể hiện lỗi theo hai trọng số. Thử nhiều tốc độ học trên chiếc bát này và tìm giá trị hội tụ chỉ sau vài bước.",
+      "code": {
+        "task": "Viết mse_grad(x, y, w, b) trả về đạo hàm (dw, db) của MSE theo w và b, rồi gd_step thực hiện một bước đi ngược chiều gradient.",
+        "hint1": "Đặt err = w*x + b - y. Đạo hàm của err² theo w là 2·err·x.",
+        "hint2": "dw = 2·mean(err·x), db = 2·mean(err).",
+        "hint3": "Một bước: w_mới = w - lr·dw, b_mới = b - lr·db."
+      }
     },
     "ch01_optimizers": {
       "title": "1.3 SGD, Momentum, Adam",
-      "explain": "Mặt hàm lỗi thực tế không tròn như cái bát. Mặt này là một thung lũng dài và cong: rất dốc theo chiều ngang, gần như phẳng theo chiều dọc. Gradient descent thuần phải dùng bước nhỏ để không bị bật khỏi vách dốc, nên bò rất chậm dọc đáy thung lũng.\n\nMomentum giữ một vận tốc tích luỹ: các bước lắc ngang triệt tiêu nhau, còn lực đẩy đều đặn dọc thung lũng cộng dồn lại. Adam tự điều chỉnh độ dài bước cho từng trọng số riêng.\n\nSo sánh ba bộ tối ưu cùng tốc độ học của chúng. Bộ nào đến cực tiểu (1, 1) nhanh nhất?"
+      "explain": "Mặt hàm lỗi thực tế không tròn như cái bát. Mặt này là một thung lũng dài và cong: rất dốc theo chiều ngang, gần như phẳng theo chiều dọc. Gradient descent thuần phải dùng bước nhỏ để không bị bật khỏi vách dốc, nên bò rất chậm dọc đáy thung lũng.\n\nMomentum giữ một vận tốc tích luỹ: các bước lắc ngang triệt tiêu nhau, còn lực đẩy đều đặn dọc thung lũng cộng dồn lại. Adam tự điều chỉnh độ dài bước cho từng trọng số riêng.\n\nSo sánh ba bộ tối ưu cùng tốc độ học của chúng. Bộ nào đến cực tiểu (1, 1) nhanh nhất?",
+      "code": {
+        "task": "Viết momentum_step và adam_step: hai quy tắc cập nhật trọng số mà bạn vừa so sánh trên mặt loss.",
+        "hint1": "Momentum: v = beta·v + grad, rồi w = w - lr·v.",
+        "hint2": "Adam giữ hai trung bình động: m của gradient và v của gradient bình phương.",
+        "hint3": "Hiệu chỉnh độ lệch: m̂ = m / (1 - b1^t), v̂ = v / (1 - b2^t); w = w - lr·m̂ / (√v̂ + eps)."
+      }
     },
     "ch01_polynomial": {
       "title": "1.4 Đặc trưng đa thức",
@@ -280,19 +308,41 @@
     },
     "ch02_logistic-regression": {
       "title": "2.1 Hồi quy logistic",
-      "explain": "Phân loại dự đoán một lớp thay vì một con số. Hồi quy logistic tính w₁x₁ + w₂x₂ + b như mô hình tuyến tính, rồi nén qua hàm sigmoid thành xác suất từ 0 đến 1.\n\nNó chính là một mạng nơ-ron không có lớp ẩn, nên được huấn luyện ngay trên sân chơi mạng nơ-ron. Ranh giới nơi xác suất bằng 0,5 luôn là đường thẳng, đủ dùng cho hai cụm điểm này.\n\nTốc độ học ban đầu quá nhỏ. Hãy chỉnh để mô hình vừa chính xác, vừa tự tin (lỗi thấp), vừa nhanh."
+      "explain": "Phân loại dự đoán một lớp thay vì một con số. Hồi quy logistic tính w₁x₁ + w₂x₂ + b như mô hình tuyến tính, rồi nén qua hàm sigmoid thành xác suất từ 0 đến 1.\n\nNó chính là một mạng nơ-ron không có lớp ẩn, nên được huấn luyện ngay trên sân chơi mạng nơ-ron. Ranh giới nơi xác suất bằng 0,5 luôn là đường thẳng, đủ dùng cho hai cụm điểm này.\n\nTốc độ học ban đầu quá nhỏ. Hãy chỉnh để mô hình vừa chính xác, vừa tự tin (lỗi thấp), vừa nhanh.",
+      "code": {
+        "task": "Viết sigmoid, hàm mất mát cross-entropy nhị phân bce, và logistic_grad trả về gradient (dw, db).",
+        "hint1": "sigmoid(z) = 1 / (1 + e^(-z)).",
+        "hint2": "Dùng np.clip(p, eps, 1 - eps) để log không gặp 0.",
+        "hint3": "Gradient đẹp bất ngờ: err = p - y, dw = Xᵀ·err / n, db = mean(err)."
+      }
     },
     "ch02_precision-recall": {
       "title": "2.2 Độ chuẩn xác, độ phủ & ngưỡng",
-      "explain": "Hãy hình dung một xét nghiệm sàng lọc bệnh hiếm: chỉ 5% số người dương tính. Mô hình luôn trả lời \"khoẻ mạnh\" đạt độ chính xác 95% mà hoàn toàn vô dụng, nên độ chính xác thôi là chưa đủ.\n\nMa trận nhầm lẫn đếm bốn kết quả. Độ phủ = số ca tìm được / tổng số ca thật; độ chuẩn xác = số ca thật / tổng số lần báo động. Hạ ngưỡng quyết định giúp tìm được nhiều ca hơn (độ phủ tăng) nhưng phải trả giá bằng nhiều báo động nhầm hơn (độ chuẩn xác giảm). Đường ROC thể hiện mọi lựa chọn đánh đổi có thể.\n\nVới sàng lọc, bỏ sót người bệnh là tệ nhất. Hãy dịch ngưỡng để bắt được ít nhất 90% số ca mà vẫn giữ báo động nhầm ở mức chấp nhận được."
+      "explain": "Hãy hình dung một xét nghiệm sàng lọc bệnh hiếm: chỉ 5% số người dương tính. Mô hình luôn trả lời \"khoẻ mạnh\" đạt độ chính xác 95% mà hoàn toàn vô dụng, nên độ chính xác thôi là chưa đủ.\n\nMa trận nhầm lẫn đếm bốn kết quả. Độ phủ = số ca tìm được / tổng số ca thật; độ chuẩn xác = số ca thật / tổng số lần báo động. Hạ ngưỡng quyết định giúp tìm được nhiều ca hơn (độ phủ tăng) nhưng phải trả giá bằng nhiều báo động nhầm hơn (độ chuẩn xác giảm). Đường ROC thể hiện mọi lựa chọn đánh đổi có thể.\n\nVới sàng lọc, bỏ sót người bệnh là tệ nhất. Hãy dịch ngưỡng để bắt được ít nhất 90% số ca mà vẫn giữ báo động nhầm ở mức chấp nhận được.",
+      "code": {
+        "task": "Viết confusion đếm (tp, fp, fn, tn), rồi precision_recall_f1 tính ba chỉ số từ các con số đó.",
+        "hint1": "tp: thật là 1 và đoán 1; fp: thật là 0 nhưng đoán 1; fn: thật là 1 nhưng đoán 0.",
+        "hint2": "precision = tp/(tp+fp), recall = tp/(tp+fn), F1 = 2PR/(P+R). Mẫu số bằng 0 thì trả về 0."
+      }
     },
     "ch02_knn": {
       "title": "2.3 k láng giềng gần nhất",
-      "explain": "k-NN thực ra không huấn luyện gì: nó ghi nhớ mọi điểm huấn luyện. Để phân loại một điểm mới, nó xem k điểm gần nhất và bỏ phiếu.\n\nVới k = 1, ranh giới bám theo từng điểm nhiễu (độ chính xác huấn luyện đạt 100% tròn trịa, một dấu hiệu đáng ngờ). Với k rất lớn, nó lấy trung bình trên nửa tập dữ liệu và làm nhoè hai mặt trăng vào nhau.\n\nDữ liệu ở đây rất nhiễu. Hãy tìm k cho kết quả tốt nhất trên các điểm kiểm tra."
+      "explain": "k-NN thực ra không huấn luyện gì: nó ghi nhớ mọi điểm huấn luyện. Để phân loại một điểm mới, nó xem k điểm gần nhất và bỏ phiếu.\n\nVới k = 1, ranh giới bám theo từng điểm nhiễu (độ chính xác huấn luyện đạt 100% tròn trịa, một dấu hiệu đáng ngờ). Với k rất lớn, nó lấy trung bình trên nửa tập dữ liệu và làm nhoè hai mặt trăng vào nhau.\n\nDữ liệu ở đây rất nhiễu. Hãy tìm k cho kết quả tốt nhất trên các điểm kiểm tra.",
+      "code": {
+        "task": "Viết knn_predict: tìm k điểm huấn luyện gần x nhất theo khoảng cách Euclid và trả về nhãn chiếm đa số.",
+        "hint1": "np.linalg.norm(X_train - x, axis=1) cho khoảng cách tới mọi điểm cùng lúc; np.argsort sắp xếp chúng.",
+        "hint2": "np.unique(nhãn, return_counts=True) trả về nhãn đã sắp xếp; np.argmax lấy vị trí đầu tiên nên hoà sẽ chọn nhãn nhỏ nhất."
+      }
     },
     "ch02_trees": {
       "title": "2.4 Cây quyết định & rừng ngẫu nhiên",
-      "explain": "Cây quyết định đặt một chuỗi câu hỏi có/không như \"x₁ < 1,3 không?\". Mỗi câu hỏi cắt mặt phẳng theo một trục, nên ranh giới được ghép từ các hình chữ nhật. Cây chọn từng câu hỏi sao cho các nhóm thu được thuần nhất có thể (độ vẩn đục Gini).\n\nCây nông quá thô để vẽ được hình tròn; cây sâu lại học thuộc nhiễu. Rừng ngẫu nhiên huấn luyện nhiều cây trên các mẫu lấy lại ngẫu nhiên rồi cho chúng bỏ phiếu, làm mượt các khối vuông và giảm phương sai.\n\nĐạt độ chính xác kiểm tra cao mà mỗi cây sâu tối đa 4 tầng."
+      "explain": "Cây quyết định đặt một chuỗi câu hỏi có/không như \"x₁ < 1,3 không?\". Mỗi câu hỏi cắt mặt phẳng theo một trục, nên ranh giới được ghép từ các hình chữ nhật. Cây chọn từng câu hỏi sao cho các nhóm thu được thuần nhất có thể (độ vẩn đục Gini).\n\nCây nông quá thô để vẽ được hình tròn; cây sâu lại học thuộc nhiễu. Rừng ngẫu nhiên huấn luyện nhiều cây trên các mẫu lấy lại ngẫu nhiên rồi cho chúng bỏ phiếu, làm mượt các khối vuông và giảm phương sai.\n\nĐạt độ chính xác kiểm tra cao mà mỗi cây sâu tối đa 4 tầng.",
+      "code": {
+        "task": "Viết gini đo độ \"lẫn lộn\" của một nhóm nhãn, rồi best_split tìm ngưỡng chia một đặc trưng sao cho Gini có trọng số nhỏ nhất. Đây chính là việc cây quyết định làm ở mỗi nút.",
+        "hint1": "Gini = 1 - Σ p², với p là tỉ lệ mỗi lớp.",
+        "hint2": "Ngưỡng thử: trung điểm giữa các giá trị khác nhau liên tiếp của np.unique(x).",
+        "hint3": "Gini có trọng số = (n_trái·gini_trái + n_phải·gini_phải) / n."
+      }
     },
     "ch02_svm": {
       "title": "2.5 Máy vector hỗ trợ (SVM)",
@@ -824,6 +874,347 @@
       "commute": "Thời gian đi học",
       "shoe": "Cỡ giày",
       "score": "Điểm thi"
+    }
+  },
+  "Code": {
+    "run": "Chạy test",
+    "loading": "Đang tải Python…",
+    "running": "Đang chạy…",
+    "shortcut": "⌘/Ctrl + Enter để chạy. Lần đầu cần tải Python (~10 MB).",
+    "badge": "✓ Đã tự cài đặt",
+    "resetCode": "Khôi phục code gốc",
+    "resetConfirm": "Xoá code của bạn và quay về khung ban đầu?",
+    "task": "Nhiệm vụ",
+    "tests": "Kiểm thử",
+    "passed": "{n}/{total} đạt",
+    "allPassed": "Tất cả kiểm thử đều đạt. Bạn đã tự cài đặt được thuật toán này!",
+    "hiddenTest": "Kiểm thử ẩn {n}",
+    "showTest": "Xem mã kiểm thử",
+    "help": "Gợi ý",
+    "showHint": "Xem gợi ý {n}/{total}",
+    "showSolution": "Xem lời giải tham khảo",
+    "hideSolution": "Ẩn lời giải",
+    "solutionLocked": "Lời giải tham khảo mở sau {n, plural, other {# lần chạy chưa đạt nữa}}.",
+    "timeout": "Code chạy quá {s} giây nên đã bị dừng. Kiểm tra vòng lặp vô hạn."
+  },
+  "Glossary": {
+    "title": "Thuật ngữ",
+    "intro": "{n} thuật ngữ Việt – Anh dùng trong khoá học, mỗi mục liên kết tới bài có dùng nó.",
+    "search": "Tìm thuật ngữ (tiếng Việt hoặc tiếng Anh)…",
+    "empty": "Không tìm thấy thuật ngữ nào.",
+    "inThisLesson": "Thuật ngữ trong bài",
+    "terms": {
+      "vector": {
+        "name": "Vector",
+        "en": "Vector",
+        "def": "Danh sách các số có thứ tự, có thể xem là một mũi tên hoặc một điểm trong không gian nhiều chiều. Mỗi mẫu dữ liệu thường là một vector đặc trưng."
+      },
+      "matrix": {
+        "name": "Ma trận",
+        "en": "Matrix",
+        "def": "Bảng số hình chữ nhật. Nhân ma trận với vector là một phép biến đổi tuyến tính: xoay, co giãn, kéo xiên không gian."
+      },
+      "derivative": {
+        "name": "Đạo hàm",
+        "en": "Derivative",
+        "def": "Tốc độ thay đổi của hàm khi đầu vào thay đổi một chút; về hình học là độ dốc của tiếp tuyến."
+      },
+      "gradient": {
+        "name": "Gradient",
+        "en": "Gradient",
+        "def": "Vector gồm các đạo hàm riêng theo từng tham số. Nó chỉ hướng hàm tăng nhanh nhất; đi ngược hướng này để giảm loss."
+      },
+      "distribution": {
+        "name": "Phân phối xác suất",
+        "en": "Probability distribution",
+        "def": "Mô tả khả năng xảy ra của từng giá trị một biến ngẫu nhiên, ví dụ Gaussian (hình chuông) hay Bernoulli (0/1)."
+      },
+      "clt": {
+        "name": "Định lý giới hạn trung tâm",
+        "en": "Central limit theorem",
+        "def": "Trung bình của nhiều mẫu độc lập có phân phối gần Gaussian, bất kể phân phối gốc, và hẹp dần khi cỡ mẫu tăng."
+      },
+      "feature": {
+        "name": "Đặc trưng",
+        "en": "Feature",
+        "def": "Một cột đầu vào mô hình dùng để dự đoán, ví dụ số giờ học hay diện tích nhà."
+      },
+      "label": {
+        "name": "Nhãn",
+        "en": "Label / target",
+        "def": "Giá trị cần dự đoán: một con số (hồi quy) hoặc một lớp (phân loại)."
+      },
+      "correlation": {
+        "name": "Hệ số tương quan",
+        "en": "Correlation",
+        "def": "Số r từ -1 đến 1 đo mức hai biến cùng tăng giảm tuyến tính. r gần 0 không có nghĩa là không liên quan, và tương quan không phải nhân quả."
+      },
+      "regression": {
+        "name": "Hồi quy",
+        "en": "Regression",
+        "def": "Bài toán dự đoán một giá trị số liên tục, như giá nhà hay nhiệt độ."
+      },
+      "mse": {
+        "name": "Sai số bình phương trung bình",
+        "en": "Mean squared error (MSE)",
+        "def": "Trung bình bình phương hiệu giữa giá trị thật và dự đoán. Phạt nặng sai số lớn."
+      },
+      "loss": {
+        "name": "Hàm mất mát",
+        "en": "Loss function",
+        "def": "Con số đo mô hình sai bao nhiêu trên dữ liệu; huấn luyện là tìm tham số làm nó nhỏ nhất."
+      },
+      "gradientDescent": {
+        "name": "Hạ gradient",
+        "en": "Gradient descent",
+        "def": "Thuật toán lặp: tính gradient của loss rồi dịch tham số một bước nhỏ ngược chiều nó, cho tới khi loss ngừng giảm."
+      },
+      "learningRate": {
+        "name": "Tốc độ học",
+        "en": "Learning rate",
+        "def": "Độ dài mỗi bước cập nhật. Quá nhỏ thì hội tụ chậm, quá lớn thì loss dao động hoặc phân kỳ."
+      },
+      "sgd": {
+        "name": "Hạ gradient ngẫu nhiên",
+        "en": "Stochastic gradient descent (SGD)",
+        "def": "Hạ gradient dùng một lô nhỏ dữ liệu mỗi bước thay vì toàn bộ: nhanh hơn, nhiễu hơn."
+      },
+      "momentum": {
+        "name": "Quán tính",
+        "en": "Momentum",
+        "def": "Cộng dồn các gradient trước đó như một quả bóng lăn, giúp đi nhanh qua vùng phẳng và bớt dao động trong khe hẹp."
+      },
+      "adam": {
+        "name": "Adam",
+        "en": "Adam",
+        "def": "Bộ tối ưu kết hợp quán tính với tốc độ học riêng cho từng tham số (dựa trên độ lớn gradient gần đây). Thường là lựa chọn mặc định tốt."
+      },
+      "r2": {
+        "name": "Hệ số xác định R²",
+        "en": "Coefficient of determination (R²)",
+        "def": "Tỉ lệ biến thiên của nhãn mà mô hình giải thích được: 1 là hoàn hảo, 0 không hơn đoán trung bình, có thể âm."
+      },
+      "overfitting": {
+        "name": "Quá khớp",
+        "en": "Overfitting",
+        "def": "Mô hình học thuộc cả nhiễu của tập huấn luyện: loss train thấp nhưng loss test cao."
+      },
+      "underfitting": {
+        "name": "Chưa khớp",
+        "en": "Underfitting",
+        "def": "Mô hình quá đơn giản để nắm được quy luật: sai nhiều trên cả train lẫn test."
+      },
+      "biasVariance": {
+        "name": "Đánh đổi độ chệch – phương sai",
+        "en": "Bias–variance trade-off",
+        "def": "Mô hình đơn giản có độ chệch cao (sai có hệ thống), mô hình phức tạp có phương sai cao (nhạy với dữ liệu). Cần độ phức tạp vừa phải."
+      },
+      "trainTestSplit": {
+        "name": "Chia tập train/validation/test",
+        "en": "Train/validation/test split",
+        "def": "Huấn luyện trên tập train, chọn siêu tham số bằng tập validation, và chỉ đo kết quả cuối trên tập test chưa từng thấy."
+      },
+      "classification": {
+        "name": "Phân loại",
+        "en": "Classification",
+        "def": "Bài toán dự đoán một lớp trong số các lớp cho trước, như thư rác hay không."
+      },
+      "sigmoid": {
+        "name": "Hàm sigmoid",
+        "en": "Sigmoid",
+        "def": "σ(z) = 1/(1 + e^(-z)), ép mọi số thực về khoảng (0, 1) nên dùng được như xác suất."
+      },
+      "crossEntropy": {
+        "name": "Cross-entropy",
+        "en": "Cross-entropy",
+        "def": "Hàm mất mát cho phân loại: -log của xác suất mô hình gán cho lớp đúng. Phạt rất nặng khi tự tin mà sai."
+      },
+      "decisionBoundary": {
+        "name": "Ranh giới quyết định",
+        "en": "Decision boundary",
+        "def": "Đường (hoặc mặt) chia không gian đặc trưng thành các vùng mô hình dự đoán khác lớp."
+      },
+      "confusionMatrix": {
+        "name": "Ma trận nhầm lẫn",
+        "en": "Confusion matrix",
+        "def": "Bảng đếm dự đoán đúng và sai theo từng lớp: TP, FP, FN, TN."
+      },
+      "precision": {
+        "name": "Độ chuẩn xác",
+        "en": "Precision",
+        "def": "Trong các mẫu mô hình báo là dương, bao nhiêu phần đúng: TP / (TP + FP)."
+      },
+      "recall": {
+        "name": "Độ phủ",
+        "en": "Recall",
+        "def": "Trong các mẫu thật sự dương, mô hình tìm ra bao nhiêu phần: TP / (TP + FN)."
+      },
+      "f1": {
+        "name": "Điểm F1",
+        "en": "F1 score",
+        "def": "Trung bình điều hoà của precision và recall; chỉ cao khi cả hai cùng cao."
+      },
+      "threshold": {
+        "name": "Ngưỡng quyết định",
+        "en": "Decision threshold",
+        "def": "Mức xác suất để gán nhãn dương. Hạ ngưỡng tăng recall và giảm precision, và ngược lại."
+      },
+      "knn": {
+        "name": "k láng giềng gần nhất",
+        "en": "k-nearest neighbours (k-NN)",
+        "def": "Dự đoán bằng cách hỏi k điểm huấn luyện gần nhất và lấy nhãn đa số. Cần chuẩn hoá đặc trưng vì dựa vào khoảng cách."
+      },
+      "crossValidation": {
+        "name": "Kiểm định chéo",
+        "en": "Cross-validation",
+        "def": "Chia dữ liệu thành k phần, lần lượt lấy mỗi phần làm validation rồi lấy trung bình, để đánh giá ổn định hơn."
+      },
+      "decisionTree": {
+        "name": "Cây quyết định",
+        "en": "Decision tree",
+        "def": "Mô hình hỏi liên tiếp các câu dạng \"đặc trưng ≤ ngưỡng?\", mỗi lá cho một dự đoán. Dễ diễn giải, dễ quá khớp nếu quá sâu."
+      },
+      "gini": {
+        "name": "Độ vẩn đục Gini",
+        "en": "Gini impurity",
+        "def": "1 - Σ p² theo tỉ lệ các lớp: 0 khi nút chỉ có một lớp, lớn khi các lớp lẫn lộn. Cây chọn phép chia làm nó giảm nhiều nhất."
+      },
+      "randomForest": {
+        "name": "Rừng ngẫu nhiên",
+        "en": "Random forest",
+        "def": "Tập hợp nhiều cây huấn luyện trên các mẫu và đặc trưng ngẫu nhiên khác nhau rồi bỏ phiếu, ổn định hơn một cây."
+      },
+      "svm": {
+        "name": "Máy vector hỗ trợ",
+        "en": "Support vector machine (SVM)",
+        "def": "Tìm ranh giới có lề rộng nhất giữa hai lớp; chỉ các điểm sát lề (vector hỗ trợ) quyết định ranh giới."
+      },
+      "kernel": {
+        "name": "Hàm nhân",
+        "en": "Kernel",
+        "def": "Cách đo độ giống nhau giữa hai điểm, cho phép SVM vẽ ranh giới cong (ví dụ nhân RBF) mà không tính đặc trưng mới."
+      },
+      "imbalanced": {
+        "name": "Dữ liệu mất cân bằng",
+        "en": "Imbalanced data",
+        "def": "Một lớp chiếm phần lớn dữ liệu. Độ chính xác dễ đánh lừa; nên xem precision, recall, F1 và dùng trọng số lớp hoặc lấy mẫu lại."
+      },
+      "neuron": {
+        "name": "Nơ-ron",
+        "en": "Neuron",
+        "def": "Đơn vị tính tổng có trọng số của đầu vào cộng bias rồi đưa qua hàm kích hoạt."
+      },
+      "perceptron": {
+        "name": "Perceptron",
+        "en": "Perceptron",
+        "def": "Mạng một nơ-ron với ranh giới tuyến tính; không giải được XOR, từ đó cần lớp ẩn."
+      },
+      "hiddenLayer": {
+        "name": "Lớp ẩn",
+        "en": "Hidden layer",
+        "def": "Lớp nơ-ron giữa đầu vào và đầu ra, tạo ra đặc trưng mới để mạng biểu diễn được hàm phi tuyến."
+      },
+      "activation": {
+        "name": "Hàm kích hoạt",
+        "en": "Activation function",
+        "def": "Hàm phi tuyến áp vào đầu ra mỗi nơ-ron (ReLU, tanh, sigmoid). Thiếu nó, nhiều lớp cũng chỉ bằng một phép tuyến tính."
+      },
+      "relu": {
+        "name": "ReLU",
+        "en": "ReLU",
+        "def": "max(0, z): đơn giản, nhanh, ít bị gradient biến mất; mặc định cho lớp ẩn."
+      },
+      "backprop": {
+        "name": "Lan truyền ngược",
+        "en": "Backpropagation",
+        "def": "Cách tính gradient của loss theo mọi trọng số bằng quy tắc chuỗi, đi từ lớp ra về lớp vào."
+      },
+      "chainRule": {
+        "name": "Quy tắc chuỗi",
+        "en": "Chain rule",
+        "def": "Đạo hàm của hàm hợp bằng tích các đạo hàm thành phần: dL/dx = dL/dy · dy/dx."
+      },
+      "epoch": {
+        "name": "Epoch",
+        "en": "Epoch",
+        "def": "Một lượt mô hình đi qua toàn bộ tập huấn luyện."
+      },
+      "batchSize": {
+        "name": "Kích thước lô",
+        "en": "Batch size",
+        "def": "Số mẫu dùng để tính gradient cho mỗi bước cập nhật."
+      },
+      "regularization": {
+        "name": "Điều chuẩn",
+        "en": "Regularization",
+        "def": "Kỹ thuật hạn chế quá khớp, ví dụ phạt trọng số lớn (L1, L2), dropout hay dừng sớm."
+      },
+      "dropout": {
+        "name": "Dropout",
+        "en": "Dropout",
+        "def": "Tắt ngẫu nhiên một phần nơ-ron mỗi bước huấn luyện để mạng không phụ thuộc vào vài nơ-ron."
+      },
+      "earlyStopping": {
+        "name": "Dừng sớm",
+        "en": "Early stopping",
+        "def": "Ngừng huấn luyện khi loss validation thôi giảm, trước khi mô hình bắt đầu quá khớp."
+      },
+      "initialization": {
+        "name": "Khởi tạo trọng số",
+        "en": "Weight initialization",
+        "def": "Cách chọn trọng số ban đầu. Xavier/He giữ độ lớn tín hiệu ổn định qua các lớp để mạng sâu học được."
+      },
+      "vanishingGradient": {
+        "name": "Gradient biến mất",
+        "en": "Vanishing gradient",
+        "def": "Gradient nhỏ dần khi đi ngược qua nhiều lớp (nhất là với sigmoid) nên các lớp đầu gần như không học."
+      },
+      "batchNorm": {
+        "name": "Chuẩn hoá theo lô",
+        "en": "Batch normalization",
+        "def": "Chuẩn hoá đầu ra mỗi lớp theo trung bình và độ lệch chuẩn của lô, giúp mạng sâu huấn luyện nhanh và ổn định hơn."
+      },
+      "hyperparameter": {
+        "name": "Siêu tham số",
+        "en": "Hyperparameter",
+        "def": "Thiết lập chọn trước khi huấn luyện (tốc độ học, số lớp, kích thước lô…), khác với trọng số mô hình tự học."
+      }
+    }
+  },
+  "Data": {
+    "title": "Khám phá dữ liệu",
+    "intro": "Chọn một bộ dữ liệu có sẵn hoặc tải tệp CSV của bạn để xem thống kê, phân bố và tương quan giữa các cột.",
+    "dataset": "Bộ dữ liệu",
+    "upload": "Tải CSV lên…",
+    "colorBy": "Tô màu theo",
+    "none": "Không",
+    "shape": "{rows} dòng × {cols} cột",
+    "privacy": "Tệp chỉ được đọc trong trình duyệt của bạn, không gửi đi đâu.",
+    "csvError": "Không đọc được tệp CSV: {message}",
+    "preview": "Xem trước",
+    "stats": "Thống kê mô tả",
+    "text": "chữ",
+    "histogram": "Biểu đồ tần suất",
+    "scatter": "Biểu đồ phân tán",
+    "correlation": "Ma trận tương quan",
+    "correlationHint": "Bấm vào một ô để vẽ cặp cột đó lên biểu đồ phân tán.",
+    "noNumeric": "Cần ít nhất một cột số.",
+    "stat": {
+      "column": "Cột",
+      "count": "Số giá trị",
+      "missing": "Thiếu",
+      "mean": "Trung bình",
+      "std": "Độ lệch chuẩn",
+      "min": "Nhỏ nhất",
+      "max": "Lớn nhất",
+      "distinct": "Khác nhau"
+    },
+    "datasets": {
+      "students": "Học sinh (điểm thi)",
+      "circle": "Hình tròn (2 lớp)",
+      "xor": "XOR (2 lớp)",
+      "gauss": "Hai cụm Gauss",
+      "spiral": "Xoắn ốc (2 lớp)"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { precisionRecallCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 2.2 Metrics: move the decision threshold to trade precision for recall. */
@@ -8,6 +9,7 @@ export const precisionRecallLab: LabDefinition = {
   modality: 'tabular',
   playground: 'classic',
   seed: 7,
+  code: precisionRecallCode,
   initialConfig: {
     dataset: 'imbalanced',
     numPoints: 600,

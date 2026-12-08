@@ -1,3 +1,4 @@
+import { logisticRegressionCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 2.1 Logistic regression: a network with no hidden layer and a sigmoid output. */
@@ -8,6 +9,7 @@ export const logisticRegressionLab: LabDefinition = {
   modality: 'tabular',
   playground: 'nn2d',
   seed: 7,
+  code: logisticRegressionCode,
   initialConfig: {
     dataset: 'gauss',
     numPoints: 200,

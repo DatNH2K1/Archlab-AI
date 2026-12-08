@@ -13,8 +13,13 @@
     "preview": "next build && python3 -m http.server 4174 -d out"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
     "@tensorflow/tfjs": "^4.22.0",
     "@tensorflow/tfjs-backend-webgpu": "^4.22.0",
+    "codemirror": "^6.0.2",
     "comlink": "^4.4.2",
     "next": "^16.5.1",
     "next-intl": "^4.16.4",

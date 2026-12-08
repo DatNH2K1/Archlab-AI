@@ -1,7 +1,9 @@
 {
   "Nav": {
     "learn": "Learn",
-    "playground": "Playground"
+    "playground": "Playground",
+    "data": "Data",
+    "glossary": "Glossary"
   },
   "Home": {
     "badge": "Learn AI/ML by doing",
@@ -227,7 +229,10 @@
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
     "next": "Next",
-    "backToCourse": "Back to course"
+    "backToCourse": "Back to course",
+    "modeInteractive": "Interactive",
+    "modeCode": "Code",
+    "codedBadge": "Implemented yourself"
   },
   "Labs": {
     "ch03_xor": {
@@ -256,19 +261,42 @@
     },
     "ch03_backprop": {
       "title": "3.3 Backpropagation step by step",
-      "explain": "How does a network know which way to move each weight? Backpropagation: compute the loss, then walk backwards applying the chain rule, layer by layer.\n\nHere is a network small enough to follow by hand: 2 inputs, 2 tanh hidden neurons, 1 sigmoid output, one training sample. Every step shows its formula with the real numbers.\n\nBefore each set of gradients is revealed, predict its sign: + means increasing that weight would increase the loss, so gradient descent will lower it. You only need the signs of the factors in the formula."
+      "explain": "How does a network know which way to move each weight? Backpropagation: compute the loss, then walk backwards applying the chain rule, layer by layer.\n\nHere is a network small enough to follow by hand: 2 inputs, 2 tanh hidden neurons, 1 sigmoid output, one training sample. Every step shows its formula with the real numbers.\n\nBefore each set of gradients is revealed, predict its sign: + means increasing that weight would increase the loss, so gradient descent will lower it. You only need the signs of the factors in the formula.",
+      "code": {
+        "task": "Implement the forward and backward pass of a one-hidden-layer network (tanh) with a sigmoid output and cross-entropy loss.",
+        "hint1": "With sigmoid + cross-entropy, the derivative at the output neuron input is simply dz2 = p - y.",
+        "hint2": "dW2 = dz2·h, db2 = dz2. Back through tanh: dz1 = dz2·W2·(1 - h²).",
+        "hint3": "dW1 = np.outer(dz1, x), db1 = dz1."
+      }
     },
     "ch01_linear-regression": {
       "title": "1.1 Linear regression",
-      "explain": "Regression predicts a number. The simplest model is a straight line, ŷ = w·x + b: w sets the slope, b shifts the line up or down.\n\nHow good is a line? For each point take the error (the dashed line), square it so negative and positive errors don't cancel, and average: that is the mean squared error (MSE).\n\nDrag the two sliders and watch the MSE react. The data has noise, so even the best line can't reach 0; get as close as you can."
+      "explain": "Regression predicts a number. The simplest model is a straight line, ŷ = w·x + b: w sets the slope, b shifts the line up or down.\n\nHow good is a line? For each point take the error (the dashed line), square it so negative and positive errors don't cancel, and average: that is the mean squared error (MSE).\n\nDrag the two sliders and watch the MSE react. The data has noise, so even the best line can't reach 0; get as close as you can.",
+      "code": {
+        "task": "Write predict(x, w, b) returning w·x + b for a whole array x, and mse(y_true, y_pred) returning the mean squared error.",
+        "hint1": "NumPy works on whole arrays: w * x + b needs no loop.",
+        "hint2": "MSE = np.mean((y_true - y_pred) ** 2). Convert inputs with np.asarray first so lists work too."
+      }
     },
     "ch01_gradient-descent": {
       "title": "1.2 Gradient descent",
-      "explain": "Instead of tuning weights by hand, let the slope of the loss do it: compute the gradient (the direction of steepest increase) and step the other way. Repeat.\n\nThe learning rate sets the step size. Too small and you crawl; too big and you jump over the minimum, back and forth, or even fly off.\n\nThe map shows the loss over two weights. Try several learning rates on this bowl and find one that converges in only a handful of steps."
+      "explain": "Instead of tuning weights by hand, let the slope of the loss do it: compute the gradient (the direction of steepest increase) and step the other way. Repeat.\n\nThe learning rate sets the step size. Too small and you crawl; too big and you jump over the minimum, back and forth, or even fly off.\n\nThe map shows the loss over two weights. Try several learning rates on this bowl and find one that converges in only a handful of steps.",
+      "code": {
+        "task": "Write mse_grad(x, y, w, b) returning the MSE derivatives (dw, db), then gd_step taking one step against the gradient.",
+        "hint1": "Let err = w*x + b - y. The derivative of err² with respect to w is 2·err·x.",
+        "hint2": "dw = 2·mean(err·x), db = 2·mean(err).",
+        "hint3": "One step: new w = w - lr·dw, new b = b - lr·db."
+      }
     },
     "ch01_optimizers": {
       "title": "1.3 SGD, Momentum, Adam",
-      "explain": "Real loss surfaces aren't round bowls. This one is a long curved valley: very steep across, almost flat along. Plain gradient descent must use a small step to avoid bouncing off the steep walls, so it crawls along the flat floor.\n\nMomentum keeps a running velocity: the zig-zag across the valley cancels out while the steady push along it adds up. Adam adapts the step size of each weight separately.\n\nCompare the three optimizers and their learning rates. Which reaches the minimum (1, 1) fastest?"
+      "explain": "Real loss surfaces aren't round bowls. This one is a long curved valley: very steep across, almost flat along. Plain gradient descent must use a small step to avoid bouncing off the steep walls, so it crawls along the flat floor.\n\nMomentum keeps a running velocity: the zig-zag across the valley cancels out while the steady push along it adds up. Adam adapts the step size of each weight separately.\n\nCompare the three optimizers and their learning rates. Which reaches the minimum (1, 1) fastest?",
+      "code": {
+        "task": "Write momentum_step and adam_step: the two update rules you just compared on the loss surface.",
+        "hint1": "Momentum: v = beta·v + grad, then w = w - lr·v.",
+        "hint2": "Adam keeps two moving averages: m of the gradient and v of the squared gradient.",
+        "hint3": "Bias correction: m̂ = m / (1 - b1^t), v̂ = v / (1 - b2^t); w = w - lr·m̂ / (√v̂ + eps)."
+      }
     },
     "ch01_polynomial": {
       "title": "1.4 Polynomial features",
@@ -280,19 +308,41 @@
     },
     "ch02_logistic-regression": {
       "title": "2.1 Logistic regression",
-      "explain": "Classification predicts a class instead of a number. Logistic regression computes w₁x₁ + w₂x₂ + b like a linear model, then squashes it with a sigmoid into a probability between 0 and 1.\n\nIt is exactly a neural network with no hidden layer, so it is trained on the same playground. The boundary where the probability is 0.5 is always a straight line, which is fine for these two clusters.\n\nThe starting learning rate is far too small. Tune it so the model is accurate, confident (low loss) and fast."
+      "explain": "Classification predicts a class instead of a number. Logistic regression computes w₁x₁ + w₂x₂ + b like a linear model, then squashes it with a sigmoid into a probability between 0 and 1.\n\nIt is exactly a neural network with no hidden layer, so it is trained on the same playground. The boundary where the probability is 0.5 is always a straight line, which is fine for these two clusters.\n\nThe starting learning rate is far too small. Tune it so the model is accurate, confident (low loss) and fast.",
+      "code": {
+        "task": "Write sigmoid, the binary cross-entropy loss bce, and logistic_grad returning the gradient (dw, db).",
+        "hint1": "sigmoid(z) = 1 / (1 + e^(-z)).",
+        "hint2": "Use np.clip(p, eps, 1 - eps) so log never sees 0.",
+        "hint3": "The gradient is surprisingly neat: err = p - y, dw = Xᵀ·err / n, db = mean(err)."
+      }
     },
     "ch02_precision-recall": {
       "title": "2.2 Precision, recall & the threshold",
-      "explain": "Picture a screening test for a rare disease: only 5% of people are positive. A model that always says \"healthy\" is 95% accurate and completely useless, so accuracy isn't enough.\n\nThe confusion matrix counts the four outcomes. Recall = cases found / all real cases; precision = real cases / all alarms raised. Lowering the decision threshold finds more cases (recall up) at the price of more false alarms (precision down). The ROC curve shows every possible trade-off.\n\nFor screening, missing a sick person is the worst outcome. Move the threshold to catch at least 90% of them while keeping false alarms in check."
+      "explain": "Picture a screening test for a rare disease: only 5% of people are positive. A model that always says \"healthy\" is 95% accurate and completely useless, so accuracy isn't enough.\n\nThe confusion matrix counts the four outcomes. Recall = cases found / all real cases; precision = real cases / all alarms raised. Lowering the decision threshold finds more cases (recall up) at the price of more false alarms (precision down). The ROC curve shows every possible trade-off.\n\nFor screening, missing a sick person is the worst outcome. Move the threshold to catch at least 90% of them while keeping false alarms in check.",
+      "code": {
+        "task": "Write confusion counting (tp, fp, fn, tn), then precision_recall_f1 computing the three scores from them.",
+        "hint1": "tp: actual 1 and predicted 1; fp: actual 0 but predicted 1; fn: actual 1 but predicted 0.",
+        "hint2": "precision = tp/(tp+fp), recall = tp/(tp+fn), F1 = 2PR/(P+R). Return 0 when a denominator is 0."
+      }
     },
     "ch02_knn": {
       "title": "2.3 k-nearest neighbors",
-      "explain": "k-NN doesn't really train: it remembers every training point. To classify a new point it looks at the k closest ones and takes a vote.\n\nWith k = 1 the boundary follows every noisy point (the training accuracy is a perfect 100%, a warning sign). With a very large k it averages over half the dataset and blurs the two moons together.\n\nThe data here is very noisy. Find the k that does best on the test points."
+      "explain": "k-NN doesn't really train: it remembers every training point. To classify a new point it looks at the k closest ones and takes a vote.\n\nWith k = 1 the boundary follows every noisy point (the training accuracy is a perfect 100%, a warning sign). With a very large k it averages over half the dataset and blurs the two moons together.\n\nThe data here is very noisy. Find the k that does best on the test points.",
+      "code": {
+        "task": "Write knn_predict: find the k training points closest to x by Euclidean distance and return the majority label.",
+        "hint1": "np.linalg.norm(X_train - x, axis=1) gives every distance at once; np.argsort orders them.",
+        "hint2": "np.unique(labels, return_counts=True) returns sorted labels; np.argmax takes the first maximum, so a tie picks the smallest label."
+      }
     },
     "ch02_trees": {
       "title": "2.4 Decision trees & random forests",
-      "explain": "A decision tree asks a series of yes/no questions such as \"is x₁ < 1.3?\". Each question cuts the plane along an axis, so the boundary is made of rectangles. The tree picks each question to make the groups as pure as possible (Gini impurity).\n\nA shallow tree is too blocky to draw a circle; a deep one memorizes noise. A random forest trains many trees on random resamples and lets them vote, which smooths the blocks and cuts the variance.\n\nGet a high test accuracy while keeping each tree at most 4 levels deep."
+      "explain": "A decision tree asks a series of yes/no questions such as \"is x₁ < 1.3?\". Each question cuts the plane along an axis, so the boundary is made of rectangles. The tree picks each question to make the groups as pure as possible (Gini impurity).\n\nA shallow tree is too blocky to draw a circle; a deep one memorizes noise. A random forest trains many trees on random resamples and lets them vote, which smooths the blocks and cuts the variance.\n\nGet a high test accuracy while keeping each tree at most 4 levels deep.",
+      "code": {
+        "task": "Write gini measuring how mixed a group of labels is, then best_split finding the threshold on one feature with the lowest weighted Gini. This is what a decision tree does at each node.",
+        "hint1": "Gini = 1 - Σ p², where p is each class proportion.",
+        "hint2": "Candidate thresholds: midpoints between consecutive values of np.unique(x).",
+        "hint3": "Weighted Gini = (n_left·gini_left + n_right·gini_right) / n."
+      }
     },
     "ch02_svm": {
       "title": "2.5 Support vector machines",
@@ -824,6 +874,347 @@
       "commute": "Commute time",
       "shoe": "Shoe size",
       "score": "Exam score"
+    }
+  },
+  "Code": {
+    "run": "Run tests",
+    "loading": "Loading Python…",
+    "running": "Running…",
+    "shortcut": "⌘/Ctrl + Enter to run. The first run downloads Python (~10 MB).",
+    "badge": "✓ Implemented yourself",
+    "resetCode": "Reset code",
+    "resetConfirm": "Discard your code and go back to the starter?",
+    "task": "Task",
+    "tests": "Tests",
+    "passed": "{n}/{total} passed",
+    "allPassed": "Every test passes. You implemented this algorithm yourself!",
+    "hiddenTest": "Hidden test {n}",
+    "showTest": "Show test code",
+    "help": "Help",
+    "showHint": "Show hint {n}/{total}",
+    "showSolution": "Show reference solution",
+    "hideSolution": "Hide solution",
+    "solutionLocked": "The reference solution unlocks after {n, plural, one {# more failed run} other {# more failed runs}}.",
+    "timeout": "Your code ran longer than {s} seconds and was stopped. Check for an infinite loop."
+  },
+  "Glossary": {
+    "title": "Glossary",
+    "intro": "{n} Vietnamese–English terms used in the course, each linked to the lessons that use it.",
+    "search": "Search terms (Vietnamese or English)…",
+    "empty": "No matching term.",
+    "inThisLesson": "Terms in this lesson",
+    "terms": {
+      "vector": {
+        "name": "Vector",
+        "en": "Vector",
+        "def": "An ordered list of numbers, seen as an arrow or a point in a space with many dimensions. Each data sample is usually a feature vector."
+      },
+      "matrix": {
+        "name": "Matrix",
+        "en": "Matrix",
+        "def": "A rectangular grid of numbers. Multiplying a matrix by a vector is a linear transformation: it rotates, scales or shears space."
+      },
+      "derivative": {
+        "name": "Derivative",
+        "en": "Derivative",
+        "def": "How fast a function changes when its input changes slightly; geometrically, the slope of the tangent."
+      },
+      "gradient": {
+        "name": "Gradient",
+        "en": "Gradient",
+        "def": "The vector of partial derivatives with respect to each parameter. It points where the function rises fastest; go the opposite way to lower the loss."
+      },
+      "distribution": {
+        "name": "Probability distribution",
+        "en": "Probability distribution",
+        "def": "Describes how likely each value of a random variable is, e.g. Gaussian (bell curve) or Bernoulli (0/1)."
+      },
+      "clt": {
+        "name": "Central limit theorem",
+        "en": "Central limit theorem",
+        "def": "The mean of many independent samples is close to Gaussian whatever the original distribution, and narrows as the sample grows."
+      },
+      "feature": {
+        "name": "Feature",
+        "en": "Feature",
+        "def": "An input column the model uses to predict, e.g. hours studied or house area."
+      },
+      "label": {
+        "name": "Label / target",
+        "en": "Label / target",
+        "def": "The value to predict: a number (regression) or a class (classification)."
+      },
+      "correlation": {
+        "name": "Correlation",
+        "en": "Correlation",
+        "def": "A number r from -1 to 1 measuring how linearly two variables move together. r near 0 does not mean unrelated, and correlation is not causation."
+      },
+      "regression": {
+        "name": "Regression",
+        "en": "Regression",
+        "def": "Predicting a continuous number, such as a house price or a temperature."
+      },
+      "mse": {
+        "name": "Mean squared error (MSE)",
+        "en": "Mean squared error (MSE)",
+        "def": "The mean of the squared differences between true and predicted values. Punishes large errors heavily."
+      },
+      "loss": {
+        "name": "Loss function",
+        "en": "Loss function",
+        "def": "A number measuring how wrong the model is on the data; training searches for parameters that make it smallest."
+      },
+      "gradientDescent": {
+        "name": "Gradient descent",
+        "en": "Gradient descent",
+        "def": "An iterative algorithm: compute the loss gradient and move the parameters a small step against it, until the loss stops falling."
+      },
+      "learningRate": {
+        "name": "Learning rate",
+        "en": "Learning rate",
+        "def": "The size of each update step. Too small converges slowly; too large makes the loss oscillate or diverge."
+      },
+      "sgd": {
+        "name": "Stochastic gradient descent (SGD)",
+        "en": "Stochastic gradient descent (SGD)",
+        "def": "Gradient descent on a small batch of data per step instead of all of it: faster, noisier."
+      },
+      "momentum": {
+        "name": "Momentum",
+        "en": "Momentum",
+        "def": "Accumulates past gradients like a rolling ball, speeding through flat regions and damping oscillation in narrow valleys."
+      },
+      "adam": {
+        "name": "Adam",
+        "en": "Adam",
+        "def": "An optimizer combining momentum with a per-parameter learning rate based on recent gradient size. Usually a good default."
+      },
+      "r2": {
+        "name": "Coefficient of determination (R²)",
+        "en": "Coefficient of determination (R²)",
+        "def": "The share of the label variance the model explains: 1 is perfect, 0 is no better than predicting the mean, and it can be negative."
+      },
+      "overfitting": {
+        "name": "Overfitting",
+        "en": "Overfitting",
+        "def": "The model memorises the noise of the training set: low training loss but high test loss."
+      },
+      "underfitting": {
+        "name": "Underfitting",
+        "en": "Underfitting",
+        "def": "The model is too simple to capture the pattern: large errors on both training and test data."
+      },
+      "biasVariance": {
+        "name": "Bias–variance trade-off",
+        "en": "Bias–variance trade-off",
+        "def": "Simple models have high bias (systematic error), complex ones high variance (sensitive to the data). The best lies in between."
+      },
+      "trainTestSplit": {
+        "name": "Train/validation/test split",
+        "en": "Train/validation/test split",
+        "def": "Train on the training set, choose hyperparameters on the validation set, and measure the final result only on the unseen test set."
+      },
+      "classification": {
+        "name": "Classification",
+        "en": "Classification",
+        "def": "Predicting one class out of a fixed set, such as spam or not spam."
+      },
+      "sigmoid": {
+        "name": "Sigmoid",
+        "en": "Sigmoid",
+        "def": "σ(z) = 1/(1 + e^(-z)) squashes any real number into (0, 1), so it can serve as a probability."
+      },
+      "crossEntropy": {
+        "name": "Cross-entropy",
+        "en": "Cross-entropy",
+        "def": "The classification loss: minus the log of the probability given to the right class. Punishes confident mistakes very hard."
+      },
+      "decisionBoundary": {
+        "name": "Decision boundary",
+        "en": "Decision boundary",
+        "def": "The line (or surface) splitting feature space into regions where the model predicts different classes."
+      },
+      "confusionMatrix": {
+        "name": "Confusion matrix",
+        "en": "Confusion matrix",
+        "def": "A table counting right and wrong predictions per class: TP, FP, FN, TN."
+      },
+      "precision": {
+        "name": "Precision",
+        "en": "Precision",
+        "def": "Of the samples the model calls positive, the share that are: TP / (TP + FP)."
+      },
+      "recall": {
+        "name": "Recall",
+        "en": "Recall",
+        "def": "Of the truly positive samples, the share the model finds: TP / (TP + FN)."
+      },
+      "f1": {
+        "name": "F1 score",
+        "en": "F1 score",
+        "def": "The harmonic mean of precision and recall; high only when both are."
+      },
+      "threshold": {
+        "name": "Decision threshold",
+        "en": "Decision threshold",
+        "def": "The probability above which a sample is labelled positive. Lowering it raises recall and lowers precision, and vice versa."
+      },
+      "knn": {
+        "name": "k-nearest neighbours (k-NN)",
+        "en": "k-nearest neighbours (k-NN)",
+        "def": "Predicts by asking the k closest training points and taking the majority label. Needs scaled features because it relies on distances."
+      },
+      "crossValidation": {
+        "name": "Cross-validation",
+        "en": "Cross-validation",
+        "def": "Splits the data into k folds, uses each in turn for validation and averages the scores, for a steadier estimate."
+      },
+      "decisionTree": {
+        "name": "Decision tree",
+        "en": "Decision tree",
+        "def": "A model asking a chain of \"feature ≤ threshold?\" questions, each leaf giving a prediction. Easy to read, overfits when too deep."
+      },
+      "gini": {
+        "name": "Gini impurity",
+        "en": "Gini impurity",
+        "def": "1 - Σ p² over class proportions: 0 for a pure node, larger when classes are mixed. Trees pick the split that lowers it most."
+      },
+      "randomForest": {
+        "name": "Random forest",
+        "en": "Random forest",
+        "def": "Many trees trained on different random samples and features that vote, steadier than a single tree."
+      },
+      "svm": {
+        "name": "Support vector machine (SVM)",
+        "en": "Support vector machine (SVM)",
+        "def": "Finds the boundary with the widest margin between two classes; only the points on the margin (support vectors) define it."
+      },
+      "kernel": {
+        "name": "Kernel",
+        "en": "Kernel",
+        "def": "A similarity measure between points that lets an SVM draw curved boundaries (e.g. the RBF kernel) without computing new features."
+      },
+      "imbalanced": {
+        "name": "Imbalanced data",
+        "en": "Imbalanced data",
+        "def": "One class dominates the data. Accuracy misleads; look at precision, recall and F1, and use class weights or resampling."
+      },
+      "neuron": {
+        "name": "Neuron",
+        "en": "Neuron",
+        "def": "A unit that takes a weighted sum of its inputs plus a bias and passes it through an activation function."
+      },
+      "perceptron": {
+        "name": "Perceptron",
+        "en": "Perceptron",
+        "def": "A single-neuron network with a linear boundary; it cannot solve XOR, hence hidden layers."
+      },
+      "hiddenLayer": {
+        "name": "Hidden layer",
+        "en": "Hidden layer",
+        "def": "A layer of neurons between input and output that builds new features so the network can represent non-linear functions."
+      },
+      "activation": {
+        "name": "Activation function",
+        "en": "Activation function",
+        "def": "The non-linear function applied to each neuron output (ReLU, tanh, sigmoid). Without it, many layers collapse into one linear map."
+      },
+      "relu": {
+        "name": "ReLU",
+        "en": "ReLU",
+        "def": "max(0, z): simple, fast and less prone to vanishing gradients; the default for hidden layers."
+      },
+      "backprop": {
+        "name": "Backpropagation",
+        "en": "Backpropagation",
+        "def": "Computing the loss gradient for every weight with the chain rule, from the output layer back to the input."
+      },
+      "chainRule": {
+        "name": "Chain rule",
+        "en": "Chain rule",
+        "def": "The derivative of a composed function is the product of its parts: dL/dx = dL/dy · dy/dx."
+      },
+      "epoch": {
+        "name": "Epoch",
+        "en": "Epoch",
+        "def": "One pass of the model over the whole training set."
+      },
+      "batchSize": {
+        "name": "Batch size",
+        "en": "Batch size",
+        "def": "The number of samples used to compute the gradient for each update."
+      },
+      "regularization": {
+        "name": "Regularization",
+        "en": "Regularization",
+        "def": "Techniques that limit overfitting, e.g. penalising large weights (L1, L2), dropout or early stopping."
+      },
+      "dropout": {
+        "name": "Dropout",
+        "en": "Dropout",
+        "def": "Randomly switches off some neurons at each training step so the network cannot rely on a few of them."
+      },
+      "earlyStopping": {
+        "name": "Early stopping",
+        "en": "Early stopping",
+        "def": "Stops training when the validation loss stops improving, before the model starts to overfit."
+      },
+      "initialization": {
+        "name": "Weight initialization",
+        "en": "Weight initialization",
+        "def": "How starting weights are chosen. Xavier/He keep signal size steady across layers so deep networks can learn."
+      },
+      "vanishingGradient": {
+        "name": "Vanishing gradient",
+        "en": "Vanishing gradient",
+        "def": "Gradients shrink as they flow back through many layers (especially with sigmoid), so early layers barely learn."
+      },
+      "batchNorm": {
+        "name": "Batch normalization",
+        "en": "Batch normalization",
+        "def": "Normalises each layer output by the batch mean and standard deviation, making deep networks train faster and steadier."
+      },
+      "hyperparameter": {
+        "name": "Hyperparameter",
+        "en": "Hyperparameter",
+        "def": "A setting chosen before training (learning rate, layers, batch size…), unlike the weights the model learns."
+      }
+    }
+  },
+  "Data": {
+    "title": "Data explorer",
+    "intro": "Pick a built-in dataset or upload your own CSV to see statistics, distributions and correlations between columns.",
+    "dataset": "Dataset",
+    "upload": "Upload CSV…",
+    "colorBy": "Colour by",
+    "none": "None",
+    "shape": "{rows} rows × {cols} columns",
+    "privacy": "Files are read in your browser only and never sent anywhere.",
+    "csvError": "Could not read the CSV file: {message}",
+    "preview": "Preview",
+    "stats": "Descriptive statistics",
+    "text": "text",
+    "histogram": "Histogram",
+    "scatter": "Scatter plot",
+    "correlation": "Correlation matrix",
+    "correlationHint": "Click a cell to plot that pair of columns on the scatter plot.",
+    "noNumeric": "Needs at least one numeric column.",
+    "stat": {
+      "column": "Column",
+      "count": "Count",
+      "missing": "Missing",
+      "mean": "Mean",
+      "std": "Std",
+      "min": "Min",
+      "max": "Max",
+      "distinct": "Distinct"
+    },
+    "datasets": {
+      "students": "Students (exam score)",
+      "circle": "Circle (2 classes)",
+      "xor": "XOR (2 classes)",
+      "gauss": "Two Gaussian blobs",
+      "spiral": "Spiral (2 classes)"
     }
   }
 }

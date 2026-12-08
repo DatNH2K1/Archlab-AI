@@ -1,3 +1,4 @@
+import { linearRegressionCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 1.1 Linear regression: fit a line by hand and watch the squared error. */
@@ -8,6 +9,7 @@ export const linearRegressionLab: LabDefinition = {
   modality: 'tabular',
   playground: 'regression',
   seed: 7,
+  code: linearRegressionCode,
   initialConfig: {
     dataset: 'linear',
     numPoints: 40,

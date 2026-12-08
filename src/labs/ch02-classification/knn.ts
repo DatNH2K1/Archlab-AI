@@ -1,3 +1,4 @@
+import { knnCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 2.3 k-NN: choose k between memorizing noise and blurring the boundary. */
@@ -8,6 +9,7 @@ export const knnLab: LabDefinition = {
   modality: 'tabular',
   playground: 'classic',
   seed: 7,
+  code: knnCode,
   initialConfig: {
     dataset: 'moons',
     numPoints: 300,

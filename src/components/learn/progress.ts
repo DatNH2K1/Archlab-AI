@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 
-/** Best stars per lab id. */
-export type Progress = Record<string, { stars: number }>;
+/** Best stars per lab id; `coded` once the learner passed every test of the lab's Code mode. */
+export type Progress = Record<string, { stars: number; coded?: boolean }>;
 
 const DB_NAME = 'archlab-ai';
 const DB_VERSION = 1;
@@ -144,10 +144,23 @@ export const useProgressReady = () => useSyncExternalStore(subscribe, () => read
 export const recordStars = (labId: string, stars: number) => {
   void load().then(() => {
     if (stars <= (progress[labId]?.stars ?? 0)) return;
-    progress = { ...progress, [labId]: { stars } };
+    progress = { ...progress, [labId]: { ...progress[labId], stars } };
     emit();
     put(PROGRESS_KEY, progress).catch(() => {
       // Storage can be full or blocked; the score then lives for this tab only.
+    });
+    channel?.postMessage({ type: 'progress', progress } satisfies Message);
+  });
+};
+
+/** Marks a lab's Code mode as solved ("implemented it yourself" badge). */
+export const recordCoded = (labId: string) => {
+  void load().then(() => {
+    if (progress[labId]?.coded) return;
+    progress = { ...progress, [labId]: { stars: progress[labId]?.stars ?? 0, coded: true } };
+    emit();
+    put(PROGRESS_KEY, progress).catch(() => {
+      // Storage can be full or blocked; the badge then lives for this tab only.
     });
     channel?.postMessage({ type: 'progress', progress } satisfies Message);
   });

@@ -1,3 +1,4 @@
+import { treesCode } from '../code/exercises';
 import type { LabDefinition } from '../schema';
 
 /** Lab 2.4 Decision trees & random forests: axis-aligned splits, depth and ensembles. */
@@ -8,6 +9,7 @@ export const treesLab: LabDefinition = {
   modality: 'tabular',
   playground: 'classic',
   seed: 7,
+  code: treesCode,
   initialConfig: {
     dataset: 'circle',
     numPoints: 300,

@@ -13,6 +13,8 @@ export function SiteHeader() {
   const links = [
     { href: `/${locale}/learn/`, label: t('learn'), match: '/learn' },
     { href: `/${locale}/play/nn/`, label: t('playground'), match: '/play' },
+    { href: `/${locale}/data/`, label: t('data'), match: '/data' },
+    { href: `/${locale}/glossary/`, label: t('glossary'), match: '/glossary' },
   ];
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur">
