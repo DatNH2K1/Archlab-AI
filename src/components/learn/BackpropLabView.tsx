@@ -138,7 +138,7 @@ export function BackpropLabView({ lab, prev, next }: { lab: BackpropLab; prev: N
   );
 
   return (
-    <LabShell lab={lab} totalStars={3} best={best} side={side} prev={prev} next={next}>
+    <LabShell lab={lab} totalStars={3} best={best} side={side} prev={prev} next={next} done={best > 0}>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_420px]">
         <Card title={t('network')} aside={<button type="button" onClick={restart} className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-muted hover:text-ink">{t('newExample')}</button>}>
           <Diagram ex={ex} tr={tr} show={show} active={id} />
@@ -235,7 +235,7 @@ function Diagram({ ex, tr, show, active }: { ex: ReturnType<typeof randomTinyExa
   };
 
   const node = (c: { x: number; y: number }, label: string, value: string | null, hi: 'fwd' | 'back' | null, sub2?: string | null) => (
-    <g>
+    <g key={label}>
       <circle cx={c.x} cy={c.y} r={R} className={`${hi === 'fwd' ? 'fill-accent-soft stroke-accent' : hi === 'back' ? 'fill-test/10 stroke-test' : 'fill-surface stroke-line'}`} strokeWidth={hi ? 2 : 1.5} />
       <text x={c.x} y={value ? c.y - 4 : c.y + 4} textAnchor="middle" className="fill-muted text-[11px]">{label}</text>
       {value && <text x={c.x} y={c.y + 12} textAnchor="middle" className="fill-ink font-mono text-[11px] font-semibold">{value}</text>}

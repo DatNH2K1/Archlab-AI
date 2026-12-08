@@ -1,16 +1,6 @@
 'use client';
 import { useTranslations } from 'next-intl';
 
-export const progressKey = 'archlab-ai.progress';
-
-export function readProgress(): Record<string, { stars: number }> {
-  try {
-    return JSON.parse(localStorage.getItem(progressKey) ?? '{}');
-  } catch {
-    return {};
-  }
-}
-
 export function Stars({ value, total, size = 'size-5' }: { value: number; total: number; size?: string }) {
   const t = useTranslations('Lab');
   return (

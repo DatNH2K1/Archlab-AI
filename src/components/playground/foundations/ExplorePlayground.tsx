@@ -1,20 +1,21 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { correlation, studentFeatures, type StudentFeature } from '@/core/foundations/students';
 import { type ExploreConfig, type ExploreMetrics, runExplore } from '@/engine/foundations';
 import { Card } from '../../ui/Card';
 import { Select } from '../../ui/Controls';
 
-type Props = { initialConfig: ExploreConfig; seed: number; locked?: (keyof ExploreConfig)[]; onFinish?: (m: ExploreMetrics) => void };
+type Props = { initialConfig: ExploreConfig; seed: number; locked?: (keyof ExploreConfig)[]; onFinish?: (m: ExploreMetrics) => void; onConfigChange?: (cfg: ExploreConfig) => void };
 
 const W = 400, H = 280, PAD = 28;
 const all = [...studentFeatures, 'score'] as const;
 
 /** Scatter plot and correlation matrix of a synthetic student dataset; the learner picks the features that matter. */
-export function ExplorePlayground({ initialConfig, seed, locked = [], onFinish }: Props) {
+export function ExplorePlayground({ initialConfig, seed, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Explore');
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const run = useMemo(() => runExplore(cfg, seed), [cfg, seed]);
   const name = (f: string) => t(`feature.${f}`);
 

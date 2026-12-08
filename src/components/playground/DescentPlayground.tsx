@@ -9,7 +9,7 @@ import { fmtMetric, MetricTile } from '../ui/MetricTile';
 import { useHelp } from '../ui/useHelp';
 import { Heatmap } from '../viz/Heatmap';
 
-type Props = { initialConfig: DescentLabConfig; seed: number; locked?: (keyof DescentLabConfig)[]; onFinish?: (m: DescentMetrics) => void };
+type Props = { initialConfig: DescentLabConfig; seed: number; locked?: (keyof DescentLabConfig)[]; onFinish?: (m: DescentMetrics) => void; onConfigChange?: (cfg: DescentLabConfig) => void };
 
 const LRS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 0.9, 1, 1.1];
 const SIZE = 340;
@@ -21,11 +21,12 @@ const ANIM_MS = 1800;
  * Gradient descent on a 2D loss surface: the contour map shows log-loss, the path shows each optimizer step.
  * Press ▶ to animate the run; the metrics (steps to converge, final loss) are reported when it ends.
  */
-export function DescentPlayground({ initialConfig, locked = [], onFinish }: Props) {
+export function DescentPlayground({ initialConfig, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Descent');
   const tp = useTranslations('Playground');
   const { help } = useHelp();
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(false);
   const raf = useRef(0);

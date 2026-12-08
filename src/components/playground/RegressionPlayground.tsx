@@ -9,7 +9,7 @@ import { fmtMetric, MetricTile } from '../ui/MetricTile';
 import { Switch } from '../ui/Switch';
 import { useHelp } from '../ui/useHelp';
 
-type Props = { initialConfig: RegressionConfig; seed: number; locked?: (keyof RegressionConfig)[]; onFinish?: (m: RegressionMetrics) => void };
+type Props = { initialConfig: RegressionConfig; seed: number; locked?: (keyof RegressionConfig)[]; onFinish?: (m: RegressionMetrics) => void; onConfigChange?: (cfg: RegressionConfig) => void };
 
 const LAMBDAS = [0, 0.00001, 0.0001, 0.001, 0.003, 0.01, 0.03, 0.1, 1];
 const W = 460, H = 320, PAD = 28;
@@ -22,10 +22,11 @@ const py = (y: number) => H - PAD - ((Math.max(Y_MIN - 1, Math.min(Y_MAX + 1, y)
  * chosen degree with ridge λ, plus a sweep chart of train/test error over the knob the lab leaves open.
  * Metrics update live, so the challenge checklist reacts as the learner moves a slider.
  */
-export function RegressionPlayground({ initialConfig, seed, locked = [], onFinish }: Props) {
+export function RegressionPlayground({ initialConfig, seed, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Regression');
   const { help } = useHelp();
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const [residuals, setResiduals] = useState(true);
   const [showTest, setShowTest] = useState(true);
   const isLocked = (k: keyof RegressionConfig) => locked.includes(k);

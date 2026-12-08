@@ -191,6 +191,8 @@
     "explain": "Giải thích",
     "challenge": "Thử thách",
     "brief": "Đề bài",
+    "reset": "Đặt lại cấu hình mặc định",
+    "resetConfirm": "Đặt lại cấu hình của bài về mặc định? Số sao đã đạt vẫn được giữ.",
     "start": "Bắt đầu",
     "lab": "Bài",
     "result": "Đạt {stars}/{total} sao!",

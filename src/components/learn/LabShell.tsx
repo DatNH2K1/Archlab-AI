@@ -3,26 +3,17 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import type { ChapterId } from '@/labs/chapters';
-import { Stars, progressKey, readProgress } from './Stars';
+import { recordStars, useProgress, useProgressReady } from './progress';
+import { Stars } from './Stars';
 
 export type Neighbor = { id: string; path: string } | null;
 
 const titleKey = (id: string) => `${id.replace('.', '_')}.title`;
 
-/** Best stars for a lab, kept in localStorage (FR-S-02). `record` only ever raises the stored value. */
+/** Best stars for a lab, kept in IndexedDB (FR-S-02). `record` only ever raises the stored value. */
 export function useBestStars(labId: string) {
-  const [best, setBest] = useState(0);
-  useEffect(() => setBest(readProgress()[labId]?.stars ?? 0), [labId]);
-  const record = useCallback(
-    (stars: number) => {
-      const p = readProgress();
-      if (stars <= (p[labId]?.stars ?? 0)) return;
-      p[labId] = { stars };
-      localStorage.setItem(progressKey, JSON.stringify(p));
-      setBest(stars);
-    },
-    [labId],
-  );
+  const best = useProgress()[labId]?.stars ?? 0;
+  const record = useCallback((stars: number) => recordStars(labId, stars), [labId]);
   return { best, record };
 }
 
@@ -35,21 +26,28 @@ type Props = {
   children: ReactNode;
   prev: Neighbor;
   next: Neighbor;
+  /** True when the learner already worked on this lab; the brief then stays closed on arrival. */
+  done?: boolean;
+  /** Puts the playground back to the lab's starting config; the button is hidden without it. */
+  onReset?: () => void;
 };
 
 const iconBtn = 'flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition hover:border-accent/50 hover:text-ink';
 const chevron = (d: string) => <svg viewBox="0 0 20 20" className="size-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
 
 /**
- * Full-screen lab workspace: a slim top bar (course link, title, challenge, brief, best stars, prev/next),
- * the brief as a dialog that opens on arrival, and the playground filling the rest of the screen.
+ * Full-screen lab workspace: a slim top bar (course link, title, reset, brief, best stars, prev/next),
+ * the brief as a dialog that opens on arrival (unless the lab was already worked on), and the playground filling the rest of the screen.
  */
-export function LabShell({ lab, totalStars, best, side, children, prev, next }: Props) {
+export function LabShell({ lab, totalStars, best, side, children, prev, next, done = false, onReset }: Props) {
   const tl = useTranslations('Labs');
   const t = useTranslations(`Labs.${lab.id.replace('.', '_')}`);
   const tc = useTranslations('Lab');
   const locale = useLocale();
-  const [showBrief, setShowBrief] = useState(true);
+  const ready = useProgressReady();
+  // Decided once saved progress is read: open the brief on arrival only for a lab not worked on yet.
+  const [briefChoice, setShowBrief] = useState<boolean | null>(null);
+  const showBrief = briefChoice ?? (ready && !done);
   // Titles start with the lesson number ("3.1 Perceptron…"); the bar shows it as a small label above the name.
   const [, num = '', name = t('title')] = t('title').match(/^(\d+\.\d+)\s+(.*)$/) ?? [];
 
@@ -72,14 +70,15 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next }: 
           <h1 className="truncate text-sm font-semibold">{name}</h1>
         </div>
 
-        {/* Challenge stays visible in the bar so the playground keeps the whole screen. */}
-        <section className="hidden min-w-0 flex-1 items-center justify-center gap-3 overflow-hidden lg:flex">
-          <h2 className="sr-only">{tc('challenge')}</h2>
-          {side}
-        </section>
-        <div className="flex-1 lg:hidden" />
+        {/* The challenge tiers live in the brief only; the bar keeps just the best stars. */}
+        <div className="flex-1" />
 
         <div className="flex shrink-0 items-center gap-2">
+          {onReset && (
+            <button type="button" onClick={() => window.confirm(tc('resetConfirm')) && onReset()} className={iconBtn} title={tc('reset')} aria-label={tc('reset')}>
+              <svg viewBox="0 0 20 20" className="size-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3v3.5h3.5" /></svg>
+            </button>
+          )}
           <button type="button" onClick={() => setShowBrief(true)} className="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-accent/50">{tc('brief')}</button>
           <div className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5" title={tc('best')}>
             <Stars value={best} total={totalStars} />

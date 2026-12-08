@@ -191,6 +191,8 @@
     "explain": "Explanation",
     "challenge": "Challenge",
     "brief": "Brief",
+    "reset": "Reset to default config",
+    "resetConfirm": "Reset this lab's config to its defaults? Your stars are kept.",
     "start": "Start",
     "lab": "Lab",
     "result": "Earned {stars}/{total} stars!",

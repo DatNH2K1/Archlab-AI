@@ -8,18 +8,19 @@ import { IconButton, Select, Slider } from '../../ui/Controls';
 import { fmtMetric, MetricTile } from '../../ui/MetricTile';
 import { useHelp } from '../../ui/useHelp';
 
-type Props = { initialConfig: DerivativeConfig; seed: number; locked?: (keyof DerivativeConfig)[]; onFinish?: (m: DerivativeMetrics) => void };
+type Props = { initialConfig: DerivativeConfig; seed: number; locked?: (keyof DerivativeConfig)[]; onFinish?: (m: DerivativeMetrics) => void; onConfigChange?: (cfg: DerivativeConfig) => void };
 
 const W = 460, H = 300, PAD = 24, YMIN = -2.6, YMAX = 2.6;
 const sx = (x: number) => PAD + ((x - DOMAIN[0]) / (DOMAIN[1] - DOMAIN[0])) * (W - 2 * PAD);
 const sy = (y: number) => PAD + (1 - (Math.max(YMIN - 2, Math.min(YMAX + 2, y)) - YMIN) / (YMAX - YMIN)) * (H - 2 * PAD);
 
 /** 1D gradient descent on a function with two minima: tangent line, slope and each step x ← x − η·f'(x). */
-export function DerivativePlayground({ initialConfig, locked = [], onFinish }: Props) {
+export function DerivativePlayground({ initialConfig, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Derivative');
   const tp = useTranslations('Playground');
   const { help } = useHelp();
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const [k, setK] = useState(0);
   const timer = useRef(0);
   const run = useMemo(() => descend1D(cfg.x0, cfg.learningRate, cfg.steps), [cfg]);

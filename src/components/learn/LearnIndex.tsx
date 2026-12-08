@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
 import { outline } from '@/labs/registry';
-import { Stars, readProgress } from './Stars';
+import { useProgress } from './progress';
+import { Stars } from './Stars';
 
 /** Course outline: built labs link to their page with the learner's best stars; planned ones show "coming soon". */
 export function LearnIndex() {
@@ -11,8 +11,7 @@ export function LearnIndex() {
   const tl = useTranslations('Labs');
   const tc = useTranslations('Lab');
   const locale = useLocale();
-  const [progress, setProgress] = useState<Record<string, { stars: number }>>({});
-  useEffect(() => setProgress(readProgress()), []);
+  const progress = useProgress();
 
   return (
     <div className="flex flex-col gap-8">

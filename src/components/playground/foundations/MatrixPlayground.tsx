@@ -8,17 +8,18 @@ import { Slider } from '../../ui/Controls';
 import { fmtMetric, MetricTile } from '../../ui/MetricTile';
 import { useHelp } from '../../ui/useHelp';
 
-type Props = { initialConfig: MatrixConfig; seed: number; locked?: (keyof MatrixConfig)[]; onFinish?: (m: MatrixMetrics) => void };
+type Props = { initialConfig: MatrixConfig; seed: number; locked?: (keyof MatrixConfig)[]; onFinish?: (m: MatrixMetrics) => void; onConfigChange?: (cfg: MatrixConfig) => void };
 
 const S = 360, R = 3;
 const p = ([x, y]: [number, number]) => `${(((x + R) / (2 * R)) * S).toFixed(1)},${(S - ((y + R) / (2 * R)) * S).toFixed(1)}`;
 const square: [number, number][] = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
 /** 2×2 matrix as a transformation of the plane: grid, unit square and basis vectors before and after, plus a target. */
-export function MatrixPlayground({ initialConfig, locked = [], onFinish }: Props) {
+export function MatrixPlayground({ initialConfig, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Matrix');
   const { help } = useHelp();
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const metrics = useMemo(() => matrixMetrics(cfg), [cfg]);
   useEffect(() => onFinish?.(metrics), [metrics, onFinish]);
   const m: Mat2 = { a: cfg.a, b: cfg.b, c: cfg.c, d: cfg.d };

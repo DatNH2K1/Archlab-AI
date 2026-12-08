@@ -21,14 +21,16 @@ type Props = {
   seed: number;
   locked?: (keyof NN2DConfig)[];
   onFinish?: (m: FinalMetrics) => void;
+  onConfigChange?: (cfg: NN2DConfig) => void;
 };
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** Neural Net 2D playground. Training runs in a Web Worker (FR-T-01); the UI requests one epoch per animation frame. */
-export function NNPlayground({ initialConfig, seed, locked = [], onFinish }: Props) {
+export function NNPlayground({ initialConfig, seed, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Playground');
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const [running, setRunning] = useState(false);
   const [data, setData] = useState<{ train: Point[]; test: Point[] }>({ train: [], test: [] });
   const [grid, setGrid] = useState<Float32Array | null>(null);

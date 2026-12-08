@@ -11,7 +11,7 @@ import { useHelp } from '../ui/useHelp';
 import { DecisionBoundary } from '../viz/DecisionBoundary';
 
 type Model = ClassicConfig['model'];
-type Props = { initialConfig: ClassicConfig; seed: number; locked?: (keyof ClassicConfig)[]; models: Model[]; onFinish?: (m: ClassicMetrics) => void };
+type Props = { initialConfig: ClassicConfig; seed: number; locked?: (keyof ClassicConfig)[]; models: Model[]; onFinish?: (m: ClassicMetrics) => void; onConfigChange?: (cfg: ClassicConfig) => void };
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
@@ -19,11 +19,12 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
  * Classic ML on 2D data: k-NN, decision tree, random forest, SVM or logistic regression. Training is instant, so
  * every change retrains and the metrics (and the challenge checklist) update live.
  */
-export function ClassicPlayground({ initialConfig, seed, locked = [], models, onFinish }: Props) {
+export function ClassicPlayground({ initialConfig, seed, locked = [], models, onFinish, onConfigChange }: Props) {
   const t = useTranslations('Classic');
   const tp = useTranslations('Playground');
   const { help } = useHelp();
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const [showTest, setShowTest] = useState(true);
   const isLocked = (k: keyof ClassicConfig) => locked.includes(k);
   const set = <K extends keyof ClassicConfig>(k: K, v: ClassicConfig[K]) => setCfg((c) => ({ ...c, [k]: v }));

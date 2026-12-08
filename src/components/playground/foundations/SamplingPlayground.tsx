@@ -8,7 +8,7 @@ import { Select } from '../../ui/Controls';
 import { fmtMetric, MetricTile } from '../../ui/MetricTile';
 import { useHelp } from '../../ui/useHelp';
 
-type Props = { initialConfig: SamplingConfig; seed: number; locked?: (keyof SamplingConfig)[]; onFinish?: (m: SamplingMetrics) => void };
+type Props = { initialConfig: SamplingConfig; seed: number; locked?: (keyof SamplingConfig)[]; onFinish?: (m: SamplingMetrics) => void; onConfigChange?: (cfg: SamplingConfig) => void };
 
 const W = 420, H = 180, BINS = 30;
 
@@ -42,10 +42,11 @@ function Histogram({ values, curve, label }: { values: number[]; curve?: { mean:
 }
 
 /** Central limit theorem: draws from a skewed distribution, then the distribution of their sample means. */
-export function SamplingPlayground({ initialConfig, seed, locked = [], onFinish }: Props) {
+export function SamplingPlayground({ initialConfig, seed, locked = [], onFinish, onConfigChange }: Props) {
   const t = useTranslations('Sampling');
   const { help } = useHelp();
   const [cfg, setCfg] = useState(initialConfig);
+  useEffect(() => onConfigChange?.(cfg), [cfg, onConfigChange]);
   const run = useMemo(() => runSampling(cfg, seed), [cfg, seed]);
   useEffect(() => onFinish?.(run.metrics), [run, onFinish]);
   const m = moments[cfg.distribution];
