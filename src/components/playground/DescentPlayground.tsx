@@ -9,7 +9,7 @@ import { fmtMetric, MetricTile } from '../ui/MetricTile';
 import { useHelp } from '../ui/useHelp';
 import { Heatmap } from '../viz/Heatmap';
 
-type Props = { initialConfig: DescentLabConfig; seed: number; locked?: (keyof DescentLabConfig)[]; onFinish?: (m: DescentMetrics) => void; onConfigChange?: (cfg: DescentLabConfig) => void };
+type Props = { initialConfig: DescentLabConfig; seed: number; locked?: (keyof DescentLabConfig)[]; onFinish?: (m: DescentMetrics, curve?: { metric: string; values: number[] }) => void; onConfigChange?: (cfg: DescentLabConfig) => void };
 
 const LRS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 0.9, 1, 1.1];
 const SIZE = 340;
@@ -66,7 +66,7 @@ export function DescentPlayground({ initialConfig, locked = [], onFinish, onConf
       if (k < total) raf.current = requestAnimationFrame(tick);
       else {
         setPlaying(false);
-        onFinish?.({ final_loss: run.diverged ? Infinity : run.losses.at(-1)!, converge_steps: run.converged ?? Infinity });
+        onFinish?.({ final_loss: run.diverged ? Infinity : run.losses.at(-1)!, converge_steps: run.converged ?? Infinity }, { metric: 'final_loss', values: run.losses.filter(Number.isFinite) });
       }
     };
     raf.current = requestAnimationFrame(tick);

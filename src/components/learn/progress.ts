@@ -22,8 +22,25 @@ const LEGACY_KEY = 'archlab-ai.progress';
 
 const EMPTY: Progress = {};
 
+/** One finished playground run of a lab, kept for the Experiments page (FR-T-03). */
+export type Run = {
+  id: string;
+  labId: string;
+  time: number;
+  config: Record<string, unknown>;
+  metrics: Record<string, number>;
+  stars: number;
+  /** Per-epoch or per-step curve, if the playground has one (loss or accuracy). */
+  curve?: { metric: string; values: number[] };
+};
+/** All runs are one record; the oldest are dropped past this many. */
+const RUNS_KEY = 'runs';
+export const MAX_RUNS = 300;
+const NO_RUNS: Run[] = [];
+let runs: Run[] = NO_RUNS;
+
 /** Change sent to other tabs so they stay in sync. */
-type Message = { type: 'progress'; progress: Progress } | { type: 'config'; labId: string; config: unknown };
+type Message = { type: 'progress'; progress: Progress } | { type: 'config'; labId: string; config: unknown } | { type: 'runs'; runs: Run[] };
 
 let progress: Progress = EMPTY;
 let configs: Record<string, unknown> = {};
@@ -65,6 +82,7 @@ const readStored = async () => {
   keys.forEach((key, i) => {
     const name = String(key);
     if (name === PROGRESS_KEY) stored = values[i] as Progress;
+    else if (name === RUNS_KEY) runs = values[i] as Run[];
     else if (name.startsWith(CONFIG_PREFIX)) configs[name.slice(CONFIG_PREFIX.length)] = values[i];
   });
   return stored;
@@ -107,6 +125,9 @@ const hydrate = async () => {
     channel.onmessage = (event: MessageEvent<Message>) => {
       if (event.data.type === 'progress') {
         progress = event.data.progress;
+        emit();
+      } else if (event.data.type === 'runs') {
+        runs = event.data.runs;
         emit();
       } else {
         configs = { ...configs, [event.data.labId]: event.data.config };
@@ -202,4 +223,27 @@ export const saveConfig = (labId: string, config: unknown) => {
       }, 300),
     );
   });
+};
+
+/** Saved runs, oldest first; re-renders on change (also from other tabs). */
+export const useRuns = () => useSyncExternalStore(subscribe, () => runs, () => NO_RUNS);
+
+const storeRuns = (next: Run[]) => {
+  runs = next;
+  emit();
+  put(RUNS_KEY, runs).catch(() => {
+    // Storage can be full or blocked; the runs then live for this tab only.
+  });
+  channel?.postMessage({ type: 'runs', runs } satisfies Message);
+};
+
+export const recordRun = (run: Omit<Run, 'id' | 'time'>) => {
+  void load().then(() => {
+    const time = Date.now();
+    storeRuns([...runs, { ...run, id: `${time.toString(36)}-${Math.random().toString(36).slice(2, 7)}`, time }].slice(-MAX_RUNS));
+  });
+};
+
+export const deleteRuns = (ids: readonly string[]) => {
+  void load().then(() => storeRuns(runs.filter((r) => !ids.includes(r.id))));
 };

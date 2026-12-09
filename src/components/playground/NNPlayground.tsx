@@ -20,7 +20,7 @@ type Props = {
   initialConfig: NN2DConfig;
   seed: number;
   locked?: (keyof NN2DConfig)[];
-  onFinish?: (m: FinalMetrics) => void;
+  onFinish?: (m: FinalMetrics, curve?: { metric: string; values: number[] }) => void;
   onConfigChange?: (cfg: NN2DConfig) => void;
 };
 
@@ -36,6 +36,8 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish, onCon
   const [grid, setGrid] = useState<Float32Array | null>(null);
   const [network, setNetwork] = useState<NetworkSnapshot | null>(null);
   const [history, setHistory] = useState<EpochMetrics[]>([]);
+  const historyRef = useRef<EpochMetrics[]>([]);
+  historyRef.current = history;
   const [final, setFinal] = useState<FinalMetrics | null>(null);
   const [showTest, setShowTest] = useState(true);
   const api = useRef<Remote<TrainerApi> | null>(null);
@@ -75,7 +77,7 @@ export function NNPlayground({ initialConfig, seed, locked = [], onFinish, onCon
     if (r.final.epochs >= cfg.epochs) {
       runningRef.current = false;
       setRunning(false);
-      onFinish?.(r.final);
+      onFinish?.(r.final, { metric: 'test_loss', values: [...historyRef.current, ...r.history].map((h) => h.testLoss) });
     }
     return r;
   }, [cfg.epochs, onFinish]);

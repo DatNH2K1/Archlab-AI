@@ -16,7 +16,7 @@ import { fmtMetric, MetricTile } from '../ui/MetricTile';
 import { Switch } from '../ui/Switch';
 import { useHelp } from '../ui/useHelp';
 
-type Base<C, M> = { initialConfig: C; seed: number; locked?: (keyof C)[]; onFinish?: (m: M) => void; onConfigChange?: (cfg: C) => void };
+type Base<C, M> = { initialConfig: C; seed: number; locked?: (keyof C)[]; onFinish?: (m: M, curve?: { metric: string; values: number[] }) => void; onConfigChange?: (cfg: C) => void };
 
 function usePlayground<C extends object, M>({ initialConfig, onConfigChange, locked = [] }: Base<C, M>) {
   const [cfg, setCfg] = useState(initialConfig);
@@ -169,7 +169,7 @@ export function ConvolvePlayground(props: Base<ConvolveConfig, ConvolveMetrics>)
 
 // ---------------------------------------------------------------- 6.3–6.5 shared training
 
-type Trained = { tf: typeof TF; model: TF.LayersModel; test: Split; pred: Int32Array; probs: Float32Array };
+type Trained = { tf: typeof TF; model: TF.LayersModel; test: Split; pred: Int32Array; probs: Float32Array; logs: EpochLog[] };
 type Status = 'idle' | 'loading' | 'training' | 'done' | 'error';
 
 function useCnnTrainer(cfg: CnnConfig, seed: number) {
@@ -196,10 +196,11 @@ function useCnnTrainer(cfg: CnnConfig, seed: number) {
       const [tf, data] = await Promise.all([loadTf(), loadDataset(cfg.dataset, cfg.trainSize)]);
       if (stop.current) { setStatus('idle'); return null; }
       setStatus('training');
-      const model = await train(tf, cfg, seed, data, (log, p) => { setLogs((l) => [...l, log]); setProgress(p); }, setProgress, () => stop.current);
+      const epochLogs: EpochLog[] = [];
+      const model = await train(tf, cfg, seed, data, (log, p) => { epochLogs.push(log); setLogs((l) => [...l, log]); setProgress(p); }, setProgress, () => stop.current);
       modelRef.current = model;
       const { pred, probs } = predictAll(tf, model, data.test);
-      const result = { tf, model, test: data.test, pred, probs };
+      const result = { tf, model, test: data.test, pred, probs, logs: epochLogs };
       setTrained(result);
       setStatus('done');
       return result;
@@ -281,7 +282,7 @@ export function CnnPlayground(props: Base<CnnConfig, CnnMetrics>) {
   const acc = trainer.trained ? accuracyOf(trainer.trained) : undefined;
   const onTrain = async () => {
     const r = await trainer.start();
-    if (r) props.onFinish?.({ test_accuracy: accuracyOf(r), params, mistakes_found: 0 });
+    if (r) props.onFinish?.({ test_accuracy: accuracyOf(r), params, mistakes_found: 0 }, { metric: 'test_accuracy', values: r.logs.map((l) => l.test_accuracy) });
   };
 
   return (

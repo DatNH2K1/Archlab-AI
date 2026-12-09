@@ -3,7 +3,8 @@
     "learn": "Học",
     "playground": "Thực hành",
     "data": "Dữ liệu",
-    "glossary": "Thuật ngữ"
+    "glossary": "Thuật ngữ",
+    "experiments": "Thí nghiệm"
   },
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
@@ -262,7 +263,9 @@
     "backToCourse": "Về danh sách bài học",
     "modeInteractive": "Tương tác",
     "modeCode": "Viết code",
-    "codedBadge": "Đã tự cài đặt"
+    "codedBadge": "Đã tự cài đặt",
+    "saveRun": "Lưu lần chạy này",
+    "runSaved": "Đã lưu"
   },
   "Labs": {
     "ch03_xor": {
@@ -1929,5 +1932,25 @@
     "modelSays": "Mô hình đoán: {d}",
     "fooledRatio": "Tỉ lệ bị lừa",
     "attackedNote": "Tấn công {n} ảnh kiểm tra đầu tiên mà mô hình đoán đúng."
+  },
+  "Experiments": {
+    "title": "Thí nghiệm",
+    "intro": "Mỗi lần chạy xong một bài được lưu trong trình duyệt này cùng cấu hình và kết quả. Chọn 2–4 lần chạy để so sánh; lần chạy tốt nhất được đánh dấu.",
+    "empty": "Chưa có lần chạy nào. Chạy xong một bài bất kỳ, kết quả sẽ hiện ở đây.",
+    "goLearn": "Đến danh sách bài học",
+    "lab": "Bài",
+    "openLab": "Mở bài này",
+    "runs": "Các lần chạy ({n})",
+    "selectHint": "Đánh dấu 2–{max} lần chạy để so sánh; nếu không, các lần gần nhất được so sánh. Chỉ hiện các thiết lập khác nhau giữa các lần.",
+    "time": "Thời gian",
+    "stars": "Sao",
+    "best": "tốt nhất",
+    "selectRun": "Chọn lần chạy để so sánh",
+    "delete": "Xoá {n} lần đã chọn",
+    "confirmDelete": "Xoá {n} lần chạy? Không thể hoàn tác.",
+    "curves": "Đường cong",
+    "step": "bước",
+    "noCurves": "Các lần chạy này không có đường cong; hãy so sánh chỉ số cuối cùng.",
+    "compare": "Chỉ số cuối cùng"
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { Fragment, useCallback, useMemo, useState } from 'react';
+import { Fragment, useCallback, useMemo, useRef, useState } from 'react';
 import type { ClassicConfig } from '@/engine/classic';
 import type { NN2DConfig } from '@/engine/config';
 import type { DescentLabConfig } from '@/engine/descent';
@@ -20,7 +20,7 @@ import { InfoTip } from '../ui/InfoTip';
 import { fmtMetric } from '../ui/MetricTile';
 import { useHelp } from '../ui/useHelp';
 import { LabShell, type Neighbor, StarTier, useBestStars } from './LabShell';
-import { restoreConfig, saveConfig, useProgressReady } from './progress';
+import { recordRun, restoreConfig, type Run, saveConfig, useProgressReady } from './progress';
 
 // Live playgrounds train their model while rendering. Server (Node) and browser floating-point math can differ in
 // the last digit, enough to change an SVM or a tree and break hydration, so they render on the client only.
@@ -56,14 +56,22 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
   const { best, record } = useBestStars(lab.id);
   const { help, infoLabel } = useHelp();
 
-  const onFinish = useCallback((m: Metrics) => {
+  // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything, and
+  // their runs are saved with a button instead of on every slider move.
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial'].includes(lab.playground);
+  const configRef = useRef<unknown>(null);
+  const [saved, setSaved] = useState(false);
+  const save = useCallback((m: Metrics, curve?: Run['curve']) => {
+    recordRun({ labId: lab.id, config: (configRef.current ?? lab.initialConfig) as Record<string, unknown>, metrics: m as Record<string, number>, stars: scoreStars(lab, m), curve });
+  }, [lab]);
+  const onFinish = useCallback((m: Metrics, curve?: Run['curve']) => {
     setResult(m);
+    setSaved(false);
     record(scoreStars(lab, m));
-  }, [lab, record]);
+    if (!live) save(m, curve);
+  }, [lab, record, live, save]);
 
   const stars = result ? scoreStars(lab, result) : 0;
-  // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything.
-  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial'].includes(lab.playground);
   const ready = useProgressReady();
   // Read the saved config once IndexedDB is loaded; the playground mounts only then, so it starts from it.
   // Bumped by the reset button: the playground remounts from the lab's starting config and saves that over the old one.
@@ -75,7 +83,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
     setResult(null);
     setResets((n) => n + 1);
   }, []);
-  const onConfigChange = useCallback((cfg: unknown) => saveConfig(lab.id, cfg), [lab.id]);
+  const onConfigChange = useCallback((cfg: unknown) => { configRef.current = cfg; saveConfig(lab.id, cfg); }, [lab.id]);
   const props = { seed: lab.seed, onFinish, onConfigChange } as const;
   // The generic lab schema loses the key type of `locked`; each playground narrows it back below.
 
@@ -99,6 +107,12 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
         <p className={`rounded-lg px-3 py-1.5 text-sm font-medium ${stars ? 'bg-train/10 text-train' : 'bg-test/10 text-test'}`}>
           {stars ? tc('result', { stars, total: lab.stars.length }) : tc('tryAgain')}
         </p>
+      )}
+      {result && live && (
+        <button type="button" disabled={saved} onClick={() => { save(result); setSaved(true); }}
+          className="self-start rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-canvas disabled:opacity-50">
+          {saved ? tc('runSaved') : tc('saveRun')}
+        </button>
       )}
     </>
   );

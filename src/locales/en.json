@@ -3,7 +3,8 @@
     "learn": "Learn",
     "playground": "Playground",
     "data": "Data",
-    "glossary": "Glossary"
+    "glossary": "Glossary",
+    "experiments": "Experiments"
   },
   "Home": {
     "badge": "Learn AI/ML by doing",
@@ -262,7 +263,9 @@
     "backToCourse": "Back to course",
     "modeInteractive": "Interactive",
     "modeCode": "Code",
-    "codedBadge": "Implemented yourself"
+    "codedBadge": "Implemented yourself",
+    "saveRun": "Save this run",
+    "runSaved": "Run saved"
   },
   "Labs": {
     "ch03_xor": {
@@ -1929,5 +1932,25 @@
     "modelSays": "Model says: {d}",
     "fooledRatio": "Fooled",
     "attackedNote": "Attacked: the first {n} test images the model classifies correctly."
+  },
+  "Experiments": {
+    "title": "Experiments",
+    "intro": "Every finished run of a lab is saved in this browser with its settings and results. Pick 2–4 runs to compare them; the best run is marked.",
+    "empty": "No runs yet. Finish a run in any lab and it shows up here.",
+    "goLearn": "Go to the labs",
+    "lab": "Lab",
+    "openLab": "Open this lab",
+    "runs": "Runs ({n})",
+    "selectHint": "Tick 2–{max} runs to compare; otherwise the latest ones are compared. Only settings that differ between runs are shown.",
+    "time": "Time",
+    "stars": "Stars",
+    "best": "best",
+    "selectRun": "Select run for comparison",
+    "delete": "Delete {n} selected",
+    "confirmDelete": "Delete {n} runs? This cannot be undone.",
+    "curves": "Curves",
+    "step": "step",
+    "noCurves": "These runs have no curve; compare their final metrics instead.",
+    "compare": "Final metrics"
   }
 }
