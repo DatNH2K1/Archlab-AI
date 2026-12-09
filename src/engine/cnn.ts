@@ -173,3 +173,80 @@ export function firstFilters(model: TF.LayersModel): Float32Array[] {
   const d = w.dataSync() as Float32Array;
   return Array.from({ length: f! }, (_, k) => Float32Array.from({ length: 9 }, (_, i) => d[i * f! + k]!));
 }
+
+// ---------------------------------------------------------------- 6.6 transfer learning
+
+const MOBILENET = 'https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v1_0.25_224/model.json';
+let mobilenet: Promise<TF.LayersModel> | null = null;
+
+/** MobileNet v1 (α 0.25, ~2 MB) cut at the global average pool: a 256-number description of any image. */
+export function loadMobilenet(tf: typeof TF) {
+  if (!mobilenet) {
+    mobilenet = tf.loadLayersModel(MOBILENET).then((m) => tf.model({ inputs: m.inputs, outputs: m.getLayer('global_average_pooling2d_1').output as TF.SymbolicTensor }));
+    mobilenet.catch(() => { mobilenet = null; });
+  }
+  return mobilenet;
+}
+
+/** Features of one frame: MobileNet embedding, or downscaled gray pixels. */
+export function featuresOf(tf: typeof TF, net: TF.LayersModel | null, src: HTMLVideoElement | HTMLCanvasElement | HTMLImageElement, kind: 'mobilenet' | 'pixels') {
+  return tf.tidy(() => {
+    const img = tf.browser.fromPixels(src).toFloat();
+    if (kind === 'pixels') {
+      const g = tf.image.resizeBilinear(img.mean(2).expandDims(2) as TF.Tensor3D, [32, 32]).div(255);
+      return Float32Array.from(g.dataSync());
+    }
+    const x = tf.image.resizeBilinear(img as TF.Tensor3D, [224, 224]).div(127.5).sub(1).expandDims(0);
+    return Float32Array.from((net!.predict(x) as TF.Tensor).dataSync());
+  });
+}
+
+/**
+ * Trains a softmax head on the samples. Every 4th sample of each class is held out for testing (at least one per
+ * class), so accuracy measures new images, not memorized ones.
+ */
+export async function trainHead(tf: typeof TF, samples: { f: Float32Array; cls: number }[], classes: number, cfg: { epochs: number; learningRate: number }, seed: number) {
+  const seen = new Array(classes).fill(0);
+  const train: typeof samples = [], test: typeof samples = [];
+  for (const s of samples) (seen[s.cls]++ % 4 === 3 ? test : train).push(s);
+  for (let c = 0; c < classes; c++) if (!test.some((s) => s.cls === c)) { const i = train.findIndex((s) => s.cls === c); if (i >= 0) test.push(...train.splice(i, 1)); }
+  const dim = samples[0]!.f.length;
+  const head = tf.sequential({ layers: [tf.layers.dense({ inputShape: [dim], units: classes, activation: 'softmax', kernelInitializer: tf.initializers.glorotUniform({ seed }) })] });
+  head.compile({ optimizer: tf.train.adam(cfg.learningRate), loss: 'sparseCategoricalCrossentropy' });
+  const stack = (s: typeof samples) => tf.tensor2d(s.flatMap((x) => Array.from(x.f)), [s.length, dim]);
+  const xs = stack(train), ys = tf.tensor1d(train.map((s) => s.cls));
+  await head.fit(xs, ys, { epochs: cfg.epochs, batchSize: 16, shuffle: false, verbose: 0 });
+  const pred = tf.tidy(() => (head.predict(stack(test)) as TF.Tensor2D).argMax(1).dataSync());
+  tf.dispose([xs, ys]);
+  const acc = test.length ? test.reduce((a, s, i) => a + (pred[i] === s.cls ? 1 : 0), 0) / test.length : 0;
+  return { head, accuracy: acc, testSize: test.length };
+}
+
+// ---------------------------------------------------------------- 6.8 adversarial
+
+/** A quick MNIST classifier to attack: a small CNN, 2 epochs on 10k images. */
+export async function attackTarget(tf: typeof TF, onProgress: (p: number) => void) {
+  const data = await loadDataset('mnist', 10000);
+  const cfg = { dataset: 'mnist', trainSize: 10000, filters1: 8, filters2: 16, dense: 32, dropout: 0, augment: false, epochs: 2, learningRate: 0.003 } as const;
+  const model = await train(tf, cfg, 11, data, () => {}, onProgress, () => false);
+  return { model, test: data.test };
+}
+
+/**
+ * Perturbs each image by ε·sign(∂loss/∂pixel) (FGSM), or by random ±ε noise of the same size for comparison,
+ * clipped to 0..1. Returns the adversarial images and the new predictions.
+ */
+export function perturb(tf: typeof TF, model: TF.LayersModel, x: Float32Array, y: Uint8Array, n: number, attack: 'fgsm' | 'random', eps: number, seed: number) {
+  return tf.tidy(() => {
+    const xs = tf.tensor4d(x, [n, 28, 28, 1]);
+    let dir: TF.Tensor;
+    if (attack === 'fgsm') {
+      const ys = tf.oneHot(tf.tensor1d(y, 'int32'), 10);
+      dir = tf.grad((inp: TF.Tensor) => tf.losses.softmaxCrossEntropy(ys, (model.predict(inp) as TF.Tensor).add(1e-7).log()))(xs).sign();
+    } else {
+      dir = tf.randomUniform([n, 28, 28, 1], 0, 1, 'float32', seed).greater(0.5).toFloat().mul(2).sub(1);
+    }
+    const adv = xs.add(dir.mul(eps)).clipByValue(0, 1);
+    return { adv: Float32Array.from(adv.dataSync()), pred: Int32Array.from((model.predict(adv) as TF.Tensor).argMax(1).dataSync()) };
+  });
+}

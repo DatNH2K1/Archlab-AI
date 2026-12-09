@@ -10,7 +10,7 @@ import type { RegressionConfig } from '@/engine/regression';
 import type { AttentionConfig, TokenizeConfig } from '@/engine/language';
 import type { DecomposeConfig, ForecastConfig } from '@/engine/timeseries';
 import type { AnomalyConfig, ClusterConfig, EmbedConfig, PcaConfig } from '@/engine/unsupervised';
-import type { CnnConfig, ConvolveConfig, PixelsConfig } from '@/engine/vision';
+import type { AdversarialConfig, CnnConfig, ConvolveConfig, DetectConfig, PixelsConfig, TransferConfig } from '@/engine/vision';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
 import { DescentPlayground } from '../playground/DescentPlayground';
@@ -41,6 +41,9 @@ const PixelsPlayground = dynamic(() => import('../playground/VisionPlayground').
 const ConvolvePlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.ConvolvePlayground), { ssr: false, loading: placeholder });
 const CnnPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.CnnPlayground), { ssr: false, loading: placeholder });
 const InspectPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.InspectPlayground), { ssr: false, loading: placeholder });
+const TransferPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.TransferPlayground), { ssr: false, loading: placeholder });
+const DetectPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.DetectPlayground), { ssr: false, loading: placeholder });
+const AdversarialPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.AdversarialPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -60,7 +63,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   const stars = result ? scoreStars(lab, result) : 0;
   // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything.
-  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect'].includes(lab.playground);
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial'].includes(lab.playground);
   const ready = useProgressReady();
   // Read the saved config once IndexedDB is loaded; the playground mounts only then, so it starts from it.
   // Bumped by the reset button: the playground remounts from the lab's starting config and saves that over the old one.
@@ -124,6 +127,9 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'convolve' && <ConvolvePlayground {...props} initialConfig={initialConfig as ConvolveConfig} locked={lab.locked as (keyof ConvolveConfig)[]} />}
       {lab.playground === 'cnn' && <CnnPlayground {...props} initialConfig={initialConfig as CnnConfig} locked={lab.locked as (keyof CnnConfig)[]} />}
       {lab.playground === 'inspect' && <InspectPlayground {...props} initialConfig={initialConfig as CnnConfig} locked={lab.locked as (keyof CnnConfig)[]} />}
+      {lab.playground === 'transfer' && <TransferPlayground {...props} initialConfig={initialConfig as TransferConfig} locked={lab.locked as (keyof TransferConfig)[]} />}
+      {lab.playground === 'detect' && <DetectPlayground {...props} initialConfig={initialConfig as DetectConfig} locked={lab.locked as (keyof DetectConfig)[]} />}
+      {lab.playground === 'adversarial' && <AdversarialPlayground {...props} initialConfig={initialConfig as AdversarialConfig} locked={lab.locked as (keyof AdversarialConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

@@ -251,7 +251,10 @@
       "std_dev": "Std deviation of pixels",
       "selectivity": "Vertical-edge selectivity",
       "kernel_sum": "|Kernel sum|",
-      "mistakes_found": "Mistakes found"
+      "mistakes_found": "Mistakes found",
+      "images_per_class": "Images per class",
+      "fooled_ratio": "Fooled ratio",
+      "epsilon": "Perturbation size ε"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -462,6 +465,18 @@
     "ch06_what-model-sees": {
       "title": "6.5 What the model sees",
       "explain": "A trained CNN is not a black box. The first-layer filters are small images you can look at: most become edge and blob detectors.\n\nA saliency map asks: if this pixel changed a little, how much would the score of the predicted class change? The gradient of the score with respect to the input answers it, so bright areas are where the model looks.\n\nTrain a small model, then search the test images for its mistakes and look at where it was looking when it got them wrong."
+    },
+    "ch06_transfer": {
+      "title": "6.6 Transfer learning with the webcam",
+      "explain": "Training an image model from scratch needs thousands of pictures. Transfer learning reuses a network that was already trained on millions of photos: its last layers describe any image with a short list of features, and you only train a new small layer on top.\n\nHere MobileNet turns each camera frame into 256 numbers. Show the camera three things (for example a hand, a cup, your face), capture a few images of each, and train.\n\nCompare with raw pixels as features, then reach 90% accuracy on held-out images with at most 30 images per class."
+    },
+    "ch06_detection": {
+      "title": "6.7 Object detection",
+      "explain": "A detector does not output one label but boxes: a position, a size, a class and a confidence score. Raw output contains many overlapping boxes for the same object and a few confident mistakes.\n\nTwo knobs clean it up. The score threshold drops weak boxes, but also weak real objects. Non-maximum suppression (NMS) keeps the best box and removes boxes that overlap it by more than an IoU threshold (IoU = overlap area / union area). Too low merges people standing close together; too high keeps duplicates.\n\nTune both so the kept boxes match the real objects: reach F1 of 0.95."
+    },
+    "ch06_adversarial": {
+      "title": "6.8 Adversarial examples",
+      "explain": "A model that is 98% accurate can be fooled by changes a human cannot see. The Fast Gradient Sign Method (FGSM) computes the gradient of the loss with respect to the pixels and moves every pixel by a small ε in the direction that hurts the model most.\n\nRandom noise of the same size barely matters: the attack works because it is aimed. This is why safety-critical vision systems are tested against adversarial inputs.\n\nTrain the target model, compare random noise with FGSM, and fool 90% of the images with ε at most 0.3."
     }
   },
   "Theme": {
@@ -801,6 +816,15 @@
       },
       "mistakes_found": {
         "text": "Test images you opened that the model classified wrongly."
+      },
+      "images_per_class": {
+        "text": "Largest number of images you collected for one class."
+      },
+      "fooled_ratio": {
+        "text": "Share of attacked images whose prediction changed."
+      },
+      "epsilon": {
+        "text": "Largest change of any pixel (pixels range 0..1). Smaller is harder to see."
       }
     }
   },
@@ -816,7 +840,7 @@
       "ch05": "Decomposition, baselines, sliding windows, RNNs and prediction intervals.",
       "ch09": "Tokenization; TF-IDF, word embeddings and text RNNs are coming.",
       "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
-      "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps."
+      "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples."
     }
   },
   "Backprop": {
@@ -1514,6 +1538,41 @@
         "name": "Kernel (filter)",
         "en": "Kernel",
         "def": "The small grid of weights a convolution slides over the image. In a CNN the kernel values are learned."
+      },
+      "transferLearning": {
+        "name": "Transfer learning",
+        "en": "Transfer learning",
+        "def": "Reusing a model trained on a large dataset as a starting point for a new task, usually by training only a new last layer."
+      },
+      "embedding": {
+        "name": "Embedding",
+        "en": "Embedding",
+        "def": "A short vector of numbers that a network produces to describe an input; similar inputs get nearby vectors."
+      },
+      "boundingBox": {
+        "name": "Bounding box",
+        "en": "Bounding box",
+        "def": "The rectangle a detector draws around an object: position, width and height, plus a class and a score."
+      },
+      "iou": {
+        "name": "Intersection over union (IoU)",
+        "en": "IoU",
+        "def": "Overlap of two boxes: area of their intersection divided by area of their union, from 0 (apart) to 1 (identical)."
+      },
+      "nms": {
+        "name": "Non-maximum suppression (NMS)",
+        "en": "NMS",
+        "def": "Keeping the highest-scoring box among overlapping detections of the same object and removing the rest."
+      },
+      "adversarialExample": {
+        "name": "Adversarial example",
+        "en": "Adversarial example",
+        "def": "An input changed slightly, often invisibly, on purpose so that a model gets it wrong."
+      },
+      "fgsm": {
+        "name": "FGSM",
+        "en": "Fast Gradient Sign Method",
+        "def": "An attack that moves every input value by ε in the sign direction of the loss gradient."
       }
     }
   },
@@ -1811,6 +1870,64 @@
       "7": "Sneaker",
       "8": "Bag",
       "9": "Ankle boot"
-    }
+    },
+    "features": "Features",
+    "featureKinds": {
+      "mobilenet": "MobileNet embedding (256)",
+      "pixels": "Raw pixels (32×32)"
+    },
+    "featureHints": {
+      "mobilenet": "A network pretrained on 1.2 million photos turns each frame into 256 numbers describing shapes and textures. Only the new last layer is trained.",
+      "pixels": "The new layer sees raw brightness values. Moving your hand or changing the light changes every number."
+    },
+    "needShots": "Collect at least 2 images for each of the 3 classes.",
+    "loadingMobilenet": "Loading MobileNet (about 2 MB)…",
+    "camera": "Camera and samples",
+    "cameraPrivacy": "Images stay in your browser: nothing is uploaded or saved.",
+    "cameraDenied": "No camera access. You can still upload images for each class.",
+    "startCamera": "Turn on camera",
+    "classDefault": "Class {n}",
+    "className": "Name of class {n}",
+    "capture": "Capture",
+    "upload": "Upload",
+    "shotCount": "{n} images",
+    "imagesPerClass": "Images per class (max)",
+    "heldOut": "Accuracy is measured on {n} held-out images (every 4th of each class).",
+    "livePrediction": "Live: {name}",
+    "scoreThreshold": "Score threshold",
+    "nmsIou": "NMS IoU threshold",
+    "nmsHint": "NMS keeps the highest-scoring box and removes boxes of the same class that overlap it by more than the IoU threshold.",
+    "showStage": "Show",
+    "stages": {
+      "raw": "Raw detector output ({n})",
+      "threshold": "After score threshold ({n})",
+      "nms": "After NMS ({n})"
+    },
+    "showTruth": "Show ground truth",
+    "scene": "Street scene",
+    "person": "Person",
+    "car": "Car",
+    "truthLegend": "dashed = ground truth (green found, red missed)",
+    "detections": "Boxes kept / objects",
+    "precision": "Precision",
+    "recall": "Recall",
+    "attack": "Attack",
+    "attacks": {
+      "random": "Random noise ±ε",
+      "fgsm": "FGSM: ε · sign(gradient)"
+    },
+    "attackHints": {
+      "random": "Every pixel moves up or down by ε at random. The model barely notices.",
+      "fgsm": "Every pixel moves by ε in the direction that increases the model's loss the most, computed from the gradient."
+    },
+    "prepareTarget": "Train the target model",
+    "prepareFirst": "Train the target model first (a small CNN on MNIST, about 30 seconds).",
+    "attackView": "Attack",
+    "original": "Original",
+    "perturbation": "Perturbation",
+    "adversarial": "Adversarial",
+    "modelSays": "Model says: {d}",
+    "fooledRatio": "Fooled",
+    "attackedNote": "Attacked: the first {n} test images the model classifies correctly."
   }
 }

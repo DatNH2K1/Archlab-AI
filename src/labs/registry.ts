@@ -35,6 +35,9 @@ import { convolutionLab } from './ch06-vision/convolution';
 import { mnistCnnLab } from './ch06-vision/mnist-cnn';
 import { fashionLab } from './ch06-vision/fashion-augment';
 import { inspectLab } from './ch06-vision/what-model-sees';
+import { transferLab } from './ch06-vision/transfer';
+import { detectionLab } from './ch06-vision/detection';
+import { adversarialLab } from './ch06-vision/adversarial';
 import { tokenizationLab } from './ch09-nlp/tokenization';
 import { attentionLab } from './ch10-llm/attention';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -48,7 +51,7 @@ export const labs: LabDefinition[] = [
   xorLab, hiddenActivationLab, backpropLab, spiralLab, overfittingLab, initializationLab, tuningLab,
   kmeansLab, dbscanLab, pcaLab, tsneLab, anomalyLab,
   decompositionLab, baselineLab, slidingWindowLab, rnnLab, intervalsLab,
-  pixelsLab, convolutionLab, mnistCnnLab, fashionLab, inspectLab,
+  pixelsLab, convolutionLab, mnistCnnLab, fashionLab, inspectLab, transferLab, detectionLab, adversarialLab,
   tokenizationLab, attentionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));

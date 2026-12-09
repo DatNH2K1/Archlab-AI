@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { matchDetections, nms, streetScene } from '@/core/detection';
 import { convolve, edgeScene, type Gray, maxPool, meanAbsOn, sampleDigit, stats } from '@/core/images';
 
 // ---------------------------------------------------------------- 6.1 pixels
@@ -90,3 +91,45 @@ export function cnnShape(cfg: Pick<CnnConfig, 'filters1' | 'filters2' | 'dense'>
  * only the static parts of CNN labs (see labs.test.ts).
  */
 export const cnnStaticMetrics = (cfg: CnnConfig) => ({ params: cnnShape(cfg).params });
+
+// ---------------------------------------------------------------- 6.7 detection
+
+export const detectConfigSchema = z.object({
+  scoreThreshold: z.number().min(0).max(1),
+  nmsIou: z.number().min(0.05).max(1),
+});
+export type DetectConfig = z.infer<typeof detectConfigSchema>;
+export type DetectMetrics = { precision: number; recall: number; f1: number };
+
+export function runDetect(cfg: DetectConfig, seed: number) {
+  const scene = streetScene(seed);
+  const passed = scene.raw.filter((b) => b.score >= cfg.scoreThreshold);
+  // nmsIou = 1 means NMS off: every box above the score threshold is kept.
+  const kept = cfg.nmsIou >= 1 ? passed : nms(passed, cfg.nmsIou);
+  const m = matchDetections(kept, scene.truths);
+  const precision = kept.length ? m.tp / kept.length : 0;
+  const recall = m.tp / scene.truths.length;
+  const metrics: DetectMetrics = { precision, recall, f1: precision + recall ? (2 * precision * recall) / (precision + recall) : 0 };
+  return { scene, passed, kept, matched: m.matched, metrics };
+}
+
+// ---------------------------------------------------------------- 6.6 transfer learning (browser: webcam + MobileNet)
+
+export const transferConfigSchema = z.object({
+  /** Features fed to the new head: MobileNet's 256-d embedding, or raw 32×32 gray pixels for comparison. */
+  features: z.enum(['mobilenet', 'pixels']),
+  epochs: z.number().int().min(5).max(100),
+  learningRate: z.number().positive(),
+});
+export type TransferConfig = z.infer<typeof transferConfigSchema>;
+export type TransferMetrics = { test_accuracy: number; images_per_class: number };
+
+// ---------------------------------------------------------------- 6.8 adversarial (browser: FGSM on an MNIST model)
+
+export const adversarialConfigSchema = z.object({
+  attack: z.enum(['random', 'fgsm']),
+  epsilon: z.number().min(0).max(0.5),
+});
+export type AdversarialConfig = z.infer<typeof adversarialConfigSchema>;
+export type AdversarialMetrics = { fooled_ratio: number; epsilon: number };
+export const adversarialStaticMetrics = (cfg: AdversarialConfig) => ({ epsilon: cfg.epsilon });

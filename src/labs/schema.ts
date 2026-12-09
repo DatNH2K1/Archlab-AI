@@ -7,7 +7,7 @@ import { regressionConfigSchema } from '@/engine/regression';
 import { attentionConfigSchema, tokenizeConfigSchema } from '@/engine/language';
 import { decomposeConfigSchema, forecastConfigSchema } from '@/engine/timeseries';
 import { anomalyConfigSchema, clusterConfigSchema, embedConfigSchema, pcaConfigSchema } from '@/engine/unsupervised';
-import { cnnConfigSchema, convolveConfigSchema, pixelsConfigSchema } from '@/engine/vision';
+import { adversarialConfigSchema, cnnConfigSchema, convolveConfigSchema, detectConfigSchema, pixelsConfigSchema, transferConfigSchema } from '@/engine/vision';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
 
@@ -33,6 +33,9 @@ export const playgroundMetrics = {
   convolve: ['selectivity', 'kernel_sum'],
   cnn: ['test_accuracy', 'params'],
   inspect: ['mistakes_found', 'test_accuracy'],
+  transfer: ['test_accuracy', 'images_per_class'],
+  detect: ['precision', 'recall', 'f1'],
+  adversarial: ['fooled_ratio', 'epsilon'],
 } as const;
 export type MetricName = (typeof playgroundMetrics)[keyof typeof playgroundMetrics][number];
 
@@ -88,6 +91,9 @@ export const convolveLabSchema = metricLab('convolve', convolveConfigSchema);
 /** CNN labs train with TF.js in the browser; the balance tests check only their static metrics. */
 export const cnnLabSchema = metricLab('cnn', cnnConfigSchema);
 export const inspectLabSchema = metricLab('inspect', cnnConfigSchema);
+export const transferLabSchema = metricLab('transfer', transferConfigSchema);
+export const detectLabSchema = metricLab('detect', detectConfigSchema);
+export const adversarialLabSchema = metricLab('adversarial', adversarialConfigSchema);
 export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
 /** Forecasting labs list the models the learner may pick. */
 export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
@@ -111,10 +117,11 @@ export const labSchema = z.union([
   matrixLabSchema, derivativeLabSchema, samplingLabSchema, exploreLabSchema, backpropLabSchema,
   clusterLabSchema, pcaLabSchema, embedLabSchema, anomalyLabSchema, decomposeLabSchema, forecastLabSchema,
   tokenizeLabSchema, attentionLabSchema, pixelsLabSchema, convolveLabSchema, cnnLabSchema, inspectLabSchema,
+  transferLabSchema, detectLabSchema, adversarialLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */
-export const browserOnly = ['cnn', 'inspect'] as const;
+export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial'] as const;
 
 export type LabDefinition = z.input<typeof labSchema>;
 export type Lab = z.output<typeof labSchema>;

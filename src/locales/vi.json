@@ -251,7 +251,10 @@
       "std_dev": "Độ lệch chuẩn pixel",
       "selectivity": "Độ chọn lọc cạnh dọc",
       "kernel_sum": "|Tổng kernel|",
-      "mistakes_found": "Số lỗi tìm được"
+      "mistakes_found": "Số lỗi tìm được",
+      "images_per_class": "Số ảnh mỗi lớp",
+      "fooled_ratio": "Tỉ lệ bị lừa",
+      "epsilon": "Độ lớn nhiễu ε"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -462,6 +465,18 @@
     "ch06_what-model-sees": {
       "title": "6.5 Mô hình nhìn thấy gì",
       "explain": "CNN đã huấn luyện không phải hộp đen. Các filter lớp đầu là những ảnh nhỏ bạn có thể nhìn: phần lớn trở thành bộ dò cạnh và đốm.\n\nBản đồ chú ý (saliency) hỏi: nếu pixel này thay đổi một chút, điểm của lớp được dự đoán thay đổi bao nhiêu? Gradient của điểm theo đầu vào trả lời câu đó, nên vùng sáng là nơi mô hình đang nhìn.\n\nHãy huấn luyện một mô hình nhỏ, rồi tìm những ảnh kiểm tra nó đoán sai và xem nó đã nhìn vào đâu khi sai."
+    },
+    "ch06_transfer": {
+      "title": "6.6 Học chuyển giao với webcam",
+      "explain": "Huấn luyện mô hình ảnh từ đầu cần hàng nghìn tấm ảnh. Học chuyển giao dùng lại một mạng đã học trên hàng triệu ảnh: các lớp cuối của nó mô tả mọi ảnh bằng một danh sách đặc trưng ngắn, và bạn chỉ cần huấn luyện một lớp nhỏ mới phía trên.\n\nỞ đây MobileNet biến mỗi khung hình camera thành 256 con số. Hãy cho camera xem ba thứ (ví dụ bàn tay, cái cốc, khuôn mặt), chụp vài ảnh mỗi thứ rồi huấn luyện.\n\nSo sánh với việc dùng pixel gốc làm đặc trưng, rồi đạt 90% độ chính xác trên ảnh để riêng với tối đa 30 ảnh mỗi lớp."
+    },
+    "ch06_detection": {
+      "title": "6.7 Phát hiện vật thể",
+      "explain": "Bộ phát hiện không trả về một nhãn mà trả về các hộp: vị trí, kích thước, loại và điểm tin cậy. Đầu ra thô có nhiều hộp chồng lên nhau cho cùng một vật và vài lỗi rất tự tin.\n\nHai núm vặn giúp làm sạch. Ngưỡng điểm bỏ các hộp yếu, nhưng cũng bỏ cả vật thật bị mờ. Non-maximum suppression (NMS) giữ hộp tốt nhất và bỏ các hộp chồng lên nó nhiều hơn ngưỡng IoU (IoU = diện tích giao / diện tích hợp). Ngưỡng quá thấp gộp những người đứng sát nhau; quá cao thì giữ lại hộp trùng.\n\nHãy chỉnh cả hai để các hộp giữ lại khớp với vật thật: đạt F1 bằng 0,95."
+    },
+    "ch06_adversarial": {
+      "title": "6.8 Ví dụ đối kháng",
+      "explain": "Một mô hình chính xác 98% vẫn có thể bị lừa bởi những thay đổi mắt người không thấy. Fast Gradient Sign Method (FGSM) tính gradient của hàm mất mát theo từng pixel rồi dịch mỗi pixel một lượng nhỏ ε theo hướng gây hại cho mô hình nhiều nhất.\n\nNhiễu ngẫu nhiên cùng độ lớn hầu như vô hại: tấn công hiệu quả vì nó có chủ đích. Đây là lý do các hệ thống thị giác quan trọng phải được kiểm thử với đầu vào đối kháng.\n\nHãy huấn luyện mô hình mục tiêu, so sánh nhiễu ngẫu nhiên với FGSM, và lừa được 90% số ảnh với ε không quá 0,3."
     }
   },
   "Theme": {
@@ -801,6 +816,15 @@
       },
       "mistakes_found": {
         "text": "Số ảnh kiểm tra bạn đã mở mà mô hình phân loại sai."
+      },
+      "images_per_class": {
+        "text": "Số ảnh lớn nhất bạn thu cho một lớp."
+      },
+      "fooled_ratio": {
+        "text": "Tỉ lệ ảnh bị tấn công mà dự đoán thay đổi."
+      },
+      "epsilon": {
+        "text": "Độ thay đổi lớn nhất của một pixel (pixel trong khoảng 0..1). Càng nhỏ càng khó nhìn thấy."
       }
     }
   },
@@ -816,7 +840,7 @@
       "ch05": "Phân rã chuỗi, baseline, cửa sổ trượt, RNN và khoảng dự đoán.",
       "ch09": "Tokenization; sắp có TF-IDF, word embeddings và RNN cho văn bản.",
       "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
-      "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý."
+      "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng."
     }
   },
   "Backprop": {
@@ -1514,6 +1538,41 @@
         "name": "Kernel (bộ lọc)",
         "en": "Kernel",
         "def": "Lưới trọng số nhỏ mà tích chập trượt trên ảnh. Trong CNN, giá trị kernel được học."
+      },
+      "transferLearning": {
+        "name": "Học chuyển giao",
+        "en": "Transfer learning",
+        "def": "Dùng lại mô hình đã học trên tập dữ liệu lớn làm điểm xuất phát cho bài toán mới, thường chỉ huấn luyện một lớp cuối mới."
+      },
+      "embedding": {
+        "name": "Embedding",
+        "en": "Embedding",
+        "def": "Một vector số ngắn mà mạng tạo ra để mô tả đầu vào; đầu vào giống nhau cho vector gần nhau."
+      },
+      "boundingBox": {
+        "name": "Hộp bao (bounding box)",
+        "en": "Bounding box",
+        "def": "Hình chữ nhật bộ phát hiện vẽ quanh vật: vị trí, chiều rộng, chiều cao, kèm loại và điểm tin cậy."
+      },
+      "iou": {
+        "name": "Tỉ lệ giao trên hợp (IoU)",
+        "en": "IoU",
+        "def": "Mức chồng lấn của hai hộp: diện tích phần giao chia diện tích phần hợp, từ 0 (tách rời) đến 1 (trùng khít)."
+      },
+      "nms": {
+        "name": "Non-maximum suppression (NMS)",
+        "en": "NMS",
+        "def": "Giữ hộp có điểm cao nhất trong các hộp chồng nhau của cùng một vật và bỏ phần còn lại."
+      },
+      "adversarialExample": {
+        "name": "Ví dụ đối kháng",
+        "en": "Adversarial example",
+        "def": "Đầu vào bị thay đổi nhẹ, thường không nhìn thấy được, một cách có chủ đích để mô hình đoán sai."
+      },
+      "fgsm": {
+        "name": "FGSM",
+        "en": "Fast Gradient Sign Method",
+        "def": "Cách tấn công dịch mỗi giá trị đầu vào một lượng ε theo dấu của gradient hàm mất mát."
       }
     }
   },
@@ -1811,6 +1870,64 @@
       "7": "Giày thể thao",
       "8": "Túi xách",
       "9": "Bốt cổ ngắn"
-    }
+    },
+    "features": "Đặc trưng",
+    "featureKinds": {
+      "mobilenet": "Embedding MobileNet (256)",
+      "pixels": "Pixel gốc (32×32)"
+    },
+    "featureHints": {
+      "mobilenet": "Một mạng đã huấn luyện sẵn trên 1,2 triệu ảnh biến mỗi khung hình thành 256 số mô tả hình dạng và kết cấu. Chỉ lớp cuối mới được huấn luyện.",
+      "pixels": "Lớp mới nhìn thấy độ sáng thô. Di chuyển tay hay đổi ánh sáng làm thay đổi mọi con số."
+    },
+    "needShots": "Thu ít nhất 2 ảnh cho mỗi lớp trong 3 lớp.",
+    "loadingMobilenet": "Đang tải MobileNet (khoảng 2 MB)…",
+    "camera": "Camera và mẫu",
+    "cameraPrivacy": "Ảnh chỉ nằm trong trình duyệt của bạn: không tải lên, không lưu lại.",
+    "cameraDenied": "Không truy cập được camera. Bạn vẫn có thể tải ảnh lên cho từng lớp.",
+    "startCamera": "Bật camera",
+    "classDefault": "Lớp {n}",
+    "className": "Tên lớp {n}",
+    "capture": "Chụp",
+    "upload": "Tải ảnh",
+    "shotCount": "{n} ảnh",
+    "imagesPerClass": "Số ảnh mỗi lớp (lớn nhất)",
+    "heldOut": "Độ chính xác đo trên {n} ảnh để riêng (cứ 4 ảnh mỗi lớp lấy 1).",
+    "livePrediction": "Trực tiếp: {name}",
+    "scoreThreshold": "Ngưỡng điểm",
+    "nmsIou": "Ngưỡng IoU của NMS",
+    "nmsHint": "NMS giữ hộp có điểm cao nhất và bỏ các hộp cùng loại chồng lên nó nhiều hơn ngưỡng IoU.",
+    "showStage": "Hiển thị",
+    "stages": {
+      "raw": "Đầu ra thô của bộ dò ({n})",
+      "threshold": "Sau ngưỡng điểm ({n})",
+      "nms": "Sau NMS ({n})"
+    },
+    "showTruth": "Hiện nhãn thật",
+    "scene": "Cảnh đường phố",
+    "person": "Người",
+    "car": "Ô tô",
+    "truthLegend": "nét đứt = nhãn thật (xanh tìm được, đỏ bị sót)",
+    "detections": "Hộp giữ lại / số vật",
+    "precision": "Precision",
+    "recall": "Recall",
+    "attack": "Kiểu tấn công",
+    "attacks": {
+      "random": "Nhiễu ngẫu nhiên ±ε",
+      "fgsm": "FGSM: ε · dấu(gradient)"
+    },
+    "attackHints": {
+      "random": "Mỗi pixel tăng hoặc giảm ε một cách ngẫu nhiên. Mô hình gần như không để ý.",
+      "fgsm": "Mỗi pixel dịch ε theo hướng làm hàm mất mát của mô hình tăng nhanh nhất, tính từ gradient."
+    },
+    "prepareTarget": "Huấn luyện mô hình mục tiêu",
+    "prepareFirst": "Hãy huấn luyện mô hình mục tiêu trước (một CNN nhỏ trên MNIST, khoảng 30 giây).",
+    "attackView": "Tấn công",
+    "original": "Ảnh gốc",
+    "perturbation": "Nhiễu thêm vào",
+    "adversarial": "Ảnh đối kháng",
+    "modelSays": "Mô hình đoán: {d}",
+    "fooledRatio": "Tỉ lệ bị lừa",
+    "attackedNote": "Tấn công {n} ảnh kiểm tra đầu tiên mà mô hình đoán đúng."
   }
 }

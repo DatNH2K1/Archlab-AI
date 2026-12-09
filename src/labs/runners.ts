@@ -6,7 +6,7 @@ import { runAttention, runTokenize } from '@/engine/language';
 import { runDecompose, runForecast } from '@/engine/timeseries';
 import { runToEnd } from '@/engine/train';
 import { runAnomaly, runCluster, runEmbed, runPca } from '@/engine/unsupervised';
-import { cnnStaticMetrics, runConvolve, runPixels } from '@/engine/vision';
+import { adversarialStaticMetrics, cnnStaticMetrics, runConvolve, runDetect, runPixels } from '@/engine/vision';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
 
@@ -31,6 +31,9 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'pixels': return runPixels(cfg as typeof lab.solution).metrics;
     case 'convolve': return runConvolve(cfg as typeof lab.solution).metrics;
     case 'cnn': case 'inspect': return cnnStaticMetrics(cfg as typeof lab.solution);
+    case 'detect': return runDetect(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'transfer': return {};
+    case 'adversarial': return adversarialStaticMetrics(cfg as typeof lab.solution);
     case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

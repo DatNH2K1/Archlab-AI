@@ -92,6 +92,13 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'cnn', labs: ['ch06.mnist-cnn', 'ch06.fashion-augment', 'ch06.what-model-sees'] },
   { key: 'dataAugmentation', labs: ['ch06.fashion-augment'] },
   { key: 'saliencyMap', labs: ['ch06.what-model-sees'] },
+  { key: 'transferLearning', labs: ['ch06.transfer'] },
+  { key: 'embedding', labs: ['ch06.transfer'] },
+  { key: 'boundingBox', labs: ['ch06.detection'] },
+  { key: 'iou', labs: ['ch06.detection'] },
+  { key: 'nms', labs: ['ch06.detection'] },
+  { key: 'adversarialExample', labs: ['ch06.adversarial'] },
+  { key: 'fgsm', labs: ['ch06.adversarial'] },
 ];
 
 /** Glossary keys a lab's brief links to. */

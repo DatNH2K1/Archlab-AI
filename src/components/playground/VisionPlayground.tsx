@@ -3,9 +3,12 @@ import type * as TF from '@tensorflow/tfjs';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Gray } from '@/core/images';
-import { type EpochLog, firstFilters, loadDataset, loadTf, predictAll, saliency, type Split, train } from '@/engine/cnn';
 import {
-  type CnnConfig, type CnnMetrics, cnnShape, type ConvolveConfig, type ConvolveMetrics, type PixelsConfig, type PixelsMetrics, runConvolve, runPixels,
+  attackTarget, type EpochLog, featuresOf, firstFilters, loadDataset, loadMobilenet, loadTf, perturb, predictAll, saliency, type Split, train, trainHead,
+} from '@/engine/cnn';
+import {
+  type AdversarialConfig, type AdversarialMetrics, type CnnConfig, type CnnMetrics, cnnShape, type DetectConfig, type DetectMetrics, runDetect,
+  type TransferConfig, type TransferMetrics, type ConvolveConfig, type ConvolveMetrics, type PixelsConfig, type PixelsMetrics, runConvolve, runPixels,
 } from '@/engine/vision';
 import { Card } from '../ui/Card';
 import { Select, Slider } from '../ui/Controls';
@@ -397,6 +400,302 @@ export function InspectPlayground(props: Base<CnnConfig, CnnMetrics>) {
             <MetricTile label={t('mistakesFound')} value={String(found.size)} help={help('metrics', 'mistakes_found')} />
           </div>
         )}
+      </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 6.6
+
+const CLASSES = 3;
+
+export function TransferPlayground(props: Base<TransferConfig, TransferMetrics>) {
+  const t = useTranslations('Vision');
+  const { help } = useHelp();
+  const { cfg, set, isLocked } = usePlayground(props);
+  const video = useRef<HTMLVideoElement>(null);
+  const [camera, setCamera] = useState<'off' | 'starting' | 'on' | 'denied'>('off');
+  const [netStatus, setNetStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  // Frames are kept as small thumbnails; features are computed per training run, so switching features works.
+  const [shots, setShots] = useState<{ cls: number; canvas: HTMLCanvasElement }[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ accuracy: number; testSize: number } | null>(null);
+  const [live, setLive] = useState<number[] | null>(null);
+  const headRef = useRef<{ head: TF.LayersModel; features: TransferConfig['features'] } | null>(null);
+  const [names, setNames] = useState(() => [t('classDefault', { n: 1 }), t('classDefault', { n: 2 }), t('classDefault', { n: 3 })]);
+  const counts = Array.from({ length: CLASSES }, (_, c) => shots.filter((s) => s.cls === c).length);
+
+  useEffect(() => () => { (video.current?.srcObject as MediaStream | null)?.getTracks().forEach((tr) => tr.stop()); headRef.current?.head.dispose(); }, []);
+  useEffect(() => { setResult(null); }, [cfg]);
+
+  const startCamera = async () => {
+    setCamera('starting');
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
+      video.current!.srcObject = stream;
+      await video.current!.play();
+      setCamera('on');
+    } catch { setCamera('denied'); }
+  };
+  const capture = (cls: number) => {
+    const v = video.current;
+    if (!v || camera !== 'on') return;
+    const c = document.createElement('canvas');
+    c.width = 112; c.height = 112;
+    const side = Math.min(v.videoWidth, v.videoHeight);
+    c.getContext('2d')!.drawImage(v, (v.videoWidth - side) / 2, (v.videoHeight - side) / 2, side, side, 0, 0, 112, 112);
+    setShots((s) => [...s, { cls, canvas: c }]);
+    setResult(null);
+  };
+  const upload = async (cls: number, files: FileList | null) => {
+    if (!files) return;
+    const added: { cls: number; canvas: HTMLCanvasElement }[] = [];
+    for (const f of Array.from(files)) {
+      const bmp = await createImageBitmap(f);
+      const c = document.createElement('canvas');
+      c.width = 112; c.height = 112;
+      const side = Math.min(bmp.width, bmp.height);
+      c.getContext('2d')!.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 112, 112);
+      added.push({ cls, canvas: c });
+    }
+    setShots((s) => [...s, ...added]);
+    setResult(null);
+  };
+
+  const trainNow = async () => {
+    setBusy(true);
+    try {
+      const tf = await loadTf();
+      let net: TF.LayersModel | null = null;
+      if (cfg.features === 'mobilenet') {
+        setNetStatus('loading');
+        net = await loadMobilenet(tf);
+        setNetStatus('ready');
+      }
+      const samples = shots.map((s) => ({ cls: s.cls, f: featuresOf(tf, net, s.canvas, cfg.features) }));
+      headRef.current?.head.dispose();
+      const r = await trainHead(tf, samples, CLASSES, cfg, props.seed);
+      headRef.current = { head: r.head, features: cfg.features };
+      setResult(r);
+      props.onFinish?.({ test_accuracy: r.accuracy, images_per_class: Math.max(...counts) });
+    } catch (e) {
+      console.error(e);
+      setNetStatus('error');
+    } finally { setBusy(false); }
+  };
+
+  // Live prediction on the camera once a head is trained.
+  useEffect(() => {
+    if (!result || camera !== 'on') return;
+    let stop = false;
+    (async () => {
+      const tf = await loadTf();
+      const net = headRef.current?.features === 'mobilenet' ? await loadMobilenet(tf) : null;
+      while (!stop && headRef.current && video.current) {
+        const f = featuresOf(tf, net, video.current, headRef.current.features);
+        setLive(Array.from(tf.tidy(() => (headRef.current!.head.predict(tf.tensor2d(f, [1, f.length])) as TF.Tensor).dataSync())));
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    })();
+    return () => { stop = true; };
+  }, [result, camera]);
+
+  const ready = counts.every((c) => c >= 2);
+  return (
+    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)_280px]">
+      <Card title={t('controls')}>
+        <div className="flex flex-col gap-4">
+          <Select label={t('features')} value={cfg.features} options={['mobilenet', 'pixels'] as const} format={(v) => t(`featureKinds.${v}`)} onChange={(v) => set('features', v)} locked={isLocked('features')} disabled={busy} />
+          <p className="text-xs leading-relaxed text-muted">{t(`featureHints.${cfg.features}`)}</p>
+          <Slider label={t('epochs')} value={cfg.epochs} min={5} max={100} step={5} onChange={(v) => set('epochs', v)} locked={isLocked('epochs')} disabled={busy} />
+          <Select label={t('learningRate')} value={cfg.learningRate} options={[0.001, 0.003, 0.01, 0.03] as const} onChange={(v) => set('learningRate', v)} locked={isLocked('learningRate')} disabled={busy} />
+          <button type="button" className={btn} disabled={!ready || busy} onClick={trainNow}>{busy ? t('status.training') : t('train')}</button>
+          {!ready && <p className="text-xs text-muted">{t('needShots')}</p>}
+          {netStatus === 'loading' && <p className="text-xs text-muted">{t('loadingMobilenet')}</p>}
+          {netStatus === 'error' && <p className="text-xs text-test">{t('status.error')}</p>}
+        </div>
+      </Card>
+      <Card title={t('camera')}>
+        <div className="flex flex-col gap-3">
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-lg border border-line bg-canvas">
+            <video ref={video} muted playsInline className="size-full -scale-x-100 object-cover" />
+            {camera !== 'on' && (
+              <div className="absolute inset-0 grid place-items-center p-4 text-center">
+                <div className="flex flex-col items-center gap-2">
+                  <p className="text-xs text-muted">{camera === 'denied' ? t('cameraDenied') : t('cameraPrivacy')}</p>
+                  {camera !== 'denied' && <button type="button" className={btn} onClick={startCamera} disabled={camera === 'starting'}>{t('startCamera')}</button>}
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {names.map((name, c) => (
+              <div key={c} className="flex flex-col gap-1.5 rounded-lg border border-line p-2">
+                <input value={name} onChange={(e) => setNames((n) => n.map((x, i) => (i === c ? e.target.value : x)))} aria-label={t('className', { n: c + 1 })}
+                  className="rounded border border-line bg-canvas px-2 py-1 text-xs outline-none focus:border-accent" />
+                <button type="button" className={ghostBtn} disabled={camera !== 'on' || busy} onClick={() => capture(c)}>{t('capture')}</button>
+                <label className={`${ghostBtn} cursor-pointer text-center`}>{t('upload')}<input type="file" accept="image/*" multiple className="hidden" onChange={(e) => upload(c, e.target.files)} /></label>
+                <span className="text-center font-mono text-xs text-muted">{t('shotCount', { n: counts[c]! })}</span>
+                {live && <span className="h-1.5 rounded bg-line"><span className="block h-1.5 rounded bg-accent" style={{ width: `${(live[c] ?? 0) * 100}%` }} /></span>}
+              </div>
+            ))}
+          </div>
+          {shots.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {shots.slice(-24).map((s, i) => <img key={i} src={s.canvas.toDataURL()} alt="" className={`size-8 rounded border-2 object-cover ${['border-accent', 'border-train', 'border-star'][s.cls]}`} />)}
+            </div>
+          )}
+        </div>
+      </Card>
+      <Card title={t('results')}>
+        <div className="flex flex-col gap-2">
+          <MetricTile label={t('testAccuracy')} value={result ? `${(result.accuracy * 100).toFixed(0)}%` : '–'} help={help('metrics', 'testAcc')} />
+          <MetricTile label={t('imagesPerClass')} value={String(Math.max(...counts))} help={help('metrics', 'images_per_class')} />
+          {result && <p className="text-xs text-muted">{t('heldOut', { n: result.testSize })}</p>}
+          {live && <p className="rounded-lg bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent">{t('livePrediction', { name: names[live.indexOf(Math.max(...live))]! })}</p>}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 6.7
+
+const classColor = ['var(--color-accent)', 'var(--color-star)'];
+
+export function DetectPlayground(props: Base<DetectConfig, DetectMetrics>) {
+  const t = useTranslations('Vision');
+  const { help } = useHelp();
+  const { cfg, set, isLocked } = usePlayground(props);
+  const run = useMemo(() => runDetect(cfg, props.seed), [cfg, props.seed]);
+  const { onFinish } = props;
+  useEffect(() => onFinish?.(run.metrics), [run, onFinish]);
+  const [view, setView] = useState<'raw' | 'threshold' | 'nms'>('nms');
+  const [showTruth, setShowTruth] = useState(false);
+  const boxes = view === 'raw' ? run.scene.raw : view === 'threshold' ? run.passed : run.kept;
+  const { width: W, height: H } = run.scene;
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)_260px]">
+      <Card title={t('controls')}>
+        <div className="flex flex-col gap-4">
+          <Slider label={t('scoreThreshold')} value={cfg.scoreThreshold} min={0} max={0.95} step={0.05} format={(v) => v.toFixed(2)} onChange={(v) => set('scoreThreshold', v)} locked={isLocked('scoreThreshold')} />
+          <Slider label={t('nmsIou')} value={cfg.nmsIou} min={0.05} max={1} step={0.05} format={(v) => (v >= 1 ? t('off') : v.toFixed(2))} onChange={(v) => set('nmsIou', v)} locked={isLocked('nmsIou')} />
+          <p className="text-xs leading-relaxed text-muted">{t('nmsHint')}</p>
+          <Select label={t('showStage')} value={view} options={['raw', 'threshold', 'nms'] as const} format={(v) => t(`stages.${v}`, { n: v === 'raw' ? run.scene.raw.length : v === 'threshold' ? run.passed.length : run.kept.length })} onChange={setView} />
+          <Switch checked={showTruth} onChange={setShowTruth} label={t('showTruth')} />
+        </div>
+      </Card>
+      <Card title={t('scene')}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-lg border border-line bg-canvas" role="img" aria-label={t('scene')}>
+          <rect x={0} y={104} width={W} height={16} className="fill-line" />
+          {run.scene.truths.map((b, i) => b.cls === 0
+            ? <g key={i} className="fill-muted/40"><circle cx={b.x + b.w / 2} cy={b.y + b.w * 0.35} r={b.w * 0.3} /><rect x={b.x + b.w * 0.2} y={b.y + b.w * 0.65} width={b.w * 0.6} height={b.h - b.w * 0.65} rx={2} /></g>
+            : <g key={i} className="fill-muted/40"><rect x={b.x} y={b.y + b.h * 0.35} width={b.w} height={b.h * 0.45} rx={3} /><rect x={b.x + b.w * 0.2} y={b.y} width={b.w * 0.55} height={b.h * 0.45} rx={3} /><circle cx={b.x + b.w * 0.22} cy={b.y + b.h * 0.85} r={b.h * 0.15} /><circle cx={b.x + b.w * 0.78} cy={b.y + b.h * 0.85} r={b.h * 0.15} /></g>)}
+          <rect x={92} y={20} width={4} height={84} className="fill-muted/40" />
+          {showTruth && run.scene.truths.map((b, i) => <rect key={`t${i}`} x={b.x} y={b.y} width={b.w} height={b.h} fill="none" strokeDasharray="2 2" strokeWidth={0.8}
+            className={run.matched.has(i) || view !== 'nms' ? 'stroke-train' : 'stroke-test'} />)}
+          {boxes.map((b, i) => (
+            <g key={i} opacity={0.35 + 0.65 * b.score}>
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} fill="none" stroke={classColor[b.cls]} strokeWidth={0.8} />
+              {view === 'nms' && <text x={b.x + 1} y={b.y - 1} fontSize={4.5} fill={classColor[b.cls]}>{(b.score * 100).toFixed(0)}</text>}
+            </g>
+          ))}
+        </svg>
+        <div className="mt-2 flex gap-4 text-xs text-muted">
+          <span style={{ color: classColor[0] }}>■ {t('person')}</span><span style={{ color: classColor[1] }}>■ {t('car')}</span>
+          {showTruth && <span>{t('truthLegend')}</span>}
+        </div>
+      </Card>
+      <Card title={t('results')}>
+        <div className="grid grid-cols-1 gap-2">
+          <MetricTile label={t('detections')} value={`${run.kept.length} / ${run.scene.truths.length}`} />
+          <MetricTile label={t('precision')} value={fmtMetric(run.metrics.precision)} help={help('metrics', 'precision')} />
+          <MetricTile label={t('recall')} value={fmtMetric(run.metrics.recall)} help={help('metrics', 'recall')} />
+          <MetricTile label="F1" value={fmtMetric(run.metrics.f1)} help={help('metrics', 'f1')} />
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 6.8
+
+const ATTACKED = 100;
+
+export function AdversarialPlayground(props: Base<AdversarialConfig, AdversarialMetrics>) {
+  const t = useTranslations('Vision');
+  const { help } = useHelp();
+  const { cfg, set, isLocked } = usePlayground(props);
+  const [target, setTarget] = useState<{ tf: typeof TF; model: TF.LayersModel; x: Float32Array; y: Uint8Array } | null>(null);
+  const [status, setStatus] = useState<Status>('idle');
+  const [progress, setProgress] = useState(0);
+  const [focus, setFocus] = useState(0);
+  useEffect(() => () => { target?.model.dispose(); }, [target]);
+
+  const prepare = async () => {
+    setStatus('loading');
+    try {
+      const tf = await loadTf();
+      setStatus('training');
+      const r = await attackTarget(tf, setProgress);
+      // Attack only images the model gets right, so every flip is caused by the perturbation.
+      const { pred } = predictAll(tf, r.model, r.test);
+      const idx = Array.from({ length: r.test.n }, (_, i) => i).filter((i) => pred[i] === r.test.y[i]).slice(0, ATTACKED);
+      const x = new Float32Array(idx.length * 784);
+      idx.forEach((k, j) => x.set(r.test.x.subarray(k * 784, (k + 1) * 784), j * 784));
+      setTarget({ tf, model: r.model, x, y: Uint8Array.from(idx.map((k) => r.test.y[k]!)) });
+      setProgress(1);
+      setStatus('done');
+    } catch (e) { console.error(e); setStatus('error'); }
+  };
+
+  const attack = useMemo(() => (target ? perturb(target.tf, target.model, target.x, target.y, target.y.length, cfg.attack, cfg.epsilon, props.seed) : null), [target, cfg, props.seed]);
+  const fooled = attack && target ? attack.pred.reduce((s, p, i) => s + (p !== target.y[i] ? 1 : 0), 0) / target.y.length : undefined;
+  const { onFinish } = props;
+  useEffect(() => { if (fooled !== undefined) onFinish?.({ fooled_ratio: fooled, epsilon: cfg.epsilon }); }, [fooled, cfg.epsilon, onFinish]);
+  const img = (data: Float32Array, i: number): Gray => ({ w: 28, h: 28, data: data.subarray(i * 784, (i + 1) * 784) });
+  const noise = useMemo(() => (attack && target ? { w: 28, h: 28, data: Float32Array.from(img(attack.adv, focus).data, (v, k) => v - target.x[focus * 784 + k]!) } : null), [attack, target, focus]);
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)_260px]">
+      <Card title={t('controls')}>
+        <div className="flex flex-col gap-4">
+          <Select label={t('attack')} value={cfg.attack} options={['random', 'fgsm'] as const} format={(v) => t(`attacks.${v}`)} onChange={(v) => set('attack', v)} locked={isLocked('attack')} />
+          <Slider label="ε" value={cfg.epsilon} min={0} max={0.5} step={0.01} format={(v) => v.toFixed(2)} onChange={(v) => set('epsilon', v)} locked={isLocked('epsilon')} />
+          <p className="text-xs leading-relaxed text-muted">{t(`attackHints.${cfg.attack}`)}</p>
+          {!target && <button type="button" className={btn} onClick={prepare} disabled={status === 'loading' || status === 'training'}>{t('prepareTarget')}</button>}
+          {!target && <span className="text-xs text-muted">{t(`status.${status}`)}</span>}
+          {status === 'training' && <div className="h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full bg-accent" style={{ width: `${Math.round(progress * 100)}%` }} /></div>}
+        </div>
+      </Card>
+      <Card title={t('attackView')}>
+        {!target || !attack ? <p className="rounded-lg border border-dashed border-line px-3 py-10 text-center text-sm text-muted">{t('prepareFirst')}</p> : (
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-end gap-3">
+              <figure className="flex flex-col items-center gap-1"><GrayCanvas img={img(target.x, focus)} size={120} range={[0, 1]} label={t('original')} /><figcaption className="text-xs text-muted">{t('original')}: {target.y[focus]}</figcaption></figure>
+              <span className="pb-12 text-lg text-muted">+</span>
+              {noise && <figure className="flex flex-col items-center gap-1"><GrayCanvas img={noise} size={120} diverging range={[-0.5, 0.5]} label={t('perturbation')} /><figcaption className="text-xs text-muted">{t('perturbation')}</figcaption></figure>}
+              <span className="pb-12 text-lg text-muted">=</span>
+              <figure className="flex flex-col items-center gap-1"><GrayCanvas img={img(attack.adv, focus)} size={120} range={[0, 1]} label={t('adversarial')} />
+                <figcaption className={`text-xs font-medium ${attack.pred[focus] !== target.y[focus] ? 'text-test' : 'text-train'}`}>{t('modelSays', { d: attack.pred[focus]! })}</figcaption></figure>
+            </div>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(34px,1fr))] gap-1">
+              {Array.from({ length: target.y.length }, (_, i) => (
+                <button key={i} type="button" onClick={() => setFocus(i)} aria-label={t('openImage', { i })} className={`rounded p-0.5 ring-2 ${focus === i ? 'ring-accent' : attack.pred[i] !== target.y[i] ? 'ring-test' : 'ring-transparent'}`}>
+                  <GrayCanvas img={img(attack.adv, i)} size={30} range={[0, 1]} label={t('openImage', { i })} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </Card>
+      <Card title={t('results')}>
+        <div className="grid grid-cols-1 gap-2">
+          <MetricTile label={t('fooledRatio')} value={fooled === undefined ? '–' : `${Math.round(fooled * 100)}%`} help={help('metrics', 'fooled_ratio')} />
+          <MetricTile label="ε" value={cfg.epsilon.toFixed(2)} help={help('metrics', 'epsilon')} />
+          <p className="text-xs text-muted">{t('attackedNote', { n: ATTACKED })}</p>
+        </div>
       </Card>
     </div>
   );
