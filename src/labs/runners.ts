@@ -9,6 +9,7 @@ import { runAnomaly, runCluster, runEmbed, runPca } from '@/engine/unsupervised'
 import { adversarialStaticMetrics, cnnStaticMetrics, runConvolve, runDetect, runPixels } from '@/engine/vision';
 import { runSpectro, runWave } from '@/engine/audio';
 import { runSpam, runWordVectors } from '@/engine/nlp';
+import { runCharLm } from '@/engine/charlm';
 import { runMotion } from '@/engine/video';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
@@ -42,6 +43,7 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'motion': return runMotion(cfg as typeof lab.solution, lab.seed).metrics;
     case 'spam': return runSpam(cfg as typeof lab.solution, lab.seed).metrics;
     case 'wordvec': return runWordVectors(cfg as typeof lab.solution).metrics;
+    case 'charlm': return runCharLm(cfg as typeof lab.solution, lab.seed).metrics;
     case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

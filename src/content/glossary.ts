@@ -21,7 +21,7 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'momentum', labs: ['ch01.optimizers'] },
   { key: 'adam', labs: ['ch01.optimizers'] },
   { key: 'r2', labs: ['ch01.polynomial'] },
-  { key: 'overfitting', labs: ['ch01.polynomial', 'ch01.bias-variance', 'ch03.overfitting'] },
+  { key: 'overfitting', labs: ['ch01.polynomial', 'ch01.bias-variance', 'ch03.overfitting', 'ch09.text-rnn'] },
   { key: 'underfitting', labs: ['ch01.polynomial', 'ch01.bias-variance'] },
   { key: 'biasVariance', labs: ['ch01.bias-variance'] },
   { key: 'trainTestSplit', labs: ['ch01.bias-variance'] },
@@ -74,7 +74,7 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'exponentialSmoothing', labs: ['ch05.baselines'] },
   { key: 'slidingWindow', labs: ['ch05.sliding-window'] },
   { key: 'dataLeakage', labs: ['ch05.sliding-window'] },
-  { key: 'rnn', labs: ['ch05.rnn'] },
+  { key: 'rnn', labs: ['ch05.rnn', 'ch09.text-rnn'] },
   { key: 'predictionInterval', labs: ['ch05.intervals'] },
   { key: 'quantileLoss', labs: ['ch05.intervals'] },
   { key: 'token', labs: ['ch09.tokenization'] },
@@ -112,6 +112,10 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'naiveBayes', labs: ['ch09.tfidf'] },
   { key: 'cosineSimilarity', labs: ['ch09.word-embeddings'] },
   { key: 'analogy', labs: ['ch09.word-embeddings'] },
+  { key: 'languageModel', labs: ['ch09.text-rnn'] },
+  { key: 'ngram', labs: ['ch09.text-rnn'] },
+  { key: 'bitsPerChar', labs: ['ch09.text-rnn'] },
+  { key: 'temperature', labs: ['ch09.text-rnn'] },
 ];
 
 /** Glossary keys a lab's brief links to. */

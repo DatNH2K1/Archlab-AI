@@ -10,6 +10,7 @@ import { anomalyConfigSchema, clusterConfigSchema, embedConfigSchema, pcaConfigS
 import { adversarialConfigSchema, cnnConfigSchema, convolveConfigSchema, detectConfigSchema, pixelsConfigSchema, transferConfigSchema } from '@/engine/vision';
 import { spectroConfigSchema, waveConfigSchema } from '@/engine/audio';
 import { embedLabConfigSchema, spamConfigSchema } from '@/engine/nlp';
+import { charLmConfigSchema } from '@/engine/charlm';
 import { motionConfigSchema } from '@/engine/video';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -44,6 +45,7 @@ export const playgroundMetrics = {
   motion: ['motion_iou', 'fps'],
   spam: ['f1', 'precision', 'recall', 'vocab_size'],
   wordvec: ['analogies_correct'],
+  charlm: ['val_bpc', 'train_bpc', 'params'],
 } as const;
 export type MetricName = (typeof playgroundMetrics)[keyof typeof playgroundMetrics][number];
 
@@ -107,6 +109,7 @@ export const spectroLabSchema = metricLab('spectro', spectroConfigSchema);
 export const motionLabSchema = metricLab('motion', motionConfigSchema);
 export const spamLabSchema = metricLab('spam', spamConfigSchema);
 export const wordvecLabSchema = metricLab('wordvec', embedLabConfigSchema);
+export const charLmLabSchema = metricLab('charlm', charLmConfigSchema);
 export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
 /** Forecasting labs list the models the learner may pick. */
 export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
@@ -131,7 +134,7 @@ export const labSchema = z.union([
   clusterLabSchema, pcaLabSchema, embedLabSchema, anomalyLabSchema, decomposeLabSchema, forecastLabSchema,
   tokenizeLabSchema, attentionLabSchema, pixelsLabSchema, convolveLabSchema, cnnLabSchema, inspectLabSchema,
   transferLabSchema, detectLabSchema, adversarialLabSchema,
-  waveLabSchema, spectroLabSchema, motionLabSchema, spamLabSchema, wordvecLabSchema,
+  waveLabSchema, spectroLabSchema, motionLabSchema, spamLabSchema, wordvecLabSchema, charLmLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */

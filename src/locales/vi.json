@@ -267,7 +267,9 @@
       "motion_iou": "IoU trung bình",
       "fps": "Số khung hình/giây",
       "vocab_size": "Kích thước bộ từ vựng",
-      "analogies_correct": "Số phép tương tự đúng"
+      "analogies_correct": "Số phép tương tự đúng",
+      "val_bpc": "Bit/ký tự trên tập kiểm định",
+      "train_bpc": "Bit/ký tự trên tập huấn luyện"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -512,6 +514,10 @@
     "ch09_word-embeddings": {
       "title": "9.3 Word embeddings",
       "explain": "Đếm từ thì coi \"king\" và \"queen\" là hai thứ chẳng liên quan. Embedding thì cho mỗi từ một vector dày đặc, được học sao cho các từ dùng trong ngữ cảnh giống nhau nằm gần nhau.\n\nCác hướng trong không gian đó có thể mang ý nghĩa. Bước đi từ \"man\" tới \"king\" gần giống bước từ \"woman\" tới \"queen\", nên king − man + woman rơi gần queen. Độ gần được đo bằng độ tương đồng cosine: góc giữa hai vector.\n\nỞ đây các vector nhỏ và một phần được đặt bằng tay để bạn thấy vì sao cách này hoạt động. Dùng các công cụ để khám phá, rồi hoàn thành ba phép tương tự."
+    },
+    "ch09_text-rnn": {
+      "title": "9.4 Mô hình văn bản theo ký tự",
+      "explain": "Mô hình ngôn ngữ đoán ký tự (hoặc token) tiếp theo dựa trên phần văn bản đã có. Lấy mẫu một ký tự, nối vào văn bản, lặp lại, thế là mô hình tự viết.\n\nMô hình n-gram chỉ nhìn n − 1 ký tự cuối và đếm xem trong văn bản huấn luyện ký tự nào hay theo sau. Ngữ cảnh ngắn thì biết quá ít; ngữ cảnh dài thì phần lớn chỉ gặp đúng một lần, nên mô hình chỉ lặp lại văn bản huấn luyện. RNN thì nén mọi thứ đã đọc vào một trạng thái ẩn, nhưng cần nhiều dữ liệu hơn mấy đoạn văn này rất nhiều: ở đây nó học thuộc lòng. Các mô hình ngôn ngữ thật được huấn luyện trên hàng tỉ ký tự.\n\nĐiểm số là số bit mỗi ký tự trên đoạn văn để riêng: mức độ bất ngờ trung bình của mô hình. Hãy tìm độ dài ngữ cảnh đoán văn bản mới tốt nhất."
     }
   },
   "Theme": {
@@ -722,6 +728,18 @@
       },
       "textModel": {
         "text": "Tâm gần nhất so tin nhắn với tin rác trung bình và tin thường trung bình; Naive Bayes cộng dồn xác suất của từng từ."
+      },
+      "order": {
+        "text": "n của n-gram: ký tự tiếp theo được đoán từ n − 1 ký tự trước đó.",
+        "tip": "Ngữ cảnh dài thấy nhiều hơn, nhưng trong văn bản nhỏ hầu hết ngữ cảnh dài chỉ xuất hiện một lần."
+      },
+      "seqLen": {
+        "text": "Gradient chảy ngược bao nhiêu bước khi huấn luyện (lan truyền ngược theo thời gian có cắt ngắn).",
+        "tip": "RNN chỉ học được các phụ thuộc ngắn hơn độ dài này."
+      },
+      "samplingTemperature": {
+        "text": "Dưới 1 thì mô hình chọn các ký tự khả dĩ nhất; trên 1 thì mạo hiểm hơn.",
+        "tip": "Chỉ đổi văn bản sinh ra, không đổi điểm số."
       }
     },
     "metrics": {
@@ -932,6 +950,14 @@
       },
       "analogies_correct": {
         "text": "Bạn hoàn thành đúng bao nhiêu trong ba phép tương tự."
+      },
+      "val_bpc": {
+        "text": "Mức \"bất ngờ\" trung bình của mô hình trên đoạn văn để riêng, không dùng để huấn luyện, tính bằng bit mỗi ký tự. Càng thấp càng tốt.",
+        "tip": "Đoán đều giữa 28 ký tự tốn log2(28) ≈ 4,8 bit."
+      },
+      "train_bpc": {
+        "text": "Cùng thước đo đó trên đoạn văn huấn luyện.",
+        "tip": "Thấp hơn nhiều so với tập kiểm định nghĩa là mô hình đã học thuộc lòng."
       }
     }
   },
@@ -945,7 +971,7 @@
       "ch02": "Hồi quy logistic, chỉ số đánh giá, k-NN, cây quyết định, SVM, dữ liệu mất cân bằng.",
       "ch04": "k-Means, DBSCAN, PCA, t-SNE và phát hiện bất thường.",
       "ch05": "Phân rã chuỗi, baseline, cửa sổ trượt, RNN và khoảng dự đoán.",
-      "ch09": "Tokenization, bag-of-words và TF-IDF, word embeddings. Sắp có RNN cho văn bản và Transformer nhỏ.",
+      "ch09": "Tokenization, bag-of-words và TF-IDF, word embeddings, mô hình văn bản n-gram và RNN theo ký tự. Sắp có Transformer nhỏ.",
       "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
       "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng.",
       "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram. Sắp có nhận dạng từ khoá và chuyển giọng nói thành văn bản.",
@@ -1747,6 +1773,26 @@
         "name": "Phép tương tự từ",
         "en": "Word analogy",
         "def": "Câu hỏi kiểu \"man với king như woman với ?\", giải bằng phép cộng trừ vector embedding."
+      },
+      "languageModel": {
+        "name": "Mô hình ngôn ngữ",
+        "en": "Language model",
+        "def": "Mô hình cho xác suất của ký tự hoặc token tiếp theo khi biết phần văn bản phía trước."
+      },
+      "ngram": {
+        "name": "n-gram",
+        "en": "n-gram",
+        "def": "Chuỗi n ký hiệu liên tiếp; mô hình n-gram đoán ký hiệu tiếp theo từ n − 1 ký hiệu trước đó."
+      },
+      "bitsPerChar": {
+        "name": "Bit mỗi ký tự",
+        "en": "Bits per character (BPC)",
+        "def": "Trung bình của −log2 xác suất mà mô hình gán cho ký tự thật tiếp theo. Càng thấp càng tốt."
+      },
+      "temperature": {
+        "name": "Nhiệt độ lấy mẫu",
+        "en": "Temperature",
+        "def": "Tham số làm nhọn (dưới 1) hoặc làm phẳng (trên 1) phân phối xác suất token tiếp theo trước khi lấy mẫu."
       }
     }
   },
@@ -2231,6 +2277,31 @@
     "pick": "Chọn…",
     "check": "Kiểm tra",
     "right": "Chính xác!",
-    "wrong": "Chưa đúng. Hãy thử công cụ tương tự."
+    "wrong": "Chưa đúng. Hãy thử công cụ tương tự.",
+    "charModels": {
+      "ngram": "n-gram (đếm)",
+      "rnn": "RNN"
+    },
+    "order": "Độ dài ngữ cảnh",
+    "orderValue": "n = {n} ({context} ký tự trước)",
+    "hidden": "Số nơ-ron ẩn",
+    "seqLen": "Độ dài lan truyền ngược",
+    "epochs": "Số vòng huấn luyện",
+    "learningRate": "Tốc độ học",
+    "charHints": {
+      "ngram": "Đếm xem ký tự nào theo sau mỗi ngữ cảnh trong văn bản huấn luyện. Ngữ cảnh hiếm sẽ lùi về ngữ cảnh ngắn hơn.",
+      "rnn": "Đọc từng ký tự một và giữ một trạng thái ẩn. Huấn luyện ngay trong trình duyệt, từng vòng một."
+    },
+    "train": "Huấn luyện",
+    "stop": "Dừng",
+    "generated": "Văn bản sinh ra",
+    "generatedHint": "Huấn luyện một mô hình để nó viết, bắt đầu từ \"the \".",
+    "temperature": "Nhiệt độ",
+    "regenerate": "Viết lại",
+    "valBpc": "Bit/ký tự (kiểm định)",
+    "trainBpc": "Bit/ký tự (huấn luyện)",
+    "params": "Số tham số",
+    "curveTitle": "Bit/ký tự kiểm định qua từng vòng",
+    "bpcHint": "Càng thấp càng tốt. Chênh lệch lớn giữa huấn luyện và kiểm định nghĩa là mô hình học thuộc lòng thay vì học quy luật."
   }
 }

@@ -43,6 +43,7 @@ import { spectrogramLab } from './ch07-audio/spectrogram';
 import { framesLab } from './ch08-video/frames';
 import { tfidfLab } from './ch09-nlp/tfidf';
 import { wordEmbeddingsLab } from './ch09-nlp/word-embeddings';
+import { textRnnLab } from './ch09-nlp/text-rnn';
 import { tokenizationLab } from './ch09-nlp/tokenization';
 import { attentionLab } from './ch10-llm/attention';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -59,7 +60,7 @@ export const labs: LabDefinition[] = [
   pixelsLab, convolutionLab, mnistCnnLab, fashionLab, inspectLab, transferLab, detectionLab, adversarialLab,
   samplingAudioLab, spectrogramLab,
   framesLab,
-  tokenizationLab, tfidfLab, wordEmbeddingsLab,
+  tokenizationLab, tfidfLab, wordEmbeddingsLab, textRnnLab,
   attentionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));

@@ -267,7 +267,9 @@
       "motion_iou": "Mean IoU",
       "fps": "Frames per second",
       "vocab_size": "Vocabulary size",
-      "analogies_correct": "Analogies right"
+      "analogies_correct": "Analogies right",
+      "val_bpc": "Validation bits/char",
+      "train_bpc": "Training bits/char"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -512,6 +514,10 @@
     "ch09_word-embeddings": {
       "title": "9.3 Word embeddings",
       "explain": "Word counts treat \"king\" and \"queen\" as completely unrelated. An embedding instead gives each word a dense vector, learned so that words used in similar contexts end up close together.\n\nDirections in that space can carry meaning. The step from \"man\" to \"king\" is about the same as from \"woman\" to \"queen\", so king − man + woman lands near queen. Closeness is measured with cosine similarity: the angle between vectors.\n\nHere the vectors are small and partly hand-made so you can see why it works. Use the tools to explore, then complete the three analogies."
+    },
+    "ch09_text-rnn": {
+      "title": "9.4 Character-level text models",
+      "explain": "A language model predicts the next character (or token) from the text so far. Sample a character, add it to the text, repeat, and the model writes.\n\nAn n-gram model looks only at the last n − 1 characters and counts what came next in the training text. A short context knows too little; a long context has mostly been seen only once, so the model just repeats its training text. An RNN instead squeezes everything it has read into a hidden state, but it needs much more data than these few paragraphs: here it memorizes. Real language models train on billions of characters.\n\nThe score is bits per character on text held out from training: how surprised the model is on average. Find the context length that predicts new text best."
     }
   },
   "Theme": {
@@ -722,6 +728,18 @@
       },
       "textModel": {
         "text": "Nearest centroid compares a message with the average spam and normal message; naive Bayes adds up word probabilities."
+      },
+      "order": {
+        "text": "n of the n-gram: the next character is predicted from the previous n − 1 characters.",
+        "tip": "Longer context sees more, but most long contexts appear only once in a small text."
+      },
+      "seqLen": {
+        "text": "How many steps back the gradient flows during training (truncated backpropagation through time).",
+        "tip": "The RNN can only learn dependencies shorter than this."
+      },
+      "samplingTemperature": {
+        "text": "Below 1 the model picks its most likely characters; above 1 it takes more risks.",
+        "tip": "It changes the generated text, not the score."
       }
     },
     "metrics": {
@@ -932,6 +950,14 @@
       },
       "analogies_correct": {
         "text": "How many of the three analogies you completed correctly."
+      },
+      "val_bpc": {
+        "text": "Average surprise of the model on held-out text it never trained on, in bits per character. Lower is better.",
+        "tip": "Guessing uniformly among the 28 characters costs log2(28) ≈ 4.8 bits."
+      },
+      "train_bpc": {
+        "text": "The same score on the training text.",
+        "tip": "Far below the validation score means the model memorized the training text."
       }
     }
   },
@@ -945,7 +971,7 @@
       "ch02": "Logistic regression, metrics, k-NN, decision trees, SVM, imbalanced data.",
       "ch04": "k-Means, DBSCAN, PCA, t-SNE and anomaly detection.",
       "ch05": "Decomposition, baselines, sliding windows, RNNs and prediction intervals.",
-      "ch09": "Tokenization, bag-of-words and TF-IDF, word embeddings. Text RNNs and small Transformers are coming.",
+      "ch09": "Tokenization, bag-of-words and TF-IDF, word embeddings, character-level n-gram and RNN text models. Small Transformers are coming.",
       "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
       "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples.",
       "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms. Keyword spotting and speech-to-text are coming.",
@@ -1747,6 +1773,26 @@
         "name": "Word analogy",
         "en": "Word analogy",
         "def": "A question like \"man is to king as woman is to ?\", solved with vector arithmetic on embeddings."
+      },
+      "languageModel": {
+        "name": "Language model",
+        "en": "Language model",
+        "def": "A model that gives the probability of the next character or token given the text before it."
+      },
+      "ngram": {
+        "name": "n-gram",
+        "en": "n-gram",
+        "def": "A sequence of n consecutive symbols; an n-gram model predicts the next symbol from the previous n − 1."
+      },
+      "bitsPerChar": {
+        "name": "Bits per character",
+        "en": "Bits per character (BPC)",
+        "def": "Average −log2 of the probability a model gave to each actual next character. Lower is better."
+      },
+      "temperature": {
+        "name": "Sampling temperature",
+        "en": "Temperature",
+        "def": "A setting that sharpens (below 1) or flattens (above 1) the next-token probabilities before sampling."
       }
     }
   },
@@ -2231,6 +2277,31 @@
     "pick": "Choose…",
     "check": "Check",
     "right": "Correct!",
-    "wrong": "Not quite. Try the analogy tool."
+    "wrong": "Not quite. Try the analogy tool.",
+    "charModels": {
+      "ngram": "n-gram (counting)",
+      "rnn": "RNN"
+    },
+    "order": "Context length",
+    "orderValue": "n = {n} ({context} previous chars)",
+    "hidden": "Hidden units",
+    "seqLen": "Backprop length",
+    "epochs": "Epochs",
+    "learningRate": "Learning rate",
+    "charHints": {
+      "ngram": "Counts which character follows each context in the training text. Rare contexts fall back to shorter ones.",
+      "rnn": "Reads one character at a time and keeps a hidden state. Trains in your browser, one epoch at a time."
+    },
+    "train": "Train",
+    "stop": "Stop",
+    "generated": "Generated text",
+    "generatedHint": "Train a model to let it write, starting from \"the \".",
+    "temperature": "Temperature",
+    "regenerate": "Write again",
+    "valBpc": "Validation bits/char",
+    "trainBpc": "Training bits/char",
+    "params": "Parameters",
+    "curveTitle": "Validation bits/char per epoch",
+    "bpcHint": "Lower is better. A big gap between training and validation means the model memorized instead of learning."
   }
 }
