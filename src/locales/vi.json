@@ -195,7 +195,9 @@
       "ch05": "Chương 5 · Chuỗi thời gian",
       "ch09": "Chương 9 · Xử lý ngôn ngữ",
       "ch10": "Chương 10 · Transformer & LLM",
-      "ch06": "Chương 6 · Thị giác máy tính"
+      "ch06": "Chương 6 · Thị giác máy tính",
+      "ch07": "Chương 7 · Âm thanh",
+      "ch08": "Chương 8 · Video & tư thế"
     },
     "explain": "Giải thích",
     "challenge": "Thử thách",
@@ -255,7 +257,17 @@
       "mistakes_found": "Số lỗi tìm được",
       "images_per_class": "Số ảnh mỗi lớp",
       "fooled_ratio": "Tỉ lệ bị lừa",
-      "epsilon": "Độ lớn nhiễu ε"
+      "epsilon": "Độ lớn nhiễu ε",
+      "alias_error": "Sai lệch cao độ",
+      "sample_rate": "Tần số lấy mẫu (Hz)",
+      "snr_db": "SNR (dB)",
+      "bits": "Độ sâu bit",
+      "notes_correct": "Số nốt đúng",
+      "freq_resolution": "Độ phân giải tần số (Hz)",
+      "motion_iou": "IoU trung bình",
+      "fps": "Số khung hình/giây",
+      "vocab_size": "Kích thước bộ từ vựng",
+      "analogies_correct": "Số phép tương tự đúng"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -480,6 +492,26 @@
     "ch06_adversarial": {
       "title": "6.8 Ví dụ đối kháng",
       "explain": "Một mô hình chính xác 98% vẫn có thể bị lừa bởi những thay đổi mắt người không thấy. Fast Gradient Sign Method (FGSM) tính gradient của hàm mất mát theo từng pixel rồi dịch mỗi pixel một lượng nhỏ ε theo hướng gây hại cho mô hình nhiều nhất.\n\nNhiễu ngẫu nhiên cùng độ lớn hầu như vô hại: tấn công hiệu quả vì nó có chủ đích. Đây là lý do các hệ thống thị giác quan trọng phải được kiểm thử với đầu vào đối kháng.\n\nHãy huấn luyện mô hình mục tiêu, so sánh nhiễu ngẫu nhiên với FGSM, và lừa được 90% số ảnh với ε không quá 0,3."
+    },
+    "ch07_sampling": {
+      "title": "7.1 Sóng âm và lấy mẫu",
+      "explain": "Âm thanh là sóng áp suất. Micro biến nó thành điện áp, và máy tính đo điện áp đó nhiều lần mỗi giây: đó là tần số lấy mẫu. Mỗi lần đo được làm tròn về một số mức cố định: đó là độ sâu bit.\n\nLấy mẫu quá chậm thì một âm cao biến thành một âm thấp hơn, sai. Hiện tượng này gọi là aliasing. Quy tắc Nyquist: lấy mẫu nhanh hơn gấp đôi tần số cao nhất. Âm thanh CD dùng 44.100 Hz cho âm tới khoảng 20.000 Hz.\n\nVới âm 1.200 Hz: tìm tần số lấy mẫu vừa giữ đúng cao độ vừa thấp, rồi độ sâu bit nhỏ nhất mà vẫn đạt ít nhất 40 dB. Bấm nút phát để nghe sự khác biệt."
+    },
+    "ch07_spectrogram": {
+      "title": "7.2 FFT và spectrogram",
+      "explain": "Dạng sóng cho thấy áp suất theo thời gian nhưng không cho biết trong đó có những cao độ nào. Biến đổi Fourier (FFT) tách một đoạn âm ngắn thành các tần số tạo nên nó. Làm vậy cho từng khung liên tiếp ta được spectrogram: trục ngang là thời gian, trục dọc là tần số, màu là độ to.\n\nKích thước cửa sổ là một sự đánh đổi. Cửa sổ dài thấy nhiều chu kỳ nên phân biệt được các tần số gần nhau, nhưng nhoè khi âm thay đổi. Cửa sổ ngắn rõ về thời gian nhưng thô về tần số. Các mô hình nhận dạng giọng nói dùng spectrogram (thường theo thang mel, dạng MFCC) làm đầu vào.\n\nĐoạn âm có một giai điệu ba nốt. Đọc vạch sáng thấp nhất (tần số cơ bản) của mỗi nốt rồi gọi tên nó. Có hai nốt chỉ cách nhau 20 Hz."
+    },
+    "ch08_frames": {
+      "title": "8.1 Video là chuỗi khung hình",
+      "explain": "Video là một chuỗi ảnh (khung hình) chiếu nhanh, thường 24 đến 60 khung mỗi giây. Mọi thứ về xử lý ảnh vẫn dùng được, cộng thêm một chiều nữa: thời gian.\n\nCách đơn giản nhất để tìm chuyển động là so sánh các khung. Hiệu giữa hai khung liên tiếp sáng lên ở chỗ có thay đổi, nhưng nó cho thấy cả vị trí cũ lẫn vị trí mới của vật. Nếu camera đứng yên, ta có thể ước lượng ảnh nền trống (trung vị của mọi khung) rồi so mỗi khung với nền đó.\n\nNhiễu cảm biến làm mọi điểm ảnh nhấp nháy một chút, nên cần một ngưỡng để quyết định thay đổi nào là thật. Hãy tìm cấu hình mà các điểm ảnh phát hiện được khớp với quả bóng."
+    },
+    "ch09_tfidf": {
+      "title": "9.2 Bag-of-words và TF-IDF",
+      "explain": "Cách đơn giản nhất để biến văn bản thành số: đếm các từ và bỏ qua thứ tự. Mỗi tin nhắn thành một vector dài, mỗi phần tử ứng với một từ trong bộ từ vựng.\n\nĐếm thô thì những từ như \"the\" hay \"you\", xuất hiện ở khắp nơi, có trọng số lớn nhất. TF-IDF nhân mỗi số đếm với độ hiếm của từ trên toàn bộ tin nhắn, nên những từ đặc trưng như \"prize\" nổi bật lên. Chuyển chữ thường và bỏ từ dừng giúp thu nhỏ bộ từ vựng.\n\nHãy xây bộ lọc tin rác đạt F1 0,9, rồi đạt 0,95 với bộ từ vựng nhỏ hơn. Mỗi tin nhắn kiểm tra đều chứa một câu mà mô hình chưa thấy khi huấn luyện."
+    },
+    "ch09_word-embeddings": {
+      "title": "9.3 Word embeddings",
+      "explain": "Đếm từ thì coi \"king\" và \"queen\" là hai thứ chẳng liên quan. Embedding thì cho mỗi từ một vector dày đặc, được học sao cho các từ dùng trong ngữ cảnh giống nhau nằm gần nhau.\n\nCác hướng trong không gian đó có thể mang ý nghĩa. Bước đi từ \"man\" tới \"king\" gần giống bước từ \"woman\" tới \"queen\", nên king − man + woman rơi gần queen. Độ gần được đo bằng độ tương đồng cosine: góc giữa hai vector.\n\nỞ đây các vector nhỏ và một phần được đặt bằng tay để bạn thấy vì sao cách này hoạt động. Dùng các công cụ để khám phá, rồi hoàn thành ba phép tương tự."
     }
   },
   "Theme": {
@@ -655,6 +687,41 @@
       },
       "repeats": {
         "text": "Số lần lặp lại thí nghiệm lấy mẫu; càng nhiều thì biểu đồ càng mịn."
+      },
+      "freq": {
+        "text": "Cao độ của âm, đơn vị hertz (số dao động mỗi giây)."
+      },
+      "sampleRate": {
+        "text": "Micro đo sóng bao nhiêu lần mỗi giây.",
+        "tip": "Tần số cao hơn một nửa giá trị này sẽ gập lại thành một cao độ thấp hơn, sai."
+      },
+      "bits": {
+        "text": "Số bit lưu mỗi lần đo. Nhiều bit thì nhiều mức hơn, ít nhiễu làm tròn hơn."
+      },
+      "windowSize": {
+        "text": "Số mẫu trong mỗi khung FFT.",
+        "tip": "Cửa sổ dài tách được các nốt gần nhau nhưng làm nhoè thay đổi nhanh."
+      },
+      "window": {
+        "text": "Hình dạng làm mờ dần hai đầu mỗi khung trước khi tính FFT.",
+        "tip": "Cửa sổ Hann giảm hiện tượng một đỉnh tràn sang các tần số bên cạnh."
+      },
+      "fps": {
+        "text": "Giữ lại bao nhiêu khung hình mỗi giây từ bản ghi 30 fps.",
+        "tip": "Ít khung hơn: ít dữ liệu hơn, vật nhảy xa hơn giữa hai khung."
+      },
+      "motionMethod": {
+        "text": "So mỗi khung với khung trước, hoặc với ảnh nền trống ước lượng được."
+      },
+      "motionThreshold": {
+        "text": "Mức thay đổi độ sáng mà trên đó một điểm ảnh được coi là đang chuyển động.",
+        "tip": "Quá thấp sẽ bắt cả nhiễu cảm biến; quá cao sẽ mất vật."
+      },
+      "weighting": {
+        "text": "Cách đếm mỗi từ: có hay không, xuất hiện mấy lần, hoặc TF-IDF (số lần × độ hiếm)."
+      },
+      "textModel": {
+        "text": "Tâm gần nhất so tin nhắn với tin rác trung bình và tin thường trung bình; Naive Bayes cộng dồn xác suất của từng từ."
       }
     },
     "metrics": {
@@ -828,6 +895,43 @@
       },
       "epsilon": {
         "text": "Độ thay đổi lớn nhất của một pixel (pixel trong khoảng 0..1). Càng nhỏ càng khó nhìn thấy."
+      },
+      "alias_error": {
+        "text": "Tần số nghe được sau khi lấy mẫu lệch bao nhiêu so với âm thật, tính theo tỉ lệ. 0 nghĩa là không bị aliasing.",
+        "tip": "Lấy mẫu nhanh hơn gấp đôi tần số cao nhất (tần số Nyquist)."
+      },
+      "sample_rate": {
+        "text": "Số mẫu đo mỗi giây, đơn vị hertz.",
+        "tip": "Càng cao càng tốn dung lượng; chỉ cần nhỉnh hơn gấp đôi tần số cao nhất."
+      },
+      "snr_db": {
+        "text": "Tỉ số tín hiệu trên nhiễu sau khi làm tròn mỗi mẫu về các mức có sẵn, đơn vị decibel.",
+        "tip": "Mỗi bit thêm vào được khoảng 6 dB."
+      },
+      "bits": {
+        "text": "Số bit lưu mỗi mẫu; có 2^bits mức.",
+        "tip": "CD dùng 16 bit, cuộc gọi điện thoại khoảng 8 bit."
+      },
+      "notes_correct": {
+        "text": "Bạn gọi đúng bao nhiêu trong ba nốt của giai điệu."
+      },
+      "freq_resolution": {
+        "text": "Độ rộng một ô tần số: tần số lấy mẫu ÷ kích thước cửa sổ.",
+        "tip": "Càng nhỏ càng rõ về tần số nhưng càng nhoè về thời gian."
+      },
+      "motion_iou": {
+        "text": "Độ trùng khớp giữa các điểm ảnh phát hiện chuyển động và quả bóng thật, trung bình qua các khung hình. 1 là khớp hoàn toàn.",
+        "tip": "Giao trên hợp: số điểm ảnh chung ÷ số điểm ảnh thuộc ít nhất một mặt nạ."
+      },
+      "fps": {
+        "text": "Số khung hình giữ lại cho mỗi giây video."
+      },
+      "vocab_size": {
+        "text": "Số từ khác nhau mà mô hình dùng làm đặc trưng.",
+        "tip": "Chuyển chữ thường và bỏ từ dừng giúp thu nhỏ con số này."
+      },
+      "analogies_correct": {
+        "text": "Bạn hoàn thành đúng bao nhiêu trong ba phép tương tự."
       }
     }
   },
@@ -841,9 +945,11 @@
       "ch02": "Hồi quy logistic, chỉ số đánh giá, k-NN, cây quyết định, SVM, dữ liệu mất cân bằng.",
       "ch04": "k-Means, DBSCAN, PCA, t-SNE và phát hiện bất thường.",
       "ch05": "Phân rã chuỗi, baseline, cửa sổ trượt, RNN và khoảng dự đoán.",
-      "ch09": "Tokenization; sắp có TF-IDF, word embeddings và RNN cho văn bản.",
+      "ch09": "Tokenization, bag-of-words và TF-IDF, word embeddings. Sắp có RNN cho văn bản và Transformer nhỏ.",
       "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
-      "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng."
+      "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng.",
+      "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram. Sắp có nhận dạng từ khoá và chuyển giọng nói thành văn bản.",
+      "ch08": "Khung hình, tốc độ khung hình và phát hiện chuyển động. Sắp có ước lượng tư thế và cử chỉ tay."
     }
   },
   "Backprop": {
@@ -1576,6 +1682,71 @@
         "name": "FGSM",
         "en": "Fast Gradient Sign Method",
         "def": "Cách tấn công dịch mỗi giá trị đầu vào một lượng ε theo dấu của gradient hàm mất mát."
+      },
+      "samplingRate": {
+        "name": "Tần số lấy mẫu",
+        "en": "Sampling rate",
+        "def": "Số lần đo một tín hiệu liên tục trong mỗi giây, đơn vị hertz."
+      },
+      "aliasing": {
+        "name": "Aliasing (chồng phổ)",
+        "en": "Aliasing",
+        "def": "Tần số cao hơn một nửa tần số lấy mẫu hiện ra thành một tần số thấp hơn, sai."
+      },
+      "bitDepth": {
+        "name": "Độ sâu bit",
+        "en": "Bit depth",
+        "def": "Số bit cho mỗi mẫu; quyết định mỗi lần đo được làm tròn mịn tới đâu."
+      },
+      "fft": {
+        "name": "Biến đổi Fourier nhanh (FFT)",
+        "en": "Fast Fourier transform (FFT)",
+        "def": "Thuật toán nhanh tách một tín hiệu thành các tần số tạo nên nó."
+      },
+      "spectrogram": {
+        "name": "Spectrogram (phổ đồ)",
+        "en": "Spectrogram",
+        "def": "Hình ảnh của âm thanh: ngang là thời gian, dọc là tần số, màu là độ to."
+      },
+      "fps": {
+        "name": "Tốc độ khung hình (FPS)",
+        "en": "Frames per second (FPS)",
+        "def": "Số ảnh mỗi giây trong một video."
+      },
+      "backgroundSubtraction": {
+        "name": "Trừ nền",
+        "en": "Background subtraction",
+        "def": "Tìm vật chuyển động bằng cách so mỗi khung hình với ảnh ước lượng của cảnh tĩnh."
+      },
+      "bagOfWords": {
+        "name": "Túi từ (bag-of-words)",
+        "en": "Bag-of-words",
+        "def": "Biểu diễn văn bản bằng số lần xuất hiện của mỗi từ, bỏ qua thứ tự."
+      },
+      "tfidf": {
+        "name": "TF-IDF",
+        "en": "Term frequency–inverse document frequency",
+        "def": "Số lần một từ xuất hiện trong văn bản nhân với trọng số lớn cho những từ chỉ có ở ít văn bản."
+      },
+      "stopWords": {
+        "name": "Từ dừng",
+        "en": "Stop words",
+        "def": "Những từ rất phổ biến (the, is, you) thường bị bỏ đi trước khi đếm."
+      },
+      "naiveBayes": {
+        "name": "Naive Bayes",
+        "en": "Naive Bayes",
+        "def": "Bộ phân loại cộng dồn bằng chứng của từng từ, giả định các từ độc lập với nhau khi biết lớp."
+      },
+      "cosineSimilarity": {
+        "name": "Độ tương đồng cosine",
+        "en": "Cosine similarity",
+        "def": "Độ giống nhau của hai vector dựa trên góc giữa chúng: 1 là cùng hướng, 0 là không liên quan."
+      },
+      "analogy": {
+        "name": "Phép tương tự từ",
+        "en": "Word analogy",
+        "def": "Câu hỏi kiểu \"man với king như woman với ?\", giải bằng phép cộng trừ vector embedding."
       }
     }
   },
@@ -1952,5 +2123,114 @@
     "step": "bước",
     "noCurves": "Các lần chạy này không có đường cong; hãy so sánh chỉ số cuối cùng.",
     "compare": "Chỉ số cuối cùng"
+  },
+  "Audio": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "challenge": "Thử thách",
+    "freq": "Tần số âm",
+    "sampleRate": "Tần số lấy mẫu",
+    "bits": "Độ sâu bit",
+    "bitsValue": "{bits} bit ({levels} mức)",
+    "waveHint": "Tần số trên {nyquist} Hz (một nửa tần số lấy mẫu) sẽ gập lại thành cao độ thấp hơn.",
+    "playOriginal": "Phát âm gốc",
+    "playSampled": "Phát âm đã lấy mẫu",
+    "waveform": "Dạng sóng (3 ms đầu)",
+    "waveLegend": "Xám: sóng thật. Chấm: các mẫu, đã làm tròn về các mức có sẵn. Nét đứt đỏ: sóng thấp hơn đi qua đúng các mẫu đó (alias).",
+    "heard": "Tần số nghe được",
+    "nyquist": "Tần số Nyquist",
+    "snr": "Tín hiệu trên nhiễu",
+    "windowSize": "Kích thước cửa sổ",
+    "windowValue": "{n} mẫu ({ms} ms)",
+    "window": "Hình dạng cửa sổ",
+    "windows": {
+      "rect": "Chữ nhật",
+      "hann": "Hann"
+    },
+    "resolution": "Độ phân giải tần số",
+    "spectroHint": "Tần số lấy mẫu 8.000 Hz; hiển thị 0–1.000 Hz. Mỗi nốt có một tần số cơ bản và các hoạ âm mờ hơn ở 2× và 3× tần số đó.",
+    "playMelody": "Phát giai điệu",
+    "spectrogram": "Spectrogram",
+    "hoverAt": "t = {time} s · {freq} Hz · to nhất tại đây: {peak} Hz",
+    "hoverHint": "Di chuột lên spectrogram để đọc thời gian và tần số.",
+    "notesPrompt": "Giai điệu chơi ba nốt nào? Dùng bảng nốt dưới spectrogram.",
+    "note": "Nốt {n}",
+    "pick": "Chọn…",
+    "check": "Kiểm tra",
+    "right": "Chính xác!",
+    "wrong": "Chưa đúng. Hãy xem lại vạch sáng thấp nhất."
+  },
+  "Video": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "fps": "Tốc độ khung hình",
+    "fpsValue": "{fps} khung/giây",
+    "method": "Phương pháp",
+    "methods": {
+      "diff": "Hiệu hai khung",
+      "background": "Trừ nền"
+    },
+    "threshold": "Ngưỡng",
+    "blur": "Làm mờ trước khi so",
+    "hints": {
+      "diff": "So mỗi khung với khung giữ lại ngay trước. Vật chuyển động hiện ra hai lần: chỗ cũ và chỗ mới.",
+      "background": "So mỗi khung với trung vị từng điểm ảnh của mọi khung, ảnh này không còn quả bóng."
+    },
+    "frames": "Khung hình",
+    "frameAt": "Khung {n} ({time} s)",
+    "diffLabel": "Hiệu với khung trước",
+    "bgLabel": "Hiệu với ảnh nền",
+    "maskLabel": "Điểm ảnh chuyển động (IoU {iou})",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "scrub": "Khung",
+    "maskLegend": "Xanh đậm: phát hiện đúng là bóng. Đỏ: phát hiện nhầm. Xanh nhạt: điểm ảnh của bóng bị bỏ sót.",
+    "meanIou": "IoU trung bình",
+    "framesUsed": "Số khung đã so",
+    "stepPx": "Bóng dịch mỗi khung"
+  },
+  "Nlp": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "challenge": "Thử thách",
+    "lowercase": "Chuyển chữ thường",
+    "stopwords": "Bỏ từ dừng",
+    "weighting": "Cách tính trọng số từ",
+    "weightings": {
+      "binary": "Có / không",
+      "count": "Số lần",
+      "tfidf": "TF-IDF"
+    },
+    "model": "Mô hình",
+    "models": {
+      "centroid": "Tâm gần nhất",
+      "nb": "Naive Bayes"
+    },
+    "threshold": "Ngưỡng quyết định",
+    "hints": {
+      "centroid": "Là tin rác nếu tin nhắn giống (cosine) tin rác trung bình hơn tin thường trung bình, có dịch theo ngưỡng.",
+      "nb": "Cộng dồn mức độ mỗi từ hay gặp trong tin rác hơn tin thường; ngưỡng đặt trên log-odds."
+    },
+    "testMessages": "Tin nhắn kiểm tra ({n})",
+    "spam": "rác",
+    "ham": "thường",
+    "missed": "bỏ sót tin rác",
+    "falseAlarm": "báo nhầm",
+    "vocab": "Bộ từ vựng",
+    "precision": "Độ chính xác (precision)",
+    "recall": "Độ phủ (recall)",
+    "topWords": "Những từ đẩy mạnh nhất về phía tin rác",
+    "map": "Bản đồ từ (PCA, 2D)",
+    "mapHint": "Vector 13 chiều của mỗi từ được chiếu xuống 2D. Bấm vào một từ để xem các từ gần nó nhất.",
+    "tools": "Công cụ vector",
+    "nearestTo": "Các từ gần nhất với",
+    "analogyHint": "Phép tương tự: a với b như c với ?, tìm bằng từ gần nhất với b − a + c.",
+    "analogyLine": "{b} − {a} + {c} ≈",
+    "analogyPrompt": "Hoàn thành từng phép tương tự.",
+    "question": "{a} : {b} = {c} : ?",
+    "pick": "Chọn…",
+    "check": "Kiểm tra",
+    "right": "Chính xác!",
+    "wrong": "Chưa đúng. Hãy thử công cụ tương tự."
   }
 }

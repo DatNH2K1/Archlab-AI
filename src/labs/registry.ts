@@ -38,6 +38,11 @@ import { inspectLab } from './ch06-vision/what-model-sees';
 import { transferLab } from './ch06-vision/transfer';
 import { detectionLab } from './ch06-vision/detection';
 import { adversarialLab } from './ch06-vision/adversarial';
+import { samplingAudioLab } from './ch07-audio/sampling';
+import { spectrogramLab } from './ch07-audio/spectrogram';
+import { framesLab } from './ch08-video/frames';
+import { tfidfLab } from './ch09-nlp/tfidf';
+import { wordEmbeddingsLab } from './ch09-nlp/word-embeddings';
 import { tokenizationLab } from './ch09-nlp/tokenization';
 import { attentionLab } from './ch10-llm/attention';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -52,7 +57,10 @@ export const labs: LabDefinition[] = [
   kmeansLab, dbscanLab, pcaLab, tsneLab, anomalyLab,
   decompositionLab, baselineLab, slidingWindowLab, rnnLab, intervalsLab,
   pixelsLab, convolutionLab, mnistCnnLab, fashionLab, inspectLab, transferLab, detectionLab, adversarialLab,
-  tokenizationLab, attentionLab];
+  samplingAudioLab, spectrogramLab,
+  framesLab,
+  tokenizationLab, tfidfLab, wordEmbeddingsLab,
+  attentionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));
 
@@ -74,7 +82,7 @@ export function labNeighbors(id: string) {
 
 /** Chapter outlines for the Learn index; a chapter with no labs yet is shown as coming soon. */
 export type OutlineLab = { id: string; path: string; stars: number };
-export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch09', 'ch10'] as const).map((chapter) => ({
+export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10'] as const).map((chapter) => ({
   chapter,
   labs: parsed.filter((l) => l.chapter === chapter).map((l) => ({ id: l.id, path: labPath(l), stars: starCount(l) })),
 }));

@@ -11,6 +11,9 @@ import type { AttentionConfig, TokenizeConfig } from '@/engine/language';
 import type { DecomposeConfig, ForecastConfig } from '@/engine/timeseries';
 import type { AnomalyConfig, ClusterConfig, EmbedConfig, PcaConfig } from '@/engine/unsupervised';
 import type { AdversarialConfig, CnnConfig, ConvolveConfig, DetectConfig, PixelsConfig, TransferConfig } from '@/engine/vision';
+import type { SpectroConfig, WaveConfig } from '@/engine/audio';
+import type { EmbedLabConfig, SpamConfig } from '@/engine/nlp';
+import type { MotionConfig } from '@/engine/video';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
 import { DescentPlayground } from '../playground/DescentPlayground';
@@ -44,6 +47,11 @@ const InspectPlayground = dynamic(() => import('../playground/VisionPlayground')
 const TransferPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.TransferPlayground), { ssr: false, loading: placeholder });
 const DetectPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.DetectPlayground), { ssr: false, loading: placeholder });
 const AdversarialPlayground = dynamic(() => import('../playground/VisionPlayground').then((m) => m.AdversarialPlayground), { ssr: false, loading: placeholder });
+const WavePlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.WavePlayground), { ssr: false, loading: placeholder });
+const SpectroPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.SpectroPlayground), { ssr: false, loading: placeholder });
+const MotionPlayground = dynamic(() => import('../playground/VideoPlayground').then((m) => m.MotionPlayground), { ssr: false, loading: placeholder });
+const SpamPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.SpamPlayground), { ssr: false, loading: placeholder });
+const WordVecPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.WordVecPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -58,7 +66,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything, and
   // their runs are saved with a button instead of on every slider move.
-  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial'].includes(lab.playground);
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam'].includes(lab.playground);
   const configRef = useRef<unknown>(null);
   const [saved, setSaved] = useState(false);
   const save = useCallback((m: Metrics, curve?: Run['curve']) => {
@@ -144,6 +152,11 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'transfer' && <TransferPlayground {...props} initialConfig={initialConfig as TransferConfig} locked={lab.locked as (keyof TransferConfig)[]} />}
       {lab.playground === 'detect' && <DetectPlayground {...props} initialConfig={initialConfig as DetectConfig} locked={lab.locked as (keyof DetectConfig)[]} />}
       {lab.playground === 'adversarial' && <AdversarialPlayground {...props} initialConfig={initialConfig as AdversarialConfig} locked={lab.locked as (keyof AdversarialConfig)[]} />}
+      {lab.playground === 'wave' && <WavePlayground {...props} initialConfig={initialConfig as WaveConfig} locked={lab.locked as (keyof WaveConfig)[]} />}
+      {lab.playground === 'spectro' && <SpectroPlayground {...props} initialConfig={initialConfig as SpectroConfig} locked={lab.locked as (keyof SpectroConfig)[]} />}
+      {lab.playground === 'motion' && <MotionPlayground {...props} initialConfig={initialConfig as MotionConfig} locked={lab.locked as (keyof MotionConfig)[]} />}
+      {lab.playground === 'spam' && <SpamPlayground {...props} initialConfig={initialConfig as SpamConfig} locked={lab.locked as (keyof SpamConfig)[]} />}
+      {lab.playground === 'wordvec' && <WordVecPlayground {...props} initialConfig={initialConfig as EmbedLabConfig} locked={lab.locked as (keyof EmbedLabConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

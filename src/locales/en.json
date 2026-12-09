@@ -195,7 +195,9 @@
       "ch05": "Chapter 5 · Time series",
       "ch09": "Chapter 9 · Natural language processing",
       "ch10": "Chapter 10 · Transformers & LLMs",
-      "ch06": "Chapter 6 · Computer vision"
+      "ch06": "Chapter 6 · Computer vision",
+      "ch07": "Chapter 7 · Audio",
+      "ch08": "Chapter 8 · Video & pose"
     },
     "explain": "Explanation",
     "challenge": "Challenge",
@@ -255,7 +257,17 @@
       "mistakes_found": "Mistakes found",
       "images_per_class": "Images per class",
       "fooled_ratio": "Fooled ratio",
-      "epsilon": "Perturbation size ε"
+      "epsilon": "Perturbation size ε",
+      "alias_error": "Pitch error",
+      "sample_rate": "Sampling rate (Hz)",
+      "snr_db": "SNR (dB)",
+      "bits": "Bit depth",
+      "notes_correct": "Notes right",
+      "freq_resolution": "Frequency resolution (Hz)",
+      "motion_iou": "Mean IoU",
+      "fps": "Frames per second",
+      "vocab_size": "Vocabulary size",
+      "analogies_correct": "Analogies right"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -480,6 +492,26 @@
     "ch06_adversarial": {
       "title": "6.8 Adversarial examples",
       "explain": "A model that is 98% accurate can be fooled by changes a human cannot see. The Fast Gradient Sign Method (FGSM) computes the gradient of the loss with respect to the pixels and moves every pixel by a small ε in the direction that hurts the model most.\n\nRandom noise of the same size barely matters: the attack works because it is aimed. This is why safety-critical vision systems are tested against adversarial inputs.\n\nTrain the target model, compare random noise with FGSM, and fool 90% of the images with ε at most 0.3."
+    },
+    "ch07_sampling": {
+      "title": "7.1 Sound waves and sampling",
+      "explain": "Sound is a pressure wave. A microphone turns it into a voltage, and the computer measures that voltage many times per second: the sampling rate. Each measurement is rounded to a fixed number of levels: the bit depth.\n\nSample too slowly and a high tone turns into a lower, wrong one. This is aliasing. The rule (Nyquist): sample more than twice the highest frequency. CD audio uses 44,100 Hz for sounds up to about 20,000 Hz.\n\nFor the 1,200 Hz tone: find a sampling rate that keeps the right pitch while staying low, then the smallest bit depth that still gives at least 40 dB. Listen to the difference with the play buttons."
+    },
+    "ch07_spectrogram": {
+      "title": "7.2 FFT and spectrogram",
+      "explain": "A waveform shows pressure over time, but not which pitches are in it. The Fourier transform (FFT) breaks a short piece of sound into the frequencies it contains. Doing this for frame after frame gives a spectrogram: time across, frequency up, loudness as colour.\n\nThe window size is a trade-off. A long window sees many cycles and tells close frequencies apart, but blurs when things change. A short window is sharp in time but coarse in frequency. Speech models use spectrograms (often on the mel scale, as MFCCs) as their input.\n\nA melody of three notes is hidden in the clip. Read each note's lowest bright line (the fundamental) and name it. Two of the notes are only 20 Hz apart."
+    },
+    "ch08_frames": {
+      "title": "8.1 Video as frames",
+      "explain": "A video is a sequence of images (frames) shown quickly, usually 24 to 60 per second. Everything from image processing still applies, plus one more dimension: time.\n\nThe simplest way to find motion is to compare frames. The difference between two consecutive frames lights up where something changed, but it shows both the old and the new position of a moving object. If the camera is still, you can estimate the empty background (the median of all frames) and compare each frame with it instead.\n\nSensor noise makes every pixel flicker a little, so a threshold decides what counts as a real change. Find a setting where the detected pixels match the ball."
+    },
+    "ch09_tfidf": {
+      "title": "9.2 Bag-of-words and TF-IDF",
+      "explain": "The simplest way to turn text into numbers: count the words and forget their order. Each message becomes a long vector with one entry per word in the vocabulary.\n\nRaw counts give the most weight to words like \"the\" and \"you\", which appear everywhere. TF-IDF multiplies each count by how rare the word is across messages, so distinctive words such as \"prize\" stand out. Lowercasing and removing stop words shrink the vocabulary.\n\nBuild a spam filter that reaches F1 0.9, then reach 0.95 with a smaller vocabulary. Every test message contains a sentence the model never saw while training."
+    },
+    "ch09_word-embeddings": {
+      "title": "9.3 Word embeddings",
+      "explain": "Word counts treat \"king\" and \"queen\" as completely unrelated. An embedding instead gives each word a dense vector, learned so that words used in similar contexts end up close together.\n\nDirections in that space can carry meaning. The step from \"man\" to \"king\" is about the same as from \"woman\" to \"queen\", so king − man + woman lands near queen. Closeness is measured with cosine similarity: the angle between vectors.\n\nHere the vectors are small and partly hand-made so you can see why it works. Use the tools to explore, then complete the three analogies."
     }
   },
   "Theme": {
@@ -655,6 +687,41 @@
       },
       "repeats": {
         "text": "How many times the sampling experiment is repeated; more gives a smoother chart."
+      },
+      "freq": {
+        "text": "Pitch of the tone, in hertz (vibrations per second)."
+      },
+      "sampleRate": {
+        "text": "How many times per second the microphone measures the wave.",
+        "tip": "Frequencies above half of it fold back as a wrong, lower pitch."
+      },
+      "bits": {
+        "text": "How many bits store each measurement. More bits, finer levels, less rounding noise."
+      },
+      "windowSize": {
+        "text": "Number of samples in each FFT frame.",
+        "tip": "Long windows separate close notes but smear fast changes."
+      },
+      "window": {
+        "text": "Shape that fades each frame in and out before the FFT.",
+        "tip": "Hann reduces the leakage of a peak into neighbouring frequencies."
+      },
+      "fps": {
+        "text": "How many frames per second are kept from the 30 fps recording.",
+        "tip": "Fewer frames: less data, bigger jumps between frames."
+      },
+      "motionMethod": {
+        "text": "Compare each frame with the previous one, or with an estimate of the empty background."
+      },
+      "motionThreshold": {
+        "text": "Brightness change above which a pixel counts as moving.",
+        "tip": "Too low catches sensor noise; too high loses the object."
+      },
+      "weighting": {
+        "text": "How each word is counted: present or not, how many times, or TF-IDF (count × rarity)."
+      },
+      "textModel": {
+        "text": "Nearest centroid compares a message with the average spam and normal message; naive Bayes adds up word probabilities."
       }
     },
     "metrics": {
@@ -828,6 +895,43 @@
       },
       "epsilon": {
         "text": "Largest change of any pixel (pixels range 0..1). Smaller is harder to see."
+      },
+      "alias_error": {
+        "text": "How far the frequency you hear after sampling is from the real tone, as a share of the tone. 0 means no aliasing.",
+        "tip": "Sample faster than twice the highest frequency (the Nyquist rate)."
+      },
+      "sample_rate": {
+        "text": "Samples taken per second, in hertz.",
+        "tip": "Higher costs more storage; just above twice the highest frequency is enough."
+      },
+      "snr_db": {
+        "text": "Signal-to-noise ratio after rounding each sample to the available levels, in decibels.",
+        "tip": "Each extra bit adds about 6 dB."
+      },
+      "bits": {
+        "text": "Bits used to store each sample; 2^bits levels.",
+        "tip": "CDs use 16 bits, phone calls about 8."
+      },
+      "notes_correct": {
+        "text": "How many of the three melody notes you named correctly."
+      },
+      "freq_resolution": {
+        "text": "Width of one frequency bin: sampling rate ÷ window size.",
+        "tip": "Smaller is sharper in frequency but blurrier in time."
+      },
+      "motion_iou": {
+        "text": "Overlap between the detected moving pixels and the real ball, averaged over frames. 1 is a perfect match.",
+        "tip": "Intersection over union: shared pixels ÷ pixels in either mask."
+      },
+      "fps": {
+        "text": "Frames kept per second of video."
+      },
+      "vocab_size": {
+        "text": "Number of distinct words the model keeps as features.",
+        "tip": "Lowercasing and dropping stop words shrink it."
+      },
+      "analogies_correct": {
+        "text": "How many of the three analogies you completed correctly."
       }
     }
   },
@@ -841,9 +945,11 @@
       "ch02": "Logistic regression, metrics, k-NN, decision trees, SVM, imbalanced data.",
       "ch04": "k-Means, DBSCAN, PCA, t-SNE and anomaly detection.",
       "ch05": "Decomposition, baselines, sliding windows, RNNs and prediction intervals.",
-      "ch09": "Tokenization; TF-IDF, word embeddings and text RNNs are coming.",
+      "ch09": "Tokenization, bag-of-words and TF-IDF, word embeddings. Text RNNs and small Transformers are coming.",
       "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
-      "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples."
+      "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples.",
+      "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms. Keyword spotting and speech-to-text are coming.",
+      "ch08": "Frames, frame rate and motion detection. Pose estimation and gestures are coming."
     }
   },
   "Backprop": {
@@ -1576,6 +1682,71 @@
         "name": "FGSM",
         "en": "Fast Gradient Sign Method",
         "def": "An attack that moves every input value by ε in the sign direction of the loss gradient."
+      },
+      "samplingRate": {
+        "name": "Sampling rate",
+        "en": "Sampling rate",
+        "def": "How many times per second a continuous signal is measured, in hertz."
+      },
+      "aliasing": {
+        "name": "Aliasing",
+        "en": "Aliasing",
+        "def": "A frequency above half the sampling rate showing up as a false, lower frequency."
+      },
+      "bitDepth": {
+        "name": "Bit depth",
+        "en": "Bit depth",
+        "def": "Number of bits per sample; it sets how finely each measurement is rounded."
+      },
+      "fft": {
+        "name": "Fast Fourier transform (FFT)",
+        "en": "Fast Fourier transform (FFT)",
+        "def": "A fast algorithm that splits a signal into the frequencies it contains."
+      },
+      "spectrogram": {
+        "name": "Spectrogram",
+        "en": "Spectrogram",
+        "def": "A picture of a sound: time across, frequency up, and loudness as colour."
+      },
+      "fps": {
+        "name": "Frame rate (FPS)",
+        "en": "Frames per second (FPS)",
+        "def": "How many images per second a video contains."
+      },
+      "backgroundSubtraction": {
+        "name": "Background subtraction",
+        "en": "Background subtraction",
+        "def": "Finding moving objects by comparing each frame with an estimate of the static scene."
+      },
+      "bagOfWords": {
+        "name": "Bag-of-words",
+        "en": "Bag-of-words",
+        "def": "Representing a text by how often each word appears, ignoring word order."
+      },
+      "tfidf": {
+        "name": "TF-IDF",
+        "en": "Term frequency–inverse document frequency",
+        "def": "A word's count in a document times a weight that is high for words appearing in few documents."
+      },
+      "stopWords": {
+        "name": "Stop words",
+        "en": "Stop words",
+        "def": "Very common words (the, is, you) often removed before counting."
+      },
+      "naiveBayes": {
+        "name": "Naive Bayes",
+        "en": "Naive Bayes",
+        "def": "A classifier that adds up per-word evidence, assuming words are independent given the class."
+      },
+      "cosineSimilarity": {
+        "name": "Cosine similarity",
+        "en": "Cosine similarity",
+        "def": "Similarity of two vectors from the angle between them: 1 for the same direction, 0 for unrelated."
+      },
+      "analogy": {
+        "name": "Word analogy",
+        "en": "Word analogy",
+        "def": "A question like \"man is to king as woman is to ?\", solved with vector arithmetic on embeddings."
       }
     }
   },
@@ -1952,5 +2123,114 @@
     "step": "step",
     "noCurves": "These runs have no curve; compare their final metrics instead.",
     "compare": "Final metrics"
+  },
+  "Audio": {
+    "controls": "Controls",
+    "results": "Results",
+    "challenge": "Challenge",
+    "freq": "Tone frequency",
+    "sampleRate": "Sampling rate",
+    "bits": "Bit depth",
+    "bitsValue": "{bits} bits ({levels} levels)",
+    "waveHint": "Frequencies above {nyquist} Hz (half the sampling rate) fold back to a lower pitch.",
+    "playOriginal": "Play original",
+    "playSampled": "Play sampled",
+    "waveform": "Waveform (first 3 ms)",
+    "waveLegend": "Grey: the real wave. Dots: the samples, rounded to the available levels. Red dashes: the lower wave that fits the same samples (the alias).",
+    "heard": "Frequency heard",
+    "nyquist": "Nyquist frequency",
+    "snr": "Signal-to-noise",
+    "windowSize": "Window size",
+    "windowValue": "{n} samples ({ms} ms)",
+    "window": "Window shape",
+    "windows": {
+      "rect": "Rectangular",
+      "hann": "Hann"
+    },
+    "resolution": "Frequency resolution",
+    "spectroHint": "Sampling rate 8,000 Hz; showing 0–1,000 Hz. Each note has a fundamental and fainter harmonics at 2× and 3× its frequency.",
+    "playMelody": "Play melody",
+    "spectrogram": "Spectrogram",
+    "hoverAt": "t = {time} s · {freq} Hz · loudest here: {peak} Hz",
+    "hoverHint": "Hover over the spectrogram to read time and frequency.",
+    "notesPrompt": "Which three notes does the melody play? Use the note table under the spectrogram.",
+    "note": "Note {n}",
+    "pick": "Choose…",
+    "check": "Check",
+    "right": "Correct!",
+    "wrong": "Not quite. Look at the lowest bright line again."
+  },
+  "Video": {
+    "controls": "Controls",
+    "results": "Results",
+    "fps": "Frame rate",
+    "fpsValue": "{fps} fps",
+    "method": "Method",
+    "methods": {
+      "diff": "Frame difference",
+      "background": "Background subtraction"
+    },
+    "threshold": "Threshold",
+    "blur": "Blur before comparing",
+    "hints": {
+      "diff": "Compares each frame with the previous kept frame. A moving object shows up twice: where it was and where it is.",
+      "background": "Compares each frame with the per-pixel median of all frames, which hides the moving ball."
+    },
+    "frames": "Frames",
+    "frameAt": "Frame {n} ({time} s)",
+    "diffLabel": "Difference from previous frame",
+    "bgLabel": "Difference from background",
+    "maskLabel": "Moving pixels (IoU {iou})",
+    "play": "Play",
+    "pause": "Pause",
+    "scrub": "Frame",
+    "maskLegend": "Green: detected and really the ball. Red: false detection. Pale green: ball pixels missed.",
+    "meanIou": "Mean IoU",
+    "framesUsed": "Frames compared",
+    "stepPx": "Ball moves per frame"
+  },
+  "Nlp": {
+    "controls": "Controls",
+    "results": "Results",
+    "challenge": "Challenge",
+    "lowercase": "Lowercase",
+    "stopwords": "Remove stop words",
+    "weighting": "Word weighting",
+    "weightings": {
+      "binary": "Present / absent",
+      "count": "Count",
+      "tfidf": "TF-IDF"
+    },
+    "model": "Model",
+    "models": {
+      "centroid": "Nearest centroid",
+      "nb": "Naive Bayes"
+    },
+    "threshold": "Decision threshold",
+    "hints": {
+      "centroid": "Spam if the message is more similar (cosine) to the average spam than to the average normal message, shifted by the threshold.",
+      "nb": "Adds up how much more likely each word is in spam than in normal messages; the threshold is on the log-odds."
+    },
+    "testMessages": "Test messages ({n})",
+    "spam": "spam",
+    "ham": "normal",
+    "missed": "missed spam",
+    "falseAlarm": "false alarm",
+    "vocab": "Vocabulary",
+    "precision": "Precision",
+    "recall": "Recall",
+    "topWords": "Words that push most towards spam",
+    "map": "Word map (PCA, 2D)",
+    "mapHint": "Each word's 13-dimensional vector projected to 2D. Click a word to see its nearest neighbours.",
+    "tools": "Vector tools",
+    "nearestTo": "Nearest words to",
+    "analogyHint": "Analogy: a is to b as c is to ?, found as the word nearest to b − a + c.",
+    "analogyLine": "{b} − {a} + {c} ≈",
+    "analogyPrompt": "Complete each analogy.",
+    "question": "{a} : {b} = {c} : ?",
+    "pick": "Choose…",
+    "check": "Check",
+    "right": "Correct!",
+    "wrong": "Not quite. Try the analogy tool."
   }
 }
