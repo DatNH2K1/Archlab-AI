@@ -69,3 +69,14 @@ export function spectrogram(signal: ArrayLike<number>, size: number, hop: number
 
 /** Equal-tempered frequency of a MIDI note (A4 = 69 = 440 Hz). */
 export const midiToHz = (m: number) => 440 * 2 ** ((m - 69) / 12);
+
+/** Linear-interpolation resampling from rate `from` to rate `to`, padded or cut to `seconds` when given. */
+export function resample(data: ArrayLike<number>, from: number, to: number, seconds?: number) {
+  const n = seconds ? Math.round(seconds * to) : Math.floor((data.length * to) / from);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const p = (i * from) / to, j = Math.floor(p), f = p - j;
+    out[i] = j + 1 < data.length ? data[j]! * (1 - f) + data[j + 1]! * f : j < data.length ? data[j]! : 0;
+  }
+  return out;
+}

@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { sample } from '@/core/charmodel';
 import { createRng } from '@/core/random';
+import { bowSentiment, loadPipeline, reviewTest, SENTIMENT_MODEL, type SentimentConfig, type SentimentMetrics } from '@/engine/transformers';
 import { type CharLmConfig, type CharLmMetrics, charTrainer, decode, encode } from '@/engine/charlm';
 import {
   analogy, analogyQuestions, type EmbedLabConfig, type EmbedLabMetrics, nearest, runSpam, runWordVectors, type SpamConfig, type SpamMetrics, vocabulary,
@@ -246,6 +247,91 @@ export function CharLmPlayground(props: Base<CharLmConfig, CharLmMetrics>) {
           </div>
           {rnn && <><p className="text-xs font-medium text-muted">{t('curveTitle')}</p><BpcChart values={curve} label={t('curveTitle')} /></>}
           <p className="text-xs leading-relaxed text-muted">{t('bpcHint')}</p>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 9.5
+
+type Label = { label: string; score: number };
+
+export function SentimentPlayground(props: Base<SentimentConfig, SentimentMetrics>) {
+  const t = useTranslations('Nlp');
+  const { cfg, set, isLocked } = usePlayground(props);
+  const bow = useMemo(() => bowSentiment(), []);
+  const [state, setState] = useState<'idle' | 'loading' | 'running' | 'error'>('idle');
+  const [progress, setProgress] = useState(0);
+  const [probs, setProbs] = useState<number[] | null>(null);
+  const [own, setOwn] = useState('Not bad at all.');
+  const [ownResult, setOwnResult] = useState<{ bow: number; bert: number | null } | null>(null);
+  useEffect(() => { setProbs(null); }, [cfg]);
+
+  const bert = async (texts: string[]) => {
+    const clf = await loadPipeline('sentiment-analysis', SENTIMENT_MODEL, setProgress);
+    const out: number[] = [];
+    for (const s of texts) {
+      const [r] = (await clf(s)) as Label[];
+      out.push(r!.label === 'POSITIVE' ? r!.score : 1 - r!.score);
+    }
+    return out;
+  };
+  const evaluate = async () => {
+    try {
+      let p: number[];
+      if (cfg.model === 'bow') p = reviewTest.map(([s]) => bow(s));
+      else { setState('loading'); p = await bert(reviewTest.map(([s]) => s)); }
+      setState('idle');
+      setProbs(p);
+      props.onFinish?.({ test_accuracy: p.filter((v, i) => (v > 0.5 ? 1 : 0) === reviewTest[i]![1]).length / reviewTest.length });
+    } catch { setState('error'); }
+  };
+  const tryOwn = async () => {
+    setOwnResult({ bow: bow(own), bert: null });
+    try { const [b] = await bert([own]); setOwnResult({ bow: bow(own), bert: b! }); } catch { setState('error'); }
+  };
+  const acc = probs ? probs.filter((v, i) => (v > 0.5 ? 1 : 0) === reviewTest[i]![1]).length / reviewTest.length : null;
+  const pct = (v: number) => `${Math.round(v * 100)}%`;
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)_300px]">
+      <Card title={t('controls')}>
+        <div className="flex flex-col gap-4">
+          <Select label={t('model')} value={cfg.model} options={['bow', 'distilbert'] as const} format={(v) => t(`sentimentModels.${v}`)} onChange={(v) => set('model', v)} locked={isLocked('model')} />
+          <p className="text-xs leading-relaxed text-muted">{t(`sentimentHints.${cfg.model}`)}</p>
+          <button type="button" className={btn} disabled={state === 'loading'} onClick={evaluate}>{t('evaluateReviews')}</button>
+          {state === 'loading' && <p className="text-xs text-muted">{t('downloadingModel', { pct: Math.round(progress * 100) })}</p>}
+          {state === 'error' && <p className="text-xs text-test">{t('modelError')}</p>}
+        </div>
+      </Card>
+      <Card title={t('testReviews', { n: reviewTest.length })}>
+        <ul className="flex max-h-[420px] flex-col gap-1 overflow-y-auto pr-1 text-sm">
+          {reviewTest.map(([s, y], i) => {
+            const p = probs?.[i];
+            const wrong = p !== undefined && (p > 0.5 ? 1 : 0) !== y;
+            return (
+              <li key={i} className={`flex items-start gap-2 rounded px-2 py-1 ${wrong ? 'bg-test/10' : ''}`}>
+                <span className={`mt-0.5 shrink-0 rounded px-1.5 text-[10px] font-medium uppercase ${y ? 'bg-train/15 text-train' : 'bg-test/15 text-test'}`}>{t(y ? 'positive' : 'negative')}</span>
+                <span className="flex-1">{s}</span>
+                {p !== undefined && <span className={`shrink-0 font-mono text-[10px] ${wrong ? 'text-test' : 'text-muted'}`}>{pct(p)}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+      <Card title={t('results')}>
+        <div className="flex flex-col gap-3">
+          <MetricTile label={t('testAcc')} value={acc === null ? undefined : fmtMetric(acc)} />
+          <p className="text-xs text-muted">{t('probHint')}</p>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted">{t('ownSentence')}
+            <textarea value={own} onChange={(e) => setOwn(e.target.value)} rows={2} className="rounded border border-line bg-canvas px-2 py-1 text-sm text-ink outline-none focus:border-accent" />
+          </label>
+          <button type="button" className="self-start rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-canvas disabled:opacity-40" disabled={!own.trim()} onClick={tryOwn}>{t('compare')}</button>
+          {ownResult && <div className="grid grid-cols-2 gap-2">
+            <MetricTile label={t('sentimentModels.bow')} value={pct(ownResult.bow)} />
+            <MetricTile label={t('sentimentModels.distilbert')} value={ownResult.bert === null ? '…' : pct(ownResult.bert)} />
+          </div>}
         </div>
       </Card>
     </div>

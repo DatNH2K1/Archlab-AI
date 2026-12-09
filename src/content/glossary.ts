@@ -34,7 +34,7 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'recall', labs: ['ch02.precision-recall', 'ch02.imbalanced'] },
   { key: 'f1', labs: ['ch02.precision-recall', 'ch02.imbalanced', 'ch09.tfidf'] },
   { key: 'threshold', labs: ['ch02.precision-recall'] },
-  { key: 'knn', labs: ['ch02.knn'] },
+  { key: 'knn', labs: ['ch08.hand-gesture', 'ch02.knn'] },
   { key: 'crossValidation', labs: ['ch02.knn'] },
   { key: 'decisionTree', labs: ['ch02.trees'] },
   { key: 'gini', labs: ['ch02.trees'] },
@@ -103,7 +103,7 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'aliasing', labs: ['ch07.sampling', 'ch07.spectrogram'] },
   { key: 'bitDepth', labs: ['ch07.sampling'] },
   { key: 'fft', labs: ['ch07.spectrogram'] },
-  { key: 'spectrogram', labs: ['ch07.spectrogram'] },
+  { key: 'spectrogram', labs: ['ch07.spectrogram', 'ch07.keyword-spotting'] },
   { key: 'fps', labs: ['ch08.frames'] },
   { key: 'backgroundSubtraction', labs: ['ch08.frames'] },
   { key: 'bagOfWords', labs: ['ch09.tfidf'] },
@@ -116,6 +116,14 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'ngram', labs: ['ch09.text-rnn'] },
   { key: 'bitsPerChar', labs: ['ch09.text-rnn'] },
   { key: 'temperature', labs: ['ch09.text-rnn'] },
+  { key: 'keywordSpotting', labs: ['ch07.keyword-spotting'] },
+  { key: 'wer', labs: ['ch07.speech-to-text'] },
+  { key: 'encoderDecoder', labs: ['ch07.speech-to-text'] },
+  { key: 'pretrained', labs: ['ch09.sentiment'] },
+  { key: 'sentimentAnalysis', labs: ['ch09.sentiment'] },
+  { key: 'poseEstimation', labs: ['ch08.pose-estimation', 'ch08.squat-classifier'] },
+  { key: 'keypoint', labs: ['ch08.pose-estimation', 'ch08.squat-classifier', 'ch08.hand-gesture'] },
+  { key: 'landmarkNormalization', labs: ['ch08.hand-gesture'] },
 ];
 
 /** Glossary keys a lab's brief links to. */

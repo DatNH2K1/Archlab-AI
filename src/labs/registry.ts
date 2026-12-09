@@ -40,10 +40,16 @@ import { detectionLab } from './ch06-vision/detection';
 import { adversarialLab } from './ch06-vision/adversarial';
 import { samplingAudioLab } from './ch07-audio/sampling';
 import { spectrogramLab } from './ch07-audio/spectrogram';
+import { keywordLab } from './ch07-audio/keyword-spotting';
+import { speechToTextLab } from './ch07-audio/speech-to-text';
 import { framesLab } from './ch08-video/frames';
+import { poseEstimationLab } from './ch08-video/pose-estimation';
+import { squatLab } from './ch08-video/squat-classifier';
+import { handGestureLab } from './ch08-video/hand-gesture';
 import { tfidfLab } from './ch09-nlp/tfidf';
 import { wordEmbeddingsLab } from './ch09-nlp/word-embeddings';
 import { textRnnLab } from './ch09-nlp/text-rnn';
+import { sentimentLab } from './ch09-nlp/sentiment';
 import { tokenizationLab } from './ch09-nlp/tokenization';
 import { attentionLab } from './ch10-llm/attention';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -58,9 +64,9 @@ export const labs: LabDefinition[] = [
   kmeansLab, dbscanLab, pcaLab, tsneLab, anomalyLab,
   decompositionLab, baselineLab, slidingWindowLab, rnnLab, intervalsLab,
   pixelsLab, convolutionLab, mnistCnnLab, fashionLab, inspectLab, transferLab, detectionLab, adversarialLab,
-  samplingAudioLab, spectrogramLab,
-  framesLab,
-  tokenizationLab, tfidfLab, wordEmbeddingsLab, textRnnLab,
+  samplingAudioLab, spectrogramLab, keywordLab, speechToTextLab,
+  framesLab, poseEstimationLab, squatLab, handGestureLab,
+  tokenizationLab, tfidfLab, wordEmbeddingsLab, textRnnLab, sentimentLab,
   attentionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));

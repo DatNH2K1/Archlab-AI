@@ -1,13 +1,17 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { midiToHz } from '@/core/audio';
+import type * as TF from '@tensorflow/tfjs';
+import { midiToHz, resample } from '@/core/audio';
+import { loadTf, trainHead } from '@/engine/cnn';
+import { loadPipeline, readingSentences, WHISPER_MODELS, WHISPER_RATE, type WhisperConfig, type WhisperMetrics, werWords, wordErrorRate } from '@/engine/transformers';
 import {
-  noteChoices, noteNames, runSpectro, runWave, SPECTRO_RATE, type SpectroConfig, type SpectroMetrics, type WaveConfig, type WaveMetrics,
+  type KeywordConfig, keywordFeatures, type KeywordMetrics, noteChoices, noteNames, resampleClip, runSpectro, runWave, SPECTRO_RATE, type SpectroConfig, type SpectroMetrics, type WaveConfig, type WaveMetrics,
 } from '@/engine/audio';
 import { Card } from '../ui/Card';
 import { Select, Slider } from '../ui/Controls';
 import { fmtMetric, MetricTile } from '../ui/MetricTile';
+import { Switch } from '../ui/Switch';
 import { useHelp } from '../ui/useHelp';
 
 type Base<C, M> = { initialConfig: C; seed: number; locked?: (keyof C)[]; onFinish?: (m: M) => void; onConfigChange?: (cfg: C) => void };
@@ -171,6 +175,235 @@ export function SpectroPlayground(props: Base<SpectroConfig, SpectroMetrics>) {
             </div>
           ))}
           <button type="button" onClick={check} disabled={cfg.predictions.some((p) => p < 0)} className={btn}>{t('check')}</button>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 7.3
+
+const WORDS = 3;
+
+/** Decodes any audio blob/file to mono samples and its sample rate. */
+async function decodeAudio(blob: Blob) {
+  const ctx = new AudioContext();
+  try {
+    const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+    return { data: buf.getChannelData(0), rate: buf.sampleRate };
+  } finally { void ctx.close(); }
+}
+
+/** Records `ms` milliseconds from the microphone. */
+async function recordAudio(stream: MediaStream, ms: number) {
+  const rec = new MediaRecorder(stream);
+  const chunks: Blob[] = [];
+  rec.ondataavailable = (e) => chunks.push(e.data);
+  const done = new Promise<void>((r) => { rec.onstop = () => r(); });
+  rec.start();
+  await new Promise((r) => setTimeout(r, ms));
+  rec.stop();
+  await done;
+  return decodeAudio(new Blob(chunks, { type: rec.mimeType }));
+}
+
+/** Records about 1 second from the microphone and returns it resampled to 8 kHz. */
+async function recordClip(stream: MediaStream) {
+  const { data, rate } = await recordAudio(stream, 1100);
+  return resampleClip(data, rate);
+}
+
+function FeatureImage({ f, kind }: { f: Float32Array; kind: KeywordConfig['features'] }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [w, h] = kind === 'spectrogram' ? [16, 16] : [256, 1];
+  useEffect(() => {
+    const ctx = ref.current?.getContext('2d');
+    if (!ctx) return;
+    const img = ctx.createImageData(w, h);
+    // Spectrogram: time across, low frequencies at the bottom.
+    for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
+      const v = kind === 'spectrogram' ? f[x * 16 + (h - 1 - y)]! : f[x]!;
+      img.data.set([255 * v, 140 * v + 40, 255 * (1 - v) * 0.6, 255], (y * w + x) * 4);
+    }
+    ctx.putImageData(img, 0, 0);
+  }, [f, kind, w, h]);
+  return <canvas ref={ref} width={w} height={h} className="h-10 w-14 rounded border border-line [image-rendering:pixelated]" />;
+}
+
+export function KeywordPlayground(props: Base<KeywordConfig, KeywordMetrics>) {
+  const t = useTranslations('Audio');
+  const { help } = useHelp();
+  const { cfg, set, isLocked } = usePlayground(props);
+  const stream = useRef<MediaStream | null>(null);
+  const [mic, setMic] = useState<'off' | 'on' | 'denied'>('off');
+  const [recording, setRecording] = useState<number | null>(null);
+  const [clips, setClips] = useState<{ cls: number; clip: Float32Array }[]>([]);
+  const [words, setWords] = useState(() => [t('wordDefault', { n: 1 }), t('wordDefault', { n: 2 }), t('wordDefault', { n: 3 })]);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ accuracy: number; testSize: number } | null>(null);
+  const [heard, setHeard] = useState<number[] | null>(null);
+  const head = useRef<TF.LayersModel | null>(null);
+  const counts = Array.from({ length: WORDS }, (_, c) => clips.filter((x) => x.cls === c).length);
+  useEffect(() => () => { stream.current?.getTracks().forEach((tr) => tr.stop()); head.current?.dispose(); }, []);
+  useEffect(() => { setResult(null); }, [cfg]);
+
+  const startMic = async () => {
+    try { stream.current = await navigator.mediaDevices.getUserMedia({ audio: true }); setMic('on'); } catch { setMic('denied'); }
+  };
+  const record = async (cls: number) => {
+    if (!stream.current) return;
+    setRecording(cls);
+    try {
+      const clip = await recordClip(stream.current);
+      if (cls < 0) {
+        if (!head.current) return;
+        const tf = await loadTf();
+        const p = tf.tidy(() => Array.from((head.current!.predict(tf.tensor2d(keywordFeatures(clip, cfg.features), [1, -1])) as TF.Tensor).dataSync()));
+        setHeard(p);
+      } else { setClips((c) => [...c, { cls, clip }]); setResult(null); }
+    } finally { setRecording(null); }
+  };
+  const train = async () => {
+    setBusy(true);
+    try {
+      const tf = await loadTf();
+      head.current?.dispose();
+      const r = await trainHead(tf, clips.map((c) => ({ f: keywordFeatures(c.clip, cfg.features), cls: c.cls })), WORDS, cfg, props.seed);
+      head.current = r.head;
+      setResult(r);
+      props.onFinish?.({ test_accuracy: r.accuracy, examples_per_class: Math.max(...counts) });
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)_280px]">
+      <Card title={t('controls')}>
+        <div className="flex flex-col gap-4">
+          <Select label={t('kwFeatures')} value={cfg.features} options={['waveform', 'spectrogram'] as const} format={(v) => t(`kwFeatureNames.${v}`)} onChange={(v) => set('features', v)} locked={isLocked('features')} help={help('fields', 'kwFeatures')} />
+          <Slider label={t('epochs')} value={cfg.epochs} min={5} max={200} step={5} onChange={(v) => set('epochs', v)} locked={isLocked('epochs')} />
+          <Slider label={t('learningRate')} value={cfg.learningRate} min={0.001} max={0.1} step={0.001} format={(v) => v.toFixed(3)} onChange={(v) => set('learningRate', v)} locked={isLocked('learningRate')} />
+          <p className="text-xs leading-relaxed text-muted">{t(`kwHints.${cfg.features}`)}</p>
+        </div>
+      </Card>
+      <Card title={t('recordings')}>
+        <div className="flex flex-col gap-3">
+          {mic === 'off' && <button type="button" className={btn} onClick={startMic}>{t('startMic')}</button>}
+          {mic === 'denied' && <p className="text-xs text-test">{t('micDenied')}</p>}
+          {Array.from({ length: WORDS }, (_, c) => (
+            <div key={c} className="flex flex-col gap-1.5 rounded-lg border border-line p-2">
+              <div className="flex items-center gap-2">
+                <input value={words[c]} onChange={(e) => setWords((w) => w.map((x, i) => (i === c ? e.target.value : x)))} aria-label={t('wordName', { n: c + 1 })}
+                  className="min-w-0 flex-1 rounded border border-line bg-canvas px-2 py-1 text-sm outline-none focus:border-accent" />
+                <button type="button" className={ghostBtn} disabled={mic !== 'on' || recording !== null} onClick={() => record(c)}>{recording === c ? t('recordingNow') : t('record', { n: counts[c]! })}</button>
+              </div>
+              <div className="flex flex-wrap gap-1">{clips.filter((x) => x.cls === c).slice(-8).map((x, i) => <FeatureImage key={i} f={keywordFeatures(x.clip, cfg.features)} kind={cfg.features} />)}</div>
+            </div>
+          ))}
+          <p className="text-xs text-muted">{t('micPrivacy')}</p>
+        </div>
+      </Card>
+      <Card title={t('challenge')}>
+        <div className="flex flex-col gap-3">
+          <button type="button" className={btn} disabled={busy || counts.some((n) => n < 4)} onClick={train}>{busy ? t('training') : t('trainKw')}</button>
+          {counts.some((n) => n < 4) && <p className="text-xs text-muted">{t('needClips')}</p>}
+          {result && <div className="grid grid-cols-2 gap-2">
+            <MetricTile label={t('testAcc')} value={fmtMetric(result.accuracy)} help={help('metrics', 'testAcc')} />
+            <MetricTile label={t('perClass')} value={String(Math.max(...counts))} help={help('metrics', 'examples_per_class')} />
+          </div>}
+          <button type="button" className={ghostBtn} disabled={!result || recording !== null} onClick={() => record(-1)}>{recording === -1 ? t('recordingNow') : t('tryWord')}</button>
+          {heard && <ol className="flex flex-col gap-1 text-xs">{heard.map((p, i) => <li key={i} className="flex items-center gap-2"><span className="w-20 truncate">{words[i]}</span><span className="h-2 rounded bg-accent" style={{ width: `${Math.round(p * 100)}%` }} /><span className="font-mono text-muted">{Math.round(p * 100)}%</span></li>)}</ol>}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 7.4
+
+type Chunk = { text: string; timestamp: [number, number | null] };
+
+export function WhisperPlayground(props: Base<WhisperConfig, WhisperMetrics>) {
+  const t = useTranslations('Audio');
+  const { help } = useHelp();
+  const { cfg, set, isLocked } = usePlayground(props);
+  const [audio, setAudio] = useState<Float32Array | null>(null);
+  const [state, setState] = useState<'idle' | 'recording' | 'loading' | 'transcribing' | 'error'>('idle');
+  const [progress, setProgress] = useState(0);
+  const [out, setOut] = useState<{ text: string; chunks: Chunk[] } | null>(null);
+  const reference = readingSentences[cfg.sentence]!;
+  const wer = out ? wordErrorRate(reference, out.text, cfg.normalize) : null;
+  const { onFinish } = props;
+  useEffect(() => { if (wer !== null) onFinish?.({ wer }); }, [wer, onFinish]);
+
+  const record = async () => {
+    setState('recording');
+    setOut(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const { data, rate } = await recordAudio(stream, 5000);
+      stream.getTracks().forEach((tr) => tr.stop());
+      setAudio(resample(data, rate, WHISPER_RATE));
+      setState('idle');
+    } catch { setState('error'); }
+  };
+  const upload = async (files: FileList | null) => {
+    const f = files?.[0];
+    if (!f) return;
+    const { data, rate } = await decodeAudio(f);
+    setAudio(resample(data, rate, WHISPER_RATE));
+    setOut(null);
+  };
+  const transcribe = async () => {
+    if (!audio) return;
+    try {
+      setState('loading');
+      const asr = await loadPipeline('automatic-speech-recognition', WHISPER_MODELS[cfg.model], setProgress);
+      setState('transcribing');
+      const r = (await asr(audio, { return_timestamps: 'word' })) as { text: string; chunks?: Chunk[] };
+      setOut({ text: r.text, chunks: r.chunks ?? [] });
+      setState('idle');
+    } catch { setState('error'); }
+  };
+  const busy = state === 'recording' || state === 'loading' || state === 'transcribing';
+  const hyp = out ? new Set(werWords(out.text, true)) : null;
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)_280px]">
+      <Card title={t('controls')}>
+        <div className="flex flex-col gap-4">
+          <Select label={t('whisperModel')} value={cfg.model} options={['tiny', 'base'] as const} format={(v) => t(`whisperModels.${v}`)} onChange={(v) => set('model', v)} locked={isLocked('model')} help={help('fields', 'whisperModel')} />
+          <Select label={t('sentence')} value={cfg.sentence} options={readingSentences.map((_, i) => i)} format={(i) => readingSentences[i]!} onChange={(v) => set('sentence', v)} locked={isLocked('sentence')} />
+          <Switch checked={cfg.normalize} onChange={(v) => set('normalize', v)} label={t('normalizeText')} />
+          <p className="text-xs leading-relaxed text-muted">{t('whisperHint')}</p>
+        </div>
+      </Card>
+      <Card title={t('transcript')}>
+        <div className="flex flex-col gap-3">
+          <p className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm">{t('readThis')} <span className="font-medium">{reference}</span></p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className={btn} disabled={busy} onClick={record}>{state === 'recording' ? t('recordingFive') : t('recordFive')}</button>
+            <label className={`${ghostBtn} cursor-pointer`}>{t('uploadAudio')}<input type="file" accept="audio/*" className="hidden" onChange={(e) => upload(e.target.files)} /></label>
+            <button type="button" className={ghostBtn} disabled={!audio || busy} onClick={transcribe}>{t('transcribe')}</button>
+          </div>
+          {state === 'loading' && <p className="text-xs text-muted">{t('downloadingModel', { pct: Math.round(progress * 100) })}</p>}
+          {state === 'transcribing' && <p className="text-xs text-muted">{t('transcribing')}</p>}
+          {state === 'error' && <p className="text-xs text-test">{t('whisperError')}</p>}
+          {audio && !out && state === 'idle' && <p className="text-xs text-muted">{t('audioReady', { s: (audio.length / WHISPER_RATE).toFixed(1) })}</p>}
+          {out && <div className="flex flex-wrap gap-1 font-mono text-sm">
+            {out.chunks.map((c, i) => (
+              <span key={i} title={`${c.timestamp[0].toFixed(2)}–${(c.timestamp[1] ?? c.timestamp[0]).toFixed(2)} s`} className="flex flex-col items-center rounded bg-accent/10 px-1.5 py-0.5">
+                <span>{c.text.trim()}</span><span className="text-[9px] text-muted">{c.timestamp[0].toFixed(1)}s</span>
+              </span>
+            ))}
+          </div>}
+          <p className="text-xs text-muted">{t('whisperPrivacy')}</p>
+        </div>
+      </Card>
+      <Card title={t('results')}>
+        <div className="flex flex-col gap-3">
+          <MetricTile label={t('wer')} value={wer === null ? undefined : fmtMetric(wer)} help={help('metrics', 'wer')} />
+          {hyp && <p className="text-xs leading-relaxed">{werWords(reference, true).map((w, i) => <span key={i} className={hyp.has(w) ? 'text-train' : 'text-test line-through'}>{w} </span>)}</p>}
+          <p className="text-xs leading-relaxed text-muted">{t('werHint')}</p>
         </div>
       </Card>
     </div>

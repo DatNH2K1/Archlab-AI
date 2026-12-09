@@ -8,9 +8,12 @@ import { attentionConfigSchema, tokenizeConfigSchema } from '@/engine/language';
 import { decomposeConfigSchema, forecastConfigSchema } from '@/engine/timeseries';
 import { anomalyConfigSchema, clusterConfigSchema, embedConfigSchema, pcaConfigSchema } from '@/engine/unsupervised';
 import { adversarialConfigSchema, cnnConfigSchema, convolveConfigSchema, detectConfigSchema, pixelsConfigSchema, transferConfigSchema } from '@/engine/vision';
-import { spectroConfigSchema, waveConfigSchema } from '@/engine/audio';
+import { keywordConfigSchema, spectroConfigSchema, waveConfigSchema } from '@/engine/audio';
 import { embedLabConfigSchema, spamConfigSchema } from '@/engine/nlp';
 import { charLmConfigSchema } from '@/engine/charlm';
+import { gestureConfigSchema, poseConfigSchema } from '@/engine/mediapipe';
+import { squatConfigSchema } from '@/engine/pose';
+import { sentimentConfigSchema, whisperConfigSchema } from '@/engine/transformers';
 import { motionConfigSchema } from '@/engine/video';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -46,6 +49,12 @@ export const playgroundMetrics = {
   spam: ['f1', 'precision', 'recall', 'vocab_size'],
   wordvec: ['analogies_correct'],
   charlm: ['val_bpc', 'train_bpc', 'params'],
+  posecam: ['angle_error', 'angle_jitter'],
+  keyword: ['test_accuracy', 'examples_per_class'],
+  whisper: ['wer'],
+  sentiment: ['test_accuracy'],
+  squat: ['test_accuracy', 'n_features'],
+  gesture: ['test_accuracy', 'examples_per_class'],
 } as const;
 export type MetricName = (typeof playgroundMetrics)[keyof typeof playgroundMetrics][number];
 
@@ -110,6 +119,12 @@ export const motionLabSchema = metricLab('motion', motionConfigSchema);
 export const spamLabSchema = metricLab('spam', spamConfigSchema);
 export const wordvecLabSchema = metricLab('wordvec', embedLabConfigSchema);
 export const charLmLabSchema = metricLab('charlm', charLmConfigSchema);
+export const poseCamLabSchema = metricLab('posecam', poseConfigSchema);
+export const squatLabSchema = metricLab('squat', squatConfigSchema);
+export const gestureLabSchema = metricLab('gesture', gestureConfigSchema);
+export const keywordLabSchema = metricLab('keyword', keywordConfigSchema);
+export const whisperLabSchema = metricLab('whisper', whisperConfigSchema);
+export const sentimentLabSchema = metricLab('sentiment', sentimentConfigSchema);
 export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
 /** Forecasting labs list the models the learner may pick. */
 export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
@@ -135,10 +150,11 @@ export const labSchema = z.union([
   tokenizeLabSchema, attentionLabSchema, pixelsLabSchema, convolveLabSchema, cnnLabSchema, inspectLabSchema,
   transferLabSchema, detectLabSchema, adversarialLabSchema,
   waveLabSchema, spectroLabSchema, motionLabSchema, spamLabSchema, wordvecLabSchema, charLmLabSchema,
+  poseCamLabSchema, squatLabSchema, gestureLabSchema, keywordLabSchema, whisperLabSchema, sentimentLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */
-export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial'] as const;
+export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial', 'posecam', 'gesture', 'keyword', 'whisper', 'sentiment'] as const;
 
 export type LabDefinition = z.input<typeof labSchema>;
 export type Lab = z.output<typeof labSchema>;

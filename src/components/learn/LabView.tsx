@@ -11,9 +11,12 @@ import type { AttentionConfig, TokenizeConfig } from '@/engine/language';
 import type { DecomposeConfig, ForecastConfig } from '@/engine/timeseries';
 import type { AnomalyConfig, ClusterConfig, EmbedConfig, PcaConfig } from '@/engine/unsupervised';
 import type { AdversarialConfig, CnnConfig, ConvolveConfig, DetectConfig, PixelsConfig, TransferConfig } from '@/engine/vision';
-import type { SpectroConfig, WaveConfig } from '@/engine/audio';
+import type { KeywordConfig, SpectroConfig, WaveConfig } from '@/engine/audio';
 import type { CharLmConfig } from '@/engine/charlm';
 import type { EmbedLabConfig, SpamConfig } from '@/engine/nlp';
+import type { GestureConfig, PoseConfig } from '@/engine/mediapipe';
+import type { SquatConfig } from '@/engine/pose';
+import type { SentimentConfig, WhisperConfig } from '@/engine/transformers';
 import type { MotionConfig } from '@/engine/video';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
@@ -54,6 +57,12 @@ const MotionPlayground = dynamic(() => import('../playground/VideoPlayground').t
 const SpamPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.SpamPlayground), { ssr: false, loading: placeholder });
 const WordVecPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.WordVecPlayground), { ssr: false, loading: placeholder });
 const CharLmPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.CharLmPlayground), { ssr: false, loading: placeholder });
+const PoseCamPlayground = dynamic(() => import('../playground/PosePlayground').then((m) => m.PoseCamPlayground), { ssr: false, loading: placeholder });
+const SquatPlayground = dynamic(() => import('../playground/PosePlayground').then((m) => m.SquatPlayground), { ssr: false, loading: placeholder });
+const GesturePlayground = dynamic(() => import('../playground/PosePlayground').then((m) => m.GesturePlayground), { ssr: false, loading: placeholder });
+const KeywordPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.KeywordPlayground), { ssr: false, loading: placeholder });
+const WhisperPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.WhisperPlayground), { ssr: false, loading: placeholder });
+const SentimentPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.SentimentPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -68,7 +77,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything, and
   // their runs are saved with a button instead of on every slider move.
-  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam'].includes(lab.playground);
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam', 'squat'].includes(lab.playground);
   const configRef = useRef<unknown>(null);
   const [saved, setSaved] = useState(false);
   const save = useCallback((m: Metrics, curve?: Run['curve']) => {
@@ -160,6 +169,12 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'spam' && <SpamPlayground {...props} initialConfig={initialConfig as SpamConfig} locked={lab.locked as (keyof SpamConfig)[]} />}
       {lab.playground === 'wordvec' && <WordVecPlayground {...props} initialConfig={initialConfig as EmbedLabConfig} locked={lab.locked as (keyof EmbedLabConfig)[]} />}
       {lab.playground === 'charlm' && <CharLmPlayground {...props} initialConfig={initialConfig as CharLmConfig} locked={lab.locked as (keyof CharLmConfig)[]} />}
+      {lab.playground === 'posecam' && <PoseCamPlayground {...props} initialConfig={initialConfig as PoseConfig} locked={lab.locked as (keyof PoseConfig)[]} />}
+      {lab.playground === 'squat' && <SquatPlayground {...props} initialConfig={initialConfig as SquatConfig} locked={lab.locked as (keyof SquatConfig)[]} />}
+      {lab.playground === 'gesture' && <GesturePlayground {...props} initialConfig={initialConfig as GestureConfig} locked={lab.locked as (keyof GestureConfig)[]} />}
+      {lab.playground === 'keyword' && <KeywordPlayground {...props} initialConfig={initialConfig as KeywordConfig} locked={lab.locked as (keyof KeywordConfig)[]} />}
+      {lab.playground === 'whisper' && <WhisperPlayground {...props} initialConfig={initialConfig as WhisperConfig} locked={lab.locked as (keyof WhisperConfig)[]} />}
+      {lab.playground === 'sentiment' && <SentimentPlayground {...props} initialConfig={initialConfig as SentimentConfig} locked={lab.locked as (keyof SentimentConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

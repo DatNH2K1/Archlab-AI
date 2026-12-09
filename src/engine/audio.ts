@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { aliasFrequency, midiToHz, sampleTone, snrDb, spectrogram } from '@/core/audio';
+import { aliasFrequency, midiToHz, resample, sampleTone, snrDb, spectrogram } from '@/core/audio';
 import { createRng } from '@/core/random';
 
 // ---------------------------------------------------------------- 7.1 sampling and quantization
@@ -71,4 +71,52 @@ export function runSpectro(cfg: SpectroConfig) {
     freq_resolution: SPECTRO_RATE / cfg.windowSize,
   };
   return { frames, hop, signal: signalCache, metrics, answers: melody, noteSeconds: NOTE_SECONDS };
+}
+
+// ---------------------------------------------------------------- 7.3 keyword spotting
+
+export const KEYWORD_RATE = 8000;
+
+export const keywordConfigSchema = z.object({
+  features: z.enum(['waveform', 'spectrogram']),
+  epochs: z.number().int().min(5).max(200),
+  learningRate: z.number().positive().max(0.1),
+});
+export type KeywordConfig = z.infer<typeof keywordConfigSchema>;
+export type KeywordMetrics = { test_accuracy: number; examples_per_class: number };
+
+/** Linear-interpolation resampling of a mono clip to KEYWORD_RATE, padded or cut to exactly 1 second. */
+export const resampleClip = (data: Float32Array, rate: number) => resample(data, rate, KEYWORD_RATE, 1);
+
+const TIME_BINS = 16, FREQ_BANDS = 16;
+
+/**
+ * Features of a 1-second clip. Waveform: the loudness envelope in 256 slices. Spectrogram: log energy in 16
+ * frequency bands × 16 time slices, scaled per clip so loud and quiet speakers look alike.
+ */
+export function keywordFeatures(clip: Float32Array, kind: KeywordConfig['features']) {
+  if (kind === 'waveform') {
+    const n = 256;
+    const env = Array.from({ length: n }, (_, i) => {
+      const a = Math.floor((i * clip.length) / n), b = Math.floor(((i + 1) * clip.length) / n);
+      let s = 0;
+      for (let j = a; j < b; j++) s += Math.abs(clip[j]!);
+      return s / Math.max(1, b - a);
+    });
+    const m = Math.max(...env) || 1;
+    return Float32Array.from(env, (v) => v / m);
+  }
+  const frames = spectrogram(clip, 256, 128, 'hann');
+  const out = new Float32Array(TIME_BINS * FREQ_BANDS);
+  frames.forEach((f, ti) => {
+    const t = Math.min(TIME_BINS - 1, Math.floor((ti / frames.length) * TIME_BINS));
+    f.forEach((v, b) => {
+      // Bands are wider at high frequencies, like the mel scale.
+      const band = Math.min(FREQ_BANDS - 1, Math.floor(Math.sqrt(b / f.length) * FREQ_BANDS));
+      out[t * FREQ_BANDS + band]! += v * v;
+    });
+  });
+  const logs = Array.from(out, (v) => Math.log10(v + 1e-6));
+  const max = Math.max(...logs), min = max - 6;
+  return Float32Array.from(logs, (v) => Math.max(0, (v - min) / (max - min)));
 }

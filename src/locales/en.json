@@ -269,7 +269,12 @@
       "vocab_size": "Vocabulary size",
       "analogies_correct": "Analogies right",
       "val_bpc": "Validation bits/char",
-      "train_bpc": "Training bits/char"
+      "train_bpc": "Training bits/char",
+      "angle_error": "Angle error (°)",
+      "angle_jitter": "Angle jitter (°)",
+      "n_features": "Features used",
+      "examples_per_class": "Examples per class",
+      "wer": "Word error rate"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -518,6 +523,30 @@
     "ch09_text-rnn": {
       "title": "9.4 Character-level text models",
       "explain": "A language model predicts the next character (or token) from the text so far. Sample a character, add it to the text, repeat, and the model writes.\n\nAn n-gram model looks only at the last n − 1 characters and counts what came next in the training text. A short context knows too little; a long context has mostly been seen only once, so the model just repeats its training text. An RNN instead squeezes everything it has read into a hidden state, but it needs much more data than these few paragraphs: here it memorizes. Real language models train on billions of characters.\n\nThe score is bits per character on text held out from training: how surprised the model is on average. Find the context length that predicts new text best."
+    },
+    "ch07_keyword-spotting": {
+      "title": "7.3 Keyword spotting",
+      "explain": "Voice assistants listen for a wake word with a small classifier that runs all the time on the device. It sees about one second of sound at a time.\n\nRecord three short words of your choice, several times each. The classifier is trained on part of your recordings and tested on the rest. The raw waveform mostly shows how loud you were and when; the spectrogram shows which frequencies were present over time, which is what makes \"yes\" sound different from \"no\".\n\nGoal: 85% on recordings the model has not heard, with no more than 12 examples per word. Your recordings stay in this browser tab."
+    },
+    "ch07_speech-to-text": {
+      "title": "7.4 Speech-to-text with Whisper",
+      "explain": "Whisper is an encoder-decoder Transformer. The encoder turns a log-mel spectrogram of up to 30 seconds into a sequence of vectors; the decoder then writes the transcript one token at a time, attending to the encoder output. It can also predict when each word was spoken.\n\nHere Whisper runs entirely in your browser. The model is downloaded once from Hugging Face; your recording is never uploaded.\n\nRead the sentence aloud (or upload a recording) and compare the transcript with the reference. Word error rate depends on the model, on how clearly you speak, and also on how you score: decide whether capitals and punctuation count."
+    },
+    "ch08_pose-estimation": {
+      "title": "8.2 Pose estimation",
+      "explain": "A pose model finds keypoints (shoulders, elbows, wrists, hips, knees…) in each video frame. MediaPipe's BlazePose finds 33 of them in real time in the browser, together with how visible it thinks each one is.\n\nWith three keypoints you can measure a joint angle, for example shoulder–elbow–wrist for the elbow. Raw readings jump from frame to frame, so apps smooth them over time and ignore keypoints the model is unsure about.\n\nHold your elbow at 90° and measure for 2 seconds. Video stays on your device."
+    },
+    "ch08_squat-classifier": {
+      "title": "8.3 Movement classification",
+      "explain": "To judge an exercise you need more than one frame: a squat is a movement over time. From the keypoint sequence you compute features that summarize the whole repetition, such as the deepest knee angle or the largest forward lean.\n\nThe repetitions here are generated from a side-view stick figure, so you can study them without a camera. A squat is bad when it is too shallow or when the back leans too far forward.\n\nChoose the features that make a simple logistic regression separate good from bad squats: 95% with at most two features."
+    },
+    "ch08_hand-gesture": {
+      "title": "8.4 Hand gestures",
+      "explain": "MediaPipe's hand model finds 21 landmarks on each hand: the wrist and four points along every finger. A gesture is a pattern in those points, so even k-nearest neighbours can recognize gestures from a handful of your own examples.\n\nRaw coordinates also encode where your hand is in the picture and how far it is from the camera. Moving the wrist to the origin and scaling by hand size keeps only the shape.\n\nRecord examples of three gestures, reach 90% on held-out examples, then control the slider with your hand. Video stays on your device."
+    },
+    "ch09_sentiment": {
+      "title": "9.5 Sentiment with a small Transformer",
+      "explain": "A model trained from scratch on 50 reviews only knows the words it has seen, and counting words ignores order: \"not bad\" looks like \"bad\".\n\nDistilBERT is a small Transformer (66 million parameters) pretrained on a large amount of English text and then fine-tuned on movie reviews. It reads the whole sentence with attention, so it handles negation and contrast much better. It runs in your browser after a one-time download.\n\nCompare both models on 40 tricky reviews, then try to write sentences that fool them."
     }
   },
   "Theme": {
@@ -740,6 +769,20 @@
       "samplingTemperature": {
         "text": "Below 1 the model picks its most likely characters; above 1 it takes more risks.",
         "tip": "It changes the generated text, not the score."
+      },
+      "smoothing": {
+        "text": "Each new angle is mixed with the previous reading: 0 shows the raw value, 0.9 is very steady but slow to follow."
+      },
+      "minVisibility": {
+        "text": "MediaPipe also says how sure it is that each keypoint is visible. Readings below this are ignored.",
+        "tip": "Hidden joints are guessed and jump around."
+      },
+      "kwFeatures": {
+        "text": "What the classifier sees: the loudness envelope of the waveform, or a 16×16 spectrogram (frequency bands over time)."
+      },
+      "whisperModel": {
+        "text": "Whisper tiny (≈40 MB) is fast; base (≈75 MB) is slower but makes fewer mistakes.",
+        "tip": "Downloaded once from Hugging Face, then cached by the browser."
       }
     },
     "metrics": {
@@ -958,6 +1001,26 @@
       "train_bpc": {
         "text": "The same score on the training text.",
         "tip": "Far below the validation score means the model memorized the training text."
+      },
+      "angle_error": {
+        "text": "Difference between the measured joint angle (averaged over 2 seconds) and the target.",
+        "tip": "Hold still in front of the camera with the whole arm in view."
+      },
+      "angle_jitter": {
+        "text": "How much the measured angle wobbled during the 2 seconds (standard deviation).",
+        "tip": "Smoothing steadies it; too much makes the reading lag."
+      },
+      "n_features": {
+        "text": "How many features the classifier uses.",
+        "tip": "Fewer well-chosen features are easier to explain and need less data."
+      },
+      "examples_per_class": {
+        "text": "The largest number of examples you recorded for any class.",
+        "tip": "Good features need fewer examples."
+      },
+      "wer": {
+        "text": "Word error rate: substituted, missing and extra words divided by the words in the reference. 0 is perfect.",
+        "tip": "Decide first whether capitals and punctuation should count as errors."
       }
     }
   },
@@ -971,11 +1034,11 @@
       "ch02": "Logistic regression, metrics, k-NN, decision trees, SVM, imbalanced data.",
       "ch04": "k-Means, DBSCAN, PCA, t-SNE and anomaly detection.",
       "ch05": "Decomposition, baselines, sliding windows, RNNs and prediction intervals.",
-      "ch09": "Tokenization, bag-of-words and TF-IDF, word embeddings, character-level n-gram and RNN text models. Small Transformers are coming.",
+      "ch09": "Tokenization, bag-of-words and TF-IDF, word embeddings, character-level text models, sentiment with a pretrained Transformer.",
       "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
       "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples.",
-      "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms. Keyword spotting and speech-to-text are coming.",
-      "ch08": "Frames, frame rate and motion detection. Pose estimation and gestures are coming."
+      "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms; keyword spotting from your own recordings; speech-to-text with Whisper.",
+      "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN."
     }
   },
   "Backprop": {
@@ -1793,6 +1856,46 @@
         "name": "Sampling temperature",
         "en": "Temperature",
         "def": "A setting that sharpens (below 1) or flattens (above 1) the next-token probabilities before sampling."
+      },
+      "keywordSpotting": {
+        "name": "Keyword spotting",
+        "en": "Keyword spotting",
+        "def": "Detecting a few specific spoken words in a continuous audio stream, like a wake word."
+      },
+      "poseEstimation": {
+        "name": "Pose estimation",
+        "en": "Pose estimation",
+        "def": "Finding the positions of body keypoints such as joints in an image or video."
+      },
+      "keypoint": {
+        "name": "Keypoint (landmark)",
+        "en": "Keypoint / landmark",
+        "def": "A specific point a model locates, such as an elbow or a fingertip."
+      },
+      "landmarkNormalization": {
+        "name": "Landmark normalization",
+        "en": "Landmark normalization",
+        "def": "Moving and scaling keypoints to a standard position and size so only their shape matters."
+      },
+      "wer": {
+        "name": "Word error rate (WER)",
+        "en": "Word error rate (WER)",
+        "def": "Substituted, missing and extra words divided by the number of words in the reference transcript."
+      },
+      "encoderDecoder": {
+        "name": "Encoder-decoder",
+        "en": "Encoder-decoder",
+        "def": "A model in which an encoder turns the input into vectors and a decoder generates the output from them step by step."
+      },
+      "pretrained": {
+        "name": "Pretrained model",
+        "en": "Pretrained model",
+        "def": "A model already trained on a large dataset, reused or fine-tuned for a new task."
+      },
+      "sentimentAnalysis": {
+        "name": "Sentiment analysis",
+        "en": "Sentiment analysis",
+        "def": "Classifying whether a text expresses a positive or negative opinion."
       }
     }
   },
@@ -2204,7 +2307,53 @@
     "pick": "Choose…",
     "check": "Check",
     "right": "Correct!",
-    "wrong": "Not quite. Look at the lowest bright line again."
+    "wrong": "Not quite. Look at the lowest bright line again.",
+    "epochs": "Epochs",
+    "learningRate": "Learning rate",
+    "testAcc": "Test accuracy",
+    "perClass": "Examples per word",
+    "kwFeatures": "Features",
+    "kwFeatureNames": {
+      "waveform": "Waveform envelope",
+      "spectrogram": "Spectrogram 16×16"
+    },
+    "kwHints": {
+      "waveform": "Only loudness over time: two words of the same length look alike.",
+      "spectrogram": "Energy in 16 frequency bands over 16 time slices: vowels and consonants leave different patterns."
+    },
+    "recordings": "Recordings",
+    "startMic": "Turn on microphone",
+    "micDenied": "Microphone access was blocked. Allow it in the browser to record.",
+    "wordDefault": "word {n}",
+    "wordName": "Name of word {n}",
+    "record": "Record ({n})",
+    "recordingNow": "Recording…",
+    "micPrivacy": "Recordings stay in this tab and are lost when you leave the page.",
+    "trainKw": "Train and test",
+    "training": "Training…",
+    "needClips": "Record at least 4 examples of each word.",
+    "tryWord": "Say a word to test",
+    "whisperModel": "Model",
+    "whisperModels": {
+      "tiny": "Whisper tiny (≈40 MB)",
+      "base": "Whisper base (≈75 MB)"
+    },
+    "sentence": "Sentence",
+    "normalizeText": "Ignore capitals and punctuation",
+    "whisperHint": "The first transcription downloads the model; later ones use the browser cache.",
+    "transcript": "Transcript",
+    "readThis": "Read aloud:",
+    "recordFive": "Record 5 seconds",
+    "recordingFive": "Recording…",
+    "uploadAudio": "Upload audio",
+    "transcribe": "Transcribe",
+    "downloadingModel": "Downloading model… {pct}%",
+    "transcribing": "Transcribing…",
+    "whisperError": "Something went wrong: no microphone access, or the model could not be downloaded.",
+    "audioReady": "{s} s of audio ready.",
+    "whisperPrivacy": "Audio is processed in your browser and never uploaded.",
+    "wer": "Word error rate",
+    "werHint": "Green reference words were found in the transcript; red ones were missed. Hover a word above for its timestamps."
   },
   "Video": {
     "controls": "Controls",
@@ -2302,6 +2451,95 @@
     "trainBpc": "Training bits/char",
     "params": "Parameters",
     "curveTitle": "Validation bits/char per epoch",
-    "bpcHint": "Lower is better. A big gap between training and validation means the model memorized instead of learning."
+    "bpcHint": "Lower is better. A big gap between training and validation means the model memorized instead of learning.",
+    "sentimentModels": {
+      "bow": "Word counts, trained here",
+      "distilbert": "DistilBERT, pretrained"
+    },
+    "sentimentHints": {
+      "bow": "Naive Bayes on word counts from 50 training reviews. Instant, but blind to word order.",
+      "distilbert": "A pretrained Transformer (≈67 MB, downloaded once from Hugging Face)."
+    },
+    "evaluateReviews": "Score the test reviews",
+    "downloadingModel": "Downloading model… {pct}%",
+    "modelError": "The model could not be downloaded. Check your connection and try again.",
+    "testReviews": "Test reviews ({n})",
+    "positive": "positive",
+    "negative": "negative",
+    "testAcc": "Test accuracy",
+    "probHint": "Numbers are the model's probability that a review is positive; red rows are mistakes.",
+    "ownSentence": "Your own sentence",
+    "compare": "Compare models"
+  },
+  "Pose": {
+    "controls": "Controls",
+    "results": "Results",
+    "challenge": "Challenge",
+    "camera": "Camera",
+    "startCamera": "Turn on camera",
+    "denied": "Camera access was blocked. Allow it in the browser to continue.",
+    "loadingModel": "Loading the MediaPipe model…",
+    "modelError": "The model could not be loaded. Check your connection and try again.",
+    "starting": "Starting camera…",
+    "privacy": "Video is processed in your browser and never uploaded.",
+    "joint": "Joint",
+    "joints": {
+      "elbow": "elbow",
+      "knee": "knee"
+    },
+    "side": "Side",
+    "sides": {
+      "left": "Left",
+      "right": "Right"
+    },
+    "smoothing": "Smoothing",
+    "minVisibility": "Minimum visibility",
+    "poseHint": "The angle is measured at the middle point of three keypoints, highlighted in orange.",
+    "posePrompt": "Hold your {joint} at {target}°, press Measure, and keep still.",
+    "angleNow": "Angle now",
+    "measure": "Measure",
+    "countdown": "Get ready… {n}",
+    "angleError": "Angle error",
+    "jitter": "Jitter",
+    "featuresTitle": "Features from the keypoints",
+    "squatFeatures": {
+      "minKnee": "Deepest knee angle",
+      "maxLean": "Largest forward lean",
+      "hipDrop": "How far the hips drop",
+      "duration": "Duration (frames)",
+      "firstKnee": "Knee angle in the first frame"
+    },
+    "trainReps": "Training repetitions",
+    "epochs": "Epochs",
+    "reps": "Test repetitions",
+    "repLabel": "Squat repetition",
+    "truth": "Really: {label}",
+    "predicted": "Model: {label}",
+    "good": "good",
+    "bad": "bad",
+    "liveAngles": "knee {knee}° · lean {lean}°",
+    "prevRep": "Previous",
+    "nextRep": "Next",
+    "scatter": "Feature scatter plot",
+    "scatterHint": "Choose two features to see the test repetitions plotted against them.",
+    "testAcc": "Test accuracy",
+    "nFeatures": "Features used",
+    "squatHint": "Green dots are good squats, red bad. Faded dots are the ones the model gets wrong.",
+    "normalize": "Normalize landmarks",
+    "k": "Neighbours (k)",
+    "gestureHint": "Show a gesture and press its button several times, moving your hand a little between examples.",
+    "gestures": {
+      "g0": "Open palm (up)",
+      "g1": "Fist (down)",
+      "g2": "Pointing (hold)"
+    },
+    "capture": "{name} ({n})",
+    "clear": "Clear examples",
+    "liveGesture": "Seen now:",
+    "evaluate": "Test on held-out examples",
+    "needSamples": "Record at least 4 examples of each gesture.",
+    "perClass": "Examples per gesture",
+    "controlSlider": "Control the slider by hand",
+    "handSlider": "Hand-controlled slider"
   }
 }

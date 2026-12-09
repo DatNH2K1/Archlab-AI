@@ -10,6 +10,8 @@ import { adversarialStaticMetrics, cnnStaticMetrics, runConvolve, runDetect, run
 import { runSpectro, runWave } from '@/engine/audio';
 import { runSpam, runWordVectors } from '@/engine/nlp';
 import { runCharLm } from '@/engine/charlm';
+import { runSquat } from '@/engine/pose';
+import { runBowSentiment } from '@/engine/transformers';
 import { runMotion } from '@/engine/video';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
@@ -44,6 +46,10 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'spam': return runSpam(cfg as typeof lab.solution, lab.seed).metrics;
     case 'wordvec': return runWordVectors(cfg as typeof lab.solution).metrics;
     case 'charlm': return runCharLm(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'posecam': case 'gesture': case 'keyword': case 'whisper': return {};
+    // Only the from-scratch model runs headless; DistilBERT needs the browser.
+    case 'sentiment': return (cfg as typeof lab.solution).model === 'bow' ? runBowSentiment().metrics : {};
+    case 'squat': return runSquat(cfg as typeof lab.solution, lab.seed).metrics;
     case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

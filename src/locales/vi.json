@@ -269,7 +269,12 @@
       "vocab_size": "Kích thước bộ từ vựng",
       "analogies_correct": "Số phép tương tự đúng",
       "val_bpc": "Bit/ký tự trên tập kiểm định",
-      "train_bpc": "Bit/ký tự trên tập huấn luyện"
+      "train_bpc": "Bit/ký tự trên tập huấn luyện",
+      "angle_error": "Sai số góc (°)",
+      "angle_jitter": "Độ rung góc (°)",
+      "n_features": "Số đặc trưng dùng",
+      "examples_per_class": "Số ví dụ mỗi lớp",
+      "wer": "Tỉ lệ lỗi từ"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -518,6 +523,30 @@
     "ch09_text-rnn": {
       "title": "9.4 Mô hình văn bản theo ký tự",
       "explain": "Mô hình ngôn ngữ đoán ký tự (hoặc token) tiếp theo dựa trên phần văn bản đã có. Lấy mẫu một ký tự, nối vào văn bản, lặp lại, thế là mô hình tự viết.\n\nMô hình n-gram chỉ nhìn n − 1 ký tự cuối và đếm xem trong văn bản huấn luyện ký tự nào hay theo sau. Ngữ cảnh ngắn thì biết quá ít; ngữ cảnh dài thì phần lớn chỉ gặp đúng một lần, nên mô hình chỉ lặp lại văn bản huấn luyện. RNN thì nén mọi thứ đã đọc vào một trạng thái ẩn, nhưng cần nhiều dữ liệu hơn mấy đoạn văn này rất nhiều: ở đây nó học thuộc lòng. Các mô hình ngôn ngữ thật được huấn luyện trên hàng tỉ ký tự.\n\nĐiểm số là số bit mỗi ký tự trên đoạn văn để riêng: mức độ bất ngờ trung bình của mô hình. Hãy tìm độ dài ngữ cảnh đoán văn bản mới tốt nhất."
+    },
+    "ch07_keyword-spotting": {
+      "title": "7.3 Nhận dạng từ khoá",
+      "explain": "Trợ lý giọng nói chờ từ đánh thức bằng một bộ phân loại nhỏ chạy liên tục ngay trên thiết bị. Mỗi lần nó nghe khoảng một giây âm thanh.\n\nHãy ghi ba từ ngắn tuỳ bạn chọn, mỗi từ vài lần. Bộ phân loại học trên một phần bản ghi và được kiểm tra trên phần còn lại. Dạng sóng thô chủ yếu cho biết bạn nói to hay nhỏ và lúc nào; spectrogram cho biết những tần số nào xuất hiện theo thời gian, chính điều đó làm \"yes\" nghe khác \"no\".\n\nMục tiêu: 85% trên các bản ghi mà mô hình chưa nghe, với không quá 12 ví dụ mỗi từ. Bản ghi của bạn chỉ nằm trong thẻ trình duyệt này."
+    },
+    "ch07_speech-to-text": {
+      "title": "7.4 Chuyển giọng nói thành văn bản với Whisper",
+      "explain": "Whisper là một Transformer dạng encoder-decoder. Encoder biến spectrogram log-mel dài tới 30 giây thành một chuỗi vector; decoder rồi viết bản chép lời từng token một, có chú ý tới đầu ra của encoder. Nó còn đoán được mỗi từ được nói vào lúc nào.\n\nỞ đây Whisper chạy hoàn toàn trong trình duyệt. Mô hình được tải một lần từ Hugging Face; bản ghi của bạn không bao giờ được gửi đi.\n\nĐọc to câu mẫu (hoặc tải lên một bản ghi) rồi so bản chép lời với câu gốc. Tỉ lệ lỗi từ phụ thuộc vào mô hình, vào việc bạn nói rõ đến đâu, và cả cách chấm: hãy quyết định chữ hoa và dấu câu có tính hay không."
+    },
+    "ch08_pose-estimation": {
+      "title": "8.2 Ước lượng tư thế",
+      "explain": "Mô hình tư thế tìm các điểm mốc (vai, khuỷu tay, cổ tay, hông, đầu gối…) trong từng khung hình. BlazePose của MediaPipe tìm 33 điểm theo thời gian thực ngay trong trình duyệt, kèm theo mức độ nhìn thấy của từng điểm.\n\nVới ba điểm mốc ta đo được góc khớp, ví dụ vai–khuỷu–cổ tay cho khuỷu tay. Số đo thô nhảy qua lại giữa các khung, nên ứng dụng thường làm mượt theo thời gian và bỏ qua những điểm mô hình không chắc.\n\nGiữ khuỷu tay ở góc 90° rồi đo trong 2 giây. Video chỉ ở trên thiết bị của bạn."
+    },
+    "ch08_squat-classifier": {
+      "title": "8.3 Phân loại động tác",
+      "explain": "Muốn chấm một bài tập thì một khung hình là không đủ: squat là một chuyển động theo thời gian. Từ chuỗi điểm mốc ta tính các đặc trưng tóm tắt cả lần lặp, như góc gối sâu nhất hay độ nghiêng người về trước lớn nhất.\n\nCác lần lặp ở đây được sinh ra từ một hình que nhìn nghiêng, nên bạn có thể tìm hiểu mà không cần camera. Một lần squat là sai khi xuống quá nông hoặc lưng nghiêng quá nhiều về phía trước.\n\nHãy chọn đặc trưng để hồi quy logistic đơn giản tách được squat đúng và sai: 95% với tối đa hai đặc trưng."
+    },
+    "ch08_hand-gesture": {
+      "title": "8.4 Cử chỉ tay",
+      "explain": "Mô hình bàn tay của MediaPipe tìm 21 điểm mốc trên mỗi bàn tay: cổ tay và bốn điểm dọc mỗi ngón. Một cử chỉ là một khuôn mẫu của các điểm đó, nên ngay cả k láng giềng gần nhất cũng nhận ra cử chỉ chỉ từ vài ví dụ của chính bạn.\n\nToạ độ thô còn chứa cả vị trí bàn tay trong khung hình và khoảng cách tới camera. Dời cổ tay về gốc toạ độ và chia theo kích thước bàn tay thì chỉ còn lại hình dạng.\n\nGhi ví dụ cho ba cử chỉ, đạt 90% trên các ví dụ để riêng, rồi điều khiển thanh trượt bằng tay. Video chỉ ở trên thiết bị của bạn."
+    },
+    "ch09_sentiment": {
+      "title": "9.5 Phân tích cảm xúc với Transformer nhỏ",
+      "explain": "Mô hình học từ đầu trên 50 bài đánh giá chỉ biết những từ nó đã thấy, và đếm từ thì bỏ qua thứ tự: \"not bad\" trông giống \"bad\".\n\nDistilBERT là một Transformer nhỏ (66 triệu tham số) được huấn luyện trước trên rất nhiều văn bản tiếng Anh, rồi tinh chỉnh trên các bài đánh giá phim. Nó đọc cả câu bằng cơ chế attention nên xử lý phủ định và câu tương phản tốt hơn nhiều. Mô hình chạy trong trình duyệt sau một lần tải.\n\nSo sánh hai mô hình trên 40 bài đánh giá khó, rồi thử viết những câu đánh lừa được chúng."
     }
   },
   "Theme": {
@@ -740,6 +769,20 @@
       "samplingTemperature": {
         "text": "Dưới 1 thì mô hình chọn các ký tự khả dĩ nhất; trên 1 thì mạo hiểm hơn.",
         "tip": "Chỉ đổi văn bản sinh ra, không đổi điểm số."
+      },
+      "smoothing": {
+        "text": "Mỗi góc mới được trộn với số đo trước: 0 là giá trị thô, 0,9 rất ổn định nhưng chậm theo kịp."
+      },
+      "minVisibility": {
+        "text": "MediaPipe còn cho biết nó chắc chắn đến đâu rằng mỗi điểm mốc đang nhìn thấy được. Số đo thấp hơn ngưỡng này bị bỏ qua.",
+        "tip": "Khớp bị che khuất chỉ là đoán và nhảy lung tung."
+      },
+      "kwFeatures": {
+        "text": "Bộ phân loại nhìn thấy gì: đường bao độ to của dạng sóng, hoặc spectrogram 16×16 (các dải tần theo thời gian)."
+      },
+      "whisperModel": {
+        "text": "Whisper tiny (≈40 MB) chạy nhanh; base (≈75 MB) chậm hơn nhưng ít sai hơn.",
+        "tip": "Tải một lần từ Hugging Face, sau đó trình duyệt lưu lại."
       }
     },
     "metrics": {
@@ -958,6 +1001,26 @@
       "train_bpc": {
         "text": "Cùng thước đo đó trên đoạn văn huấn luyện.",
         "tip": "Thấp hơn nhiều so với tập kiểm định nghĩa là mô hình đã học thuộc lòng."
+      },
+      "angle_error": {
+        "text": "Chênh lệch giữa góc khớp đo được (trung bình trong 2 giây) và góc mục tiêu.",
+        "tip": "Đứng yên trước camera, để cả cánh tay nằm trong khung hình."
+      },
+      "angle_jitter": {
+        "text": "Góc đo được dao động bao nhiêu trong 2 giây (độ lệch chuẩn).",
+        "tip": "Làm mượt giúp ổn định; quá nhiều thì số đo bị trễ."
+      },
+      "n_features": {
+        "text": "Bộ phân loại dùng bao nhiêu đặc trưng.",
+        "tip": "Ít đặc trưng nhưng chọn đúng thì dễ giải thích và cần ít dữ liệu hơn."
+      },
+      "examples_per_class": {
+        "text": "Số ví dụ lớn nhất bạn đã ghi cho một lớp.",
+        "tip": "Đặc trưng tốt thì cần ít ví dụ hơn."
+      },
+      "wer": {
+        "text": "Tỉ lệ lỗi từ: số từ bị thay, bị thiếu và bị thừa chia cho số từ trong câu gốc. 0 là hoàn hảo.",
+        "tip": "Hãy quyết định trước xem chữ hoa và dấu câu có tính là lỗi không."
       }
     }
   },
@@ -971,11 +1034,11 @@
       "ch02": "Hồi quy logistic, chỉ số đánh giá, k-NN, cây quyết định, SVM, dữ liệu mất cân bằng.",
       "ch04": "k-Means, DBSCAN, PCA, t-SNE và phát hiện bất thường.",
       "ch05": "Phân rã chuỗi, baseline, cửa sổ trượt, RNN và khoảng dự đoán.",
-      "ch09": "Tokenization, bag-of-words và TF-IDF, word embeddings, mô hình văn bản n-gram và RNN theo ký tự. Sắp có Transformer nhỏ.",
+      "ch09": "Tokenization, bag-of-words và TF-IDF, word embeddings, mô hình văn bản theo ký tự, phân tích cảm xúc với Transformer huấn luyện sẵn.",
       "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
       "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng.",
-      "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram. Sắp có nhận dạng từ khoá và chuyển giọng nói thành văn bản.",
-      "ch08": "Khung hình, tốc độ khung hình và phát hiện chuyển động. Sắp có ước lượng tư thế và cử chỉ tay."
+      "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram; nhận dạng từ khoá từ bản ghi của bạn; chuyển giọng nói thành văn bản với Whisper.",
+      "ch08": "Khung hình và phát hiện chuyển động; ước lượng tư thế và góc khớp; phân loại động tác theo thời gian; cử chỉ tay với k-NN."
     }
   },
   "Backprop": {
@@ -1793,6 +1856,46 @@
         "name": "Nhiệt độ lấy mẫu",
         "en": "Temperature",
         "def": "Tham số làm nhọn (dưới 1) hoặc làm phẳng (trên 1) phân phối xác suất token tiếp theo trước khi lấy mẫu."
+      },
+      "keywordSpotting": {
+        "name": "Nhận dạng từ khoá",
+        "en": "Keyword spotting",
+        "def": "Phát hiện một vài từ nói cụ thể trong luồng âm thanh liên tục, như từ đánh thức."
+      },
+      "poseEstimation": {
+        "name": "Ước lượng tư thế",
+        "en": "Pose estimation",
+        "def": "Tìm vị trí các điểm mốc trên cơ thể, như các khớp, trong ảnh hoặc video."
+      },
+      "keypoint": {
+        "name": "Điểm mốc",
+        "en": "Keypoint / landmark",
+        "def": "Một điểm cụ thể mà mô hình định vị, như khuỷu tay hay đầu ngón tay."
+      },
+      "landmarkNormalization": {
+        "name": "Chuẩn hoá điểm mốc",
+        "en": "Landmark normalization",
+        "def": "Dời và co giãn các điểm mốc về vị trí và kích thước chuẩn để chỉ còn lại hình dạng."
+      },
+      "wer": {
+        "name": "Tỉ lệ lỗi từ (WER)",
+        "en": "Word error rate (WER)",
+        "def": "Số từ bị thay, bị thiếu và bị thừa chia cho số từ trong bản chép lời gốc."
+      },
+      "encoderDecoder": {
+        "name": "Encoder-decoder",
+        "en": "Encoder-decoder",
+        "def": "Mô hình gồm encoder biến đầu vào thành các vector và decoder sinh đầu ra từng bước từ các vector đó."
+      },
+      "pretrained": {
+        "name": "Mô hình huấn luyện sẵn",
+        "en": "Pretrained model",
+        "def": "Mô hình đã được huấn luyện trên tập dữ liệu lớn, đem dùng lại hoặc tinh chỉnh cho việc mới."
+      },
+      "sentimentAnalysis": {
+        "name": "Phân tích cảm xúc",
+        "en": "Sentiment analysis",
+        "def": "Phân loại xem một văn bản thể hiện ý kiến tích cực hay tiêu cực."
       }
     }
   },
@@ -2204,7 +2307,53 @@
     "pick": "Chọn…",
     "check": "Kiểm tra",
     "right": "Chính xác!",
-    "wrong": "Chưa đúng. Hãy xem lại vạch sáng thấp nhất."
+    "wrong": "Chưa đúng. Hãy xem lại vạch sáng thấp nhất.",
+    "epochs": "Số vòng huấn luyện",
+    "learningRate": "Tốc độ học",
+    "testAcc": "Độ chính xác kiểm tra",
+    "perClass": "Số ví dụ mỗi từ",
+    "kwFeatures": "Đặc trưng",
+    "kwFeatureNames": {
+      "waveform": "Đường bao dạng sóng",
+      "spectrogram": "Spectrogram 16×16"
+    },
+    "kwHints": {
+      "waveform": "Chỉ có độ to theo thời gian: hai từ dài bằng nhau trông giống nhau.",
+      "spectrogram": "Năng lượng trong 16 dải tần qua 16 lát thời gian: nguyên âm và phụ âm để lại dấu vết khác nhau."
+    },
+    "recordings": "Bản ghi",
+    "startMic": "Bật micro",
+    "micDenied": "Quyền dùng micro bị chặn. Hãy cho phép trong trình duyệt để ghi âm.",
+    "wordDefault": "từ {n}",
+    "wordName": "Tên từ {n}",
+    "record": "Ghi ({n})",
+    "recordingNow": "Đang ghi…",
+    "micPrivacy": "Bản ghi chỉ ở trong thẻ này và mất khi bạn rời trang.",
+    "trainKw": "Huấn luyện và kiểm tra",
+    "training": "Đang huấn luyện…",
+    "needClips": "Ghi ít nhất 4 ví dụ cho mỗi từ.",
+    "tryWord": "Nói một từ để thử",
+    "whisperModel": "Mô hình",
+    "whisperModels": {
+      "tiny": "Whisper tiny (≈40 MB)",
+      "base": "Whisper base (≈75 MB)"
+    },
+    "sentence": "Câu",
+    "normalizeText": "Bỏ qua chữ hoa và dấu câu",
+    "whisperHint": "Lần chép lời đầu tiên sẽ tải mô hình; các lần sau dùng bộ nhớ đệm của trình duyệt.",
+    "transcript": "Bản chép lời",
+    "readThis": "Đọc to:",
+    "recordFive": "Ghi 5 giây",
+    "recordingFive": "Đang ghi…",
+    "uploadAudio": "Tải âm thanh lên",
+    "transcribe": "Chép lời",
+    "downloadingModel": "Đang tải mô hình… {pct}%",
+    "transcribing": "Đang chép lời…",
+    "whisperError": "Có lỗi: không có quyền dùng micro, hoặc không tải được mô hình.",
+    "audioReady": "Đã có {s} giây âm thanh.",
+    "whisperPrivacy": "Âm thanh được xử lý trong trình duyệt và không bao giờ được gửi đi.",
+    "wer": "Tỉ lệ lỗi từ",
+    "werHint": "Từ gốc màu xanh có trong bản chép lời; màu đỏ là bị bỏ sót. Di chuột lên một từ ở trên để xem thời điểm."
   },
   "Video": {
     "controls": "Điều khiển",
@@ -2302,6 +2451,95 @@
     "trainBpc": "Bit/ký tự (huấn luyện)",
     "params": "Số tham số",
     "curveTitle": "Bit/ký tự kiểm định qua từng vòng",
-    "bpcHint": "Càng thấp càng tốt. Chênh lệch lớn giữa huấn luyện và kiểm định nghĩa là mô hình học thuộc lòng thay vì học quy luật."
+    "bpcHint": "Càng thấp càng tốt. Chênh lệch lớn giữa huấn luyện và kiểm định nghĩa là mô hình học thuộc lòng thay vì học quy luật.",
+    "sentimentModels": {
+      "bow": "Đếm từ, học tại đây",
+      "distilbert": "DistilBERT, huấn luyện sẵn"
+    },
+    "sentimentHints": {
+      "bow": "Naive Bayes trên số lần xuất hiện của từ trong 50 bài đánh giá. Tức thì, nhưng không để ý thứ tự từ.",
+      "distilbert": "Một Transformer huấn luyện sẵn (≈67 MB, tải một lần từ Hugging Face)."
+    },
+    "evaluateReviews": "Chấm các bài đánh giá kiểm tra",
+    "downloadingModel": "Đang tải mô hình… {pct}%",
+    "modelError": "Không tải được mô hình. Hãy kiểm tra kết nối rồi thử lại.",
+    "testReviews": "Bài đánh giá kiểm tra ({n})",
+    "positive": "tích cực",
+    "negative": "tiêu cực",
+    "testAcc": "Độ chính xác kiểm tra",
+    "probHint": "Con số là xác suất mô hình cho rằng bài đánh giá là tích cực; dòng đỏ là đoán sai.",
+    "ownSentence": "Câu của bạn",
+    "compare": "So sánh hai mô hình"
+  },
+  "Pose": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "challenge": "Thử thách",
+    "camera": "Camera",
+    "startCamera": "Bật camera",
+    "denied": "Quyền dùng camera bị chặn. Hãy cho phép trong trình duyệt để tiếp tục.",
+    "loadingModel": "Đang tải mô hình MediaPipe…",
+    "modelError": "Không tải được mô hình. Hãy kiểm tra kết nối rồi thử lại.",
+    "starting": "Đang bật camera…",
+    "privacy": "Video được xử lý trong trình duyệt và không bao giờ được gửi đi.",
+    "joint": "Khớp",
+    "joints": {
+      "elbow": "khuỷu tay",
+      "knee": "đầu gối"
+    },
+    "side": "Bên",
+    "sides": {
+      "left": "Trái",
+      "right": "Phải"
+    },
+    "smoothing": "Làm mượt",
+    "minVisibility": "Độ nhìn thấy tối thiểu",
+    "poseHint": "Góc được đo tại điểm giữa của ba điểm mốc, tô màu cam.",
+    "posePrompt": "Giữ {joint} ở {target}°, bấm Đo và đứng yên.",
+    "angleNow": "Góc hiện tại",
+    "measure": "Đo",
+    "countdown": "Chuẩn bị… {n}",
+    "angleError": "Sai số góc",
+    "jitter": "Độ rung",
+    "featuresTitle": "Đặc trưng từ các điểm mốc",
+    "squatFeatures": {
+      "minKnee": "Góc gối sâu nhất",
+      "maxLean": "Độ nghiêng người lớn nhất",
+      "hipDrop": "Hông hạ xuống bao nhiêu",
+      "duration": "Thời lượng (khung)",
+      "firstKnee": "Góc gối ở khung đầu tiên"
+    },
+    "trainReps": "Số lần lặp để huấn luyện",
+    "epochs": "Số vòng huấn luyện",
+    "reps": "Các lần lặp kiểm tra",
+    "repLabel": "Một lần squat",
+    "truth": "Thực tế: {label}",
+    "predicted": "Mô hình: {label}",
+    "good": "đúng",
+    "bad": "sai",
+    "liveAngles": "gối {knee}° · nghiêng {lean}°",
+    "prevRep": "Trước",
+    "nextRep": "Tiếp",
+    "scatter": "Biểu đồ phân tán đặc trưng",
+    "scatterHint": "Chọn hai đặc trưng để thấy các lần lặp kiểm tra được vẽ theo chúng.",
+    "testAcc": "Độ chính xác kiểm tra",
+    "nFeatures": "Số đặc trưng dùng",
+    "squatHint": "Chấm xanh là squat đúng, đỏ là sai. Chấm mờ là những lần mô hình đoán sai.",
+    "normalize": "Chuẩn hoá điểm mốc",
+    "k": "Số láng giềng (k)",
+    "gestureHint": "Làm một cử chỉ rồi bấm nút tương ứng vài lần, xê dịch tay một chút giữa các ví dụ.",
+    "gestures": {
+      "g0": "Xoè tay (tăng)",
+      "g1": "Nắm tay (giảm)",
+      "g2": "Chỉ tay (giữ)"
+    },
+    "capture": "{name} ({n})",
+    "clear": "Xoá ví dụ",
+    "liveGesture": "Đang thấy:",
+    "evaluate": "Kiểm tra trên ví dụ để riêng",
+    "needSamples": "Ghi ít nhất 4 ví dụ cho mỗi cử chỉ.",
+    "perClass": "Số ví dụ mỗi cử chỉ",
+    "controlSlider": "Điều khiển thanh trượt bằng tay",
+    "handSlider": "Thanh trượt điều khiển bằng tay"
   }
 }
