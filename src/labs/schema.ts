@@ -22,6 +22,7 @@ import { promptConfigSchema } from '@/engine/prompting';
 import { ragConfigSchema } from '@/engine/rag';
 import { diffusionConfigSchema, ganConfigSchema } from '@/engine/generative2d';
 import { motionConfigSchema } from '@/engine/video';
+import { banditConfigSchema, pgConfigSchema, qlearnConfigSchema } from '@/engine/rl';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
 
@@ -75,6 +76,9 @@ export const playgroundMetrics = {
   diffusion: ['chamfer', 'T'],
   squat: ['test_accuracy', 'n_features'],
   gesture: ['test_accuracy', 'examples_per_class'],
+  bandit: ['best_arm_pct', 'avg_reward'],
+  qlearn: ['success_rate', 'path_length', 'avg_return', 'episodes'],
+  pg: ['mean_reward', 'episodes'],
 } as const;
 export type MetricName = (typeof playgroundMetrics)[keyof typeof playgroundMetrics][number];
 
@@ -158,6 +162,9 @@ export const alignmentLabSchema = metricLab('alignment', alignmentConfigSchema);
 export const aeLabSchema = metricLab('autoencoder', aeConfigSchema);
 export const ganLabSchema = metricLab('gan', ganConfigSchema);
 export const diffusionLabSchema = metricLab('diffusion', diffusionConfigSchema);
+export const banditLabSchema = metricLab('bandit', banditConfigSchema);
+export const qlearnLabSchema = metricLab('qlearn', qlearnConfigSchema);
+export const pgLabSchema = metricLab('pg', pgConfigSchema);
 export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
 /** Forecasting labs list the models the learner may pick. */
 export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
@@ -187,6 +194,7 @@ export const labSchema = z.union([
   aeLabSchema, ganLabSchema, diffusionLabSchema,
   gptArchLabSchema, gptTrainLabSchema, gptScaleLabSchema, textSamplingLabSchema, promptingLabSchema, finetuneLabSchema,
   loraLabSchema, ragLabSchema, quantLabSchema, alignmentLabSchema,
+  banditLabSchema, qlearnLabSchema, pgLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */

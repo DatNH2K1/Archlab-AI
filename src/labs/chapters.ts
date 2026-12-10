@@ -12,6 +12,7 @@ export const chapterSlugs = {
   ch09: 'nlp',
   ch10: 'llm',
   ch11: 'generative',
+  ch12: 'reinforcement-learning',
 } as const;
 
 export type ChapterId = keyof typeof chapterSlugs;

@@ -12,10 +12,10 @@ const modalities: { key: string; icon: string; ready: boolean }[] = ([
   { key: 'video', icon: 'M4 6h11v12H4zM15 10l5-3v10l-5-3', chapters: ['ch08'] },
   { key: 'text', icon: 'M5 6h14M5 10h14M5 14h9M5 18h6', chapters: ['ch09', 'ch10'] },
   { key: 'generative', icon: 'M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z', chapters: ['ch11'] },
-  { key: 'rl', icon: 'M5 19V5h14v14zM9 9h2v2H9zM13 13h2v2h-2z', chapters: [] },
+  { key: 'rl', icon: 'M5 19V5h14v14zM9 9h2v2H9zM13 13h2v2h-2z', chapters: ['ch12'] },
 ] satisfies { key: string; icon: string; chapters: ChapterId[] }[]).map((m) => ({ ...m, ready: m.chapters.some((c) => labCount(c) > 0) }));
 
-const chapters = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11'] as const;
+const chapters = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11', 'ch12'] as const;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -25,6 +25,7 @@ import type { PromptConfig } from '@/engine/prompting';
 import type { RagConfig } from '@/engine/rag';
 import type { DiffusionConfig, GanConfig } from '@/engine/generative2d';
 import type { MotionConfig } from '@/engine/video';
+import type { BanditConfig, PgConfig, QlearnConfig } from '@/engine/rl';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
 import { DescentPlayground } from '../playground/DescentPlayground';
@@ -80,6 +81,9 @@ const LlmAlignmentPlayground = dynamic(() => import('../playground/LlmPlayground
 const AePlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.AePlayground), { ssr: false, loading: placeholder });
 const GanPlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.GanPlayground), { ssr: false, loading: placeholder });
 const DiffusionPlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.DiffusionPlayground), { ssr: false, loading: placeholder });
+const BanditPlayground = dynamic(() => import('../playground/RlPlayground').then((m) => m.BanditPlayground), { ssr: false, loading: placeholder });
+const QlearnPlayground = dynamic(() => import('../playground/RlPlayground').then((m) => m.QlearnPlayground), { ssr: false, loading: placeholder });
+const PgPlayground = dynamic(() => import('../playground/RlPlayground').then((m) => m.PgPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -202,6 +206,9 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'autoencoder' && <AePlayground {...props} initialConfig={initialConfig as AeConfig} locked={lab.locked as (keyof AeConfig)[]} />}
       {lab.playground === 'gan' && <GanPlayground {...props} initialConfig={initialConfig as GanConfig} locked={lab.locked as (keyof GanConfig)[]} />}
       {lab.playground === 'diffusion' && <DiffusionPlayground {...props} initialConfig={initialConfig as DiffusionConfig} locked={lab.locked as (keyof DiffusionConfig)[]} />}
+      {lab.playground === 'bandit' && <BanditPlayground {...props} initialConfig={initialConfig as BanditConfig} locked={lab.locked as (keyof BanditConfig)[]} />}
+      {lab.playground === 'qlearn' && <QlearnPlayground {...props} initialConfig={initialConfig as QlearnConfig} locked={lab.locked as (keyof QlearnConfig)[]} />}
+      {lab.playground === 'pg' && <PgPlayground {...props} initialConfig={initialConfig as PgConfig} locked={lab.locked as (keyof PgConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

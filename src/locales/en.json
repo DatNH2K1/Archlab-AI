@@ -67,7 +67,8 @@
       "ch08": "Video & pose",
       "ch09": "NLP foundations",
       "ch10": "Transformers & LLMs",
-      "ch11": "Generative"
+      "ch11": "Generative",
+      "ch12": "Reinforcement learning"
     },
     "labCount": "{count, plural, one {# lab} other {# labs}}",
     "roadmapAll": "See all {count} labs"
@@ -198,7 +199,8 @@
       "ch06": "Chapter 6 · Computer vision",
       "ch07": "Chapter 7 · Audio",
       "ch08": "Chapter 8 · Video & pose",
-      "ch11": "Chapter 11 · Generative models"
+      "ch11": "Chapter 11 · Generative models",
+      "ch12": "Chapter 12 · Reinforcement learning"
     },
     "explain": "Explanation",
     "challenge": "Challenge",
@@ -297,7 +299,14 @@
       "size_pct": "Size (% of fp32)",
       "loss_increase": "Loss increase",
       "size_kb": "Size (KB)",
-      "quiz_correct": "Quiz answers correct"
+      "quiz_correct": "Quiz answers correct",
+      "best_arm_pct": "Best arm chosen",
+      "avg_reward": "Average reward",
+      "success_rate": "Goal reached",
+      "path_length": "Path length",
+      "avg_return": "Average return",
+      "episodes": "Episodes",
+      "mean_reward": "Steps balanced"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -626,6 +635,18 @@
     "ch10_alignment": {
       "title": "10.11 Alignment",
       "explain": "A pretrained model continues text; it does not follow instructions or avoid harm by itself. Alignment turns it into an assistant.\n\nFirst, supervised fine-tuning (SFT) on examples of good answers. Then preference tuning: people compare pairs of answers. RLHF trains a reward model on those comparisons and optimises the model against it with reinforcement learning, with a penalty for drifting too far. DPO skips the reward model and adjusts the probabilities directly from the preference pairs.\n\nTry the toy DPO example, then answer the quiz."
+    },
+    "ch12_bandit": {
+      "title": "12.1 Multi-armed bandit",
+      "explain": "Ten slot machines pay out random rewards, each with a different hidden average. Every pull you either exploit the arm that looks best so far or explore another one that might be better.\n\nPure greedy locks onto the first arm that looks good and may never find the best. ε-greedy explores at random a fraction ε of the time. UCB adds a bonus to arms tried rarely, so it explores where it is most uncertain. A high initial estimate (optimism) also makes greedy try everything.\n\nResults are averaged over 200 random bandits. Pick a strategy that finds the best arm most of the time."
+    },
+    "ch12_gridworld": {
+      "title": "12.2 Q-learning gridworld",
+      "explain": "An agent starts at S and moves up, down, left or right. Two cells away sits a small prize (+2); the goal (+10) is at the far end, past walls and along a cliff (−10, back to start). Each episode ends at the prize or the goal.\n\nQ-learning keeps a table Q(state, action) of how much future reward each move is worth and updates it after every step: Q ← Q + α·(r + γ·max Q(next) − Q). The discount γ decides how much a reward far away is worth today; ε is how often the agent moves at random to explore.\n\nArrows show the best move in each cell, shading its value. Make the agent go for the goal by the shortest path, then learn it in few episodes."
+    },
+    "ch12_cartpole": {
+      "title": "12.3 Policy gradient: CartPole",
+      "explain": "A pole stands on a cart; each step the policy pushes the cart left or right. The episode ends when the pole tips over 12° or the cart leaves the track, and every step survived earns +1 (at most 200).\n\nThe policy is a tiny model: p(right) = σ(w·state). REINFORCE plays an episode, then nudges w to make the actions it took more likely, weighted by the return that followed. Returns are noisy, so subtracting a baseline and normalizing them make the updates far steadier.\n\nTrain the policy until it balances the pole for the full 200 steps."
     }
   },
   "Theme": {
@@ -921,6 +942,24 @@
       },
       "retrieval": {
         "text": "How chunks are matched to a question: shared keywords (BM25), meaning (embeddings), or both."
+      },
+      "banditStrategy": {
+        "text": "How the agent picks an arm: always the best-looking (greedy), random with probability ε, or with an uncertainty bonus (UCB)."
+      },
+      "rlEpsilon": {
+        "text": "Probability of taking a random action instead of the best-looking one."
+      },
+      "ucbC": {
+        "text": "Weight of the bonus for arms that have been tried few times. Larger explores more."
+      },
+      "initialValue": {
+        "text": "Starting value estimate. Higher than any real reward makes the agent disappointed by each try, so it tries the others."
+      },
+      "rlGamma": {
+        "text": "Discount factor: a reward k steps away is worth γ^k now. Near 0 the agent is short-sighted; near 1 it plans ahead."
+      },
+      "rlAlpha": {
+        "text": "Step size of each Q-table update."
       }
     },
     "metrics": {
@@ -1227,6 +1266,30 @@
       },
       "quiz_correct": {
         "text": "Correct answers in the alignment quiz."
+      },
+      "best_arm_pct": {
+        "text": "Share of pulls that chose the best arm during the second half of the run, averaged over 200 bandits.",
+        "tip": "Random pulling scores 0.1."
+      },
+      "avg_reward": {
+        "text": "Average reward per pull over the whole run, exploration included.",
+        "tip": "Exploring too much costs reward now; exploring too little costs it later."
+      },
+      "success_rate": {
+        "text": "Share of 50 test episodes, following the learned policy, that end at the +10 goal."
+      },
+      "path_length": {
+        "text": "Steps the greedy policy takes from S to the goal. The shortest path is 13."
+      },
+      "avg_return": {
+        "text": "Average total reward of the test episodes."
+      },
+      "episodes": {
+        "text": "Training episodes used. Fewer means the agent learns faster."
+      },
+      "mean_reward": {
+        "text": "Average number of steps the pole stays up over 20 test episodes, out of 200. The test always takes the more likely action.",
+        "tip": "A random policy lasts about 20 steps."
       }
     }
   },
@@ -1245,7 +1308,8 @@
       "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples.",
       "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms; keyword spotting from your own recordings; speech-to-text with Whisper.",
       "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN.",
-      "ch11": "Autoencoders and VAEs on MNIST, a GAN and its mode collapse, diffusion step by step."
+      "ch11": "Autoencoders and VAEs on MNIST, a GAN and its mode collapse, diffusion step by step.",
+      "ch12": "Bandits and the explore–exploit trade-off, Q-learning on a grid, a policy gradient that balances a pole."
     }
   },
   "Backprop": {
@@ -2258,6 +2322,31 @@
         "name": "DPO",
         "en": "Direct preference optimization",
         "def": "Tuning a model directly on preference pairs, without a separate reward model or reinforcement learning."
+      },
+      "reinforcementLearning": {
+        "name": "Reinforcement learning",
+        "en": "Reinforcement learning",
+        "def": "Learning which actions to take from rewards received by trying them, rather than from labelled examples."
+      },
+      "exploreExploit": {
+        "name": "Exploration vs exploitation",
+        "en": "Exploration–exploitation trade-off",
+        "def": "Choosing between the action that looks best now and trying others that might turn out better."
+      },
+      "qLearning": {
+        "name": "Q-learning",
+        "en": "Q-learning",
+        "def": "Learns the value of each action in each state from the reward plus the best value of the next state."
+      },
+      "discountFactor": {
+        "name": "Discount factor γ",
+        "en": "Discount factor",
+        "def": "How much a future reward is worth compared with the same reward now."
+      },
+      "policyGradient": {
+        "name": "Policy gradient",
+        "en": "Policy gradient",
+        "def": "Trains a policy directly by making actions that led to high return more likely."
       }
     }
   },
@@ -3154,5 +3243,49 @@
         "o2": "Pretraining, then SFT, then preference tuning (RLHF or DPO)"
       }
     }
+  },
+  "Rl": {
+    "controls": "Controls",
+    "results": "Results",
+    "run": "Run 200 bandits",
+    "train": "Train",
+    "stop": "Stop",
+    "strategy": "Strategy",
+    "strategies": {
+      "greedy": "Greedy",
+      "epsilon": "ε-greedy",
+      "ucb": "UCB"
+    },
+    "epsilon": "Exploration rate",
+    "ucbC": "UCB bonus",
+    "initialValue": "Initial estimate",
+    "initialQ": "Initial Q value",
+    "steps": "Pulls",
+    "banditHint": "The bars show one example run; the metrics average 200 runs.",
+    "arms": "Arms",
+    "armsLegend": "Bar height: how often each arm was pulled (green is the best arm). Below: true average, then the agent's estimate.",
+    "bestArmCurve": "Share of pulls on the best arm",
+    "bestArmPct": "Best arm chosen",
+    "avgReward": "Average reward",
+    "gamma": "Discount (gamma)",
+    "alpha": "Step size (alpha)",
+    "slip": "Slip",
+    "episodes": "Episodes",
+    "grid": "Gridworld",
+    "episodeOf": "Episode {ep} / {total}",
+    "gridLegend": "Arrow: best move in that cell. Shading: its value. Outlined cells: the path the agent would take now.",
+    "returnCurve": "Return per episode",
+    "successRate": "Goal reached",
+    "pathLength": "Path length",
+    "avgReturn": "Average return",
+    "learningRate": "Learning rate",
+    "baseline": "Subtract baseline",
+    "normalize": "Normalize returns",
+    "pgHint": "Grey: steps balanced in each episode. Blue: moving average.",
+    "cartpole": "CartPole",
+    "watch": "Watch one episode",
+    "balanced": "Step {t} / {max}",
+    "lengthCurve": "Steps balanced per episode",
+    "meanReward": "Steps balanced"
   }
 }

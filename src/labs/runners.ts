@@ -20,6 +20,7 @@ import { pretrainedFrom, runQuant, runSampling as runTextSampling } from '@/engi
 import { rankAndGrade } from '@/engine/rag';
 import miniGpt from '@/content/mini-gpt.json';
 import { runMotion } from '@/engine/video';
+import { runBandit, runPg, runQlearn } from '@/engine/rl';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
 
@@ -73,5 +74,8 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'gan': return runGan(cfg as typeof lab.solution, lab.seed).metrics;
     case 'diffusion': return runDiffusion(cfg as typeof lab.solution, lab.seed).metrics;
     case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'bandit': return runBandit(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'qlearn': return runQlearn(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'pg': return runPg(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

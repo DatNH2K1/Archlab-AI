@@ -11,11 +11,12 @@
 | **4 — LLM & Generative** | Ch10–11: attention, mini GPT, sampling, LLM WebGPU, fine-tune, LoRA, RAG, quantization; AE/VAE/GAN/diffusion | Phần "hot" nhất | 5–8 tuần |
 | **5 — Mở rộng** | Pipeline Builder, Ch12 RL, Ch13 MLOps, quiz ≥ 150 câu, flashcard, PWA, xuất code PyTorch | Hoàn chỉnh v1 | 4–6 tuần |
 
-## Trạng thái (2026-12-09)
+## Trạng thái (2026-12-10)
 
 - Phase 0–2: xong.
 - Phase 3: xong (Ch7: 4 lab, Ch8: 4 lab, Ch9: 5 lab). Các lab dùng camera/micro (7.3, 7.4, 8.2, 8.4) chỉ được kiểm tra tự động phần cấu hình; cần thử tay với thiết bị thật.
-- Phase 4 xong: Ch10 (10.1–10.11) và Ch11 (11.1–11.4). Đạt mốc M3 (v1.0). Bước tiếp theo: Phase 5.
+- Phase 4 xong: Ch10 (10.1–10.11) và Ch11 (11.1–11.4). Đạt mốc M3 (v1.0).
+- Phase 5 đang làm: Ch12 RL xong (12.1 Bandit, 12.2 Q-learning gridworld, 12.3 Policy gradient CartPole). Còn lại: Pipeline Builder, Ch13 MLOps, quiz ≥ 150 câu, flashcard, PWA, xuất code PyTorch.
 
 ## Milestone
 
