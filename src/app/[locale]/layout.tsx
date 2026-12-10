@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -20,11 +21,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     // suppressHydrationWarning: the init script adds the `dark` class before React hydrates.
     <html lang={locale} className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       {/* Browser extensions (e.g. ColorZilla) inject attributes on <body>. */}
       <body className="min-h-screen font-sans" suppressHydrationWarning>
+        {/* beforeInteractive is hoisted into <head> and runs before hydration, avoiding a theme flash. */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>
             <SiteHeader />
