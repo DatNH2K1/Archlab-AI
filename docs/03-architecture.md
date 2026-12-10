@@ -50,8 +50,7 @@
 | Board kéo-thả | **React Flow (@xyflow/react)** | Node/edge, zoom, validate | Tự viết như ArchLab SAA |
 | Giảm chiều | umap-js, tsne-js trong worker | Chạy client | — |
 | Công thức | KaTeX | Nhẹ | MathJax |
-| Code editor | CodeMirror 6 | Nhẹ hơn Monaco nhiều | Monaco |
-| Python runtime | Pyodide 314 trong **module worker tĩnh** (`public/workers/pyodide.worker.mjs`, không qua bundler), tải từ CDN khi cần | Python thật trong trình duyệt; xem [09-spike-results.md](09-spike-results.md) | JupyterLite (nặng hơn) |
+| Bài tập code | Xuất Jupyter Notebook (`.ipynb`), người học tự chạy | App nhẹ, không tải Python runtime | Pyodide trong trình duyệt (đã gỡ, ~10 MB) |
 | Worker RPC | Comlink | Gọi hàm worker như async | postMessage thủ công |
 | Lưu trữ | idb-keyval / Dexie (IndexedDB) | Lưu tensor/binary lớn | — |
 | State | Zustand | Nhẹ, dùng ngoài React được | Redux |
@@ -162,26 +161,16 @@ UI (LabShell)                  ML Worker
 | ADR-03 | Mọi training trong Web Worker | Đề xuất |
 | ADR-04 | Lab khai báo bằng dữ liệu (`LabDefinition`) + test lời giải mẫu trong CI | Đề xuất |
 | ADR-05 | Next.js static export, deploy GitHub Pages | **Đã chốt** |
-| ADR-07 | Code mode: Pyodide + JS sandbox trong worker riêng, không có server chấm bài | **Đã chốt** |
+| ADR-07 | Không chạy code trong app; bài tập code xuất `.ipynb` để tự chạy (thay cho Pyodide, đã gỡ 2026-12) | **Đã chốt** |
 | ADR-06 | WebLLM vs Transformers.js cho chat LLM | **Cần quyết định** (spike ở Phase 4) |
 
-## 8a. Chế độ Code
+## 8a. Bài tập code (xuất notebook)
 
-```
-Editor (CodeMirror) ──run──► Code Worker (Pyodide | JS sandbox)
-                               │ nạp starter + code người học + test
-                               │ quá timeout 10 s → terminate worker
-                               ├─► kết quả test ─► ChallengePanel
-                               └─► hàm người học (vd. step(w, grad)) ─► Lab Runtime dùng để vẽ
-```
-
-- `LabDefinition` có thêm `code?: { language: 'python'|'ts'; starter; tests; hiddenTests; solution; bindings: string[] }`.
-- `bindings` = tên hàm playground sẽ gọi từ code người học (FR-C-06): qua Comlink, với Python dùng `pyodide.globals.get(name)`.
-- CI chạy `solution` qua cùng bộ test (Pyodide trong Node).
+App không có editor hay Python runtime. Lab có `code?: { starter; solution; tests; hiddenTests; hints }` (`src/labs/code/`) thì hiện nút "Tải notebook"; `buildNotebook()` ghép đề bài, gợi ý (lấy từ locale), ô khung code, ô kiểm thử và lời giải thành file `.ipynb` ngay trên trình duyệt. CI chạy notebook bằng CPython + NumPy: `solution` đạt mọi test, `starter` không đạt test nào.
 
 ## 8. Rủi ro kỹ thuật & spike
 
-Spike Pyodide và TF.js WebGPU đã làm, kết quả ở [09-spike-results.md](09-spike-results.md). Các mục 2–4 dưới đây vẫn mở.
+Spike Pyodide (nay đã gỡ) và TF.js WebGPU đã làm, kết quả ở [09-spike-results.md](09-spike-results.md). Các mục 2–4 dưới đây vẫn mở.
 
 0. Spike Pyodide + scikit-learn trong worker trên GitHub Pages (thời gian tải, cache).
 1. Spike TF.js WebGPU trong Web Worker trên Safari/Firefox.

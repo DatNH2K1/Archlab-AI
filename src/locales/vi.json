@@ -313,11 +313,17 @@
     "prev": "Bài trước",
     "next": "Bài tiếp",
     "backToCourse": "Về danh sách bài học",
-    "modeInteractive": "Tương tác",
-    "modeCode": "Viết code",
-    "codedBadge": "Đã tự cài đặt",
     "saveRun": "Lưu lần chạy này",
-    "runSaved": "Đã lưu"
+    "runSaved": "Đã lưu",
+    "downloadNotebook": "Tải notebook",
+    "downloadNotebookHint": "Tải bài tập Python dạng Jupyter Notebook (.ipynb) để tự chạy trong Jupyter hoặc Colab.",
+    "notebook": {
+      "intro": "Bài tập điền hàm của bài học này. Viết phần còn thiếu trong ô mã bên dưới, rồi chạy ô kiểm thử. Cần Python 3 và NumPy.",
+      "yourCode": "Code của bạn",
+      "tests": "Kiểm thử",
+      "hint": "Gợi ý",
+      "solution": "Lời giải tham khảo"
+    }
   },
   "Labs": {
     "ch03_xor": {
@@ -657,30 +663,15 @@
     "system": "Theo hệ thống"
   },
   "Spike": {
-    "title": "Thử nghiệm: Pyodide & TF.js",
-    "runPy": "Chạy thử Pyodide",
+    "title": "Spike: TF.js",
     "runTf": "Chạy thử TF.js",
     "env": "crossOriginIsolated: {coi} · WebGPU: {gpu}",
     "yes": "có",
     "no": "không",
-    "colStep": "Bước",
     "colMs": "ms",
-    "colOk": "Đạt",
     "colNote": "Ghi chú",
     "colBackend": "Backend",
     "colTask": "Tác vụ",
-    "timeout": "Quá thời gian {ms} ms; đã dừng và khởi động lại Python",
-    "steps": {
-      "load": "Tải Pyodide (lần đầu)",
-      "numpy": "Tải gói numpy",
-      "sklearn": "Tải gói scikit-learn (kèm scipy)",
-      "sklearnRun": "sklearn: LogisticRegression + kNN trên make_moons",
-      "grade": "Chấm bài: code người học + kiểm thử",
-      "binding": "JS gọi hàm Python step() 10.000 lần",
-      "syntax": "Lỗi cú pháp",
-      "loop": "Vòng lặp vô hạn, giới hạn 3 giây",
-      "reload": "Sau khi quá giờ: tải lại Pyodide + numpy (từ bộ nhớ đệm)"
-    },
     "coreBackend": "core (TS tự viết)",
     "tasks": {
       "mlp": "MLP 2-8-8-1, 1000 mẫu, 20 vòng",
@@ -1536,27 +1527,6 @@
       "shoe": "Cỡ giày",
       "score": "Điểm thi"
     }
-  },
-  "Code": {
-    "run": "Chạy test",
-    "loading": "Đang tải Python…",
-    "running": "Đang chạy…",
-    "shortcut": "⌘/Ctrl + Enter để chạy. Lần đầu cần tải Python (~10 MB).",
-    "badge": "✓ Đã tự cài đặt",
-    "resetCode": "Khôi phục code gốc",
-    "resetConfirm": "Xoá code của bạn và quay về khung ban đầu?",
-    "task": "Nhiệm vụ",
-    "tests": "Kiểm thử",
-    "passed": "{n}/{total} đạt",
-    "allPassed": "Tất cả kiểm thử đều đạt. Bạn đã tự cài đặt được thuật toán này!",
-    "hiddenTest": "Kiểm thử ẩn {n}",
-    "showTest": "Xem mã kiểm thử",
-    "help": "Gợi ý",
-    "showHint": "Xem gợi ý {n}/{total}",
-    "showSolution": "Xem lời giải tham khảo",
-    "hideSolution": "Ẩn lời giải",
-    "solutionLocked": "Lời giải tham khảo mở sau {n, plural, other {# lần chạy chưa đạt nữa}}.",
-    "timeout": "Code chạy quá {s} giây nên đã bị dừng. Kiểm tra vòng lặp vô hạn."
   },
   "Glossary": {
     "title": "Thuật ngữ",

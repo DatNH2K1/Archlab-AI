@@ -7,7 +7,6 @@ const todo = 'raise NotImplementedError("TODO")';
 
 /** 1.1: a line and its mean squared error. */
 export const linearRegressionCode: Exercise = {
-  language: 'python',
   hints: 2,
   starter: `import numpy as np
 
@@ -41,7 +40,6 @@ def mse(y_true, y_pred):
 
 /** 1.2: the MSE gradient of a line and one descent step. */
 export const gradientDescentCode: Exercise = {
-  language: 'python',
   hints: 3,
   starter: `import numpy as np
 
@@ -83,7 +81,6 @@ assert close([w, b], [3, -1], 1e-3), f"expected w=3, b=-1 after 500 steps, got w
 
 /** 1.3: momentum and Adam update rules. */
 export const optimizersCode: Exercise = {
-  language: 'python',
   hints: 3,
   starter: `import numpy as np
 
@@ -125,7 +122,6 @@ assert close(w, [0.9, -0.9], 1e-6), f"expected [0.9, -0.9], got {w}"` },
 
 /** 2.1: sigmoid, cross-entropy and its gradient. */
 export const logisticRegressionCode: Exercise = {
-  language: 'python',
   hints: 3,
   starter: `import numpy as np
 
@@ -175,7 +171,6 @@ assert close(db, (f(w, b + h) - f(w, b - h)) / (2 * h), 1e-4), f"db is off: {db}
 
 /** 2.2: confusion matrix and precision / recall / F1. */
 export const precisionRecallCode: Exercise = {
-  language: 'python',
   hints: 2,
   starter: `import numpy as np
 
@@ -212,7 +207,6 @@ def precision_recall_f1(y_true, y_pred):
 
 /** 2.3: k nearest neighbours by majority vote. */
 export const knnCode: Exercise = {
-  language: 'python',
   hints: 2,
   starter: `import numpy as np
 
@@ -249,7 +243,6 @@ assert got == 1, f"expected 1, got {got}"` },
 
 /** 2.4: Gini impurity and the best threshold split on one feature. */
 export const treesCode: Exercise = {
-  language: 'python',
   hints: 3,
   starter: `import numpy as np
 
@@ -300,7 +293,6 @@ assert close(t, 2) and close(g, 0), f"expected (2.0, 0), got ({t}, {g})"` },
 
 /** 3.3: forward and backward pass of a one-hidden-layer network. */
 export const backpropCode: Exercise = {
-  language: 'python',
   hints: 3,
   starter: `import numpy as np
 

@@ -95,7 +95,7 @@ const labBase = {
   chapter: z.enum(Object.keys(chapterSlugs) as [ChapterId, ...ChapterId[]]),
   modality: z.enum(['tabular', 'timeseries', 'image', 'audio', 'video', 'text', 'generative', 'rl']),
   seed: z.number().int(),
-  /** Optional Code mode: the learner implements the lab's core function in Python (FR-C-04). */
+  /** Optional Python exercise, downloadable as a Jupyter notebook (FR-C-09). */
   code: codeExerciseSchema.optional(),
 };
 

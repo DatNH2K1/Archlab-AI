@@ -22,8 +22,8 @@
 | TC-CORE-04 | k-Means với seed cố định | Centroid giống fixture |
 | TC-CORE-05 | Metrics: precision/recall/F1/AUC | Khớp sklearn |
 | TC-LAB-ALL | Lặp mọi `LabDefinition` | `solution` ≥ 1 sao, `naive` 0 sao, train < 60 s (CPU CI: < 180 s) |
-| TC-CODE-01 | Mọi lab có `code`: `solution` pass toàn bộ test (Pyodide trong Node); `starter` fail | Đúng như kỳ vọng |
-| TC-CODE-02 | Code người học `while True: pass` | Dừng sau timeout, UI vẫn phản hồi |
+| TC-CODE-01 | Mọi lab có `code`: chạy notebook xuất ra (CPython + NumPy) với `solution` | Đạt mọi test |
+| TC-CODE-02 | Chạy notebook với `starter` | Không đạt test nào |
 | TC-DEPLOY-01 | Build `out/` với `basePath`, mở bằng static server dưới đường dẫn con | Mọi trang, asset, deep link `/learn/...` hoạt động |
 | TC-DET-01 | Chạy 2 lần cùng seed | Lịch sử loss giống hệt |
 | TC-E2E-01 | Làm lab 3.1 từ đầu đến 1 sao | Tiến độ lưu, reload vẫn còn |

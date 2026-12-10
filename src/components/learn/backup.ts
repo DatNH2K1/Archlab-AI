@@ -2,7 +2,7 @@ import type { Deck } from '@/content/srs';
 
 /** Everything the app keeps in IndexedDB, as written to a backup file (FR-S-02). */
 export type BackupData = {
-  progress: Record<string, { stars: number; coded?: boolean }>;
+  progress: Record<string, { stars: number }>;
   configs: Record<string, unknown>;
   runs: { id: string; time: number; labId: string; [k: string]: unknown }[];
   review: { deck: Deck; quiz: Record<string, boolean> };
@@ -20,7 +20,7 @@ export function parseBackup(text: string): BackupData {
   const progress: BackupData['progress'] = {};
   if (isObject(raw.progress)) {
     for (const [id, v] of Object.entries(raw.progress)) {
-      if (isObject(v) && typeof v.stars === 'number') progress[id] = { stars: Math.max(0, Math.min(3, Math.floor(v.stars))), ...(v.coded === true ? { coded: true } : {}) };
+      if (isObject(v) && typeof v.stars === 'number') progress[id] = { stars: Math.max(0, Math.min(3, Math.floor(v.stars))) };
     }
   }
   const runs = Array.isArray(raw.runs) ? raw.runs.filter((r): r is BackupData['runs'][number] => isObject(r) && typeof r.id === 'string' && typeof r.time === 'number' && typeof r.labId === 'string') : [];
@@ -42,7 +42,7 @@ export function mergeBackup(current: BackupData, incoming: BackupData, maxRuns: 
   const progress = { ...current.progress };
   for (const [id, p] of Object.entries(incoming.progress)) {
     const c = progress[id];
-    progress[id] = { stars: Math.max(c?.stars ?? 0, p.stars), ...(c?.coded || p.coded ? { coded: true } : {}) };
+    progress[id] = { stars: Math.max(c?.stars ?? 0, p.stars) };
   }
   const byId = new Map(current.runs.map((r) => [r.id, r]));
   for (const r of incoming.runs) byId.set(r.id, r);

@@ -36,7 +36,7 @@ Các công cụ hiện có mỗi cái chỉ phủ một mảnh:
 - Không phải nền tảng training production hay thay thế Colab/Kaggle.
 - Không train LLM lớn từ đầu; LLM chỉ ở mức mô hình nhỏ (tới ~1B tham số chạy WebGPU) và mô hình đồ chơi tự train (char-level GPT vài trăm nghìn tham số).
 - Không có tài khoản người dùng, backend, mạng xã hội (tiến độ lưu localStorage/IndexedDB như dự án trước).
-- Không luyện thi chứng chỉ cụ thể ở v1 (có thể thêm track AWS ML / Google ML Engineer sau).
+- Không luyện thi chứng chỉ cụ thể.
 
 ## 4. Đối tượng người dùng
 

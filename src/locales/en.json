@@ -313,11 +313,17 @@
     "prev": "Previous",
     "next": "Next",
     "backToCourse": "Back to course",
-    "modeInteractive": "Interactive",
-    "modeCode": "Code",
-    "codedBadge": "Implemented yourself",
     "saveRun": "Save this run",
-    "runSaved": "Run saved"
+    "runSaved": "Run saved",
+    "downloadNotebook": "Download notebook",
+    "downloadNotebookHint": "Download this lab's Python exercise as a Jupyter Notebook (.ipynb) to run in Jupyter or Colab.",
+    "notebook": {
+      "intro": "This lab's fill-in-the-function exercise. Write the missing parts in the code cell below, then run the test cell. Needs Python 3 and NumPy.",
+      "yourCode": "Your code",
+      "tests": "Tests",
+      "hint": "Hint",
+      "solution": "Reference solution"
+    }
   },
   "Labs": {
     "ch03_xor": {
@@ -657,30 +663,15 @@
     "system": "System"
   },
   "Spike": {
-    "title": "Spike: Pyodide & TF.js",
-    "runPy": "Run Pyodide spike",
+    "title": "Spike: TF.js",
     "runTf": "Run TF.js spike",
     "env": "crossOriginIsolated: {coi} · WebGPU: {gpu}",
     "yes": "yes",
     "no": "no",
-    "colStep": "Step",
     "colMs": "ms",
-    "colOk": "OK",
     "colNote": "Note",
     "colBackend": "Backend",
     "colTask": "Task",
-    "timeout": "Timed out after {ms} ms; Python was stopped and restarted",
-    "steps": {
-      "load": "Load Pyodide (first time)",
-      "numpy": "loadPackage numpy",
-      "sklearn": "loadPackage scikit-learn (pulls scipy)",
-      "sklearnRun": "sklearn: LogisticRegression + kNN on make_moons",
-      "grade": "Grading: learner code + tests",
-      "binding": "JS calls Python step() 10,000 times",
-      "syntax": "Syntax error",
-      "loop": "Infinite loop, 3 s timeout",
-      "reload": "After timeout: reload Pyodide + numpy (cached)"
-    },
     "coreBackend": "core (hand-written TS)",
     "tasks": {
       "mlp": "MLP 2-8-8-1, 1000 samples, 20 epochs",
@@ -1536,27 +1527,6 @@
       "shoe": "Shoe size",
       "score": "Exam score"
     }
-  },
-  "Code": {
-    "run": "Run tests",
-    "loading": "Loading Python…",
-    "running": "Running…",
-    "shortcut": "⌘/Ctrl + Enter to run. The first run downloads Python (~10 MB).",
-    "badge": "✓ Implemented yourself",
-    "resetCode": "Reset code",
-    "resetConfirm": "Discard your code and go back to the starter?",
-    "task": "Task",
-    "tests": "Tests",
-    "passed": "{n}/{total} passed",
-    "allPassed": "Every test passes. You implemented this algorithm yourself!",
-    "hiddenTest": "Hidden test {n}",
-    "showTest": "Show test code",
-    "help": "Help",
-    "showHint": "Show hint {n}/{total}",
-    "showSolution": "Show reference solution",
-    "hideSolution": "Hide solution",
-    "solutionLocked": "The reference solution unlocks after {n, plural, one {# more failed run} other {# more failed runs}}.",
-    "timeout": "Your code ran longer than {s} seconds and was stopped. Check for an infinite loop."
   },
   "Glossary": {
     "title": "Glossary",

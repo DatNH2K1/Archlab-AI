@@ -144,6 +144,6 @@ Mỗi lab: **giải thích ngắn → thực hành → thử thách (1–3 sao) 
 |---|---|
 | 13.1 Theo dõi thí nghiệm | Run, so sánh, tái lập (seed) |
 | 13.2 Data drift | Phân phối thay đổi, mô hình xuống cấp |
-| 13.3 Xuất mô hình | Export Keras/ONNX, sinh code PyTorch tương đương |
+| 13.3 Xuất mô hình | Export Keras/ONNX, tải notebook PyTorch tương đương (`.ipynb`) |
 
 **Tổng**: ~70 lab. MVP (Phase 1) = Chapter 0–3 (~22 lab).

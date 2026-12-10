@@ -185,22 +185,17 @@ Mức ưu tiên: **M** = Must (MVP), **S** = Should (v1), **C** = Could (sau v1)
 | FR-T-06 | Lưu/tải trọng số mô hình đã train (IndexedDB, tải file) | S |
 | FR-T-07 | Chọn backend (auto / WebGPU / WebGL / WASM / CPU), hiển thị backend đang dùng | M |
 
-### 3.8 Chế độ Code (Code Mode)
+### 3.8 Bài tập code (Jupyter Notebook)
 
-Mỗi lab có thể có hai chế độ: **Interactive** (chỉnh tham số) và **Code** (tự cài đặt). Người học chuyển qua lại bằng tab; tiến độ tính riêng (huy hiệu "Đã tự cài đặt").
+App không chạy code trong trình duyệt (không editor, không Python runtime) để giữ nhẹ. Lab có bài tập code thì cho tải file Jupyter Notebook, người học tự chạy trên Jupyter hoặc Colab.
 
 | ID | Yêu cầu | Ưu tiên |
 |---|---|---|
-| FR-C-01 | Editor trong trình duyệt (CodeMirror 6), highlight, autocomplete cơ bản, lưu bản nháp vào IndexedDB | M |
-| FR-C-02 | Chạy **Python** qua Pyodide (NumPy, pandas, scikit-learn có sẵn) trong Web Worker | M |
-| FR-C-03 | Chạy **TypeScript/JavaScript** trong Web Worker sandbox, có sẵn API `core/` và TF.js | S |
-| FR-C-04 | Bài tập dạng "điền hàm": khung code có sẵn, người học viết phần lõi (ví dụ `forward`, `backward`, `kmeans_step`) | M |
-| FR-C-05 | Chấm tự động bằng test hiện + test ẩn; hiển thị test pass/fail, giá trị kỳ vọng vs thực tế | M |
-| FR-C-06 | **Nối code với visualization**: hàm người học viết được dùng để chạy playground (ví dụ gradient descent tự viết vẽ đường đi trên mặt loss) | M |
-| FR-C-07 | Gợi ý theo cấp và lời giải tham khảo (mở sau 3 lần sai hoặc khi người học chọn) | M |
-| FR-C-08 | Timeout chạy (mặc định 10 s), dừng được vòng lặp vô hạn | M |
-| FR-C-09 | Notebook mini nhiều cell, xuất `.ipynb` để mở tiếp trên Colab | C |
-| FR-C-10 | Playground / Pipeline Builder có nút "Xem code" sinh code Python tương đương (PyTorch/Keras/sklearn) | S |
+| FR-C-01 | Lab có bài tập code có nút "Tải notebook" xuất file `.ipynb` (nbformat 4), sinh ngay trên máy theo ngôn ngữ đang chọn | M |
+| FR-C-02 | Notebook gồm: đề bài, ô code khung có sẵn để người học viết phần lõi (ví dụ `forward`, `backward`, `kmeans_step`), ô kiểm thử in ✓/✗ từng test và tổng số đạt | M |
+| FR-C-03 | Gợi ý theo cấp và lời giải tham khảo nằm trong notebook, thu gọn sẵn (`<details>`) | M |
+| FR-C-04 | Notebook chỉ cần Python 3 + NumPy | M |
+| FR-C-10 | Playground / Pipeline Builder xuất notebook chứa code Python tương đương (PyTorch/Keras/sklearn) | S |
 
 ### 3.6 Ôn tập
 
@@ -280,5 +275,5 @@ Người học chạy 3 cấu hình optimizer → mở Experiments → chồng 3
 | G1 Hiểu trực giác | FR-P-NN-06/08, FR-P-ML-02/03, FR-P-CV-03, FR-P-LLM-04 |
 | G2 Đủ modality | 3.2.1–3.2.8 |
 | G3 Vòng đời ML | 3.4, 3.5, FR-P-ML-05/06, FR-P-LLM-07 |
-| G4 Thử thách | FR-L-03..06, NFR-11, FR-C-04..06 |
+| G4 Thử thách | FR-L-03..06, NFR-11, FR-C-01..04 |
 | G5 Chạy trên trình duyệt | C1, FR-T-01/07, NFR-04/05 |

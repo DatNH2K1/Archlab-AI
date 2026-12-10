@@ -13,4 +13,4 @@ Tất cả câu hỏi mở đã chốt ngày 2026-12-07.
 | Q7 | Tải LLM ~500 MB | **Chấp nhận, có hộp xác nhận** dung lượng; luôn có bản đồ chơi không cần tải |
 | Q8 | Hosting | GitHub Pages |
 | Q9 | License | **MIT** cho code, **CC BY 4.0** cho nội dung |
-| Q10 | Ngôn ngữ chế độ Code | **Python (Pyodide) trước** trong MVP; TS/JS làm sau (FR-C-03 giữ mức S) |
+| Q10 | Ngôn ngữ chế độ Code | **Chỉ Python, xuất Jupyter Notebook** để người học tự chạy; không chạy code trong app, không làm TS/JS (2026-12-10) |
