@@ -17,6 +17,8 @@ import type { EmbedLabConfig, SpamConfig } from '@/engine/nlp';
 import type { GestureConfig, PoseConfig } from '@/engine/mediapipe';
 import type { SquatConfig } from '@/engine/pose';
 import type { SentimentConfig, WhisperConfig } from '@/engine/transformers';
+import type { AeConfig } from '@/engine/autoencoder';
+import type { DiffusionConfig, GanConfig } from '@/engine/generative2d';
 import type { MotionConfig } from '@/engine/video';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
@@ -63,6 +65,9 @@ const GesturePlayground = dynamic(() => import('../playground/PosePlayground').t
 const KeywordPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.KeywordPlayground), { ssr: false, loading: placeholder });
 const WhisperPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.WhisperPlayground), { ssr: false, loading: placeholder });
 const SentimentPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.SentimentPlayground), { ssr: false, loading: placeholder });
+const AePlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.AePlayground), { ssr: false, loading: placeholder });
+const GanPlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.GanPlayground), { ssr: false, loading: placeholder });
+const DiffusionPlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.DiffusionPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -175,6 +180,9 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'keyword' && <KeywordPlayground {...props} initialConfig={initialConfig as KeywordConfig} locked={lab.locked as (keyof KeywordConfig)[]} />}
       {lab.playground === 'whisper' && <WhisperPlayground {...props} initialConfig={initialConfig as WhisperConfig} locked={lab.locked as (keyof WhisperConfig)[]} />}
       {lab.playground === 'sentiment' && <SentimentPlayground {...props} initialConfig={initialConfig as SentimentConfig} locked={lab.locked as (keyof SentimentConfig)[]} />}
+      {lab.playground === 'autoencoder' && <AePlayground {...props} initialConfig={initialConfig as AeConfig} locked={lab.locked as (keyof AeConfig)[]} />}
+      {lab.playground === 'gan' && <GanPlayground {...props} initialConfig={initialConfig as GanConfig} locked={lab.locked as (keyof GanConfig)[]} />}
+      {lab.playground === 'diffusion' && <DiffusionPlayground {...props} initialConfig={initialConfig as DiffusionConfig} locked={lab.locked as (keyof DiffusionConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

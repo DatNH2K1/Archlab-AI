@@ -51,6 +51,10 @@ import { wordEmbeddingsLab } from './ch09-nlp/word-embeddings';
 import { textRnnLab } from './ch09-nlp/text-rnn';
 import { sentimentLab } from './ch09-nlp/sentiment';
 import { tokenizationLab } from './ch09-nlp/tokenization';
+import { autoencoderLab } from './ch11-generative/autoencoder';
+import { vaeLab } from './ch11-generative/vae';
+import { ganLab } from './ch11-generative/gan';
+import { diffusionLab } from './ch11-generative/diffusion';
 import { attentionLab } from './ch10-llm/attention';
 import { type ChapterId, chapterSlugs } from './chapters';
 import { type LabDefinition, labSchema, starCount } from './schema';
@@ -67,7 +71,8 @@ export const labs: LabDefinition[] = [
   samplingAudioLab, spectrogramLab, keywordLab, speechToTextLab,
   framesLab, poseEstimationLab, squatLab, handGestureLab,
   tokenizationLab, tfidfLab, wordEmbeddingsLab, textRnnLab, sentimentLab,
-  attentionLab];
+  attentionLab,
+  autoencoderLab, vaeLab, ganLab, diffusionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));
 
@@ -89,7 +94,7 @@ export function labNeighbors(id: string) {
 
 /** Chapter outlines for the Learn index; a chapter with no labs yet is shown as coming soon. */
 export type OutlineLab = { id: string; path: string; stars: number };
-export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10'] as const).map((chapter) => ({
+export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11'] as const).map((chapter) => ({
   chapter,
   labs: parsed.filter((l) => l.chapter === chapter).map((l) => ({ id: l.id, path: labPath(l), stars: starCount(l) })),
 }));

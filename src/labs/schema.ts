@@ -14,6 +14,8 @@ import { charLmConfigSchema } from '@/engine/charlm';
 import { gestureConfigSchema, poseConfigSchema } from '@/engine/mediapipe';
 import { squatConfigSchema } from '@/engine/pose';
 import { sentimentConfigSchema, whisperConfigSchema } from '@/engine/transformers';
+import { aeConfigSchema } from '@/engine/autoencoder';
+import { diffusionConfigSchema, ganConfigSchema } from '@/engine/generative2d';
 import { motionConfigSchema } from '@/engine/video';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
@@ -53,6 +55,9 @@ export const playgroundMetrics = {
   keyword: ['test_accuracy', 'examples_per_class'],
   whisper: ['wer'],
   sentiment: ['test_accuracy'],
+  gan: ['modes_covered', 'sample_quality'],
+  autoencoder: ['recon_mse', 'latent_dim', 'latent_mismatch'],
+  diffusion: ['chamfer', 'T'],
   squat: ['test_accuracy', 'n_features'],
   gesture: ['test_accuracy', 'examples_per_class'],
 } as const;
@@ -125,6 +130,9 @@ export const gestureLabSchema = metricLab('gesture', gestureConfigSchema);
 export const keywordLabSchema = metricLab('keyword', keywordConfigSchema);
 export const whisperLabSchema = metricLab('whisper', whisperConfigSchema);
 export const sentimentLabSchema = metricLab('sentiment', sentimentConfigSchema);
+export const aeLabSchema = metricLab('autoencoder', aeConfigSchema);
+export const ganLabSchema = metricLab('gan', ganConfigSchema);
+export const diffusionLabSchema = metricLab('diffusion', diffusionConfigSchema);
 export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
 /** Forecasting labs list the models the learner may pick. */
 export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
@@ -151,10 +159,11 @@ export const labSchema = z.union([
   transferLabSchema, detectLabSchema, adversarialLabSchema,
   waveLabSchema, spectroLabSchema, motionLabSchema, spamLabSchema, wordvecLabSchema, charLmLabSchema,
   poseCamLabSchema, squatLabSchema, gestureLabSchema, keywordLabSchema, whisperLabSchema, sentimentLabSchema,
+  aeLabSchema, ganLabSchema, diffusionLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */
-export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial', 'posecam', 'gesture', 'keyword', 'whisper', 'sentiment'] as const;
+export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial', 'posecam', 'gesture', 'keyword', 'whisper', 'sentiment', 'autoencoder'] as const;
 
 export type LabDefinition = z.input<typeof labSchema>;
 export type Lab = z.output<typeof labSchema>;

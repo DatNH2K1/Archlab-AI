@@ -12,6 +12,8 @@ import { runSpam, runWordVectors } from '@/engine/nlp';
 import { runCharLm } from '@/engine/charlm';
 import { runSquat } from '@/engine/pose';
 import { runBowSentiment } from '@/engine/transformers';
+import { aeStaticMetrics } from '@/engine/autoencoder';
+import { runDiffusion, runGan } from '@/engine/generative2d';
 import { runMotion } from '@/engine/video';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
@@ -50,6 +52,9 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     // Only the from-scratch model runs headless; DistilBERT needs the browser.
     case 'sentiment': return (cfg as typeof lab.solution).model === 'bow' ? runBowSentiment().metrics : {};
     case 'squat': return runSquat(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'autoencoder': return aeStaticMetrics(cfg as typeof lab.solution);
+    case 'gan': return runGan(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'diffusion': return runDiffusion(cfg as typeof lab.solution, lab.seed).metrics;
     case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

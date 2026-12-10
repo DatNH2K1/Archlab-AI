@@ -197,7 +197,8 @@
       "ch10": "Chapter 10 · Transformers & LLMs",
       "ch06": "Chapter 6 · Computer vision",
       "ch07": "Chapter 7 · Audio",
-      "ch08": "Chapter 8 · Video & pose"
+      "ch08": "Chapter 8 · Video & pose",
+      "ch11": "Chapter 11 · Generative models"
     },
     "explain": "Explanation",
     "challenge": "Challenge",
@@ -274,7 +275,14 @@
       "angle_jitter": "Angle jitter (°)",
       "n_features": "Features used",
       "examples_per_class": "Examples per class",
-      "wer": "Word error rate"
+      "wer": "Word error rate",
+      "recon_mse": "Reconstruction MSE",
+      "latent_dim": "Latent size",
+      "latent_mismatch": "Latent mismatch",
+      "modes_covered": "Modes covered",
+      "sample_quality": "Sample quality",
+      "chamfer": "Distance to data",
+      "T": "Noise steps"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -547,6 +555,22 @@
     "ch09_sentiment": {
       "title": "9.5 Sentiment with a small Transformer",
       "explain": "A model trained from scratch on 50 reviews only knows the words it has seen, and counting words ignores order: \"not bad\" looks like \"bad\".\n\nDistilBERT is a small Transformer (66 million parameters) pretrained on a large amount of English text and then fine-tuned on movie reviews. It reads the whole sentence with attention, so it handles negation and contrast much better. It runs in your browser after a one-time download.\n\nCompare both models on 40 tricky reviews, then try to write sentences that fool them."
+    },
+    "ch11_autoencoder": {
+      "title": "11.1 Autoencoder",
+      "explain": "An autoencoder learns to copy its input through a narrow bottleneck. The encoder squeezes a 784-pixel digit into a short code; the decoder rebuilds the image from that code alone. To succeed, the code has to keep what matters (which digit, how it is written) and drop the rest.\n\nThe smaller the code, the harder the compression. With a 2-number code you can even draw every digit as a point on a map.\n\nGoal: reconstruction error at most 0.035 per pixel with a code of 8 numbers or fewer. Training runs in your browser."
+    },
+    "ch11_vae": {
+      "title": "11.2 Variational autoencoder (VAE)",
+      "explain": "A plain autoencoder puts each digit somewhere in its code space, with gaps in between. Pick a point in a gap and the decoder draws nonsense, so it cannot generate new digits.\n\nA VAE encodes each image as a small cloud (a mean and a spread) and adds a penalty, the KL divergence, that pulls all clouds towards one standard normal distribution. The code space becomes smooth and filled: every point decodes to something digit-like, and walking from one code to another morphs one digit into another.\n\nTrain both, compare the maps, then drag through the VAE's space."
+    },
+    "ch11_gan": {
+      "title": "11.3 GAN",
+      "explain": "A generative adversarial network is a game between two networks. The generator turns random noise into fake points; the discriminator tries to tell fakes from real data. Each improves by beating the other.\n\nThe real data here are 8 blobs on a ring. A common failure is mode collapse: the generator learns a few outputs that fool the discriminator and covers only some blobs. Training can also oscillate instead of settling.\n\nThe background shows where the discriminator thinks data is real. Find settings that cover all 8 blobs with sharp samples."
+    },
+    "ch11_diffusion": {
+      "title": "11.4 Diffusion",
+      "explain": "A diffusion model learns to undo noise. The forward process adds a little Gaussian noise in each of T steps until the data is pure noise. A network is trained to predict the noise that was added at any step.\n\nTo generate, start from pure noise and run the steps backwards, removing the predicted noise a little at a time. This is how image generators such as Stable Diffusion work, with a much larger network and images instead of 2D points.\n\nWatch the forward process with the slider, train the denoiser, then step through generation. Goal: samples within 0.1 of the two-moons data."
     }
   },
   "Theme": {
@@ -783,6 +807,26 @@
       "whisperModel": {
         "text": "Whisper tiny (≈40 MB) is fast; base (≈75 MB) is slower but makes fewer mistakes.",
         "tip": "Downloaded once from Hugging Face, then cached by the browser."
+      },
+      "latent": {
+        "text": "Size of the bottleneck code. 2 lets you draw the code space as a map."
+      },
+      "beta": {
+        "text": "Weight of the KL term that pulls the codes towards a standard normal distribution.",
+        "tip": "Higher: a tidier map but blurrier reconstructions."
+      },
+      "dSteps": {
+        "text": "Discriminator updates for each generator update."
+      },
+      "beta1": {
+        "text": "Adam's momentum. GANs often train more stably with 0.5 than with the usual 0.9.",
+        "tip": "High momentum keeps chasing an opponent that has already moved."
+      },
+      "diffusionT": {
+        "text": "How many small noise steps lead from the data to pure noise."
+      },
+      "schedule": {
+        "text": "How fast noise is added over the steps. The cosine schedule destroys the signal more gently at the start."
       }
     },
     "metrics": {
@@ -1021,6 +1065,31 @@
       "wer": {
         "text": "Word error rate: substituted, missing and extra words divided by the words in the reference. 0 is perfect.",
         "tip": "Decide first whether capitals and punctuation should count as errors."
+      },
+      "recon_mse": {
+        "text": "Mean squared difference between test digits and their reconstructions, per pixel (0..1).",
+        "tip": "A smaller latent code is a harder compression, so the error rises."
+      },
+      "latent_dim": {
+        "text": "Number of values in the code the image is compressed to."
+      },
+      "latent_mismatch": {
+        "text": "How far the codes of test digits are from a standard normal distribution: squared mean plus |variance − 1|, averaged over dimensions.",
+        "tip": "Near 0 means random normal codes land where real digits are, so the decoder can generate new ones."
+      },
+      "modes_covered": {
+        "text": "How many of the 8 blobs receive at least 2% of the generated points.",
+        "tip": "Fewer than 8 is mode collapse: the generator found a few outputs that fool the discriminator."
+      },
+      "sample_quality": {
+        "text": "Share of generated points that lie close to one of the 8 blobs."
+      },
+      "chamfer": {
+        "text": "Average distance from generated points to the nearest real point and back. Lower means the samples match the data.",
+        "tip": "Two fresh samples of the real data score about 0.06."
+      },
+      "T": {
+        "text": "Number of steps in which noise is added (and later removed)."
       }
     }
   },
@@ -1038,7 +1107,8 @@
       "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
       "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples.",
       "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms; keyword spotting from your own recordings; speech-to-text with Whisper.",
-      "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN."
+      "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN.",
+      "ch11": "Autoencoders and VAEs on MNIST, a GAN and its mode collapse, diffusion step by step."
     }
   },
   "Backprop": {
@@ -1896,6 +1966,46 @@
         "name": "Sentiment analysis",
         "en": "Sentiment analysis",
         "def": "Classifying whether a text expresses a positive or negative opinion."
+      },
+      "autoencoder": {
+        "name": "Autoencoder",
+        "en": "Autoencoder",
+        "def": "A network trained to reproduce its input through a narrow bottleneck, learning a compact code."
+      },
+      "latentSpace": {
+        "name": "Latent space",
+        "en": "Latent space",
+        "def": "The space of codes a model uses internally; nearby codes describe similar data."
+      },
+      "vae": {
+        "name": "Variational autoencoder (VAE)",
+        "en": "Variational autoencoder (VAE)",
+        "def": "An autoencoder whose codes are distributions pulled towards a standard normal, so new data can be generated by sampling."
+      },
+      "klDivergence": {
+        "name": "KL divergence",
+        "en": "Kullback–Leibler divergence",
+        "def": "A measure of how much one probability distribution differs from another."
+      },
+      "gan": {
+        "name": "GAN",
+        "en": "Generative adversarial network",
+        "def": "A generator and a discriminator trained against each other until the generator's fakes look real."
+      },
+      "modeCollapse": {
+        "name": "Mode collapse",
+        "en": "Mode collapse",
+        "def": "A GAN failure where the generator produces only a few kinds of output instead of the whole variety of the data."
+      },
+      "diffusionModel": {
+        "name": "Diffusion model",
+        "en": "Diffusion model",
+        "def": "A generative model that learns to remove noise step by step, generating data from pure noise."
+      },
+      "noiseSchedule": {
+        "name": "Noise schedule",
+        "en": "Noise schedule",
+        "def": "How much noise a diffusion model adds at each step of the forward process."
       }
     }
   },
@@ -2541,5 +2651,53 @@
     "perClass": "Examples per gesture",
     "controlSlider": "Control the slider by hand",
     "handSlider": "Hand-controlled slider"
+  },
+  "Generative": {
+    "controls": "Controls",
+    "results": "Results",
+    "train": "Train",
+    "stop": "Stop",
+    "hidden": "Hidden units",
+    "epochs": "Epochs",
+    "learningRate": "Learning rate",
+    "variational": "Variational (VAE)",
+    "latent": "Latent size",
+    "beta": "KL weight β",
+    "trainSize": "Training images",
+    "loadingData": "Loading MNIST…",
+    "error": "Training failed. Check your connection and try again.",
+    "latentMap": "Latent space",
+    "reconstructions": "Reconstructions",
+    "reconHint": "Top: test digits. Bottom: their reconstructions.",
+    "pickHint": "Click or drag on the map to decode that point.",
+    "interpolate": "Morph between two random digits",
+    "aeEmpty": "Train a model to see reconstructions.",
+    "reconMse": "Reconstruction MSE",
+    "latentMismatch": "Latent mismatch",
+    "latentDim": "Latent size",
+    "dSteps": "Discriminator steps",
+    "beta1": "Adam momentum β1",
+    "steps": "Training steps",
+    "stepOf": "Step {step} / {total}",
+    "ganHint": "Grey: real data. Red: the generator's samples. Shading: where the discriminator says \"real\".",
+    "ganPlane": "Data and samples",
+    "ganLegend": "Training alternates: the discriminator learns to separate grey from red, then the generator moves red towards where the discriminator says real.",
+    "modes": "Modes covered",
+    "quality": "Sample quality",
+    "T": "Noise steps T",
+    "schedule": "Noise schedule",
+    "schedules": {
+      "linear": "Linear",
+      "cosine": "Cosine"
+    },
+    "process": "Forward and reverse process",
+    "forward": "Forward: adding noise",
+    "noiseStep": "Step {t} of {T}",
+    "signalLeft": "Signal remaining: {pct}%",
+    "reverse": "Reverse: generating",
+    "reverseStep": "Generation step",
+    "reverseHint": "Train the denoiser to generate points from noise.",
+    "chamfer": "Distance to data",
+    "diffusionHint": "Lower is better. Two fresh samples of the real data score about 0.06."
   }
 }

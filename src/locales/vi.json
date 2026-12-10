@@ -197,7 +197,8 @@
       "ch10": "Chương 10 · Transformer & LLM",
       "ch06": "Chương 6 · Thị giác máy tính",
       "ch07": "Chương 7 · Âm thanh",
-      "ch08": "Chương 8 · Video & tư thế"
+      "ch08": "Chương 8 · Video & tư thế",
+      "ch11": "Chương 11 · Mô hình sinh"
     },
     "explain": "Giải thích",
     "challenge": "Thử thách",
@@ -274,7 +275,14 @@
       "angle_jitter": "Độ rung góc (°)",
       "n_features": "Số đặc trưng dùng",
       "examples_per_class": "Số ví dụ mỗi lớp",
-      "wer": "Tỉ lệ lỗi từ"
+      "wer": "Tỉ lệ lỗi từ",
+      "recon_mse": "MSE tái tạo",
+      "latent_dim": "Kích thước mã ẩn",
+      "latent_mismatch": "Độ lệch không gian ẩn",
+      "modes_covered": "Số cụm phủ được",
+      "sample_quality": "Chất lượng mẫu",
+      "chamfer": "Khoảng cách tới dữ liệu",
+      "T": "Số bước nhiễu"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -547,6 +555,22 @@
     "ch09_sentiment": {
       "title": "9.5 Phân tích cảm xúc với Transformer nhỏ",
       "explain": "Mô hình học từ đầu trên 50 bài đánh giá chỉ biết những từ nó đã thấy, và đếm từ thì bỏ qua thứ tự: \"not bad\" trông giống \"bad\".\n\nDistilBERT là một Transformer nhỏ (66 triệu tham số) được huấn luyện trước trên rất nhiều văn bản tiếng Anh, rồi tinh chỉnh trên các bài đánh giá phim. Nó đọc cả câu bằng cơ chế attention nên xử lý phủ định và câu tương phản tốt hơn nhiều. Mô hình chạy trong trình duyệt sau một lần tải.\n\nSo sánh hai mô hình trên 40 bài đánh giá khó, rồi thử viết những câu đánh lừa được chúng."
+    },
+    "ch11_autoencoder": {
+      "title": "11.1 Autoencoder",
+      "explain": "Autoencoder học cách chép lại đầu vào qua một chỗ thắt cổ chai hẹp. Bộ mã hoá nén chữ số 784 điểm ảnh thành một mã ngắn; bộ giải mã dựng lại ảnh chỉ từ mã đó. Muốn làm được, mã phải giữ điều quan trọng (là chữ số nào, viết ra sao) và bỏ phần còn lại.\n\nMã càng nhỏ thì nén càng khó. Với mã chỉ có 2 số, ta còn vẽ được mỗi chữ số thành một điểm trên bản đồ.\n\nMục tiêu: sai số tái tạo tối đa 0,035 mỗi điểm ảnh với mã không quá 8 số. Việc huấn luyện chạy ngay trong trình duyệt."
+    },
+    "ch11_vae": {
+      "title": "11.2 Autoencoder biến phân (VAE)",
+      "explain": "Autoencoder thường đặt mỗi chữ số ở đâu đó trong không gian mã, giữa các chữ số là khoảng trống. Chọn một điểm trong khoảng trống thì bộ giải mã vẽ ra thứ vô nghĩa, nên nó không sinh được chữ số mới.\n\nVAE mã hoá mỗi ảnh thành một đám mây nhỏ (trung bình và độ trải) và thêm một hình phạt, độ phân kỳ KL, kéo mọi đám mây về một phân phối chuẩn. Không gian mã trở nên trơn và kín: điểm nào cũng giải mã ra thứ giống chữ số, và đi từ mã này sang mã khác thì chữ số này biến dần thành chữ số kia.\n\nHuấn luyện cả hai, so sánh bản đồ, rồi kéo chuột qua không gian của VAE."
+    },
+    "ch11_gan": {
+      "title": "11.3 GAN",
+      "explain": "Mạng đối sinh (GAN) là trò chơi giữa hai mạng. Bộ sinh biến nhiễu ngẫu nhiên thành điểm giả; bộ phân biệt cố phân biệt điểm giả với dữ liệu thật. Mỗi bên tiến bộ nhờ thắng bên kia.\n\nDữ liệu thật ở đây là 8 cụm trên một vòng tròn. Lỗi hay gặp là sụp mode: bộ sinh học được vài đầu ra lừa được bộ phân biệt và chỉ phủ vài cụm. Quá trình huấn luyện cũng có thể dao động thay vì ổn định.\n\nNền cho thấy chỗ bộ phân biệt cho là thật. Hãy tìm cấu hình phủ đủ 8 cụm với mẫu sắc nét."
+    },
+    "ch11_diffusion": {
+      "title": "11.4 Diffusion",
+      "explain": "Mô hình diffusion học cách gỡ nhiễu. Quá trình xuôi thêm một chút nhiễu Gauss ở mỗi bước trong T bước cho tới khi dữ liệu thành nhiễu thuần. Một mạng được huấn luyện để đoán phần nhiễu đã thêm ở bước bất kỳ.\n\nĐể sinh dữ liệu, bắt đầu từ nhiễu thuần rồi chạy ngược các bước, mỗi lần gỡ đi một ít nhiễu đã đoán. Các mô hình sinh ảnh như Stable Diffusion hoạt động đúng như vậy, với mạng lớn hơn nhiều và ảnh thay vì điểm 2D.\n\nXem quá trình xuôi bằng thanh trượt, huấn luyện bộ gỡ nhiễu, rồi đi qua từng bước sinh. Mục tiêu: mẫu cách dữ liệu hai mặt trăng không quá 0,1."
     }
   },
   "Theme": {
@@ -783,6 +807,26 @@
       "whisperModel": {
         "text": "Whisper tiny (≈40 MB) chạy nhanh; base (≈75 MB) chậm hơn nhưng ít sai hơn.",
         "tip": "Tải một lần từ Hugging Face, sau đó trình duyệt lưu lại."
+      },
+      "latent": {
+        "text": "Kích thước mã ở chỗ thắt cổ chai. Bằng 2 thì vẽ được không gian mã thành bản đồ."
+      },
+      "beta": {
+        "text": "Trọng số của số hạng KL kéo các mã về phân phối chuẩn.",
+        "tip": "Cao hơn: bản đồ gọn hơn nhưng ảnh tái tạo mờ hơn."
+      },
+      "dSteps": {
+        "text": "Số lần cập nhật bộ phân biệt cho mỗi lần cập nhật bộ sinh."
+      },
+      "beta1": {
+        "text": "Quán tính của Adam. GAN thường huấn luyện ổn định hơn với 0,5 thay vì 0,9 như thường lệ.",
+        "tip": "Quán tính cao cứ đuổi theo đối thủ đã đổi chỗ."
+      },
+      "diffusionT": {
+        "text": "Bao nhiêu bước nhiễu nhỏ dẫn từ dữ liệu tới nhiễu thuần."
+      },
+      "schedule": {
+        "text": "Nhiễu được thêm nhanh hay chậm qua các bước. Lịch cosine phá tín hiệu nhẹ nhàng hơn ở đầu."
       }
     },
     "metrics": {
@@ -1021,6 +1065,31 @@
       "wer": {
         "text": "Tỉ lệ lỗi từ: số từ bị thay, bị thiếu và bị thừa chia cho số từ trong câu gốc. 0 là hoàn hảo.",
         "tip": "Hãy quyết định trước xem chữ hoa và dấu câu có tính là lỗi không."
+      },
+      "recon_mse": {
+        "text": "Trung bình bình phương chênh lệch giữa chữ số kiểm tra và bản tái tạo của nó, tính trên mỗi điểm ảnh (0..1).",
+        "tip": "Mã ẩn càng nhỏ thì nén càng khó, nên sai số tăng."
+      },
+      "latent_dim": {
+        "text": "Số giá trị trong mã mà ảnh được nén vào."
+      },
+      "latent_mismatch": {
+        "text": "Mã của các chữ số kiểm tra lệch bao xa so với phân phối chuẩn: bình phương trung bình cộng |phương sai − 1|, lấy trung bình theo các chiều.",
+        "tip": "Gần 0 nghĩa là mã ngẫu nhiên theo phân phối chuẩn rơi đúng chỗ có chữ số thật, nên bộ giải mã sinh được chữ số mới."
+      },
+      "modes_covered": {
+        "text": "Bao nhiêu trong 8 cụm nhận được ít nhất 2% số điểm sinh ra.",
+        "tip": "Dưới 8 là sụp mode: bộ sinh tìm được vài đầu ra lừa được bộ phân biệt."
+      },
+      "sample_quality": {
+        "text": "Tỉ lệ điểm sinh ra nằm gần một trong 8 cụm."
+      },
+      "chamfer": {
+        "text": "Khoảng cách trung bình từ điểm sinh ra tới điểm thật gần nhất và ngược lại. Càng thấp càng giống dữ liệu.",
+        "tip": "Hai lần lấy mẫu dữ liệu thật cho khoảng 0,06."
+      },
+      "T": {
+        "text": "Số bước thêm nhiễu (và sau đó gỡ nhiễu)."
       }
     }
   },
@@ -1038,7 +1107,8 @@
       "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
       "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng.",
       "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram; nhận dạng từ khoá từ bản ghi của bạn; chuyển giọng nói thành văn bản với Whisper.",
-      "ch08": "Khung hình và phát hiện chuyển động; ước lượng tư thế và góc khớp; phân loại động tác theo thời gian; cử chỉ tay với k-NN."
+      "ch08": "Khung hình và phát hiện chuyển động; ước lượng tư thế và góc khớp; phân loại động tác theo thời gian; cử chỉ tay với k-NN.",
+      "ch11": "Autoencoder và VAE trên MNIST, GAN và hiện tượng sụp mode, diffusion từng bước."
     }
   },
   "Backprop": {
@@ -1896,6 +1966,46 @@
         "name": "Phân tích cảm xúc",
         "en": "Sentiment analysis",
         "def": "Phân loại xem một văn bản thể hiện ý kiến tích cực hay tiêu cực."
+      },
+      "autoencoder": {
+        "name": "Autoencoder",
+        "en": "Autoencoder",
+        "def": "Mạng được huấn luyện để tái tạo đầu vào qua một chỗ thắt cổ chai hẹp, nhờ đó học được một mã gọn."
+      },
+      "latentSpace": {
+        "name": "Không gian ẩn",
+        "en": "Latent space",
+        "def": "Không gian các mã mà mô hình dùng bên trong; mã gần nhau mô tả dữ liệu giống nhau."
+      },
+      "vae": {
+        "name": "Autoencoder biến phân (VAE)",
+        "en": "Variational autoencoder (VAE)",
+        "def": "Autoencoder có mã là các phân phối bị kéo về phân phối chuẩn, nên sinh được dữ liệu mới bằng cách lấy mẫu."
+      },
+      "klDivergence": {
+        "name": "Độ phân kỳ KL",
+        "en": "Kullback–Leibler divergence",
+        "def": "Thước đo mức độ khác nhau giữa hai phân phối xác suất."
+      },
+      "gan": {
+        "name": "GAN",
+        "en": "Generative adversarial network",
+        "def": "Bộ sinh và bộ phân biệt được huấn luyện đối đầu nhau tới khi hàng giả của bộ sinh trông như thật."
+      },
+      "modeCollapse": {
+        "name": "Sụp mode",
+        "en": "Mode collapse",
+        "def": "Lỗi của GAN khi bộ sinh chỉ tạo ra vài kiểu đầu ra thay vì đủ sự đa dạng của dữ liệu."
+      },
+      "diffusionModel": {
+        "name": "Mô hình diffusion",
+        "en": "Diffusion model",
+        "def": "Mô hình sinh học cách gỡ nhiễu từng bước, tạo dữ liệu từ nhiễu thuần."
+      },
+      "noiseSchedule": {
+        "name": "Lịch nhiễu",
+        "en": "Noise schedule",
+        "def": "Lượng nhiễu mô hình diffusion thêm vào ở mỗi bước của quá trình xuôi."
       }
     }
   },
@@ -2541,5 +2651,53 @@
     "perClass": "Số ví dụ mỗi cử chỉ",
     "controlSlider": "Điều khiển thanh trượt bằng tay",
     "handSlider": "Thanh trượt điều khiển bằng tay"
+  },
+  "Generative": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "train": "Huấn luyện",
+    "stop": "Dừng",
+    "hidden": "Số nơ-ron ẩn",
+    "epochs": "Số vòng huấn luyện",
+    "learningRate": "Tốc độ học",
+    "variational": "Biến phân (VAE)",
+    "latent": "Kích thước mã ẩn",
+    "beta": "Trọng số KL β",
+    "trainSize": "Số ảnh huấn luyện",
+    "loadingData": "Đang tải MNIST…",
+    "error": "Huấn luyện thất bại. Hãy kiểm tra kết nối rồi thử lại.",
+    "latentMap": "Không gian ẩn",
+    "reconstructions": "Ảnh tái tạo",
+    "reconHint": "Hàng trên: chữ số kiểm tra. Hàng dưới: ảnh tái tạo.",
+    "pickHint": "Bấm hoặc kéo trên bản đồ để giải mã điểm đó.",
+    "interpolate": "Biến đổi giữa hai chữ số ngẫu nhiên",
+    "aeEmpty": "Huấn luyện một mô hình để xem ảnh tái tạo.",
+    "reconMse": "MSE tái tạo",
+    "latentMismatch": "Độ lệch không gian ẩn",
+    "latentDim": "Kích thước mã ẩn",
+    "dSteps": "Số bước bộ phân biệt",
+    "beta1": "Quán tính Adam β1",
+    "steps": "Số bước huấn luyện",
+    "stepOf": "Bước {step} / {total}",
+    "ganHint": "Xám: dữ liệu thật. Đỏ: mẫu của bộ sinh. Vùng tô: nơi bộ phân biệt cho là \"thật\".",
+    "ganPlane": "Dữ liệu và mẫu sinh",
+    "ganLegend": "Hai bên luân phiên: bộ phân biệt học tách xám khỏi đỏ, rồi bộ sinh dời điểm đỏ về nơi bộ phân biệt cho là thật.",
+    "modes": "Số cụm phủ được",
+    "quality": "Chất lượng mẫu",
+    "T": "Số bước nhiễu T",
+    "schedule": "Lịch nhiễu",
+    "schedules": {
+      "linear": "Tuyến tính",
+      "cosine": "Cosine"
+    },
+    "process": "Quá trình xuôi và ngược",
+    "forward": "Xuôi: thêm nhiễu",
+    "noiseStep": "Bước {t} trên {T}",
+    "signalLeft": "Tín hiệu còn lại: {pct}%",
+    "reverse": "Ngược: sinh dữ liệu",
+    "reverseStep": "Bước sinh",
+    "reverseHint": "Huấn luyện bộ gỡ nhiễu để sinh điểm từ nhiễu.",
+    "chamfer": "Khoảng cách tới dữ liệu",
+    "diffusionHint": "Càng thấp càng tốt. Hai lần lấy mẫu dữ liệu thật cho khoảng 0,06."
   }
 }

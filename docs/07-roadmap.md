@@ -15,7 +15,7 @@
 
 - Phase 0–2: xong.
 - Phase 3: xong (Ch7: 4 lab, Ch8: 4 lab, Ch9: 5 lab). Các lab dùng camera/micro (7.3, 7.4, 8.2, 8.4) chỉ được kiểm tra tự động phần cấu hình; cần thử tay với thiết bị thật.
-- Tiếp theo: Phase 4 (Ch10–11).
+- Phase 4: Ch11 xong (11.1–11.4); Ch10 mới có 10.1.
 
 ## Milestone
 
