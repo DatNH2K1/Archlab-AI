@@ -334,7 +334,7 @@
     },
     "ch03_overfitting": {
       "title": "3.5 Quá khớp & chính quy hoá",
-      "explain": "Chỉ 10% số điểm được dùng để huấn luyện, lại còn nhiễu. Một mạng lớn có thể khớp hoàn hảo 20 điểm đó (lỗi huấn luyện gần 0) trong khi lỗi kiểm tra tăng vọt: đó là quá khớp.\n\nNhấn ▶ và so sánh hai đường lỗi. Sau đó chống lại nó: L2 kéo trọng số về gần 0 cho ranh giới mượt hơn, L1 tắt hẳn các trọng số vô ích, ít vòng hơn để dừng trước khi học thuộc, còn mạng nhỏ hơn thì đơn giản là ít khả năng ghi nhớ hơn.\n\nTốt nhất là chọn đúng đặc trưng đầu vào: x₁² và x₂² mô tả trực tiếp hình tròn, nên mô hình rất nhỏ vẫn tổng quát hoá tốt."
+      "explain": "Chỉ 10% số điểm được dùng để huấn luyện, lại còn nhiễu. Một mạng lớn có thể khớp hoàn hảo 20 điểm đó (lỗi huấn luyện gần 0) trong khi lỗi kiểm tra tăng vọt: đó là quá khớp.\n\nNhấn ▶ và so sánh hai đường lỗi. Sau đó chống lại nó: L2 kéo trọng số về gần 0 cho ranh giới mượt hơn, L1 tắt hẳn các trọng số vô ích, ít vòng hơn để dừng trước khi học thuộc, còn mạng nhỏ hơn thì đơn giản là ít khả năng ghi nhớ hơn.\n\nTốt nhất là chọn đúng đặc trưng đầu vào: $x_1^2$ và $x_2^2$ mô tả trực tiếp hình tròn, nên mô hình rất nhỏ vẫn tổng quát hoá tốt."
     },
     "ch03_initialization": {
       "title": "3.6 Khởi tạo & gradient biến mất",
@@ -356,7 +356,7 @@
     },
     "ch01_linear-regression": {
       "title": "1.1 Hồi quy tuyến tính",
-      "explain": "Hồi quy dự đoán một con số. Mô hình đơn giản nhất là đường thẳng ŷ = w·x + b: w quyết định độ dốc, b dịch đường lên hoặc xuống.\n\nĐường thẳng tốt đến đâu? Với mỗi điểm, lấy sai số (nét đứt), bình phương lên để sai số âm và dương không triệt tiêu nhau, rồi lấy trung bình: đó là sai số bình phương trung bình (MSE).\n\nKéo hai thanh trượt và xem MSE thay đổi. Dữ liệu có nhiễu nên ngay cả đường tốt nhất cũng không đạt 0; hãy đến gần nhất có thể.",
+      "explain": "Hồi quy dự đoán một con số. Mô hình đơn giản nhất là đường thẳng $\\hat y = w x + b$: w quyết định độ dốc, b dịch đường lên hoặc xuống.\n\nĐường thẳng tốt đến đâu? Với mỗi điểm, lấy sai số (nét đứt), bình phương lên để sai số âm và dương không triệt tiêu nhau, rồi lấy trung bình: đó là sai số bình phương trung bình (MSE).\n\nKéo hai thanh trượt và xem MSE thay đổi. Dữ liệu có nhiễu nên ngay cả đường tốt nhất cũng không đạt 0; hãy đến gần nhất có thể.",
       "code": {
         "task": "Viết predict(x, w, b) trả về w·x + b cho cả mảng x, và mse(y_true, y_pred) trả về trung bình bình phương sai số.",
         "hint1": "NumPy tính trên cả mảng: w * x + b không cần vòng lặp.",
@@ -385,7 +385,7 @@
     },
     "ch01_polynomial": {
       "title": "1.4 Đặc trưng đa thức",
-      "explain": "Đường thẳng không thể bám theo một làn sóng. Thêm các lũy thừa của x làm đặc trưng mới (x², x³, …) thì cùng phương pháp tuyến tính đó khớp được đường cong: đây là kỹ thuật tạo đặc trưng.\n\nTăng bậc và theo dõi cả hai loại lỗi. Lỗi huấn luyện giảm mãi, nhưng quá một bậc nào đó đường cong bắt đầu uốn qua cả nhiễu và lỗi kiểm tra tăng vọt: mô hình học thuộc thay vì học quy luật.\n\nBiểu đồ bên dưới đã quét sẵn mọi bậc. Hãy tìm bậc nhỏ nhất giải thích tốt dữ liệu kiểm tra."
+      "explain": "Đường thẳng không thể bám theo một làn sóng. Thêm các lũy thừa của x làm đặc trưng mới ($x^2, x^3, \\dots$) thì cùng phương pháp tuyến tính đó khớp được đường cong: đây là kỹ thuật tạo đặc trưng.\n\nTăng bậc và theo dõi cả hai loại lỗi. Lỗi huấn luyện giảm mãi, nhưng quá một bậc nào đó đường cong bắt đầu uốn qua cả nhiễu và lỗi kiểm tra tăng vọt: mô hình học thuộc thay vì học quy luật.\n\nBiểu đồ bên dưới đã quét sẵn mọi bậc. Hãy tìm bậc nhỏ nhất giải thích tốt dữ liệu kiểm tra."
     },
     "ch01_bias-variance": {
       "title": "1.5 Độ lệch – phương sai & chính quy hoá",
@@ -439,15 +439,15 @@
     },
     "ch00_vectors-matrices": {
       "title": "0.1 Vector và ma trận",
-      "explain": "Ma trận 2×2 là một phép biến đổi mặt phẳng: nó đưa mỗi vector (x, y) tới (a·x + b·y, c·x + d·y). Lưới vuông bị kéo giãn, xoay, lật hoặc ép dẹt, nhưng các đường thẳng vẫn thẳng và song song.\n\nMẹo: chỉ cần nhìn nơi hai vector cơ sở î và ĵ bị đưa tới. Cột đầu của ma trận chính là ảnh của î, cột sau là ảnh của ĵ.\n\nNhiệm vụ: chỉnh a, b, c, d để hình vuông đơn vị trùng với hình nét đứt (xoay 45° và phóng to)."
+      "explain": "Ma trận 2×2 là một phép biến đổi mặt phẳng: nó đưa mỗi vector (x, y) tới $(ax + by,\\; cx + dy)$. Lưới vuông bị kéo giãn, xoay, lật hoặc ép dẹt, nhưng các đường thẳng vẫn thẳng và song song.\n\nMẹo: chỉ cần nhìn nơi hai vector cơ sở î và ĵ bị đưa tới. Cột đầu của ma trận chính là ảnh của î, cột sau là ảnh của ĵ.\n\nNhiệm vụ: chỉnh a, b, c, d để hình vuông đơn vị trùng với hình nét đứt (xoay 45° và phóng to)."
     },
     "ch00_derivatives": {
       "title": "0.2 Đạo hàm và gradient",
-      "explain": "Đạo hàm f′(x) cho biết hàm tăng nhanh thế nào tại x: đó là độ dốc của tiếp tuyến. Muốn đi xuống, hãy bước ngược chiều độ dốc: x ← x − η·f′(x), với η là tốc độ học.\n\nĐây chính là ý tưởng của mọi thuật toán huấn luyện mô hình. Khi có nhiều biến, các đạo hàm riêng ghép lại thành vector gradient.\n\nHàm ở đây có hai thung lũng. Chọn điểm xuất phát và tốc độ học để tới đáy thấp nhất thật nhanh, mà không nhảy vọt ra ngoài."
+      "explain": "Đạo hàm f′(x) cho biết hàm tăng nhanh thế nào tại x: đó là độ dốc của tiếp tuyến. Muốn đi xuống, hãy bước ngược chiều độ dốc: $x \\leftarrow x - \\eta\\, f'(x)$, với η là tốc độ học.\n\nĐây chính là ý tưởng của mọi thuật toán huấn luyện mô hình. Khi có nhiều biến, các đạo hàm riêng ghép lại thành vector gradient.\n\nHàm ở đây có hai thung lũng. Chọn điểm xuất phát và tốc độ học để tới đáy thấp nhất thật nhanh, mà không nhảy vọt ra ngoài."
     },
     "ch00_probability": {
       "title": "0.3 Xác suất và định lý giới hạn trung tâm",
-      "explain": "Phân phối mũ lệch hẳn về một phía. Nhưng nếu lấy trung bình của n giá trị rút từ nó, rồi lặp lại nhiều lần, các trung bình đó lại xếp thành hình chuông (phân phối chuẩn). Đó là định lý giới hạn trung tâm, lý do phân phối chuẩn xuất hiện khắp nơi.\n\nĐồng thời, trung bình dao động ít hơn khi n lớn: sai số chuẩn bằng σ/√n.\n\nTăng cỡ mẫu và số lần lặp để phân bố trung bình cân đối và hẹp lại."
+      "explain": "Phân phối mũ lệch hẳn về một phía. Nhưng nếu lấy trung bình của n giá trị rút từ nó, rồi lặp lại nhiều lần, các trung bình đó lại xếp thành hình chuông (phân phối chuẩn). Đó là định lý giới hạn trung tâm, lý do phân phối chuẩn xuất hiện khắp nơi.\n\nĐồng thời, trung bình dao động ít hơn khi n lớn: sai số chuẩn bằng $\\sigma/\\sqrt{n}$.\n\nTăng cỡ mẫu và số lần lặp để phân bố trung bình cân đối và hẹp lại."
     },
     "ch00_data-exploration": {
       "title": "0.4 Khám phá dữ liệu",
@@ -491,7 +491,7 @@
     },
     "ch05_intervals": {
       "title": "5.5 Khoảng dự đoán",
-      "explain": "Một con số dự báo đơn lẻ luôn sai một chút. Người dùng cần biết sai bao nhiêu: \"ngày mai bán 15 ± 2\" hữu ích hơn nhiều so với \"ngày mai bán 15\".\n\nCách đơn giản: lấy độ lệch chuẩn σ của sai số trên dữ liệu huấn luyện rồi cộng trừ k·σ. Nhưng sai số trên dữ liệu đã học thường nhỏ hơn thực tế, nên khoảng dễ bị hẹp quá. Cách khác là huấn luyện mạng với hàm mất mát phân vị (quantile loss) để dự đoán trực tiếp cận dưới và cận trên.\n\nMục tiêu: khoảng 80% phải chứa khoảng 80% số ngày thật (75–85%), và càng hẹp càng tốt."
+      "explain": "Một con số dự báo đơn lẻ luôn sai một chút. Người dùng cần biết sai bao nhiêu: \"ngày mai bán 15 ± 2\" hữu ích hơn nhiều so với \"ngày mai bán 15\".\n\nCách đơn giản: lấy độ lệch chuẩn σ của sai số trên dữ liệu huấn luyện rồi cộng trừ $k\\sigma$. Nhưng sai số trên dữ liệu đã học thường nhỏ hơn thực tế, nên khoảng dễ bị hẹp quá. Cách khác là huấn luyện mạng với hàm mất mát phân vị (quantile loss) để dự đoán trực tiếp cận dưới và cận trên.\n\nMục tiêu: khoảng 80% phải chứa khoảng 80% số ngày thật (75–85%), và càng hẹp càng tốt."
     },
     "ch09_tokenization": {
       "title": "9.1 Tokenization",
@@ -499,7 +499,7 @@
     },
     "ch10_attention": {
       "title": "10.1 Attention",
-      "explain": "Trong câu \"The animal didn't cross the street because it was too tired\", \"it\" chỉ con vật hay con đường? Attention là cơ chế giúp Transformer trả lời câu hỏi đó.\n\nMỗi từ tạo ra ba vector: query (tôi đang tìm gì), key (tôi chứa gì) và value (tôi mang thông tin gì). Điểm giữa query của một từ và key của các từ khác được đưa qua softmax thành các trọng số cộng bằng 100%; đầu ra là trung bình có trọng số của các value. Chia cho √d giữ cho điểm số không quá lớn khi vector dài.\n\nỞ đây các vector được đặt bằng tay để dễ hiểu: đại từ tìm danh từ chỉ vật sống, động từ tìm nơi chốn, tính từ trạng thái tìm chủ ngữ. Hãy đoán từ nào được chú ý nhiều nhất."
+      "explain": "Trong câu \"The animal didn't cross the street because it was too tired\", \"it\" chỉ con vật hay con đường? Attention là cơ chế giúp Transformer trả lời câu hỏi đó.\n\nMỗi từ tạo ra ba vector: query (tôi đang tìm gì), key (tôi chứa gì) và value (tôi mang thông tin gì). Điểm giữa query của một từ và key của các từ khác được đưa qua softmax thành các trọng số cộng bằng 100%; đầu ra là trung bình có trọng số của các value. Chia cho $\\sqrt{d}$ giữ cho điểm số không quá lớn khi vector dài.\n\nỞ đây các vector được đặt bằng tay để dễ hiểu: đại từ tìm danh từ chỉ vật sống, động từ tìm nơi chốn, tính từ trạng thái tìm chủ ngữ. Hãy đoán từ nào được chú ý nhiều nhất."
     },
     "ch06_pixels": {
       "title": "6.1 Ảnh là ma trận số",
@@ -527,7 +527,7 @@
     },
     "ch06_detection": {
       "title": "6.7 Phát hiện vật thể",
-      "explain": "Bộ phát hiện không trả về một nhãn mà trả về các hộp: vị trí, kích thước, loại và điểm tin cậy. Đầu ra thô có nhiều hộp chồng lên nhau cho cùng một vật và vài lỗi rất tự tin.\n\nHai núm vặn giúp làm sạch. Ngưỡng điểm bỏ các hộp yếu, nhưng cũng bỏ cả vật thật bị mờ. Non-maximum suppression (NMS) giữ hộp tốt nhất và bỏ các hộp chồng lên nó nhiều hơn ngưỡng IoU (IoU = diện tích giao / diện tích hợp). Ngưỡng quá thấp gộp những người đứng sát nhau; quá cao thì giữ lại hộp trùng.\n\nHãy chỉnh cả hai để các hộp giữ lại khớp với vật thật: đạt F1 bằng 0,95."
+      "explain": "Bộ phát hiện không trả về một nhãn mà trả về các hộp: vị trí, kích thước, loại và điểm tin cậy. Đầu ra thô có nhiều hộp chồng lên nhau cho cùng một vật và vài lỗi rất tự tin.\n\nHai núm vặn giúp làm sạch. Ngưỡng điểm bỏ các hộp yếu, nhưng cũng bỏ cả vật thật bị mờ. Non-maximum suppression (NMS) giữ hộp tốt nhất và bỏ các hộp chồng lên nó nhiều hơn ngưỡng IoU ($\\text{IoU} = \\dfrac{\\text{giao}}{\\text{hợp}}$). Ngưỡng quá thấp gộp những người đứng sát nhau; quá cao thì giữ lại hộp trùng.\n\nHãy chỉnh cả hai để các hộp giữ lại khớp với vật thật: đạt F1 bằng 0,95."
     },
     "ch06_adversarial": {
       "title": "6.8 Ví dụ đối kháng",
@@ -623,7 +623,7 @@
     },
     "ch10_lora": {
       "title": "10.8 LoRA",
-      "explain": "Mô hình lớn có hàng tỉ trọng số, quá nhiều để fine-tune và lưu một bản đầy đủ cho mỗi tác vụ. LoRA đóng băng mô hình và thêm một cập nhật nhỏ cho mỗi ma trận attention: W + A·B, với A và B là hai ma trận mỏng hạng r.\n\nChỉ A và B được huấn luyện, thường dưới 5% số trọng số, còn mô hình gốc giữ nguyên. Mỗi tác vụ chỉ cần bộ adapter nhỏ của riêng nó.\n\nHãy so với fine-tune toàn bộ. Mục tiêu: loss trên thơ gần bằng fine-tune toàn bộ trong khi chỉ huấn luyện tối đa 5% trọng số."
+      "explain": "Mô hình lớn có hàng tỉ trọng số, quá nhiều để fine-tune và lưu một bản đầy đủ cho mỗi tác vụ. LoRA đóng băng mô hình và thêm một cập nhật nhỏ cho mỗi ma trận attention: $W + AB$, với A và B là hai ma trận mỏng hạng r.\n\nChỉ A và B được huấn luyện, thường dưới 5% số trọng số, còn mô hình gốc giữ nguyên. Mỗi tác vụ chỉ cần bộ adapter nhỏ của riêng nó.\n\nHãy so với fine-tune toàn bộ. Mục tiêu: loss trên thơ gần bằng fine-tune toàn bộ trong khi chỉ huấn luyện tối đa 5% trọng số."
     },
     "ch10_rag": {
       "title": "10.9 Embedding và RAG",
@@ -643,11 +643,11 @@
     },
     "ch12_gridworld": {
       "title": "12.2 Q-learning trên lưới",
-      "explain": "Tác tử xuất phát ở ô S và đi lên, xuống, trái hoặc phải. Cách hai ô có một phần thưởng nhỏ (+2); đích (+10) ở tận cuối, phải vòng qua tường và đi dọc vách đá (−10, quay về điểm xuất phát). Mỗi lượt kết thúc khi tới phần thưởng nhỏ hoặc tới đích.\n\nQ-learning giữ một bảng Q(trạng thái, hành động) cho biết mỗi nước đi đáng giá bao nhiêu phần thưởng tương lai và cập nhật sau mỗi bước: Q ← Q + α·(r + γ·max Q(kế tiếp) − Q). Hệ số chiết khấu γ quyết định phần thưởng ở xa đáng giá bao nhiêu lúc này; ε là tần suất tác tử đi ngẫu nhiên để khám phá.\n\nMũi tên chỉ nước đi tốt nhất ở mỗi ô, độ đậm là giá trị của nó. Hãy làm tác tử nhắm tới đích theo đường ngắn nhất, rồi học được điều đó trong ít lượt."
+      "explain": "Tác tử xuất phát ở ô S và đi lên, xuống, trái hoặc phải. Cách hai ô có một phần thưởng nhỏ (+2); đích (+10) ở tận cuối, phải vòng qua tường và đi dọc vách đá (−10, quay về điểm xuất phát). Mỗi lượt kết thúc khi tới phần thưởng nhỏ hoặc tới đích.\n\nQ-learning giữ một bảng Q(trạng thái, hành động) cho biết mỗi nước đi đáng giá bao nhiêu phần thưởng tương lai và cập nhật sau mỗi bước: $Q(s,a) \\leftarrow Q(s,a) + \\alpha\\,[\\,r + \\gamma \\max_{a'} Q(s',a') - Q(s,a)\\,]$. Hệ số chiết khấu γ quyết định phần thưởng ở xa đáng giá bao nhiêu lúc này; ε là tần suất tác tử đi ngẫu nhiên để khám phá.\n\nMũi tên chỉ nước đi tốt nhất ở mỗi ô, độ đậm là giá trị của nó. Hãy làm tác tử nhắm tới đích theo đường ngắn nhất, rồi học được điều đó trong ít lượt."
     },
     "ch12_cartpole": {
       "title": "12.3 Gradient chính sách: CartPole",
-      "explain": "Một cây gậy dựng trên xe đẩy; mỗi bước, chính sách đẩy xe sang trái hoặc phải. Lượt chơi kết thúc khi gậy nghiêng quá 12° hoặc xe ra khỏi đường ray, mỗi bước trụ được thì nhận +1 (tối đa 200).\n\nChính sách là một mô hình rất nhỏ: p(phải) = σ(w·trạng thái). REINFORCE chơi một lượt, rồi chỉnh w để các hành động đã chọn có xác suất cao hơn, theo trọng số là tổng thưởng nhận được sau đó. Tổng thưởng rất nhiễu, nên trừ đường cơ sở và chuẩn hoá giúp các bước cập nhật ổn định hơn nhiều.\n\nHãy huấn luyện chính sách tới khi giữ được gậy trọn 200 bước."
+      "explain": "Một cây gậy dựng trên xe đẩy; mỗi bước, chính sách đẩy xe sang trái hoặc phải. Lượt chơi kết thúc khi gậy nghiêng quá 12° hoặc xe ra khỏi đường ray, mỗi bước trụ được thì nhận +1 (tối đa 200).\n\nChính sách là một mô hình rất nhỏ: $p(\\text{phải}) = \\sigma(w \\cdot s)$. REINFORCE chơi một lượt, rồi chỉnh w để các hành động đã chọn có xác suất cao hơn, theo trọng số là tổng thưởng nhận được sau đó. Tổng thưởng rất nhiễu, nên trừ đường cơ sở và chuẩn hoá giúp các bước cập nhật ổn định hơn nhiều.\n\nHãy huấn luyện chính sách tới khi giữ được gậy trọn 200 bước."
     }
   },
   "Theme": {
@@ -1311,7 +1311,8 @@
       "ch08": "Khung hình và phát hiện chuyển động; ước lượng tư thế và góc khớp; phân loại động tác theo thời gian; cử chỉ tay với k-NN.",
       "ch11": "Autoencoder và VAE trên MNIST, GAN và hiện tượng sụp mode, diffusion từng bước.",
       "ch12": "Bài toán máy đánh bạc và cân bằng khám phá – khai thác, Q-learning trên lưới, gradient chính sách giữ thăng bằng cây gậy."
-    }
+    },
+    "backupHint": "Tiến độ chỉ được lưu trong trình duyệt này. Hãy tải bản sao lưu để chuyển sang thiết bị khác hoặc giữ an toàn."
   },
   "Backprop": {
     "network": "Mạng 2-2-1",
@@ -3328,5 +3329,117 @@
     "cardsHint": "{total} thuật ngữ. Mỗi thẻ đã nhớ chuyển sang hộp chờ lâu hơn (1, 3, 7, 14, 30 ngày); thẻ chưa nhớ quay về hộp đầu.",
     "startCards": "Ôn các thẻ đến hạn",
     "allCards": "Luyện tất cả thẻ"
+  },
+  "Backup": {
+    "export": "Tải bản sao lưu",
+    "import": "Khôi phục từ bản sao lưu",
+    "imported": "Đã khôi phục: {labs} bài, {runs} lần chạy. Số sao cao nhất vẫn được giữ.",
+    "invalid": "Tệp này không phải bản sao lưu của ArchLab AI."
+  },
+  "Hints": {
+    "title": "Gợi ý",
+    "show1": "Xem gợi ý 1",
+    "show2": "Xem gợi ý 2",
+    "showSolution": "Nạp lời giải mẫu",
+    "solutionConfirm": "Nạp lời giải mẫu vào khu thực hành? Cấu hình hiện tại sẽ bị thay thế.",
+    "hint1": "Hãy chú ý tới: {fields}.",
+    "solutionLoaded": "Đã nạp lời giải mẫu. Hãy chạy thử, rồi tìm hiểu vì sao nó hiệu quả.",
+    "answerHint": "Hãy tự tìm câu trả lời trước; lời giải mẫu sẽ điền sẵn đáp án.",
+    "up": "tăng {field}",
+    "down": "giảm {field}",
+    "on": "bật {field}",
+    "off": "tắt {field}",
+    "change": "thử lựa chọn khác cho {field}",
+    "hint2": "Hãy thử {moves}.",
+    "fields": {
+      "C": "C (mức phạt)",
+      "activation": "hàm kích hoạt",
+      "algorithm": "thuật toán",
+      "alpha": "hệ số làm mượt α",
+      "attack": "kiểu tấn công",
+      "augment": "tăng cường dữ liệu",
+      "b": "b",
+      "baseline": "đường cơ sở",
+      "beta": "β",
+      "beta1": "β1 của Adam",
+      "bits": "số bit",
+      "c": "c",
+      "chainOfThought": "suy luận từng bước",
+      "chunkSize": "kích thước đoạn",
+      "components": "số thành phần",
+      "context": "độ dài ngữ cảnh",
+      "dModel": "độ rộng mô hình",
+      "dataFraction": "lượng dữ liệu",
+      "degree": "bậc",
+      "dense": "số nơ-ron lớp dense",
+      "dropout": "dropout",
+      "episodes": "số lượt",
+      "epochs": "số epoch",
+      "eps": "bán kính ε",
+      "epsilon": "ε",
+      "features": "đặc trưng đầu vào",
+      "filters1": "số bộ lọc lớp 1",
+      "filters2": "số bộ lọc lớp 2",
+      "fps": "tốc độ khung hình",
+      "gamma": "γ",
+      "granularity": "mức chia",
+      "heads": "số head attention",
+      "hidden": "kích thước lớp ẩn",
+      "hiddenLayers": "các lớp ẩn",
+      "init": "cách khởi tạo",
+      "initialQ": "giá trị Q ban đầu",
+      "instructions": "chỉ dẫn",
+      "k": "k",
+      "kernel": "kernel",
+      "lags": "độ dài cửa sổ",
+      "lambda": "hệ số điều chuẩn λ",
+      "latent": "kích thước không gian ẩn",
+      "layerNorm": "chuẩn hoá lớp",
+      "layers": "số lớp",
+      "learningRate": "tốc độ học",
+      "lowercase": "chuyển chữ thường",
+      "maxDepth": "độ sâu tối đa",
+      "method": "phương pháp",
+      "minVisibility": "độ hiển thị tối thiểu",
+      "mode": "chế độ",
+      "model": "mô hình",
+      "nTrees": "số cây",
+      "nmsIou": "ngưỡng IoU của NMS",
+      "normalization": "chuẩn hoá",
+      "normalize": "chuẩn hoá",
+      "optimizer": "thuật toán tối ưu",
+      "order": "bậc",
+      "overlap": "độ chồng lấn",
+      "period": "chu kỳ",
+      "perplexity": "perplexity",
+      "pool": "pooling",
+      "positional": "mã hoá vị trí",
+      "positiveWeight": "trọng số lớp dương",
+      "regRate": "hệ số điều chuẩn",
+      "regularization": "điều chuẩn",
+      "repeats": "số lần lặp",
+      "residual": "kết nối tắt",
+      "sampleRate": "tần số lấy mẫu",
+      "sampleSize": "cỡ mẫu",
+      "schedule": "lịch nhiễu",
+      "scoreThreshold": "ngưỡng điểm",
+      "shots": "số ví dụ trong prompt",
+      "smoothing": "làm mượt",
+      "split": "cách chia train/test",
+      "steps": "số bước huấn luyện",
+      "stopwords": "từ dừng",
+      "strategy": "chiến lược",
+      "temperature": "nhiệt độ",
+      "threshold": "ngưỡng",
+      "topK": "top-k",
+      "topP": "top-p",
+      "trainSize": "kích thước tập huấn luyện",
+      "trendWidth": "cửa sổ xu hướng",
+      "variational": "biến phân (VAE)",
+      "w": "w",
+      "window": "hàm cửa sổ",
+      "windowSize": "kích thước cửa sổ",
+      "x0": "điểm xuất phát"
+    }
   }
 }

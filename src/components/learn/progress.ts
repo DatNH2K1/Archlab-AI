@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { type BackupData, mergeBackup } from './backup';
 import { type CardState, type Deck, review as reviewCard } from '@/content/srs';
 
 /** Best stars per lab id; `coded` once the learner passed every test of the lab's Code mode. */
@@ -283,4 +284,29 @@ export const recordCard = (key: string, knew: boolean) => {
 /** Records whether a quiz question was answered right (the latest answer wins). */
 export const recordAnswer = (id: string, correct: boolean) => {
   void load().then(() => storeReview({ ...reviewState, quiz: { ...reviewState.quiz, [id]: correct } }));
+};
+
+/** All saved data, for a backup file (FR-S-02). */
+export const exportData = async (): Promise<BackupData> => {
+  await load();
+  return { progress, configs, runs, review: reviewState };
+};
+
+/** Merges a backup into the saved data (see `mergeBackup`) and stores it. */
+export const importData = async (incoming: BackupData) => {
+  await load();
+  const merged = mergeBackup({ progress, configs, runs, review: reviewState }, incoming, MAX_RUNS);
+  progress = merged.progress;
+  configs = merged.configs;
+  runs = merged.runs as Run[];
+  reviewState = merged.review;
+  emit();
+  await Promise.all([
+    put(PROGRESS_KEY, progress), put(RUNS_KEY, runs), put(REVIEW_KEY, reviewState),
+    ...Object.entries(configs).map(([id, c]) => put(CONFIG_PREFIX + id, c)),
+  ]);
+  channel?.postMessage({ type: 'progress', progress } satisfies Message);
+  channel?.postMessage({ type: 'runs', runs } satisfies Message);
+  channel?.postMessage({ type: 'review', review: reviewState } satisfies Message);
+  for (const [labId, config] of Object.entries(incoming.configs)) channel?.postMessage({ type: 'config', labId, config } satisfies Message);
 };

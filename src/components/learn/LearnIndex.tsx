@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { outline } from '@/labs/registry';
+import { BackupButtons } from './BackupButtons';
 import { useProgress } from './progress';
 import { Stars } from './Stars';
 
@@ -18,6 +19,10 @@ export function LearnIndex() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
         <p className="max-w-2xl text-muted">{t('subtitle')}</p>
+        <div className="flex flex-col gap-1">
+          <BackupButtons />
+          <p className="text-xs text-subtle">{t('backupHint')}</p>
+        </div>
       </div>
       {outline.map(({ chapter, labs }) => (
         <section key={chapter} id={chapter} className="flex scroll-mt-20 flex-col gap-3">

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import type { ChapterId } from '@/labs/chapters';
 import type { CodeExercise } from '@/labs/code/schema';
+import { RichText } from '../ui/RichText';
 import { GlossaryLinks } from './GlossaryLinks';
 import { recordStars, useProgress, useProgressReady } from './progress';
 import { Stars } from './Stars';
@@ -124,9 +125,8 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next, do
               <span className="text-[11px] font-semibold tracking-wider text-accent uppercase">{tc(`chapter.${lab.chapter}`)}</span>
               <h2 id="lab-brief-title" className="text-xl font-semibold tracking-tight">{t('title')}</h2>
             </div>
-            <div className="flex flex-col gap-3 text-[15px] leading-relaxed text-ink/85">
-              {t('explain').split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
-            </div>
+            {/* raw: KaTeX braces are not ICU placeholders. */}
+            <RichText text={t.raw('explain') as string} className="text-[15px] leading-relaxed text-ink/85" />
             <div className="flex flex-col gap-2 rounded-xl border border-line bg-canvas/60 p-3">
               <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">{tc('challenge')}</span>
               {side}

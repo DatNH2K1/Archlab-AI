@@ -334,7 +334,7 @@
     },
     "ch03_overfitting": {
       "title": "3.5 Overfitting & regularization",
-      "explain": "Only 10% of the points are used for training, and they are noisy. A big network can fit those 20 points perfectly (train loss near 0) while the test loss explodes: that is overfitting.\n\nPress ▶ and compare the two loss curves. Then fight back: L2 pulls weights toward 0 for a smoother boundary, L1 switches useless weights off, fewer epochs stop before memorizing, and a smaller network simply has less capacity.\n\nBest of all is the right input feature: x₁² and x₂² describe a circle directly, so even a tiny model generalizes."
+      "explain": "Only 10% of the points are used for training, and they are noisy. A big network can fit those 20 points perfectly (train loss near 0) while the test loss explodes: that is overfitting.\n\nPress ▶ and compare the two loss curves. Then fight back: L2 pulls weights toward 0 for a smoother boundary, L1 switches useless weights off, fewer epochs stop before memorizing, and a smaller network simply has less capacity.\n\nBest of all is the right input feature: $x_1^2$ and $x_2^2$ describe a circle directly, so even a tiny model generalizes."
     },
     "ch03_initialization": {
       "title": "3.6 Initialization & vanishing gradients",
@@ -356,7 +356,7 @@
     },
     "ch01_linear-regression": {
       "title": "1.1 Linear regression",
-      "explain": "Regression predicts a number. The simplest model is a straight line, ŷ = w·x + b: w sets the slope, b shifts the line up or down.\n\nHow good is a line? For each point take the error (the dashed line), square it so negative and positive errors don't cancel, and average: that is the mean squared error (MSE).\n\nDrag the two sliders and watch the MSE react. The data has noise, so even the best line can't reach 0; get as close as you can.",
+      "explain": "Regression predicts a number. The simplest model is a straight line, $\\hat y = w x + b$: w sets the slope, b shifts the line up or down.\n\nHow good is a line? For each point take the error (the dashed line), square it so negative and positive errors don't cancel, and average: that is the mean squared error (MSE).\n\nDrag the two sliders and watch the MSE react. The data has noise, so even the best line can't reach 0; get as close as you can.",
       "code": {
         "task": "Write predict(x, w, b) returning w·x + b for a whole array x, and mse(y_true, y_pred) returning the mean squared error.",
         "hint1": "NumPy works on whole arrays: w * x + b needs no loop.",
@@ -385,7 +385,7 @@
     },
     "ch01_polynomial": {
       "title": "1.4 Polynomial features",
-      "explain": "A straight line can't follow a wave. Add powers of x as extra features (x², x³, …) and the same linear method fits a curve: that is feature engineering.\n\nRaise the degree and watch both errors. Train error keeps falling, but past some degree the curve starts to wiggle through the noise and the test error jumps: the model memorizes instead of learning.\n\nThe chart below sweeps every degree for you. Find the smallest degree that explains the test data well."
+      "explain": "A straight line can't follow a wave. Add powers of x as extra features ($x^2, x^3, \\dots$) and the same linear method fits a curve: that is feature engineering.\n\nRaise the degree and watch both errors. Train error keeps falling, but past some degree the curve starts to wiggle through the noise and the test error jumps: the model memorizes instead of learning.\n\nThe chart below sweeps every degree for you. Find the smallest degree that explains the test data well."
     },
     "ch01_bias-variance": {
       "title": "1.5 Bias–variance & regularization",
@@ -439,15 +439,15 @@
     },
     "ch00_vectors-matrices": {
       "title": "0.1 Vectors and matrices",
-      "explain": "A 2×2 matrix is a transformation of the plane: it sends each vector (x, y) to (a·x + b·y, c·x + d·y). The grid gets stretched, rotated, flipped or squashed, but lines stay straight and parallel.\n\nTip: just watch where the basis vectors î and ĵ land. The first column of the matrix is the image of î, the second is the image of ĵ.\n\nTask: tune a, b, c, d so the unit square matches the dashed shape (rotated 45° and scaled up)."
+      "explain": "A 2×2 matrix is a transformation of the plane: it sends each vector (x, y) to $(ax + by,\\; cx + dy)$. The grid gets stretched, rotated, flipped or squashed, but lines stay straight and parallel.\n\nTip: just watch where the basis vectors î and ĵ land. The first column of the matrix is the image of î, the second is the image of ĵ.\n\nTask: tune a, b, c, d so the unit square matches the dashed shape (rotated 45° and scaled up)."
     },
     "ch00_derivatives": {
       "title": "0.2 Derivatives and gradients",
-      "explain": "The derivative f′(x) says how fast the function rises at x: it is the slope of the tangent. To go downhill, step against the slope: x ← x − η·f′(x), where η is the learning rate.\n\nThis is the idea behind every model training algorithm. With many variables, the partial derivatives together form the gradient vector.\n\nThis function has two valleys. Choose a starting point and learning rate to reach the deepest one quickly without overshooting."
+      "explain": "The derivative f′(x) says how fast the function rises at x: it is the slope of the tangent. To go downhill, step against the slope: $x \\leftarrow x - \\eta\\, f'(x)$, where η is the learning rate.\n\nThis is the idea behind every model training algorithm. With many variables, the partial derivatives together form the gradient vector.\n\nThis function has two valleys. Choose a starting point and learning rate to reach the deepest one quickly without overshooting."
     },
     "ch00_probability": {
       "title": "0.3 Probability and the central limit theorem",
-      "explain": "The exponential distribution is heavily lopsided. But average n draws from it, repeat many times, and the averages line up in a bell curve (the normal distribution). That is the central limit theorem, and why the normal distribution shows up everywhere.\n\nAverages also wobble less as n grows: the standard error is σ/√n.\n\nRaise the sample size and repetitions so the distribution of means becomes symmetric and narrow."
+      "explain": "The exponential distribution is heavily lopsided. But average n draws from it, repeat many times, and the averages line up in a bell curve (the normal distribution). That is the central limit theorem, and why the normal distribution shows up everywhere.\n\nAverages also wobble less as n grows: the standard error is $\\sigma/\\sqrt{n}$.\n\nRaise the sample size and repetitions so the distribution of means becomes symmetric and narrow."
     },
     "ch00_data-exploration": {
       "title": "0.4 Data exploration",
@@ -491,7 +491,7 @@
     },
     "ch05_intervals": {
       "title": "5.5 Prediction intervals",
-      "explain": "A single forecast number is always a bit wrong. Users need to know by how much: \"15 ± 2 sales tomorrow\" is far more useful than \"15 sales tomorrow\".\n\nThe simple way: take the standard deviation σ of the training errors and add ± k·σ. But errors on data the model has learned are usually smaller than real ones, so the interval tends to be too narrow. Another way trains networks with the quantile loss to predict the lower and upper bounds directly.\n\nGoal: the 80% interval should contain about 80% of actual days (75–85%), and be as narrow as possible."
+      "explain": "A single forecast number is always a bit wrong. Users need to know by how much: \"15 ± 2 sales tomorrow\" is far more useful than \"15 sales tomorrow\".\n\nThe simple way: take the standard deviation σ of the training errors and add $\\pm k\\sigma$. But errors on data the model has learned are usually smaller than real ones, so the interval tends to be too narrow. Another way trains networks with the quantile loss to predict the lower and upper bounds directly.\n\nGoal: the 80% interval should contain about 80% of actual days (75–85%), and be as narrow as possible."
     },
     "ch09_tokenization": {
       "title": "9.1 Tokenization",
@@ -499,7 +499,7 @@
     },
     "ch10_attention": {
       "title": "10.1 Attention",
-      "explain": "In \"The animal didn't cross the street because it was too tired\", does \"it\" mean the animal or the street? Attention is how a Transformer answers that.\n\nEvery word produces three vectors: a query (what am I looking for), a key (what do I contain) and a value (what information do I carry). The scores between one word's query and every key go through softmax into weights that sum to 100%; the output is the weighted mean of the values. Dividing by √d keeps scores from growing too large for long vectors.\n\nHere the vectors are set by hand so they are easy to follow: a pronoun looks for a living noun, a verb looks for a place, a state adjective looks for its subject. Guess which word gets the most attention."
+      "explain": "In \"The animal didn't cross the street because it was too tired\", does \"it\" mean the animal or the street? Attention is how a Transformer answers that.\n\nEvery word produces three vectors: a query (what am I looking for), a key (what do I contain) and a value (what information do I carry). The scores between one word's query and every key go through softmax into weights that sum to 100%; the output is the weighted mean of the values. Dividing by $\\sqrt{d}$ keeps scores from growing too large for long vectors.\n\nHere the vectors are set by hand so they are easy to follow: a pronoun looks for a living noun, a verb looks for a place, a state adjective looks for its subject. Guess which word gets the most attention."
     },
     "ch06_pixels": {
       "title": "6.1 Image as numbers",
@@ -527,7 +527,7 @@
     },
     "ch06_detection": {
       "title": "6.7 Object detection",
-      "explain": "A detector does not output one label but boxes: a position, a size, a class and a confidence score. Raw output contains many overlapping boxes for the same object and a few confident mistakes.\n\nTwo knobs clean it up. The score threshold drops weak boxes, but also weak real objects. Non-maximum suppression (NMS) keeps the best box and removes boxes that overlap it by more than an IoU threshold (IoU = overlap area / union area). Too low merges people standing close together; too high keeps duplicates.\n\nTune both so the kept boxes match the real objects: reach F1 of 0.95."
+      "explain": "A detector does not output one label but boxes: a position, a size, a class and a confidence score. Raw output contains many overlapping boxes for the same object and a few confident mistakes.\n\nTwo knobs clean it up. The score threshold drops weak boxes, but also weak real objects. Non-maximum suppression (NMS) keeps the best box and removes boxes that overlap it by more than an IoU threshold ($\\text{IoU} = \\dfrac{\\text{overlap}}{\\text{union}}$). Too low merges people standing close together; too high keeps duplicates.\n\nTune both so the kept boxes match the real objects: reach F1 of 0.95."
     },
     "ch06_adversarial": {
       "title": "6.8 Adversarial examples",
@@ -623,7 +623,7 @@
     },
     "ch10_lora": {
       "title": "10.8 LoRA",
-      "explain": "Large models have billions of weights, too many to fine-tune and store a full copy for every task. LoRA freezes the model and adds a small update to each attention matrix: W + A·B, where A and B are thin matrices of rank r.\n\nOnly A and B train, often under 5% of the weights, and the original model stays untouched. Each task needs only its own small adapters.\n\nCompare with full fine-tuning. Goal: verse loss close to full fine-tuning while training at most 5% of the weights."
+      "explain": "Large models have billions of weights, too many to fine-tune and store a full copy for every task. LoRA freezes the model and adds a small update to each attention matrix: $W + AB$, where A and B are thin matrices of rank r.\n\nOnly A and B train, often under 5% of the weights, and the original model stays untouched. Each task needs only its own small adapters.\n\nCompare with full fine-tuning. Goal: verse loss close to full fine-tuning while training at most 5% of the weights."
     },
     "ch10_rag": {
       "title": "10.9 Embeddings and RAG",
@@ -643,11 +643,11 @@
     },
     "ch12_gridworld": {
       "title": "12.2 Q-learning gridworld",
-      "explain": "An agent starts at S and moves up, down, left or right. Two cells away sits a small prize (+2); the goal (+10) is at the far end, past walls and along a cliff (−10, back to start). Each episode ends at the prize or the goal.\n\nQ-learning keeps a table Q(state, action) of how much future reward each move is worth and updates it after every step: Q ← Q + α·(r + γ·max Q(next) − Q). The discount γ decides how much a reward far away is worth today; ε is how often the agent moves at random to explore.\n\nArrows show the best move in each cell, shading its value. Make the agent go for the goal by the shortest path, then learn it in few episodes."
+      "explain": "An agent starts at S and moves up, down, left or right. Two cells away sits a small prize (+2); the goal (+10) is at the far end, past walls and along a cliff (−10, back to start). Each episode ends at the prize or the goal.\n\nQ-learning keeps a table Q(state, action) of how much future reward each move is worth and updates it after every step: $Q(s,a) \\leftarrow Q(s,a) + \\alpha\\,[\\,r + \\gamma \\max_{a'} Q(s',a') - Q(s,a)\\,]$. The discount γ decides how much a reward far away is worth today; ε is how often the agent moves at random to explore.\n\nArrows show the best move in each cell, shading its value. Make the agent go for the goal by the shortest path, then learn it in few episodes."
     },
     "ch12_cartpole": {
       "title": "12.3 Policy gradient: CartPole",
-      "explain": "A pole stands on a cart; each step the policy pushes the cart left or right. The episode ends when the pole tips over 12° or the cart leaves the track, and every step survived earns +1 (at most 200).\n\nThe policy is a tiny model: p(right) = σ(w·state). REINFORCE plays an episode, then nudges w to make the actions it took more likely, weighted by the return that followed. Returns are noisy, so subtracting a baseline and normalizing them make the updates far steadier.\n\nTrain the policy until it balances the pole for the full 200 steps."
+      "explain": "A pole stands on a cart; each step the policy pushes the cart left or right. The episode ends when the pole tips over 12° or the cart leaves the track, and every step survived earns +1 (at most 200).\n\nThe policy is a tiny model: $p(\\text{right}) = \\sigma(w \\cdot s)$. REINFORCE plays an episode, then nudges w to make the actions it took more likely, weighted by the return that followed. Returns are noisy, so subtracting a baseline and normalizing them make the updates far steadier.\n\nTrain the policy until it balances the pole for the full 200 steps."
     }
   },
   "Theme": {
@@ -1311,7 +1311,8 @@
       "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN.",
       "ch11": "Autoencoders and VAEs on MNIST, a GAN and its mode collapse, diffusion step by step.",
       "ch12": "Bandits and the explore–exploit trade-off, Q-learning on a grid, a policy gradient that balances a pole."
-    }
+    },
+    "backupHint": "Progress is stored only in this browser. Download a backup to move it to another device or keep it safe."
   },
   "Backprop": {
     "network": "Network 2-2-1",
@@ -3328,5 +3329,117 @@
     "cardsHint": "{total} terms. Each card you know moves to a box that waits longer (1, 3, 7, 14, 30 days); a card you miss goes back to the first box.",
     "startCards": "Review due cards",
     "allCards": "Practise all cards"
+  },
+  "Backup": {
+    "export": "Download backup",
+    "import": "Restore from backup",
+    "imported": "Restored: {labs} labs, {runs} runs. Your best stars were kept.",
+    "invalid": "That file is not an ArchLab AI backup."
+  },
+  "Hints": {
+    "title": "Hints",
+    "show1": "Show hint 1",
+    "show2": "Show hint 2",
+    "showSolution": "Load the model solution",
+    "solutionConfirm": "Load the model solution into the playground? Your current settings will be replaced.",
+    "hint1": "Look at: {fields}.",
+    "solutionLoaded": "Model solution loaded. Run it, then try to understand why it works.",
+    "answerHint": "Work out the answers yourself first; the model solution fills them in.",
+    "up": "increase {field}",
+    "down": "decrease {field}",
+    "on": "turn on {field}",
+    "off": "turn off {field}",
+    "change": "try another choice for {field}",
+    "hint2": "Try to {moves}.",
+    "fields": {
+      "C": "C (penalty)",
+      "activation": "activation",
+      "algorithm": "algorithm",
+      "alpha": "smoothing α",
+      "attack": "attack",
+      "augment": "data augmentation",
+      "b": "b",
+      "baseline": "baseline",
+      "beta": "β",
+      "beta1": "Adam β1",
+      "bits": "bits",
+      "c": "c",
+      "chainOfThought": "step-by-step reasoning",
+      "chunkSize": "chunk size",
+      "components": "components",
+      "context": "context length",
+      "dModel": "model width",
+      "dataFraction": "amount of data",
+      "degree": "degree",
+      "dense": "dense units",
+      "dropout": "dropout",
+      "episodes": "episodes",
+      "epochs": "epochs",
+      "eps": "ε (radius)",
+      "epsilon": "ε",
+      "features": "input features",
+      "filters1": "filters in layer 1",
+      "filters2": "filters in layer 2",
+      "fps": "frame rate",
+      "gamma": "γ",
+      "granularity": "granularity",
+      "heads": "attention heads",
+      "hidden": "hidden size",
+      "hiddenLayers": "hidden layers",
+      "init": "initialization",
+      "initialQ": "initial Q value",
+      "instructions": "instructions",
+      "k": "k",
+      "kernel": "kernel",
+      "lags": "window length",
+      "lambda": "regularization λ",
+      "latent": "latent size",
+      "layerNorm": "layer normalization",
+      "layers": "layers",
+      "learningRate": "learning rate",
+      "lowercase": "lowercase",
+      "maxDepth": "max depth",
+      "method": "method",
+      "minVisibility": "minimum visibility",
+      "mode": "mode",
+      "model": "model",
+      "nTrees": "number of trees",
+      "nmsIou": "NMS IoU threshold",
+      "normalization": "normalization",
+      "normalize": "normalization",
+      "optimizer": "optimizer",
+      "order": "order",
+      "overlap": "overlap",
+      "period": "period",
+      "perplexity": "perplexity",
+      "pool": "pooling",
+      "positional": "positional encoding",
+      "positiveWeight": "positive class weight",
+      "regRate": "regularization rate",
+      "regularization": "regularization",
+      "repeats": "repeats",
+      "residual": "residual connections",
+      "sampleRate": "sample rate",
+      "sampleSize": "sample size",
+      "schedule": "noise schedule",
+      "scoreThreshold": "score threshold",
+      "shots": "examples in the prompt",
+      "smoothing": "smoothing",
+      "split": "train/test split",
+      "steps": "training steps",
+      "stopwords": "stop words",
+      "strategy": "strategy",
+      "temperature": "temperature",
+      "threshold": "threshold",
+      "topK": "top-k",
+      "topP": "top-p",
+      "trainSize": "training set size",
+      "trendWidth": "trend window",
+      "variational": "variational (VAE)",
+      "w": "w",
+      "window": "window function",
+      "windowSize": "window size",
+      "x0": "starting point"
+    }
   }
 }

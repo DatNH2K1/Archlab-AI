@@ -32,6 +32,7 @@ import { DescentPlayground } from '../playground/DescentPlayground';
 import { DerivativePlayground } from '../playground/foundations/DerivativePlayground';
 import { NNPlayground } from '../playground/NNPlayground';
 import { InfoTip } from '../ui/InfoTip';
+import { HintPanel } from './HintPanel';
 import { fmtMetric } from '../ui/MetricTile';
 import { useHelp } from '../ui/useHelp';
 import { LabShell, type Neighbor, StarTier, useBestStars } from './LabShell';
@@ -116,11 +117,19 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
   // Read the saved config once IndexedDB is loaded; the playground mounts only then, so it starts from it.
   // Bumped by the reset button: the playground remounts from the lab's starting config and saves that over the old one.
   const [resets, setResets] = useState(0);
-  const initialConfig = useMemo(() => (ready && resets === 0 ? restoreConfig(lab.id, lab.initialConfig, lab.locked as string[]) : lab.initialConfig), [ready, resets, lab]);
+  // Set when the learner loads the model solution from the hints; the playground then remounts with it.
+  const [useSolution, setUseSolution] = useState(false);
+  const initialConfig = useMemo(() => (useSolution ? lab.solution : ready && resets === 0 ? restoreConfig(lab.id, lab.initialConfig, lab.locked as string[]) : lab.initialConfig), [ready, resets, lab, useSolution]);
   // "Worked on" means stars earned or a config changed from the start; just opening the lab saves the start config.
   const done = useMemo(() => best > 0 || (ready && JSON.stringify(restoreConfig(lab.id, lab.initialConfig, lab.locked as string[])) !== JSON.stringify(lab.initialConfig)), [best, ready, lab]);
   const reset = useCallback(() => {
     setResult(null);
+    setUseSolution(false);
+    setResets((n) => n + 1);
+  }, []);
+  const loadSolution = useCallback(() => {
+    setResult(null);
+    setUseSolution(true);
     setResets((n) => n + 1);
   }, []);
   const onConfigChange = useCallback((cfg: unknown) => { configRef.current = cfg; saveConfig(lab.id, cfg); }, [lab.id]);
@@ -154,6 +163,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
           {saved ? tc('runSaved') : tc('saveRun')}
         </button>
       )}
+      <HintPanel lab={lab} onSolution={loadSolution} />
     </>
   );
 
