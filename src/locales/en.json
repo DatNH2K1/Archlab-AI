@@ -9,7 +9,7 @@
   "Home": {
     "badge": "Learn AI/ML by doing",
     "title": "Understand AI from the inside, right in your browser",
-    "subtitle": "Tweak a model, train it and watch every change. Regression, classification, neural networks, unsupervised learning and time series are here; images, audio, text and LLMs are next. Every lab is a graded challenge.",
+    "subtitle": "Tweak a model, train it and watch every change. From regression and neural networks to images, audio, video, text, LLMs and generative models. Every lab is a graded challenge.",
     "startLab": "Start the first lab",
     "openPlayground": "Open Playground",
     "points": {

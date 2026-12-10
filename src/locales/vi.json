@@ -9,7 +9,7 @@
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
     "title": "Hiểu AI từ bên trong, ngay trên trình duyệt",
-    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng thay đổi. Đã có hồi quy, phân loại, mạng nơ-ron học không giám sát và chuỗi thời gian; sắp tới là ảnh, âm thanh, văn bản và LLM. Mỗi bài là một thử thách có chấm điểm.",
+    "subtitle": "Chỉnh mô hình, huấn luyện và quan sát từng thay đổi. Từ hồi quy, phân loại, mạng nơ-ron đến ảnh, âm thanh, video, văn bản, LLM và mô hình sinh. Mỗi bài là một thử thách có chấm điểm.",
     "startLab": "Bắt đầu bài học đầu tiên",
     "openPlayground": "Mở trang thực hành",
     "points": {

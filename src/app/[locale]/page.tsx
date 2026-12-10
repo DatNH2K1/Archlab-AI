@@ -1,18 +1,19 @@
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HeroArt } from '@/components/layout/HeroArt';
+import type { ChapterId } from '@/labs/chapters';
 import { firstLab, labCount, labPath, totalLabs } from '@/labs/registry';
 
-const modalities = [
-  { key: 'tabular', icon: 'M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14', ready: true },
-  { key: 'timeseries', icon: 'M3 17l5-6 4 4 8-10', ready: false },
-  { key: 'image', icon: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', ready: false },
-  { key: 'audio', icon: 'M4 12h2M8 8v8M12 4v16M16 8v8M20 11v2', ready: false },
-  { key: 'video', icon: 'M4 6h11v12H4zM15 10l5-3v10l-5-3', ready: false },
-  { key: 'text', icon: 'M5 6h14M5 10h14M5 14h9M5 18h6', ready: false },
-  { key: 'generative', icon: 'M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z', ready: false },
-  { key: 'rl', icon: 'M5 19V5h14v14zM9 9h2v2H9zM13 13h2v2h-2z', ready: false },
-] as const;
+const modalities: { key: string; icon: string; ready: boolean }[] = ([
+  { key: 'tabular', icon: 'M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14', chapters: ['ch01', 'ch02', 'ch03', 'ch04'] },
+  { key: 'timeseries', icon: 'M3 17l5-6 4 4 8-10', chapters: ['ch05'] },
+  { key: 'image', icon: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', chapters: ['ch06'] },
+  { key: 'audio', icon: 'M4 12h2M8 8v8M12 4v16M16 8v8M20 11v2', chapters: ['ch07'] },
+  { key: 'video', icon: 'M4 6h11v12H4zM15 10l5-3v10l-5-3', chapters: ['ch08'] },
+  { key: 'text', icon: 'M5 6h14M5 10h14M5 14h9M5 18h6', chapters: ['ch09', 'ch10'] },
+  { key: 'generative', icon: 'M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z', chapters: ['ch11'] },
+  { key: 'rl', icon: 'M5 19V5h14v14zM9 9h2v2H9zM13 13h2v2h-2z', chapters: [] },
+] satisfies { key: string; icon: string; chapters: ChapterId[] }[]).map((m) => ({ ...m, ready: m.chapters.some((c) => labCount(c) > 0) }));
 
 const chapters = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11'] as const;
 
