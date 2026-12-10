@@ -26,6 +26,7 @@ import type { RagConfig } from '@/engine/rag';
 import type { DiffusionConfig, GanConfig } from '@/engine/generative2d';
 import type { MotionConfig } from '@/engine/video';
 import type { BanditConfig, PgConfig, QlearnConfig } from '@/engine/rl';
+import type { DriftConfig, ExportConfig, ReproConfig } from '@/engine/mlops';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
 import type { MetricLab } from '@/labs/schema';
 import { DescentPlayground } from '../playground/DescentPlayground';
@@ -85,6 +86,9 @@ const DiffusionPlayground = dynamic(() => import('../playground/GenerativePlaygr
 const BanditPlayground = dynamic(() => import('../playground/RlPlayground').then((m) => m.BanditPlayground), { ssr: false, loading: placeholder });
 const QlearnPlayground = dynamic(() => import('../playground/RlPlayground').then((m) => m.QlearnPlayground), { ssr: false, loading: placeholder });
 const PgPlayground = dynamic(() => import('../playground/RlPlayground').then((m) => m.PgPlayground), { ssr: false, loading: placeholder });
+const ReproPlayground = dynamic(() => import('../playground/MlopsPlayground').then((m) => m.ReproPlayground), { ssr: false, loading: placeholder });
+const DriftPlayground = dynamic(() => import('../playground/MlopsPlayground').then((m) => m.DriftPlayground), { ssr: false, loading: placeholder });
+const ExportPlayground = dynamic(() => import('../playground/MlopsPlayground').then((m) => m.ExportPlayground), { ssr: false, loading: placeholder });
 const RegressionPlayground = dynamic(() => import('../playground/RegressionPlayground').then((m) => m.RegressionPlayground), { ssr: false, loading: placeholder });
 
 /** Help keys for the NN metrics predate the generic naming; every other metric uses its own name. */
@@ -99,7 +103,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything, and
   // their runs are saved with a button instead of on every slider move.
-  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam', 'squat', 'quant'].includes(lab.playground);
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam', 'squat', 'quant', 'drift', 'export'].includes(lab.playground);
   const configRef = useRef<unknown>(null);
   const [saved, setSaved] = useState(false);
   const save = useCallback((m: Metrics, curve?: Run['curve']) => {
@@ -219,6 +223,9 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'bandit' && <BanditPlayground {...props} initialConfig={initialConfig as BanditConfig} locked={lab.locked as (keyof BanditConfig)[]} />}
       {lab.playground === 'qlearn' && <QlearnPlayground {...props} initialConfig={initialConfig as QlearnConfig} locked={lab.locked as (keyof QlearnConfig)[]} />}
       {lab.playground === 'pg' && <PgPlayground {...props} initialConfig={initialConfig as PgConfig} locked={lab.locked as (keyof PgConfig)[]} />}
+      {lab.playground === 'repro' && <ReproPlayground {...props} initialConfig={initialConfig as ReproConfig} locked={lab.locked as (keyof ReproConfig)[]} />}
+      {lab.playground === 'drift' && <DriftPlayground {...props} initialConfig={initialConfig as DriftConfig} locked={lab.locked as (keyof DriftConfig)[]} />}
+      {lab.playground === 'export' && <ExportPlayground {...props} initialConfig={initialConfig as ExportConfig} locked={lab.locked as (keyof ExportConfig)[]} />}
       </Fragment>}
     </LabShell>
   );

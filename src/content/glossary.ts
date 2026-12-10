@@ -160,6 +160,13 @@ export const glossary: { key: string; labs: string[] }[] = [
   { key: 'poseEstimation', labs: ['ch08.pose-estimation', 'ch08.squat-classifier'] },
   { key: 'keypoint', labs: ['ch08.pose-estimation', 'ch08.squat-classifier', 'ch08.hand-gesture'] },
   { key: 'landmarkNormalization', labs: ['ch08.hand-gesture'] },
+  { key: 'experimentTracking', labs: ['ch13.tracking'] },
+  { key: 'reproducibility', labs: ['ch13.tracking'] },
+  { key: 'randomSeed', labs: ['ch13.tracking'] },
+  { key: 'dataDrift', labs: ['ch13.drift'] },
+  { key: 'modelMonitoring', labs: ['ch13.drift'] },
+  { key: 'modelExport', labs: ['ch13.export'] },
+  { key: 'onnx', labs: ['ch13.export'] },
 ];
 
 /** Glossary keys a lab's brief links to. */

@@ -11,6 +11,7 @@ import ch09 from '@/locales/quiz/ch09.json';
 import ch10 from '@/locales/quiz/ch10.json';
 import ch11 from '@/locales/quiz/ch11.json';
 import ch12 from '@/locales/quiz/ch12.json';
+import ch13 from '@/locales/quiz/ch13.json';
 import { createRng, shuffle } from '@/core/random';
 import type { ChapterId } from '@/labs/chapters';
 
@@ -18,7 +19,7 @@ import type { ChapterId } from '@/labs/chapters';
 export type QuizText = { q: string; options: string[]; explain: string };
 export type Question = { id: string; lab: string; answer: number; en: QuizText; vi: QuizText; chapter: ChapterId };
 
-const files: Record<ChapterId, Omit<Question, 'chapter'>[]> = { ch00, ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12 };
+const files: Record<ChapterId, Omit<Question, 'chapter'>[]> = { ch00, ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13 };
 
 export const questions: Question[] = (Object.entries(files) as [ChapterId, Omit<Question, 'chapter'>[]][])
   .flatMap(([chapter, qs]) => qs.map((q) => ({ ...q, chapter })));

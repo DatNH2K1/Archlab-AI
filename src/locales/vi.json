@@ -5,7 +5,8 @@
     "data": "Dữ liệu",
     "glossary": "Thuật ngữ",
     "experiments": "Thí nghiệm",
-    "review": "Ôn tập"
+    "review": "Ôn tập",
+    "pipeline": "Pipeline"
   },
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
@@ -69,7 +70,8 @@
       "ch09": "Xử lý ngôn ngữ tự nhiên",
       "ch10": "Transformer & LLM",
       "ch11": "Mô hình sinh",
-      "ch12": "Học tăng cường"
+      "ch12": "Học tăng cường",
+      "ch13": "MLOps"
     },
     "labCount": "{count} bài",
     "roadmapAll": "Xem cả {count} bài"
@@ -201,7 +203,8 @@
       "ch07": "Chương 7 · Âm thanh",
       "ch08": "Chương 8 · Video & tư thế",
       "ch11": "Chương 11 · Mô hình sinh",
-      "ch12": "Chương 12 · Học tăng cường"
+      "ch12": "Chương 12 · Học tăng cường",
+      "ch13": "Chương 13 · MLOps"
     },
     "explain": "Giải thích",
     "challenge": "Thử thách",
@@ -307,7 +310,14 @@
       "path_length": "Độ dài đường đi",
       "avg_return": "Tổng thưởng trung bình",
       "episodes": "Số lượt",
-      "mean_reward": "Số bước giữ được"
+      "mean_reward": "Số bước giữ được",
+      "runs_logged": "Số lần chạy đã ghi",
+      "run_spread": "Độ dao động giữa các lần chạy",
+      "mean_accuracy": "Độ chính xác trung bình",
+      "avg_accuracy": "Độ chính xác trung bình",
+      "retrains": "Số lần huấn luyện lại",
+      "size_bytes": "Dung lượng (byte)",
+      "export_error": "Sai số xuất"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -654,6 +664,18 @@
     "ch12_cartpole": {
       "title": "12.3 Gradient chính sách: CartPole",
       "explain": "Một cây gậy dựng trên xe đẩy; mỗi bước, chính sách đẩy xe sang trái hoặc phải. Lượt chơi kết thúc khi gậy nghiêng quá 12° hoặc xe ra khỏi đường ray, mỗi bước trụ được thì nhận +1 (tối đa 200).\n\nChính sách là một mô hình rất nhỏ: $p(\\text{phải}) = \\sigma(w \\cdot s)$. REINFORCE chơi một lượt, rồi chỉnh w để các hành động đã chọn có xác suất cao hơn, theo trọng số là tổng thưởng nhận được sau đó. Tổng thưởng rất nhiễu, nên trừ đường cơ sở và chuẩn hoá giúp các bước cập nhật ổn định hơn nhiều.\n\nHãy huấn luyện chính sách tới khi giữ được gậy trọn 200 bước."
+    },
+    "ch13_tracking": {
+      "title": "13.1 Theo dõi thí nghiệm",
+      "explain": "Một kết quả chỉ đáng tin khi chạy lại được. Cùng code, cùng dữ liệu, nhưng mỗi lần huấn luyện vẫn có thể ra con số khác, vì có hai nguồn ngẫu nhiên: cách chia train/test và trọng số ban đầu cùng thứ tự batch.\n\nHãy chạy cùng thí nghiệm nhiều lần và ghi lại từng lần, như một công cụ theo dõi thí nghiệm (MLflow, Weights & Biases). Độ dao động giữa các lần chạy cho biết bao nhiêu phần của kết quả là may mắn. Sau đó cố định seed cho cả hai nguồn ngẫu nhiên để mọi lần chạy cho đúng một kết quả: $\\text{spread} = \\max(\\text{acc}) - \\min(\\text{acc}) = 0$."
+    },
+    "ch13_drift": {
+      "title": "13.2 Trôi dữ liệu",
+      "explain": "Mô hình được huấn luyện trên dữ liệu tuần 0 rồi chạy thực tế trong 20 tuần. Từ tuần 8, cả tập dữ liệu dần dịch chuyển: mô hình không đổi nhưng độ chính xác tụt dần. Đó là trôi dữ liệu.\n\nĐiểm trôi của mỗi tuần đo độ lệch trung bình của từng đặc trưng so với dữ liệu mô hình đã học, tính theo số độ lệch chuẩn: $\\max_k |\\bar x_k^{\\text{tuần}} - \\bar x_k^{\\text{train}}| / \\sigma_k$. Đo được mà không cần nhãn.\n\nKhông huấn luyện lại thì mô hình xuống cấp. Huấn luyện lại theo lịch thì tốn công cả những tuần dữ liệu chưa đổi. Hãy chọn chính sách giữ độ chính xác cao mà huấn luyện lại ít lần nhất."
+    },
+    "ch13_export": {
+      "title": "13.3 Xuất mô hình",
+      "explain": "Mô hình huấn luyện xong cần được xuất ra file để chạy ở nơi khác: máy chủ, điện thoại, hay PyTorch. Kích thước file bằng số tham số nhân số byte mỗi tham số: float32 tốn 4 byte, float16 tốn 2, int8 tốn 1 (cộng một hệ số tỉ lệ cho mỗi ma trận).\n\nĐộ chính xác số thấp hơn làm file nhỏ hơn nhưng dự đoán lệch đi một chút. Sai số xuất là độ lệch lớn nhất giữa xác suất của mô hình đã xuất và mô hình gốc trên tập test.\n\nHãy tìm mô hình nhỏ nhất vẫn đạt độ chính xác, rồi chọn độ chính xác số giữ sai số đủ nhỏ. Nút \"Tải notebook PyTorch\" sinh notebook dựng lại đúng mô hình này trong PyTorch, kiểm tra dự đoán khớp với trình duyệt, rồi lưu ra `.pt` và ONNX."
     }
   },
   "Theme": {
@@ -952,6 +974,33 @@
       },
       "rlAlpha": {
         "text": "Bước nhảy của mỗi lần cập nhật bảng Q."
+      },
+      "fixSeed": {
+        "text": "Cố định seed của khởi tạo trọng số và thứ tự batch."
+      },
+      "fixSplit": {
+        "text": "Cố định seed của cách chia train/test."
+      },
+      "runs": {
+        "text": "Số lần chạy lại cùng một thí nghiệm."
+      },
+      "driftPolicy": {
+        "text": "Khi nào huấn luyện lại mô hình đang chạy thực tế.",
+        "tip": "Theo lịch: cứ mỗi N tuần. Theo giám sát: khi điểm trôi vượt ngưỡng."
+      },
+      "driftEvery": {
+        "text": "Số tuần giữa hai lần huấn luyện lại theo lịch."
+      },
+      "driftThreshold": {
+        "text": "Điểm trôi (số độ lệch chuẩn) mà từ đó mô hình được huấn luyện lại.",
+        "tip": "Ngưỡng thấp: huấn luyện lại nhiều. Ngưỡng cao: phản ứng chậm."
+      },
+      "exportWidth": {
+        "text": "Số nơ-ron mỗi lớp ẩn (mô hình có 2 lớp ẩn)."
+      },
+      "precision": {
+        "text": "Kiểu số dùng để lưu trọng số khi xuất.",
+        "tip": "float32: 4 byte, float16: 2 byte, int8: 1 byte mỗi tham số."
       }
     },
     "metrics": {
@@ -1282,6 +1331,29 @@
       "mean_reward": {
         "text": "Số bước trung bình gậy còn đứng trong 20 lượt kiểm tra, tối đa 200. Khi kiểm tra, chính sách luôn chọn hành động có xác suất cao hơn.",
         "tip": "Chính sách ngẫu nhiên trụ được khoảng 20 bước."
+      },
+      "runs_logged": {
+        "text": "Số lần chạy cùng một thí nghiệm đã được ghi vào nhật ký."
+      },
+      "run_spread": {
+        "text": "Chênh lệch giữa độ chính xác cao nhất và thấp nhất qua các lần chạy.",
+        "tip": "Bằng 0 nghĩa là thí nghiệm tái lập được hoàn toàn."
+      },
+      "mean_accuracy": {
+        "text": "Độ chính xác test trung bình của các lần chạy."
+      },
+      "avg_accuracy": {
+        "text": "Độ chính xác trung bình của mô hình trên dữ liệu mỗi tuần."
+      },
+      "retrains": {
+        "text": "Số tuần mô hình được huấn luyện lại.",
+        "tip": "Mỗi lần huấn luyện lại tốn tài nguyên và cần kiểm duyệt."
+      },
+      "size_bytes": {
+        "text": "Dung lượng trọng số khi lưu ở độ chính xác đã chọn."
+      },
+      "export_error": {
+        "text": "Độ lệch xác suất lớn nhất giữa mô hình đã xuất và mô hình gốc trên tập test."
       }
     }
   },
@@ -1301,7 +1373,8 @@
       "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram; nhận dạng từ khoá từ bản ghi của bạn; chuyển giọng nói thành văn bản với Whisper.",
       "ch08": "Khung hình và phát hiện chuyển động; ước lượng tư thế và góc khớp; phân loại động tác theo thời gian; cử chỉ tay với k-NN.",
       "ch11": "Autoencoder và VAE trên MNIST, GAN và hiện tượng sụp mode, diffusion từng bước.",
-      "ch12": "Bài toán máy đánh bạc và cân bằng khám phá – khai thác, Q-learning trên lưới, gradient chính sách giữ thăng bằng cây gậy."
+      "ch12": "Bài toán máy đánh bạc và cân bằng khám phá – khai thác, Q-learning trên lưới, gradient chính sách giữ thăng bằng cây gậy.",
+      "ch13": "Theo dõi và tái lập thí nghiệm, giám sát trôi dữ liệu sau khi triển khai, xuất mô hình và tạo notebook PyTorch tương đương."
     },
     "backupHint": "Tiến độ chỉ được lưu trong trình duyệt này. Hãy tải bản sao lưu để chuyển sang thiết bị khác hoặc giữ an toàn."
   },
@@ -2319,6 +2392,41 @@
         "name": "Gradient chính sách",
         "en": "Policy gradient",
         "def": "Huấn luyện trực tiếp chính sách bằng cách tăng xác suất các hành động đã dẫn tới tổng thưởng cao."
+      },
+      "experimentTracking": {
+        "name": "Theo dõi thí nghiệm",
+        "en": "Experiment tracking",
+        "def": "Ghi lại cấu hình, seed, phiên bản dữ liệu và chỉ số của mỗi lần chạy để so sánh và lặp lại."
+      },
+      "reproducibility": {
+        "name": "Tính tái lập",
+        "en": "Reproducibility",
+        "def": "Chạy lại cùng thí nghiệm cho đúng cùng kết quả, nhờ cố định mọi nguồn ngẫu nhiên."
+      },
+      "randomSeed": {
+        "name": "Seed ngẫu nhiên",
+        "en": "Random seed",
+        "def": "Giá trị khởi đầu của bộ sinh số ngẫu nhiên; cùng seed cho cùng dãy số."
+      },
+      "dataDrift": {
+        "name": "Trôi dữ liệu",
+        "en": "Data drift",
+        "def": "Phân phối dữ liệu thực tế dịch chuyển khỏi dữ liệu huấn luyện, làm mô hình xuống cấp dù không đổi."
+      },
+      "modelMonitoring": {
+        "name": "Giám sát mô hình",
+        "en": "Model monitoring",
+        "def": "Theo dõi đầu vào, đầu ra và chất lượng của mô hình sau khi triển khai để biết khi nào cần can thiệp."
+      },
+      "modelExport": {
+        "name": "Xuất mô hình",
+        "en": "Model export",
+        "def": "Lưu kiến trúc và trọng số ra định dạng chuẩn (ONNX, SavedModel, state dict) để chạy ở môi trường khác."
+      },
+      "onnx": {
+        "name": "ONNX",
+        "en": "ONNX",
+        "def": "Định dạng mở cho mô hình học máy, chạy được trên nhiều runtime và phần cứng."
       }
     }
   },
@@ -3409,7 +3517,137 @@
       "w": "w",
       "window": "hàm cửa sổ",
       "windowSize": "kích thước cửa sổ",
-      "x0": "điểm xuất phát"
+      "x0": "điểm xuất phát",
+      "fixSeed": "cố định seed huấn luyện",
+      "fixSplit": "cố định seed chia dữ liệu",
+      "runs": "số lần chạy",
+      "policy": "chính sách huấn luyện lại",
+      "width": "độ rộng lớp ẩn",
+      "precision": "độ chính xác số"
+    }
+  },
+  "Mlops": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "run": "Chạy thí nghiệm",
+    "fixSeed": "Cố định seed huấn luyện",
+    "fixSplit": "Cố định seed chia dữ liệu",
+    "runs": "Số lần chạy",
+    "epochs": "Số epoch",
+    "log": "Nhật ký các lần chạy",
+    "colRun": "Lần",
+    "colSplitSeed": "Seed chia",
+    "colTrainSeed": "Seed huấn luyện",
+    "colAccuracy": "Độ chính xác",
+    "logEmpty": "Bấm \"Chạy thí nghiệm\" để ghi các lần chạy.",
+    "policy": "Chính sách",
+    "policies": {
+      "never": "Không huấn luyện lại",
+      "scheduled": "Theo lịch",
+      "monitor": "Theo giám sát độ trôi"
+    },
+    "every": "Cứ mỗi (tuần)",
+    "threshold": "Ngưỡng trôi",
+    "weeks": "Số tuần",
+    "timeline": "Theo tuần",
+    "accuracyLine": "Độ chính xác mỗi tuần",
+    "driftLine": "Điểm trôi (đường đứt: ngưỡng)",
+    "retrainMark": "Chấm xanh: tuần huấn luyện lại",
+    "width": "Độ rộng lớp ẩn",
+    "precision": "Độ chính xác số",
+    "model": "Mô hình",
+    "architecture": "Kiến trúc: 2 → {w} → {w} → 1, {params} tham số",
+    "compare": "Xác suất gốc so với đã xuất trên tập test",
+    "compareHint": "Điểm càng nằm sát đường chéo, mô hình đã xuất càng giống bản gốc.",
+    "downloadTorch": "Tải notebook PyTorch",
+    "downloadTorchHint": "Notebook dựng lại mô hình này trong PyTorch từ trọng số đã xuất, kiểm tra dự đoán, rồi lưu .pt và ONNX."
+  },
+  "Torch": {
+    "title": "Mô hình PyTorch từ ArchLab AI",
+    "exportIntro": "Notebook này dựng lại mô hình bạn đã huấn luyện trong trình duyệt bằng PyTorch, nạp đúng trọng số đã xuất, kiểm tra dự đoán khớp với trình duyệt, rồi lưu ra `model.pt` và `model.onnx`. Cần `torch` (và `onnx` cho ô cuối).",
+    "trainIntro": "Notebook này huấn luyện bằng PyTorch đúng mạng nơ-ron trong khu thực hành: cùng đặc trưng, số lớp, hàm kích hoạt, optimizer, tốc độ học, batch và số epoch. Dữ liệu được sinh lại bằng NumPy nên điểm cụ thể khác trình duyệt. Cần `numpy` và `torch`.",
+    "data": "Dữ liệu",
+    "model": "Mô hình",
+    "train": "Huấn luyện",
+    "weights": "Trọng số đã xuất",
+    "check": "Kiểm tra khớp với trình duyệt",
+    "onnx": "Lưu mô hình",
+    "download": "Tải notebook PyTorch",
+    "downloadHint": "Tải notebook PyTorch (.ipynb) huấn luyện đúng mạng này để chạy trong Jupyter hoặc Colab."
+  },
+  "Pipeline": {
+    "title": "Xây dựng pipeline",
+    "intro": "Ghép các bước tiền xử lý theo thứ tự rồi chọn mô hình. Mỗi bước học tham số trên phần train rồi áp dụng y hệt cho phần test, như Pipeline của scikit-learn. Kết quả cập nhật ngay khi bạn đổi bước.",
+    "reset": "Làm lại từ đầu",
+    "resetConfirm": "Xoá các bước hiện tại và bắt đầu lại?",
+    "download": "Tải notebook scikit-learn",
+    "downloadHint": "Tải notebook (.ipynb) dựng đúng pipeline này bằng scikit-learn, kèm dữ liệu, để chạy trong Jupyter hoặc Colab.",
+    "data": "Dữ liệu",
+    "dataset": "Bộ dữ liệu",
+    "model": "Mô hình",
+    "depth": "Độ sâu cây",
+    "modelInput": "Mô hình nhận các cột: {cols}",
+    "addStep": "Thêm bước:",
+    "moveUp": "Đưa lên",
+    "moveDown": "Đưa xuống",
+    "remove": "Xoá bước",
+    "strategy": "Cách điền",
+    "method": "Cách chuẩn hoá",
+    "k": "Số đặc trưng giữ lại",
+    "results": "Kết quả trên tập test",
+    "accuracy": "Độ chính xác",
+    "features": "Số đặc trưng",
+    "rowsDropped": "Số dòng bị bỏ",
+    "tipsTitle": "Gợi ý thử",
+    "tip1": "Chưa có bước nào: dòng thiếu giá trị bị bỏ và cột chữ bị loại. Xem độ chính xác thấp thế nào.",
+    "tip2": "Thêm \"Điền giá trị thiếu\" để không mất dòng, rồi \"Mã hoá one-hot\" để mô hình dùng được cột gói cước.",
+    "tip3": "k-NN và hồi quy logistic nhạy với thang đo: thu nhập hàng chục nghìn lấn át mọi cột khác cho tới khi chuẩn hoá.",
+    "tip4": "Đổi thứ tự bước: chuẩn hoá trước khi điền giá trị thiếu, hoặc chọn đặc trưng trước khi mã hoá. Kết quả thay đổi ra sao?",
+    "nbTitle": "Pipeline scikit-learn từ ArchLab AI",
+    "nbIntro": "Notebook này dựng lại pipeline bạn đã ghép trong trình duyệt bằng scikit-learn, với cùng dữ liệu. Điểm số có thể lệch chút ít vì mô hình trong trình duyệt là bản cài đặt đơn giản hơn. Cần `pandas` và `scikit-learn` ≥ 1.2.",
+    "nbData": "Dữ liệu",
+    "nbPipeline": "Pipeline",
+    "nbEvaluate": "Huấn luyện và đánh giá",
+    "datasets": {
+      "customers": {
+        "name": "Khách hàng viễn thông",
+        "desc": "400 khách hàng. Dự đoán ai sẽ huỷ dịch vụ (churn). Có giá trị thiếu ở thu nhập và tuổi, một cột chữ (gói cước), và các cột có thang đo rất khác nhau."
+      },
+      "students": {
+        "name": "Học sinh",
+        "desc": "300 học sinh. Dự đoán ai đạt (điểm ≥ 60). Giờ ngủ có giá trị thiếu; quãng đường đi học và cỡ giày là nhiễu."
+      }
+    },
+    "steps": {
+      "impute": {
+        "name": "Điền giá trị thiếu",
+        "desc": "Thay ô trống ở cột số bằng trung bình hoặc trung vị của cột trên phần train."
+      },
+      "onehot": {
+        "name": "Mã hoá one-hot",
+        "desc": "Biến mỗi cột chữ thành nhiều cột 0/1, mỗi giá trị một cột."
+      },
+      "scale": {
+        "name": "Chuẩn hoá thang đo",
+        "desc": "Đưa các cột số về cùng thang đo: chuẩn (trung bình 0, độ lệch chuẩn 1) hoặc min–max (0 đến 1)."
+      },
+      "select": {
+        "name": "Chọn đặc trưng",
+        "desc": "Giữ k cột số tương quan mạnh nhất với nhãn trên phần train."
+      }
+    },
+    "strategies": {
+      "mean": "Trung bình",
+      "median": "Trung vị"
+    },
+    "methods": {
+      "standard": "Chuẩn (z-score)",
+      "minmax": "Min–max"
+    },
+    "models": {
+      "logistic": "Hồi quy logistic",
+      "knn": "k-NN",
+      "tree": "Cây quyết định"
     }
   }
 }

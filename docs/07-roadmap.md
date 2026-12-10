@@ -16,7 +16,7 @@
 - Phase 0–2: xong.
 - Phase 3: xong (Ch7: 4 lab, Ch8: 4 lab, Ch9: 5 lab). Các lab dùng camera/micro (7.3, 7.4, 8.2, 8.4) chỉ được kiểm tra tự động phần cấu hình; cần thử tay với thiết bị thật.
 - Phase 4 xong: Ch10 (10.1–10.11) và Ch11 (11.1–11.4). Đạt mốc M3 (v1.0).
-- Phase 5 đang làm: Ch12 RL xong (12.1 Bandit, 12.2 Q-learning gridworld, 12.3 Policy gradient CartPole). Trang Ôn tập xong: 160 câu hỏi tình huống (luyện từng câu / đề 20 câu), 157 thẻ ghi nhớ lặp lại ngắt quãng (Leitner). PWA xong: manifest + service worker cache trang và dữ liệu đã mở (chỉ bật ở bản build). Đã bổ sung 3 yêu cầu M còn thiếu: gợi ý theo cấp + lời giải mẫu (FR-L-05), công thức KaTeX trong phần giải thích (FR-R-01), xuất/nhập bản sao lưu tiến độ (FR-S-02). Đã gỡ Code mode chạy Python trong trình duyệt (Pyodide + CodeMirror) cho nhẹ; 8 bài tập Python nay tải về dạng Jupyter Notebook (`.ipynb`). Còn lại: Pipeline Builder, Ch13 MLOps, xuất notebook PyTorch.
+- Phase 5 xong: Ch12 RL xong (12.1 Bandit, 12.2 Q-learning gridworld, 12.3 Policy gradient CartPole). Trang Ôn tập xong: 160 câu hỏi tình huống (luyện từng câu / đề 20 câu), 157 thẻ ghi nhớ lặp lại ngắt quãng (Leitner). PWA xong: manifest + service worker cache trang và dữ liệu đã mở (chỉ bật ở bản build). Đã bổ sung 3 yêu cầu M còn thiếu: gợi ý theo cấp + lời giải mẫu (FR-L-05), công thức KaTeX trong phần giải thích (FR-R-01), xuất/nhập bản sao lưu tiến độ (FR-S-02). Đã gỡ Code mode chạy Python trong trình duyệt (Pyodide + CodeMirror) cho nhẹ; 8 bài tập Python nay tải về dạng Jupyter Notebook (`.ipynb`). Ch13 MLOps xong (13.1 Theo dõi thí nghiệm, 13.2 Trôi dữ liệu, 13.3 Xuất mô hình). Xuất notebook PyTorch xong: lab 13.3 (dựng lại mô hình từ trọng số đã xuất, kiểm tra khớp, lưu `.pt`/ONNX) và trang Thực hành mạng nơ-ron (notebook huấn luyện cùng cấu hình). Pipeline Builder xong ở `/pipeline`: ghép bước tiền xử lý dữ liệu bảng với mô hình, xuất notebook scikit-learn. Tổng 74 lab.
 
 ## Milestone
 
@@ -26,5 +26,6 @@
 
 ## Backlog ý tưởng (sau v1)
 
+- Pipeline Builder dạng kéo-thả lớp mạng (Dense, Conv2D, LSTM…) có kiểm tra shape, như bản mô tả ban đầu.
 - Nút "Mở trong Colab" cho notebook của lab (cần nơi host file `.ipynb` công khai).
 - Leaderboard thử thách (cần backend → ngoài phạm vi hiện tại).

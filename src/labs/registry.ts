@@ -69,6 +69,9 @@ import { alignmentLab } from './ch10-llm/alignment';
 import { banditLab } from './ch12-rl/bandit';
 import { gridworldLab } from './ch12-rl/gridworld';
 import { cartpoleLab } from './ch12-rl/cartpole';
+import { trackingLab } from './ch13-mlops/tracking';
+import { driftLab } from './ch13-mlops/drift';
+import { exportLab } from './ch13-mlops/export';
 import { type ChapterId, chapterSlugs } from './chapters';
 import { type LabDefinition, labSchema, starCount } from './schema';
 
@@ -86,7 +89,8 @@ export const labs: LabDefinition[] = [
   tokenizationLab, tfidfLab, wordEmbeddingsLab, textRnnLab, sentimentLab,
   attentionLab, transformerLab, miniGptLab, textSamplingLab, scalingLab, promptingLab, fineTuningLab, loraLab, ragLab, quantizationLab, alignmentLab,
   autoencoderLab, vaeLab, ganLab, diffusionLab,
-  banditLab, gridworldLab, cartpoleLab];
+  banditLab, gridworldLab, cartpoleLab,
+  trackingLab, driftLab, exportLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));
 
@@ -108,7 +112,7 @@ export function labNeighbors(id: string) {
 
 /** Chapter outlines for the Learn index; a chapter with no labs yet is shown as coming soon. */
 export type OutlineLab = { id: string; path: string; stars: number };
-export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11', 'ch12'] as const).map((chapter) => ({
+export const outline: { chapter: ChapterId; labs: OutlineLab[] }[] = (['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11', 'ch12', 'ch13'] as const).map((chapter) => ({
   chapter,
   labs: parsed.filter((l) => l.chapter === chapter).map((l) => ({ id: l.id, path: labPath(l), stars: starCount(l) })),
 }));

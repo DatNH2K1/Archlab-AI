@@ -23,6 +23,7 @@ import { ragConfigSchema } from '@/engine/rag';
 import { diffusionConfigSchema, ganConfigSchema } from '@/engine/generative2d';
 import { motionConfigSchema } from '@/engine/video';
 import { banditConfigSchema, pgConfigSchema, qlearnConfigSchema } from '@/engine/rl';
+import { driftConfigSchema, exportConfigSchema, reproConfigSchema } from '@/engine/mlops';
 import { codeExerciseSchema } from './code/schema';
 import { type ChapterId, chapterSlugs } from './chapters';
 
@@ -79,6 +80,9 @@ export const playgroundMetrics = {
   bandit: ['best_arm_pct', 'avg_reward'],
   qlearn: ['success_rate', 'path_length', 'avg_return', 'episodes'],
   pg: ['mean_reward', 'episodes'],
+  repro: ['runs_logged', 'run_spread', 'mean_accuracy'],
+  drift: ['avg_accuracy', 'retrains'],
+  export: ['test_accuracy', 'size_bytes', 'export_error'],
 } as const;
 export type MetricName = (typeof playgroundMetrics)[keyof typeof playgroundMetrics][number];
 
@@ -165,6 +169,9 @@ export const diffusionLabSchema = metricLab('diffusion', diffusionConfigSchema);
 export const banditLabSchema = metricLab('bandit', banditConfigSchema);
 export const qlearnLabSchema = metricLab('qlearn', qlearnConfigSchema);
 export const pgLabSchema = metricLab('pg', pgConfigSchema);
+export const reproLabSchema = metricLab('repro', reproConfigSchema);
+export const driftLabSchema = metricLab('drift', driftConfigSchema);
+export const exportLabSchema = metricLab('export', exportConfigSchema);
 export const decomposeLabSchema = metricLab('decompose', decomposeConfigSchema);
 /** Forecasting labs list the models the learner may pick. */
 export const forecastLabSchema = metricLab('forecast', forecastConfigSchema).and(z.object({ models: z.array(forecastConfigSchema.shape.model).min(1) }));
@@ -195,6 +202,7 @@ export const labSchema = z.union([
   gptArchLabSchema, gptTrainLabSchema, gptScaleLabSchema, textSamplingLabSchema, promptingLabSchema, finetuneLabSchema,
   loraLabSchema, ragLabSchema, quantLabSchema, alignmentLabSchema,
   banditLabSchema, qlearnLabSchema, pgLabSchema,
+  reproLabSchema, driftLabSchema, exportLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */

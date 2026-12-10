@@ -5,7 +5,7 @@ import type { ChapterId } from '@/labs/chapters';
 import { firstLab, labCount, labPath, totalLabs } from '@/labs/registry';
 
 const modalities: { key: string; icon: string; ready: boolean }[] = ([
-  { key: 'tabular', icon: 'M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14', chapters: ['ch01', 'ch02', 'ch03', 'ch04'] },
+  { key: 'tabular', icon: 'M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14', chapters: ['ch01', 'ch02', 'ch03', 'ch04', 'ch13'] },
   { key: 'timeseries', icon: 'M3 17l5-6 4 4 8-10', chapters: ['ch05'] },
   { key: 'image', icon: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', chapters: ['ch06'] },
   { key: 'audio', icon: 'M4 12h2M8 8v8M12 4v16M16 8v8M20 11v2', chapters: ['ch07'] },
@@ -15,7 +15,7 @@ const modalities: { key: string; icon: string; ready: boolean }[] = ([
   { key: 'rl', icon: 'M5 19V5h14v14zM9 9h2v2H9zM13 13h2v2h-2z', chapters: ['ch12'] },
 ] satisfies { key: string; icon: string; chapters: ChapterId[] }[]).map((m) => ({ ...m, ready: m.chapters.some((c) => labCount(c) > 0) }));
 
-const chapters = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11', 'ch12'] as const;
+const chapters = ['ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11', 'ch12', 'ch13'] as const;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

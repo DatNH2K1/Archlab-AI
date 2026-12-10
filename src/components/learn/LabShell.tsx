@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import type { ChapterId } from '@/labs/chapters';
-import { buildNotebook, notebookFileName } from '@/labs/code/notebook';
+import { buildNotebook, downloadNotebook as saveNotebook, notebookFileName } from '@/labs/code/notebook';
 import type { CodeExercise } from '@/labs/code/schema';
 import { RichText } from '../ui/RichText';
 import { GlossaryLinks } from './GlossaryLinks';
@@ -67,10 +67,7 @@ export function LabShell({ lab, totalStars, best, side, children, prev, next, do
       hints: Array.from({ length: lab.code.hints }, (_, i) => t(`code.hint${i + 1}`)),
       solutionTitle: tc('notebook.solution'),
     });
-    const url = URL.createObjectURL(new Blob([JSON.stringify(nb, null, 1)], { type: 'application/x-ipynb+json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: notebookFileName(lab.id) });
-    a.click();
-    URL.revokeObjectURL(url);
+    saveNotebook(nb, notebookFileName(lab.id));
   };
 
   useEffect(() => {

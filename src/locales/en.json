@@ -5,7 +5,8 @@
     "data": "Data",
     "glossary": "Glossary",
     "experiments": "Experiments",
-    "review": "Review"
+    "review": "Review",
+    "pipeline": "Pipeline"
   },
   "Home": {
     "badge": "Learn AI/ML by doing",
@@ -69,7 +70,8 @@
       "ch09": "NLP foundations",
       "ch10": "Transformers & LLMs",
       "ch11": "Generative",
-      "ch12": "Reinforcement learning"
+      "ch12": "Reinforcement learning",
+      "ch13": "MLOps"
     },
     "labCount": "{count, plural, one {# lab} other {# labs}}",
     "roadmapAll": "See all {count} labs"
@@ -201,7 +203,8 @@
       "ch07": "Chapter 7 · Audio",
       "ch08": "Chapter 8 · Video & pose",
       "ch11": "Chapter 11 · Generative models",
-      "ch12": "Chapter 12 · Reinforcement learning"
+      "ch12": "Chapter 12 · Reinforcement learning",
+      "ch13": "Chapter 13 · MLOps"
     },
     "explain": "Explanation",
     "challenge": "Challenge",
@@ -307,7 +310,14 @@
       "path_length": "Path length",
       "avg_return": "Average return",
       "episodes": "Episodes",
-      "mean_reward": "Steps balanced"
+      "mean_reward": "Steps balanced",
+      "runs_logged": "Runs logged",
+      "run_spread": "Spread between runs",
+      "mean_accuracy": "Mean accuracy",
+      "avg_accuracy": "Average accuracy",
+      "retrains": "Retrains",
+      "size_bytes": "Size (bytes)",
+      "export_error": "Export error"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -654,6 +664,18 @@
     "ch12_cartpole": {
       "title": "12.3 Policy gradient: CartPole",
       "explain": "A pole stands on a cart; each step the policy pushes the cart left or right. The episode ends when the pole tips over 12° or the cart leaves the track, and every step survived earns +1 (at most 200).\n\nThe policy is a tiny model: $p(\\text{right}) = \\sigma(w \\cdot s)$. REINFORCE plays an episode, then nudges w to make the actions it took more likely, weighted by the return that followed. Returns are noisy, so subtracting a baseline and normalizing them make the updates far steadier.\n\nTrain the policy until it balances the pole for the full 200 steps."
+    },
+    "ch13_tracking": {
+      "title": "13.1 Experiment tracking",
+      "explain": "A result is only trustworthy if it can be reproduced. Same code, same data, and training can still give a different number each time, because of two sources of randomness: the train/test split, and the initial weights together with the batch order.\n\nRun the same experiment several times and log each run, as an experiment tracker (MLflow, Weights & Biases) would. The spread between runs tells you how much of a result is luck. Then fix the seed of both sources so every run gives exactly the same result: $\\text{spread} = \\max(\\text{acc}) - \\min(\\text{acc}) = 0$."
+    },
+    "ch13_drift": {
+      "title": "13.2 Data drift",
+      "explain": "A model is trained on week-0 data and then runs in production for 20 weeks. From week 8 the whole population slowly shifts: the model stays the same but its accuracy keeps dropping. That is data drift.\n\nEach week's drift score measures how far each feature's mean has moved from the data the model learned, in standard deviations: $\\max_k |\\bar x_k^{\\text{week}} - \\bar x_k^{\\text{train}}| / \\sigma_k$. It needs no labels.\n\nNever retraining lets the model decay. Retraining on a schedule spends effort even in weeks when nothing changed. Find the policy that keeps accuracy high with the fewest retrains."
+    },
+    "ch13_export": {
+      "title": "13.3 Model export",
+      "explain": "A trained model has to be exported to a file to run somewhere else: a server, a phone, or PyTorch. File size is the number of parameters times the bytes per parameter: float32 takes 4 bytes, float16 2, int8 1 (plus one scale per matrix).\n\nLower precision makes the file smaller but shifts predictions a little. The export error is the largest gap between the exported and the original model's probabilities on the test set.\n\nFind the smallest model that still reaches the accuracy, then pick a precision that keeps the error small. \"Download PyTorch notebook\" builds a notebook that rebuilds exactly this model in PyTorch, checks its predictions match the browser, and saves it as `.pt` and ONNX."
     }
   },
   "Theme": {
@@ -952,6 +974,33 @@
       },
       "rlAlpha": {
         "text": "Step size of each Q-table update."
+      },
+      "fixSeed": {
+        "text": "Fix the seed of weight init and batch order."
+      },
+      "fixSplit": {
+        "text": "Fix the seed of the train/test split."
+      },
+      "runs": {
+        "text": "How many times the same experiment is run."
+      },
+      "driftPolicy": {
+        "text": "When to retrain the deployed model.",
+        "tip": "Scheduled: every N weeks. Monitor: when the drift score passes the threshold."
+      },
+      "driftEvery": {
+        "text": "Weeks between two scheduled retrains."
+      },
+      "driftThreshold": {
+        "text": "Drift score (in standard deviations) above which the model is retrained.",
+        "tip": "Low: many retrains. High: slow to react."
+      },
+      "exportWidth": {
+        "text": "Neurons in each of the two hidden layers."
+      },
+      "precision": {
+        "text": "Number format used to store the weights.",
+        "tip": "float32: 4 bytes, float16: 2, int8: 1 per parameter."
       }
     },
     "metrics": {
@@ -1282,6 +1331,29 @@
       "mean_reward": {
         "text": "Average number of steps the pole stays up over 20 test episodes, out of 200. The test always takes the more likely action.",
         "tip": "A random policy lasts about 20 steps."
+      },
+      "runs_logged": {
+        "text": "How many runs of the same experiment were logged."
+      },
+      "run_spread": {
+        "text": "Gap between the highest and lowest test accuracy across the runs.",
+        "tip": "Zero means the experiment fully reproduces."
+      },
+      "mean_accuracy": {
+        "text": "Mean test accuracy over the runs."
+      },
+      "avg_accuracy": {
+        "text": "Mean accuracy of the deployed model on each week's data."
+      },
+      "retrains": {
+        "text": "Number of weeks the model was retrained.",
+        "tip": "Every retrain costs compute and needs review."
+      },
+      "size_bytes": {
+        "text": "Size of the stored weights at the chosen precision."
+      },
+      "export_error": {
+        "text": "Largest probability gap between the exported and the original model on the test set."
       }
     }
   },
@@ -1301,7 +1373,8 @@
       "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms; keyword spotting from your own recordings; speech-to-text with Whisper.",
       "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN.",
       "ch11": "Autoencoders and VAEs on MNIST, a GAN and its mode collapse, diffusion step by step.",
-      "ch12": "Bandits and the explore–exploit trade-off, Q-learning on a grid, a policy gradient that balances a pole."
+      "ch12": "Bandits and the explore–exploit trade-off, Q-learning on a grid, a policy gradient that balances a pole.",
+      "ch13": "Tracking and reproducing experiments, monitoring data drift after deployment, exporting a model with an equivalent PyTorch notebook."
     },
     "backupHint": "Progress is stored only in this browser. Download a backup to move it to another device or keep it safe."
   },
@@ -2319,6 +2392,41 @@
         "name": "Policy gradient",
         "en": "Policy gradient",
         "def": "Trains a policy directly by making actions that led to high return more likely."
+      },
+      "experimentTracking": {
+        "name": "Experiment tracking",
+        "en": "Experiment tracking",
+        "def": "Logging the config, seeds, data version and metrics of every run so runs can be compared and repeated."
+      },
+      "reproducibility": {
+        "name": "Reproducibility",
+        "en": "Reproducibility",
+        "def": "Re-running an experiment gives exactly the same result, because every source of randomness is fixed."
+      },
+      "randomSeed": {
+        "name": "Random seed",
+        "en": "Random seed",
+        "def": "Starting value of a random number generator; the same seed gives the same sequence."
+      },
+      "dataDrift": {
+        "name": "Data drift",
+        "en": "Data drift",
+        "def": "Live data moving away from the training distribution, so an unchanged model gets worse."
+      },
+      "modelMonitoring": {
+        "name": "Model monitoring",
+        "en": "Model monitoring",
+        "def": "Watching a deployed model's inputs, outputs and quality to know when to act."
+      },
+      "modelExport": {
+        "name": "Model export",
+        "en": "Model export",
+        "def": "Saving the architecture and weights in a standard format (ONNX, SavedModel, state dict) to run elsewhere."
+      },
+      "onnx": {
+        "name": "ONNX",
+        "en": "ONNX",
+        "def": "Open format for machine learning models that many runtimes and devices can run."
       }
     }
   },
@@ -3409,7 +3517,137 @@
       "w": "w",
       "window": "window function",
       "windowSize": "window size",
-      "x0": "starting point"
+      "x0": "starting point",
+      "fixSeed": "fixed training seed",
+      "fixSplit": "fixed split seed",
+      "runs": "number of runs",
+      "policy": "retraining policy",
+      "width": "hidden layer width",
+      "precision": "numeric precision"
+    }
+  },
+  "Mlops": {
+    "controls": "Controls",
+    "results": "Results",
+    "run": "Run experiment",
+    "fixSeed": "Fix training seed",
+    "fixSplit": "Fix split seed",
+    "runs": "Runs",
+    "epochs": "Epochs",
+    "log": "Run log",
+    "colRun": "Run",
+    "colSplitSeed": "Split seed",
+    "colTrainSeed": "Train seed",
+    "colAccuracy": "Accuracy",
+    "logEmpty": "Press \"Run experiment\" to log runs.",
+    "policy": "Policy",
+    "policies": {
+      "never": "Never retrain",
+      "scheduled": "Scheduled",
+      "monitor": "Monitor drift"
+    },
+    "every": "Every (weeks)",
+    "threshold": "Drift threshold",
+    "weeks": "Weeks",
+    "timeline": "By week",
+    "accuracyLine": "Accuracy each week",
+    "driftLine": "Drift score (dashed: threshold)",
+    "retrainMark": "Green dot: retrained that week",
+    "width": "Hidden width",
+    "precision": "Precision",
+    "model": "Model",
+    "architecture": "Architecture: 2 → {w} → {w} → 1, {params} parameters",
+    "compare": "Original vs exported probability on the test set",
+    "compareHint": "The closer the points sit to the diagonal, the closer the exported model is to the original.",
+    "downloadTorch": "Download PyTorch notebook",
+    "downloadTorchHint": "A notebook that rebuilds this model in PyTorch from the exported weights, checks its predictions, then saves .pt and ONNX."
+  },
+  "Torch": {
+    "title": "PyTorch model from ArchLab AI",
+    "exportIntro": "This notebook rebuilds the model you trained in the browser in PyTorch, loads the exported weights, checks its predictions match the browser, then saves `model.pt` and `model.onnx`. Needs `torch` (and `onnx` for the last cell).",
+    "trainIntro": "This notebook trains the same network as the playground in PyTorch: same features, layers, activation, optimizer, learning rate, batch size and epochs. The data is regenerated with NumPy, so the exact points differ from the browser. Needs `numpy` and `torch`.",
+    "data": "Data",
+    "model": "Model",
+    "train": "Training",
+    "weights": "Exported weights",
+    "check": "Check against the browser",
+    "onnx": "Save the model",
+    "download": "Download PyTorch notebook",
+    "downloadHint": "Download a PyTorch notebook (.ipynb) that trains this exact network, to run in Jupyter or Colab."
+  },
+  "Pipeline": {
+    "title": "Pipeline Builder",
+    "intro": "Chain preprocessing steps in order, then pick a model. Each step learns its parameters on the training rows and applies them unchanged to the test rows, like an scikit-learn Pipeline. Results update as soon as you change a step.",
+    "reset": "Start over",
+    "resetConfirm": "Clear the current steps and start over?",
+    "download": "Download scikit-learn notebook",
+    "downloadHint": "Download a notebook (.ipynb) that builds this exact pipeline with scikit-learn, data included, to run in Jupyter or Colab.",
+    "data": "Data",
+    "dataset": "Dataset",
+    "model": "Model",
+    "depth": "Tree depth",
+    "modelInput": "The model receives: {cols}",
+    "addStep": "Add step:",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove step",
+    "strategy": "Fill with",
+    "method": "Scaling",
+    "k": "Features to keep",
+    "results": "Test results",
+    "accuracy": "Accuracy",
+    "features": "Features",
+    "rowsDropped": "Rows dropped",
+    "tipsTitle": "Things to try",
+    "tip1": "No steps yet: rows with a missing value are dropped and text columns removed. See how low accuracy is.",
+    "tip2": "Add \"Fill missing values\" to keep every row, then \"One-hot encode\" so the model can use the plan column.",
+    "tip3": "k-NN and logistic regression care about scale: income in the tens of thousands drowns every other column until you scale.",
+    "tip4": "Change the order: scale before filling missing values, or select features before encoding. What changes?",
+    "nbTitle": "scikit-learn pipeline from ArchLab AI",
+    "nbIntro": "This notebook rebuilds the pipeline you put together in the browser with scikit-learn, on the same data. Scores can differ slightly because the browser models are simpler re-implementations. Needs `pandas` and `scikit-learn` ≥ 1.2.",
+    "nbData": "Data",
+    "nbPipeline": "Pipeline",
+    "nbEvaluate": "Train and evaluate",
+    "datasets": {
+      "customers": {
+        "name": "Telecom customers",
+        "desc": "400 customers. Predict who will cancel (churn). Income and age have missing values, plan is a text column, and the columns have very different scales."
+      },
+      "students": {
+        "name": "Students",
+        "desc": "300 students. Predict who passes (score ≥ 60). Sleep has missing values; commute and shoe size are noise."
+      }
+    },
+    "steps": {
+      "impute": {
+        "name": "Fill missing values",
+        "desc": "Replaces empty numeric cells with the column mean or median from the training rows."
+      },
+      "onehot": {
+        "name": "One-hot encode",
+        "desc": "Turns each text column into 0/1 columns, one per value."
+      },
+      "scale": {
+        "name": "Scale",
+        "desc": "Puts numeric columns on the same scale: standard (mean 0, std 1) or min–max (0 to 1)."
+      },
+      "select": {
+        "name": "Select features",
+        "desc": "Keeps the k numeric columns most correlated with the label on the training rows."
+      }
+    },
+    "strategies": {
+      "mean": "Mean",
+      "median": "Median"
+    },
+    "methods": {
+      "standard": "Standard (z-score)",
+      "minmax": "Min–max"
+    },
+    "models": {
+      "logistic": "Logistic regression",
+      "knn": "k-NN",
+      "tree": "Decision tree"
     }
   }
 }

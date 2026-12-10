@@ -8,7 +8,7 @@ Theo khung IEEE 830 / ISO/IEC/IEEE 29148, rút gọn cho dự án cá nhân.
 Đặc tả yêu cầu cho ArchLab AI: web app học AI/ML bằng mô phỏng tương tác chạy trong trình duyệt. Tài liệu dùng để review phạm vi trước khi thiết kế chi tiết và code.
 
 ### 1.2 Phạm vi
-Xem [01-vision.md](01-vision.md). Hệ thống gồm: Learn (lộ trình lab), Playground (sandbox theo modality), Pipeline Builder (kéo-thả), Data Lab (khám phá dữ liệu), Ôn tập (bài học/quiz/flashcard).
+Xem [01-vision.md](01-vision.md). Hệ thống gồm: Learn (lộ trình lab), Playground (sandbox theo modality), Pipeline Builder (ghép bước tiền xử lý + mô hình), Data Lab (khám phá dữ liệu), Ôn tập (bài học/quiz/flashcard).
 
 ### 1.3 Thuật ngữ
 
@@ -18,7 +18,7 @@ Xem [01-vision.md](01-vision.md). Hệ thống gồm: Learn (lộ trình lab), P
 | Chapter | Nhóm lab theo chủ đề |
 | Challenge | Điều kiện đạt của lab (metric, giới hạn tham số, thời gian…) |
 | Playground | Sandbox tự do cho một loại mô hình/modality |
-| Pipeline | Đồ thị khối dataset → model → training → evaluation |
+| Pipeline | Chuỗi bước tiền xử lý → mô hình → đánh giá |
 | Run | Một lần training với cấu hình cụ thể |
 | Backend tính toán | WebGPU / WebGL / WASM / CPU dùng cho tensor |
 | Fine-tune | Huấn luyện tiếp mô hình đã train sẵn trên dữ liệu mới |
@@ -157,11 +157,11 @@ Mức ưu tiên: **M** = Must (MVP), **S** = Should (v1), **C** = Could (sau v1)
 
 | ID | Yêu cầu | Ưu tiên |
 |---|---|---|
-| FR-B-01 | Board kéo-thả khối: Dataset, Split, Normalize, Augment, Layer (Dense, Conv2D, Pool, Dropout, BatchNorm, LSTM, Attention, Embedding), Loss, Optimizer, Metric | S |
-| FR-B-02 | Kiểm tra hợp lệ đồ thị: shape tensor tương thích, hiển thị shape trên cạnh, báo lỗi rõ ràng | S |
-| FR-B-03 | Hiển thị số tham số, ước tính bộ nhớ và thời gian | S |
-| FR-B-04 | Xuất cấu hình thành code Python (PyTorch/Keras) để người học chạy tiếp trên Colab | C |
-| FR-B-05 | Lưu/tải pipeline (JSON) | S |
+| FR-B-01 | Ghép pipeline dữ liệu bảng theo thứ tự: Điền giá trị thiếu (mean/median), Mã hoá one-hot, Chuẩn hoá (z-score/min–max), Chọn đặc trưng (k cột tương quan nhất), rồi mô hình (hồi quy logistic, k-NN, cây quyết định); thêm/xoá/đổi thứ tự bước | S |
+| FR-B-02 | Mỗi bước học tham số trên phần train rồi áp dụng cho phần test (không rò rỉ dữ liệu); hiển thị các cột sau từng bước | S |
+| FR-B-03 | Chỉ số trên tập test cập nhật ngay: độ chính xác, F1, số đặc trưng, số dòng bị bỏ do thiếu giá trị | S |
+| FR-B-04 | Xuất pipeline thành notebook scikit-learn (`.ipynb`, kèm dữ liệu) | S |
+| FR-B-05 | Lưu pipeline gần nhất trên trình duyệt | S |
 
 ### 3.4 Data Lab
 

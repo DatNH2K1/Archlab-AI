@@ -50,7 +50,7 @@ Các công cụ hiện có mỗi cái chỉ phủ một mảnh:
 
 1. **Learn** — lộ trình chương/lab có thứ tự, mỗi lab = giải thích ngắn + playground + thử thách.
 2. **Playground** — các sandbox tự do theo loại: Neural Net 2D, Regression/Time-series, Image (CNN), Audio, Video/Pose, Text/LLM, Generative, RL.
-3. **Pipeline Builder** — kéo-thả khối (dataset → transform → model → loss → optimizer → metric) để dựng mô hình, tương tự board ArchLab SAA.
+3. **Pipeline Builder** — ghép các bước tiền xử lý dữ liệu bảng (điền giá trị thiếu → mã hoá → chuẩn hoá → chọn đặc trưng) với một mô hình, xem từng bước làm gì, rồi xuất notebook scikit-learn.
 4. **Data Lab** — nạp/tạo dataset, khám phá dữ liệu (histogram, scatter matrix, correlation, PCA/t-SNE/UMAP).
 5. **Ôn tập** — bài học, câu hỏi trắc nghiệm tình huống, flashcard thuật ngữ (giống phần ôn thi của dự án trước).
 

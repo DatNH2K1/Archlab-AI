@@ -21,6 +21,7 @@ import { rankAndGrade } from '@/engine/rag';
 import miniGpt from '@/content/mini-gpt.json';
 import { runMotion } from '@/engine/video';
 import { runBandit, runPg, runQlearn } from '@/engine/rl';
+import { runDrift, runExport, runRepro } from '@/engine/mlops';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
 
@@ -77,5 +78,8 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'bandit': return runBandit(cfg as typeof lab.solution, lab.seed).metrics;
     case 'qlearn': return runQlearn(cfg as typeof lab.solution, lab.seed).metrics;
     case 'pg': return runPg(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'repro': return runRepro(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'drift': return runDrift(cfg as typeof lab.solution, lab.seed).metrics;
+    case 'export': return runExport(cfg as typeof lab.solution, lab.seed).metrics;
   }
 }

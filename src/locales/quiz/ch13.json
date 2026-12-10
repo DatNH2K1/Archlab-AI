@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ch13-01",
+    "lab": "ch13.tracking",
+    "answer": 1,
+    "en": {
+      "q": "You train the same model twice with the same code and data and get 0.91 and 0.84 test accuracy. What is the most likely cause?",
+      "options": [
+        "The GPU is broken",
+        "Unfixed randomness: weight init, batch order or the train/test split",
+        "The learning rate is too small",
+        "The model has too many parameters"
+      ],
+      "explain": "Each run draws new random numbers unless the seeds are fixed, so the split and the starting weights change."
+    },
+    "vi": {
+      "q": "Bạn huấn luyện cùng một mô hình hai lần với cùng code và dữ liệu, được độ chính xác 0,91 và 0,84. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "GPU bị hỏng",
+        "Ngẫu nhiên chưa cố định: khởi tạo trọng số, thứ tự batch hoặc cách chia train/test",
+        "Tốc độ học quá nhỏ",
+        "Mô hình có quá nhiều tham số"
+      ],
+      "explain": "Mỗi lần chạy lấy số ngẫu nhiên mới nếu chưa cố định seed, nên cách chia dữ liệu và trọng số ban đầu đều đổi."
+    }
+  },
+  {
+    "id": "ch13-02",
+    "lab": "ch13.tracking",
+    "answer": 3,
+    "en": {
+      "q": "A teammate reports one run with 0.95 accuracy. What should an experiment log contain so others can trust and repeat it?",
+      "options": [
+        "Only the final accuracy",
+        "A screenshot of the loss curve",
+        "The model file only",
+        "Code version, config, seeds, data version and metrics of several runs"
+      ],
+      "explain": "Results are only comparable when the exact inputs are recorded, and a spread over several runs shows how much is luck."
+    },
+    "vi": {
+      "q": "Đồng nghiệp báo một lần chạy đạt 0,95. Nhật ký thí nghiệm cần ghi gì để người khác tin và lặp lại được?",
+      "options": [
+        "Chỉ độ chính xác cuối",
+        "Ảnh chụp đường loss",
+        "Chỉ file mô hình",
+        "Phiên bản code, cấu hình, seed, phiên bản dữ liệu và chỉ số của nhiều lần chạy"
+      ],
+      "explain": "Chỉ so sánh được khi ghi lại đầy đủ đầu vào; độ dao động qua nhiều lần chạy cho biết bao nhiêu phần là may mắn."
+    }
+  },
+  {
+    "id": "ch13-03",
+    "lab": "ch13.tracking",
+    "answer": 2,
+    "en": {
+      "q": "Model A scores 0.90 and model B 0.92, each from a single run, while repeated runs of A vary by ±0.04. What can you conclude?",
+      "options": [
+        "B is clearly better",
+        "A is clearly better",
+        "The difference may be noise; compare several runs per model",
+        "Both models are overfitting"
+      ],
+      "explain": "A gap smaller than the run-to-run spread is not evidence; average several seeds before choosing."
+    },
+    "vi": {
+      "q": "Mô hình A đạt 0,90, mô hình B đạt 0,92, mỗi mô hình chạy một lần, trong khi A dao động ±0,04 giữa các lần chạy. Kết luận được gì?",
+      "options": [
+        "B chắc chắn tốt hơn",
+        "A chắc chắn tốt hơn",
+        "Chênh lệch có thể chỉ là nhiễu; cần so nhiều lần chạy mỗi mô hình",
+        "Cả hai đều quá khớp"
+      ],
+      "explain": "Chênh lệch nhỏ hơn độ dao động giữa các lần chạy thì chưa phải bằng chứng; hãy lấy trung bình nhiều seed trước khi chọn."
+    }
+  },
+  {
+    "id": "ch13-04",
+    "lab": "ch13.drift",
+    "answer": 0,
+    "en": {
+      "q": "A fraud model was 95% accurate at launch; six months later it is 80%, though the code never changed. What is the first thing to check?",
+      "options": [
+        "Whether the input data distribution has drifted from the training data",
+        "Whether the server has enough RAM",
+        "Whether the model file was renamed",
+        "Whether the learning rate was too high"
+      ],
+      "explain": "Customer behaviour changes over time; compare live feature distributions with the training data."
+    },
+    "vi": {
+      "q": "Mô hình phát hiện gian lận chính xác 95% lúc ra mắt; sáu tháng sau còn 80% dù code không đổi. Cần kiểm tra gì trước tiên?",
+      "options": [
+        "Phân phối dữ liệu đầu vào có trôi khỏi dữ liệu huấn luyện không",
+        "Máy chủ có đủ RAM không",
+        "File mô hình có bị đổi tên không",
+        "Tốc độ học có quá cao không"
+      ],
+      "explain": "Hành vi khách hàng thay đổi theo thời gian; hãy so phân phối đặc trưng thực tế với dữ liệu huấn luyện."
+    }
+  },
+  {
+    "id": "ch13-05",
+    "lab": "ch13.drift",
+    "answer": 1,
+    "en": {
+      "q": "Labels for production data arrive weeks late. How can you notice drift sooner?",
+      "options": [
+        "Wait for the labels",
+        "Monitor input feature statistics against the training data",
+        "Retrain every hour",
+        "Lower the decision threshold"
+      ],
+      "explain": "Input drift can be measured without labels, so it is an early warning while accuracy is still unknown."
+    },
+    "vi": {
+      "q": "Nhãn của dữ liệu thực tế về muộn vài tuần. Làm sao phát hiện trôi dữ liệu sớm hơn?",
+      "options": [
+        "Chờ có nhãn",
+        "Theo dõi thống kê đặc trưng đầu vào so với dữ liệu huấn luyện",
+        "Huấn luyện lại mỗi giờ",
+        "Hạ ngưỡng quyết định"
+      ],
+      "explain": "Đo được độ trôi đầu vào mà không cần nhãn, nên đó là cảnh báo sớm khi chưa biết độ chính xác."
+    }
+  },
+  {
+    "id": "ch13-06",
+    "lab": "ch13.drift",
+    "answer": 2,
+    "en": {
+      "q": "Retraining every week keeps accuracy high but costs a lot. What is the usual better policy?",
+      "options": [
+        "Never retrain",
+        "Retrain every day",
+        "Retrain when monitoring shows the data has drifted past a threshold",
+        "Retrain only when users complain"
+      ],
+      "explain": "Drift-triggered retraining spends compute only when the data has actually changed."
+    },
+    "vi": {
+      "q": "Huấn luyện lại mỗi tuần giữ độ chính xác cao nhưng rất tốn kém. Chính sách thường tốt hơn là gì?",
+      "options": [
+        "Không bao giờ huấn luyện lại",
+        "Huấn luyện lại mỗi ngày",
+        "Huấn luyện lại khi giám sát cho thấy dữ liệu trôi quá ngưỡng",
+        "Chỉ huấn luyện lại khi người dùng phàn nàn"
+      ],
+      "explain": "Huấn luyện lại theo độ trôi chỉ tốn tài nguyên khi dữ liệu thật sự thay đổi."
+    }
+  },
+  {
+    "id": "ch13-07",
+    "lab": "ch13.export",
+    "answer": 3,
+    "en": {
+      "q": "You export a model to run on a phone and want it 4× smaller with almost the same predictions. What is the usual first step?",
+      "options": [
+        "Remove the last layer",
+        "Train for fewer epochs",
+        "Store the weights in a lower precision (float16 or int8) and compare outputs",
+        "Convert it to a decision tree"
+      ],
+      "explain": "Lower-precision weights shrink the file; checking the exported outputs against the original shows the cost."
+    },
+    "vi": {
+      "q": "Bạn xuất mô hình để chạy trên điện thoại, muốn nhỏ hơn 4 lần mà dự đoán gần như không đổi. Bước đầu tiên thường là gì?",
+      "options": [
+        "Bỏ lớp cuối",
+        "Huấn luyện ít epoch hơn",
+        "Lưu trọng số ở độ chính xác thấp hơn (float16 hoặc int8) rồi so đầu ra",
+        "Chuyển thành cây quyết định"
+      ],
+      "explain": "Trọng số độ chính xác thấp làm file nhỏ đi; so đầu ra của mô hình đã xuất với bản gốc cho thấy cái giá phải trả."
+    }
+  },
+  {
+    "id": "ch13-08",
+    "lab": "ch13.export",
+    "answer": 0,
+    "en": {
+      "q": "After exporting a model to ONNX, what check proves the export is correct?",
+      "options": [
+        "Run the same inputs through both and compare outputs within a tolerance",
+        "Check that the file opens",
+        "Check the file size",
+        "Check the number of layers"
+      ],
+      "explain": "Matching outputs on real inputs is the only direct evidence that the exported model computes the same function."
+    },
+    "vi": {
+      "q": "Sau khi xuất mô hình sang ONNX, phép kiểm tra nào chứng minh việc xuất là đúng?",
+      "options": [
+        "Chạy cùng đầu vào qua cả hai và so đầu ra trong một sai số cho phép",
+        "Kiểm tra file mở được",
+        "Kiểm tra dung lượng file",
+        "Kiểm tra số lớp"
+      ],
+      "explain": "Đầu ra khớp nhau trên dữ liệu thật là bằng chứng trực tiếp duy nhất cho thấy mô hình đã xuất tính cùng một hàm."
+    }
+  },
+  {
+    "id": "ch13-09",
+    "lab": "ch13.export",
+    "answer": 1,
+    "en": {
+      "q": "A model needs 0.95 accuracy and must fit in 100 bytes. Width 8 in float32 is 420 bytes, width 3 in float32 is 100 bytes with the same accuracy. What does this suggest?",
+      "options": [
+        "Always use the biggest model",
+        "Pick the smallest model that meets the accuracy target before compressing it",
+        "Accuracy does not depend on width",
+        "Int8 is always worse than float32"
+      ],
+      "explain": "Extra capacity beyond what the task needs only costs size; shrink the architecture first, then the precision."
+    },
+    "vi": {
+      "q": "Mô hình cần độ chính xác 0,95 và phải nằm trong 100 byte. Độ rộng 8 ở float32 tốn 420 byte, độ rộng 3 ở float32 tốn 100 byte với cùng độ chính xác. Điều này gợi ý gì?",
+      "options": [
+        "Luôn dùng mô hình lớn nhất",
+        "Chọn mô hình nhỏ nhất đạt mục tiêu chính xác rồi mới nén",
+        "Độ chính xác không phụ thuộc độ rộng",
+        "Int8 luôn tệ hơn float32"
+      ],
+      "explain": "Dung lượng thừa so với nhu cầu bài toán chỉ làm tốn chỗ; thu nhỏ kiến trúc trước, rồi tới độ chính xác số."
+    }
+  }
+]

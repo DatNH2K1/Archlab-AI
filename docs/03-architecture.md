@@ -79,7 +79,7 @@ src/
   components/
     viz/                   # DecisionBoundary, LossCurve, ConfusionMatrix, Spectrogram, AttentionMap, EmbeddingProjector…
     playground/            # NNPlayground, CVPlayground, AudioPlayground, LLMPlayground…
-    builder/               # Pipeline Builder (React Flow)
+    pipeline/              # Pipeline Builder (engine: src/engine/pipeline.ts)
     learn/                 # LabShell, ChallengePanel, HintPanel
   content/                 # bài học, câu hỏi, flashcard, glossary (vi/en)
   stores/                  # zustand: progress, runs, settings

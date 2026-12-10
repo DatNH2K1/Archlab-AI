@@ -24,6 +24,9 @@
 | TC-LAB-ALL | Lặp mọi `LabDefinition` | `solution` ≥ 1 sao, `naive` 0 sao, train < 60 s (CPU CI: < 180 s) |
 | TC-CODE-01 | Mọi lab có `code`: chạy notebook xuất ra (CPython + NumPy) với `solution` | Đạt mọi test |
 | TC-CODE-02 | Chạy notebook với `starter` | Không đạt test nào |
+| TC-CODE-03 | Notebook PyTorch của lab 13.3 (float32 và int8) | Mô hình PyTorch dự đoán khớp trình duyệt (sai số ≤ 1e-4) |
+| TC-CODE-04 | Notebook PyTorch huấn luyện từ cấu hình playground, mọi dataset/optimizer/regularization | Chạy hết, in độ chính xác |
+| TC-PIPE-01 | Pipeline Builder: điền thiếu + one-hot + chuẩn hoá so với dữ liệu thô | Độ chính xác cao hơn rõ rệt; notebook scikit-learn là Python hợp lệ |
 | TC-DEPLOY-01 | Build `out/` với `basePath`, mở bằng static server dưới đường dẫn con | Mọi trang, asset, deep link `/learn/...` hoạt động |
 | TC-DET-01 | Chạy 2 lần cùng seed | Lịch sử loss giống hệt |
 | TC-E2E-01 | Làm lab 3.1 từ đầu đến 1 sao | Tiến độ lưu, reload vẫn còn |

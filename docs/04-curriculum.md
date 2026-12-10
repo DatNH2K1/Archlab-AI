@@ -138,12 +138,12 @@ Mỗi lab: **giải thích ngắn → thực hành → thử thách (1–3 sao) 
 | 12.2 Q-learning gridworld | Q-table, γ, ε |
 | 12.3 Policy gradient CartPole | Reward curve |
 
-## Chapter 13 — MLOps cơ bản (Phase 5, tuỳ chọn)
+## Chapter 13 — MLOps cơ bản (Phase 5)
 
 | Lab | Nội dung |
 |---|---|
 | 13.1 Theo dõi thí nghiệm | Run, so sánh, tái lập (seed) |
 | 13.2 Data drift | Phân phối thay đổi, mô hình xuống cấp |
-| 13.3 Xuất mô hình | Export Keras/ONNX, tải notebook PyTorch tương đương (`.ipynb`) |
+| 13.3 Xuất mô hình | Chọn kích thước và độ chính xác số (float32/16, int8), tải notebook PyTorch dựng lại mô hình từ trọng số đã xuất, kiểm tra khớp, lưu `.pt`/ONNX |
 
 **Tổng**: ~70 lab. MVP (Phase 1) = Chapter 0–3 (~22 lab).

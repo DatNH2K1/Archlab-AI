@@ -15,7 +15,7 @@
 /play/video             Video / pose
 /play/llm               Tokenizer · Embedding · Mini GPT · Attention · Sampling · Chat · RAG
 /play/generative        AE / VAE / GAN / Diffusion
-/builder                Pipeline Builder (kéo-thả)
+/pipeline               Pipeline Builder (ghép bước, xuất notebook scikit-learn)
 /data                   Data Lab
 /experiments            Lịch sử run, so sánh
 /review                 Bài học · Câu hỏi · Flashcard · Glossary

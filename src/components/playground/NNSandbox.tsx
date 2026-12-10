@@ -1,8 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { Fragment, useCallback, useMemo, useState } from 'react';
+import { Fragment, useCallback, useMemo, useRef, useState } from 'react';
 import type { NN2DConfig } from '@/engine/config';
+import { downloadNotebook } from '@/labs/code/notebook';
+import { torchTrainingNotebook } from '@/labs/code/torch';
 import { restoreConfig, saveConfig, useProgressReady } from '../learn/progress';
 import { NNPlayground } from './NNPlayground';
 
@@ -14,13 +16,21 @@ const iconBtn = 'flex size-8 items-center justify-center rounded-lg border borde
 /** Free neural-net playground in the same full-screen workspace as the labs; its config is saved and can be reset. */
 export function NNSandbox({ defaultConfig }: { defaultConfig: NN2DConfig }) {
   const t = useTranslations('Playground');
+  const tt = useTranslations('Torch');
   const tc = useTranslations('Lab');
   const locale = useLocale();
   const ready = useProgressReady();
   // Bumped by the reset button: the playground remounts from the default config and saves that over the old one.
   const [resets, setResets] = useState(0);
   const initialConfig = useMemo(() => (ready && resets === 0 ? restoreConfig(SLOT, defaultConfig) : defaultConfig), [ready, resets, defaultConfig]);
-  const onConfigChange = useCallback((cfg: NN2DConfig) => saveConfig(SLOT, cfg), []);
+  const current = useRef<NN2DConfig | null>(null);
+  const onConfigChange = useCallback((cfg: NN2DConfig) => { current.current = cfg; saveConfig(SLOT, cfg); }, []);
+  const exportTorch = () => {
+    const nb = torchTrainingNotebook(current.current ?? initialConfig, {
+      title: tt('title'), intro: tt('trainIntro'), data: tt('data'), model: tt('model'), train: tt('train'), weights: tt('weights'), check: tt('check'), onnx: tt('onnx'),
+    });
+    downloadNotebook(nb, 'archlab-nn-playground-pytorch.ipynb');
+  };
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-canvas">
@@ -33,6 +43,7 @@ export function NNSandbox({ defaultConfig }: { defaultConfig: NN2DConfig }) {
           <span className="hidden truncate text-xs text-muted md:block">{t('subtitle')}</span>
         </div>
         <div className="flex-1" />
+        <button type="button" onClick={exportTorch} title={tt('downloadHint')} className="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-accent/50">{tt('download')}</button>
         <button type="button" onClick={() => window.confirm(t('resetConfirm')) && setResets((n) => n + 1)} className={iconBtn} title={tc('reset')} aria-label={tc('reset')}>
           <svg viewBox="0 0 20 20" className="size-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3v3.5h3.5" /></svg>
         </button>
