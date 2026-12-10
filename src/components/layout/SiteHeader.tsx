@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { ThemeToggle } from '../theme/ThemeToggle';
+import { Logo } from './Logo';
 
 export function SiteHeader() {
   const t = useTranslations('Nav');
@@ -20,9 +21,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-8 px-6">
-        <Link href={`/${locale}/`} className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-pos text-[11px] font-bold text-white">AL</span>
-          ArchLab <span className="text-accent">AI</span>
+        <Link href={`/${locale}/`} aria-label="ArchLab AI">
+          <Logo />
         </Link>
         <nav className="flex gap-1 text-sm">
           {links.map((l) => {

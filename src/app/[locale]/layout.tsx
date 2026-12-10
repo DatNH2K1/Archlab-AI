@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider, themeInitScript } from '@/components/theme/ThemeProvider';
@@ -10,6 +11,10 @@ import { isLocale, locales } from '@/i18n/routing';
 
 const inter = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' });
 const mono = JetBrains_Mono({ subsets: ['latin', 'vietnamese'], variable: '--font-jetbrains' });
+
+export const metadata: Metadata = {
+  title: { default: 'ArchLab AI', template: '%s · ArchLab AI' },
+};
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
