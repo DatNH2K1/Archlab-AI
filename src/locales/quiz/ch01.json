@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch01-01",
+    "lab": "ch01.linear-regression",
+    "answer": 0,
+    "en": {
+      "q": "You fit a line to house prices and get R² = 0.02 on the training data. What does this mean?",
+      "options": [
+        "The line explains almost none of the variation in prices",
+        "The model is almost perfect",
+        "The model has overfit the training data",
+        "The learning rate is too high"
+      ],
+      "explain": "R² is the fraction of variance explained; a value near 0 means the line is barely better than predicting the mean price."
+    },
+    "vi": {
+      "q": "Bạn khớp một đường thẳng cho giá nhà và được R² = 0,02 trên dữ liệu huấn luyện. Điều này nghĩa là gì?",
+      "options": [
+        "Đường thẳng hầu như không giải thích được biến động của giá",
+        "Mô hình gần như hoàn hảo",
+        "Mô hình đã quá khớp dữ liệu huấn luyện",
+        "Tốc độ học quá lớn"
+      ],
+      "explain": "R² là tỉ lệ phương sai được giải thích; giá trị gần 0 nghĩa là đường thẳng gần như không tốt hơn việc đoán bằng giá trung bình."
+    }
+  },
+  {
+    "id": "ch01-02",
+    "lab": "ch01.linear-regression",
+    "answer": 1,
+    "en": {
+      "q": "You add one point far above all others to a linear regression trained with MSE. The line tilts noticeably toward it. Why?",
+      "options": [
+        "MSE ignores large errors",
+        "MSE squares errors, so one large error dominates the loss",
+        "The intercept is fixed at zero",
+        "Linear regression only uses the last point added"
+      ],
+      "explain": "Squaring makes a single big residual very costly, so the fit shifts a lot to reduce it; MSE is sensitive to outliers."
+    },
+    "vi": {
+      "q": "Bạn thêm một điểm nằm cao hẳn so với các điểm khác vào hồi quy tuyến tính dùng MSE. Đường thẳng nghiêng hẳn về phía điểm đó. Vì sao?",
+      "options": [
+        "MSE bỏ qua các sai số lớn",
+        "MSE bình phương sai số, nên một sai số lớn chi phối cả hàm mất mát",
+        "Hệ số chặn bị cố định bằng 0",
+        "Hồi quy tuyến tính chỉ dùng điểm được thêm cuối cùng"
+      ],
+      "explain": "Bình phương khiến một phần dư lớn rất tốn kém, nên đường khớp dịch nhiều để giảm nó; MSE nhạy với điểm ngoại lai."
+    }
+  },
+  {
+    "id": "ch01-03",
+    "lab": "ch01.gradient-descent",
+    "answer": 2,
+    "en": {
+      "q": "During gradient descent the loss goes up every step and quickly explodes. What is the most likely cause?",
+      "options": [
+        "The learning rate is too small",
+        "The model has too few parameters",
+        "The learning rate is too large",
+        "The data has too many samples"
+      ],
+      "explain": "A step size that is too big overshoots the minimum each time, landing higher on the other side, so the loss oscillates and diverges."
+    },
+    "vi": {
+      "q": "Khi chạy hạ gradient, hàm mất mát tăng sau mỗi bước rồi bùng nổ rất nhanh. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Tốc độ học quá nhỏ",
+        "Mô hình có quá ít tham số",
+        "Tốc độ học quá lớn",
+        "Dữ liệu có quá nhiều mẫu"
+      ],
+      "explain": "Bước quá dài làm vượt qua điểm cực tiểu mỗi lần và rơi cao hơn ở phía bên kia, nên hàm mất mát dao động rồi phân kỳ."
+    }
+  },
+  {
+    "id": "ch01-04",
+    "lab": "ch01.gradient-descent",
+    "answer": 3,
+    "en": {
+      "q": "The loss decreases steadily but extremely slowly; after 1,000 steps it is still far from the minimum. What is the best next step?",
+      "options": [
+        "Decrease the learning rate further",
+        "Reset the weights to zero and rerun",
+        "Stop training; the model cannot improve",
+        "Increase the learning rate moderately"
+      ],
+      "explain": "A smooth but slow decrease is the signature of a learning rate that is too small; a larger step reaches the minimum faster as long as it does not diverge."
+    },
+    "vi": {
+      "q": "Hàm mất mát giảm đều nhưng cực kỳ chậm; sau 1.000 bước vẫn còn xa điểm cực tiểu. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Giảm tốc độ học hơn nữa",
+        "Đặt lại trọng số về 0 rồi chạy lại",
+        "Dừng huấn luyện vì mô hình không thể tốt hơn",
+        "Tăng tốc độ học vừa phải"
+      ],
+      "explain": "Hàm mất mát giảm đều nhưng chậm là dấu hiệu tốc độ học quá nhỏ; bước lớn hơn sẽ tới cực tiểu nhanh hơn, miễn là không phân kỳ."
+    }
+  },
+  {
+    "id": "ch01-05",
+    "lab": "ch01.gradient-descent",
+    "answer": 0,
+    "en": {
+      "q": "One feature ranges 0–1 and another 0–10,000. Gradient descent zig-zags and needs a tiny learning rate to stay stable. What helps most?",
+      "options": [
+        "Standardize the features to similar scales",
+        "Add more training epochs only",
+        "Remove the bias term",
+        "Use a larger learning rate"
+      ],
+      "explain": "Very different feature scales make the loss surface a long narrow valley; scaling features makes it rounder so one learning rate works for all directions."
+    },
+    "vi": {
+      "q": "Một đặc trưng nằm trong khoảng 0–1, đặc trưng khác trong 0–10.000. Hạ gradient đi zig-zag và cần tốc độ học rất nhỏ mới ổn định. Cách nào giúp nhiều nhất?",
+      "options": [
+        "Chuẩn hoá các đặc trưng về cùng thang đo",
+        "Chỉ tăng thêm số epoch",
+        "Bỏ hệ số chặn",
+        "Dùng tốc độ học lớn hơn"
+      ],
+      "explain": "Thang đo chênh lệch tạo ra mặt hàm mất mát như một thung lũng dài và hẹp; chuẩn hoá đặc trưng làm nó tròn hơn nên một tốc độ học dùng được cho mọi hướng."
+    }
+  },
+  {
+    "id": "ch01-06",
+    "lab": "ch01.optimizers",
+    "answer": 1,
+    "en": {
+      "q": "Plain SGD oscillates back and forth across a narrow valley while creeping slowly along it. Which change addresses this most directly?",
+      "options": [
+        "Use a smaller batch size",
+        "Add momentum",
+        "Remove the learning rate",
+        "Switch the loss from MSE to MAE"
+      ],
+      "explain": "Momentum averages recent gradients: the back-and-forth components cancel while the consistent direction along the valley builds up speed."
+    },
+    "vi": {
+      "q": "SGD thuần dao động qua lại hai bên một thung lũng hẹp trong khi tiến rất chậm dọc theo nó. Thay đổi nào giải quyết trực tiếp nhất?",
+      "options": [
+        "Dùng kích thước lô nhỏ hơn",
+        "Thêm quán tính (momentum)",
+        "Bỏ tốc độ học",
+        "Đổi hàm mất mát từ MSE sang MAE"
+      ],
+      "explain": "Quán tính lấy trung bình các gradient gần đây: phần dao động qua lại triệt tiêu nhau, còn hướng nhất quán dọc thung lũng được tích luỹ tốc độ."
+    }
+  },
+  {
+    "id": "ch01-07",
+    "lab": "ch01.optimizers",
+    "answer": 2,
+    "en": {
+      "q": "Your loss curve with mini-batch SGD is jagged and noisy rather than smooth. What is the most likely reason?",
+      "options": [
+        "The model has converged",
+        "The learning rate is zero",
+        "Each step uses a gradient estimated from a small random batch",
+        "The data contains no noise"
+      ],
+      "explain": "Mini-batch gradients are noisy estimates of the full gradient, so the loss jumps around while trending downward."
+    },
+    "vi": {
+      "q": "Đường cong hàm mất mát khi dùng SGD theo lô nhỏ bị răng cưa, nhiễu thay vì mượt. Lý do khả dĩ nhất là gì?",
+      "options": [
+        "Mô hình đã hội tụ",
+        "Tốc độ học bằng 0",
+        "Mỗi bước dùng gradient ước lượng từ một lô nhỏ ngẫu nhiên",
+        "Dữ liệu không có nhiễu"
+      ],
+      "explain": "Gradient theo lô nhỏ chỉ là ước lượng nhiễu của gradient toàn bộ, nên hàm mất mát nhảy lên xuống trong khi vẫn có xu hướng giảm."
+    }
+  },
+  {
+    "id": "ch01-08",
+    "lab": "ch01.optimizers",
+    "answer": 3,
+    "en": {
+      "q": "Two parameters receive gradients of very different magnitudes; with a single SGD learning rate one barely moves. Which optimizer adapts the step size per parameter?",
+      "options": [
+        "Plain SGD with a fixed learning rate",
+        "Gradient descent without momentum",
+        "None; step sizes cannot differ per parameter",
+        "Adam"
+      ],
+      "explain": "Adam divides each parameter's update by a running estimate of its gradient magnitude, giving every parameter a comparable effective step."
+    },
+    "vi": {
+      "q": "Hai tham số nhận gradient có độ lớn chênh lệch nhiều; với một tốc độ học SGD chung, một tham số gần như không nhúc nhích. Bộ tối ưu nào tự điều chỉnh bước cho từng tham số?",
+      "options": [
+        "SGD thuần với tốc độ học cố định",
+        "Hạ gradient không có quán tính",
+        "Không có, bước nhảy không thể khác nhau giữa các tham số",
+        "Adam"
+      ],
+      "explain": "Adam chia cập nhật của từng tham số cho ước lượng trượt của độ lớn gradient, nên mọi tham số có bước hiệu dụng tương đương."
+    }
+  },
+  {
+    "id": "ch01-09",
+    "lab": "ch01.polynomial",
+    "answer": 0,
+    "en": {
+      "q": "Data follows a clear curve, but a straight line fits poorly on both training and validation sets. What is the best next step?",
+      "options": [
+        "Add polynomial features such as x²",
+        "Add L2 regularization",
+        "Collect fewer data points",
+        "Lower the learning rate"
+      ],
+      "explain": "High error on both sets means underfitting; polynomial features let a linear model represent the curve."
+    },
+    "vi": {
+      "q": "Dữ liệu có dạng đường cong rõ rệt, nhưng đường thẳng khớp kém trên cả tập huấn luyện lẫn tập kiểm định. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Thêm đặc trưng đa thức như x²",
+        "Thêm điều chuẩn L2",
+        "Thu thập ít dữ liệu hơn",
+        "Giảm tốc độ học"
+      ],
+      "explain": "Sai số cao trên cả hai tập là chưa khớp; đặc trưng đa thức cho phép mô hình tuyến tính biểu diễn được đường cong."
+    }
+  },
+  {
+    "id": "ch01-10",
+    "lab": "ch01.polynomial",
+    "answer": 1,
+    "en": {
+      "q": "You raise the polynomial degree from 3 to 15 on 20 points. Training error drops to nearly 0 but validation error jumps. What happened?",
+      "options": [
+        "The model underfit",
+        "The model overfit, wiggling through the noise in the training points",
+        "The validation set is too large",
+        "Gradient descent diverged"
+      ],
+      "explain": "A degree-15 polynomial has enough freedom to pass through almost every point, fitting noise that does not generalize."
+    },
+    "vi": {
+      "q": "Bạn tăng bậc đa thức từ 3 lên 15 trên 20 điểm. Sai số huấn luyện gần bằng 0 nhưng sai số kiểm định tăng vọt. Chuyện gì đã xảy ra?",
+      "options": [
+        "Mô hình chưa khớp",
+        "Mô hình quá khớp, uốn lượn theo cả nhiễu trong các điểm huấn luyện",
+        "Tập kiểm định quá lớn",
+        "Hạ gradient đã phân kỳ"
+      ],
+      "explain": "Đa thức bậc 15 đủ linh hoạt để đi qua gần như mọi điểm, khớp cả nhiễu vốn không tổng quát hoá được."
+    }
+  },
+  {
+    "id": "ch01-11",
+    "lab": "ch01.bias-variance",
+    "answer": 2,
+    "en": {
+      "q": "You retrain the same high-degree model on different random samples of the data and get wildly different curves each time. Which error component dominates?",
+      "options": [
+        "Bias",
+        "Irreducible noise only",
+        "Variance",
+        "None; this is ideal behavior"
+      ],
+      "explain": "High variance means the fitted model depends strongly on the particular training sample, which is typical of overly flexible models."
+    },
+    "vi": {
+      "q": "Bạn huấn luyện lại cùng một mô hình bậc cao trên các mẫu dữ liệu ngẫu nhiên khác nhau và lần nào cũng được một đường cong rất khác. Thành phần sai số nào chiếm ưu thế?",
+      "options": [
+        "Độ chệch",
+        "Chỉ có nhiễu không thể giảm",
+        "Phương sai",
+        "Không có, đây là hành vi lý tưởng"
+      ],
+      "explain": "Phương sai cao nghĩa là mô hình khớp được phụ thuộc mạnh vào mẫu huấn luyện cụ thể, điển hình cho mô hình quá linh hoạt."
+    }
+  },
+  {
+    "id": "ch01-12",
+    "lab": "ch01.bias-variance",
+    "answer": 3,
+    "en": {
+      "q": "You increase the L2 regularization strength λ to a very large value. Both training and validation errors become high and the curve is nearly flat. What happened?",
+      "options": [
+        "The model is now overfitting",
+        "Regularization has no effect on the curve",
+        "The validation set leaked into training",
+        "Too much regularization caused underfitting (high bias)"
+      ],
+      "explain": "Large λ pushes the weights toward zero, making the model too simple to capture the pattern, so bias dominates."
+    },
+    "vi": {
+      "q": "Bạn tăng hệ số điều chuẩn L2 λ lên rất lớn. Sai số huấn luyện và kiểm định đều cao, đường cong gần như phẳng. Chuyện gì đã xảy ra?",
+      "options": [
+        "Mô hình giờ đang quá khớp",
+        "Điều chuẩn không ảnh hưởng đến đường cong",
+        "Tập kiểm định đã rò rỉ vào tập huấn luyện",
+        "Điều chuẩn quá mạnh gây chưa khớp (độ chệch cao)"
+      ],
+      "explain": "λ lớn đẩy trọng số về gần 0, khiến mô hình quá đơn giản để nắm bắt quy luật, nên độ chệch chiếm ưu thế."
+    }
+  }
+]

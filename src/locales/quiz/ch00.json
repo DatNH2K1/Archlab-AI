@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch00-01",
+    "lab": "ch00.vectors-matrices",
+    "answer": 0,
+    "en": {
+      "q": "You multiply every 2D point by the matrix [[2,0],[0,2]] and plot the result. What do you observe?",
+      "options": [
+        "Every point moves twice as far from the origin in the same direction",
+        "All points rotate 90 degrees around the origin",
+        "Points are reflected across the line y = x",
+        "Points collapse onto a single line"
+      ],
+      "explain": "A diagonal matrix with 2 on the diagonal scales both axes by 2, so each vector keeps its direction and doubles its length."
+    },
+    "vi": {
+      "q": "Bạn nhân mọi điểm 2D với ma trận [[2,0],[0,2]] rồi vẽ kết quả. Bạn sẽ thấy gì?",
+      "options": [
+        "Mọi điểm cách gốc toạ độ xa gấp đôi theo cùng hướng",
+        "Mọi điểm quay 90 độ quanh gốc toạ độ",
+        "Các điểm bị lật đối xứng qua đường y = x",
+        "Các điểm dồn hết về một đường thẳng"
+      ],
+      "explain": "Ma trận đường chéo có giá trị 2 co giãn cả hai trục lên gấp đôi, nên mỗi vector giữ nguyên hướng và dài gấp đôi."
+    }
+  },
+  {
+    "id": "ch00-02",
+    "lab": "ch00.vectors-matrices",
+    "answer": 1,
+    "en": {
+      "q": "After applying a 2×2 matrix, the whole plane collapses onto a single line. What does this tell you about the matrix?",
+      "options": [
+        "It is a rotation matrix",
+        "Its determinant is 0, so it is not invertible",
+        "It is the identity matrix",
+        "Its entries are all negative"
+      ],
+      "explain": "A matrix that squashes 2D space onto a line has zero determinant: it loses a dimension, so the transformation cannot be undone."
+    },
+    "vi": {
+      "q": "Sau khi áp một ma trận 2×2, cả mặt phẳng bị ép thành một đường thẳng. Điều này cho biết gì về ma trận?",
+      "options": [
+        "Đó là một ma trận quay",
+        "Định thức của nó bằng 0, nên nó không khả nghịch",
+        "Đó là ma trận đơn vị",
+        "Mọi phần tử của nó đều âm"
+      ],
+      "explain": "Ma trận ép không gian 2D thành một đường thẳng có định thức bằng 0: nó làm mất một chiều nên không thể đảo ngược phép biến đổi."
+    }
+  },
+  {
+    "id": "ch00-03",
+    "lab": "ch00.vectors-matrices",
+    "answer": 2,
+    "en": {
+      "q": "Two feature vectors have a dot product of 0. What is the most accurate interpretation?",
+      "options": [
+        "They are identical",
+        "One of them must be the zero vector",
+        "They are perpendicular to each other",
+        "They point in opposite directions"
+      ],
+      "explain": "A zero dot product means the vectors are orthogonal (perpendicular); opposite directions give a negative dot product, not zero."
+    },
+    "vi": {
+      "q": "Hai vector đặc trưng có tích vô hướng bằng 0. Cách hiểu chính xác nhất là gì?",
+      "options": [
+        "Chúng giống hệt nhau",
+        "Một trong hai chắc chắn là vector không",
+        "Chúng vuông góc với nhau",
+        "Chúng ngược hướng nhau"
+      ],
+      "explain": "Tích vô hướng bằng 0 nghĩa là hai vector trực giao (vuông góc); hai vector ngược hướng cho tích vô hướng âm chứ không bằng 0."
+    }
+  },
+  {
+    "id": "ch00-04",
+    "lab": "ch00.derivatives",
+    "answer": 3,
+    "en": {
+      "q": "At a point on f(x) = x², the slope of the tangent line is 0. Where are you?",
+      "options": [
+        "At x = 1",
+        "At any point where f(x) = 1",
+        "At the steepest part of the curve",
+        "At x = 0, the minimum of the function"
+      ],
+      "explain": "f'(x) = 2x, which is 0 only at x = 0, the bottom of the parabola where the tangent is horizontal."
+    },
+    "vi": {
+      "q": "Tại một điểm trên f(x) = x², độ dốc của tiếp tuyến bằng 0. Bạn đang ở đâu?",
+      "options": [
+        "Tại x = 1",
+        "Tại bất kỳ điểm nào có f(x) = 1",
+        "Tại phần dốc nhất của đường cong",
+        "Tại x = 0, điểm cực tiểu của hàm"
+      ],
+      "explain": "f'(x) = 2x, chỉ bằng 0 khi x = 0, tức đáy parabol nơi tiếp tuyến nằm ngang."
+    }
+  },
+  {
+    "id": "ch00-05",
+    "lab": "ch00.derivatives",
+    "answer": 0,
+    "en": {
+      "q": "You want to decrease a loss L(w1, w2). The gradient at the current point is (3, −1). Which direction should you step?",
+      "options": [
+        "(−3, 1)",
+        "(3, −1)",
+        "(3, 1)",
+        "(0, 0), since the gradient is not zero"
+      ],
+      "explain": "The gradient points in the direction of steepest increase, so you move opposite to it, (−3, 1), to reduce the loss."
+    },
+    "vi": {
+      "q": "Bạn muốn giảm hàm mất mát L(w1, w2). Gradient tại điểm hiện tại là (3, −1). Bạn nên bước theo hướng nào?",
+      "options": [
+        "(−3, 1)",
+        "(3, −1)",
+        "(3, 1)",
+        "(0, 0), vì gradient khác không"
+      ],
+      "explain": "Gradient chỉ hướng hàm tăng nhanh nhất, nên phải đi ngược lại, tức (−3, 1), để giảm hàm mất mát."
+    }
+  },
+  {
+    "id": "ch00-06",
+    "lab": "ch00.derivatives",
+    "answer": 1,
+    "en": {
+      "q": "You estimate a derivative numerically with (f(x+h) − f(x)) / h and shrink h from 0.1 to 0.001. What happens to the estimate for a smooth function?",
+      "options": [
+        "It always diverges to infinity",
+        "It gets closer to the true derivative",
+        "It stays exactly the same",
+        "It becomes the value of f(x)"
+      ],
+      "explain": "The finite difference approximates the tangent slope; as h shrinks (before floating-point rounding kicks in), the secant approaches the tangent."
+    },
+    "vi": {
+      "q": "Bạn ước lượng đạo hàm bằng (f(x+h) − f(x)) / h và giảm h từ 0,1 xuống 0,001. Với một hàm trơn, ước lượng thay đổi thế nào?",
+      "options": [
+        "Luôn phân kỳ ra vô cùng",
+        "Ngày càng gần đạo hàm thật",
+        "Giữ nguyên hoàn toàn",
+        "Trở thành giá trị f(x)"
+      ],
+      "explain": "Sai phân hữu hạn xấp xỉ độ dốc tiếp tuyến; khi h nhỏ dần (trước khi sai số làm tròn số thực xuất hiện), cát tuyến tiến về tiếp tuyến."
+    }
+  },
+  {
+    "id": "ch00-07",
+    "lab": "ch00.probability",
+    "answer": 2,
+    "en": {
+      "q": "You repeatedly draw samples of size 30 from a strongly skewed distribution and plot a histogram of the sample means. What shape do you expect?",
+      "options": [
+        "The same skewed shape as the original",
+        "Uniform (flat)",
+        "Roughly bell-shaped (Gaussian)",
+        "Two separate peaks"
+      ],
+      "explain": "By the central limit theorem, means of many independent samples are approximately Gaussian regardless of the original distribution."
+    },
+    "vi": {
+      "q": "Bạn lấy lặp lại các mẫu cỡ 30 từ một phân phối lệch mạnh và vẽ histogram của các giá trị trung bình mẫu. Bạn kỳ vọng hình dạng nào?",
+      "options": [
+        "Lệch giống hệt phân phối gốc",
+        "Phân phối đều (phẳng)",
+        "Gần hình chuông (Gaussian)",
+        "Hai đỉnh tách biệt"
+      ],
+      "explain": "Theo định lý giới hạn trung tâm, trung bình của nhiều mẫu độc lập có phân phối gần Gaussian bất kể phân phối gốc."
+    }
+  },
+  {
+    "id": "ch00-08",
+    "lab": "ch00.probability",
+    "answer": 3,
+    "en": {
+      "q": "You increase the sample size from 10 to 100 when computing sample means. How does the histogram of means change?",
+      "options": [
+        "It becomes 10 times wider",
+        "It shifts to a larger mean",
+        "It does not change at all",
+        "It becomes narrower, about √10 ≈ 3.2 times less spread"
+      ],
+      "explain": "The standard error of the mean scales as σ/√n, so going from n = 10 to n = 100 shrinks the spread by √10 while the center stays the same."
+    },
+    "vi": {
+      "q": "Bạn tăng cỡ mẫu từ 10 lên 100 khi tính trung bình mẫu. Histogram của các trung bình thay đổi thế nào?",
+      "options": [
+        "Rộng ra gấp 10 lần",
+        "Dịch sang giá trị trung bình lớn hơn",
+        "Không thay đổi gì",
+        "Hẹp lại, độ trải giảm khoảng √10 ≈ 3,2 lần"
+      ],
+      "explain": "Sai số chuẩn của trung bình tỉ lệ với σ/√n, nên tăng n từ 10 lên 100 làm độ trải giảm √10 lần, còn tâm giữ nguyên."
+    }
+  },
+  {
+    "id": "ch00-09",
+    "lab": "ch00.probability",
+    "answer": 0,
+    "en": {
+      "q": "A fair coin lands heads 5 times in a row. What is the probability the next flip is heads?",
+      "options": [
+        "0.5",
+        "Less than 0.5, because tails is 'due'",
+        "More than 0.5, because heads is on a streak",
+        "Exactly 1/32"
+      ],
+      "explain": "Flips are independent, so past results do not change the next flip's probability; believing otherwise is the gambler's fallacy."
+    },
+    "vi": {
+      "q": "Một đồng xu cân đối ra mặt ngửa 5 lần liên tiếp. Xác suất lần tung tiếp theo ra ngửa là bao nhiêu?",
+      "options": [
+        "0,5",
+        "Nhỏ hơn 0,5, vì sắp đến lượt mặt sấp",
+        "Lớn hơn 0,5, vì mặt ngửa đang có chuỗi thắng",
+        "Đúng bằng 1/32"
+      ],
+      "explain": "Các lần tung độc lập nên kết quả trước không ảnh hưởng xác suất lần sau; nghĩ khác đi là ngộ nhận của người chơi cờ bạc."
+    }
+  },
+  {
+    "id": "ch00-10",
+    "lab": "ch00.data-exploration",
+    "answer": 1,
+    "en": {
+      "q": "In a dataset, ice-cream sales and drowning incidents have a correlation of r = 0.8. What is the best conclusion?",
+      "options": [
+        "Ice cream causes drowning",
+        "They move together, likely driven by a third factor such as hot weather",
+        "Reducing ice-cream sales will reduce drownings",
+        "The correlation must be a data error"
+      ],
+      "explain": "Correlation is not causation; a confounder like temperature can push both variables up together."
+    },
+    "vi": {
+      "q": "Trong một tập dữ liệu, doanh số kem và số vụ đuối nước có hệ số tương quan r = 0,8. Kết luận hợp lý nhất là gì?",
+      "options": [
+        "Ăn kem gây đuối nước",
+        "Chúng tăng giảm cùng nhau, nhiều khả năng do một yếu tố thứ ba như thời tiết nóng",
+        "Giảm bán kem sẽ giảm số vụ đuối nước",
+        "Hệ số tương quan chắc chắn là lỗi dữ liệu"
+      ],
+      "explain": "Tương quan không phải nhân quả; một yếu tố gây nhiễu như nhiệt độ có thể đẩy cả hai biến cùng tăng."
+    }
+  },
+  {
+    "id": "ch00-11",
+    "lab": "ch00.data-exploration",
+    "answer": 2,
+    "en": {
+      "q": "A scatter plot shows y = x² for x from −3 to 3, a clear U shape, yet the correlation is close to 0. Why?",
+      "options": [
+        "The two variables are unrelated",
+        "There are too few points to compute r",
+        "r only measures linear relationships, and this one is symmetric and non-linear",
+        "Correlation is always 0 for squared values"
+      ],
+      "explain": "The relationship is perfectly deterministic but not linear; the rising and falling halves cancel out in the linear correlation coefficient."
+    },
+    "vi": {
+      "q": "Biểu đồ phân tán cho thấy y = x² với x từ −3 đến 3, rõ ràng hình chữ U, nhưng hệ số tương quan gần 0. Vì sao?",
+      "options": [
+        "Hai biến không hề liên quan",
+        "Có quá ít điểm để tính r",
+        "r chỉ đo quan hệ tuyến tính, còn quan hệ này đối xứng và phi tuyến",
+        "Hệ số tương quan luôn bằng 0 với giá trị bình phương"
+      ],
+      "explain": "Quan hệ hoàn toàn xác định nhưng không tuyến tính; nửa đi lên và nửa đi xuống triệt tiêu nhau trong hệ số tương quan tuyến tính."
+    }
+  },
+  {
+    "id": "ch00-12",
+    "lab": "ch00.data-exploration",
+    "answer": 3,
+    "en": {
+      "q": "Before training, you plot a feature and see a few values around 10,000 while the rest are between 0 and 100. What is the best next step?",
+      "options": [
+        "Train immediately; models ignore outliers",
+        "Delete the whole feature",
+        "Multiply all values by 100 so they match",
+        "Investigate those outliers to decide whether they are errors or real extreme cases"
+      ],
+      "explain": "Exploration is for catching such issues: outliers may be entry errors to fix or genuine cases to keep, and they can distort models like linear regression."
+    },
+    "vi": {
+      "q": "Trước khi huấn luyện, bạn vẽ một đặc trưng và thấy vài giá trị quanh 10.000 trong khi phần còn lại nằm trong khoảng 0 đến 100. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Huấn luyện ngay, mô hình tự bỏ qua điểm ngoại lai",
+        "Xoá toàn bộ đặc trưng",
+        "Nhân mọi giá trị với 100 cho đồng đều",
+        "Xem xét các điểm ngoại lai đó để biết chúng là lỗi hay trường hợp cực trị có thật"
+      ],
+      "explain": "Khám phá dữ liệu là để phát hiện những vấn đề như vậy: điểm ngoại lai có thể là lỗi nhập cần sửa hoặc trường hợp thật cần giữ, và chúng có thể làm lệch các mô hình như hồi quy tuyến tính."
+    }
+  }
+]

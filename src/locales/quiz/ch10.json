@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ch10-01",
+    "lab": "ch10.attention",
+    "answer": 0,
+    "en": {
+      "q": "In a causal attention heatmap, a token at position 5 shows large weights on positions 6 and 7. What is wrong?",
+      "options": [
+        "The causal mask is missing, so tokens can attend to future positions",
+        "Softmax was applied over the wrong axis of the value matrix",
+        "The positional encoding is too small",
+        "The model has too few attention heads"
+      ],
+      "explain": "A causal mask sets scores for future positions to −∞ before softmax; weights on later tokens mean the mask was not applied."
+    },
+    "vi": {
+      "q": "Trên bản đồ nhiệt attention nhân quả, token ở vị trí 5 có trọng số lớn ở vị trí 6 và 7. Điều gì đang sai?",
+      "options": [
+        "Thiếu mặt nạ nhân quả, nên token có thể nhìn vào các vị trí tương lai",
+        "Softmax được áp dụng sai trục của ma trận value",
+        "Mã hoá vị trí quá nhỏ",
+        "Mô hình có quá ít đầu attention"
+      ],
+      "explain": "Mặt nạ nhân quả đặt điểm của các vị trí tương lai thành −∞ trước softmax; có trọng số ở token phía sau nghĩa là mặt nạ chưa được áp dụng."
+    }
+  },
+  {
+    "id": "ch10-02",
+    "lab": "ch10.attention",
+    "answer": 2,
+    "en": {
+      "q": "You forget to divide attention scores by √d and use d = 512. Most attention rows become almost one-hot. Why?",
+      "options": [
+        "Dividing by √d is only needed for the causal mask",
+        "Large d makes all scores equal, which gives one-hot outputs",
+        "Dot products grow with d, so large scores make softmax saturate on the biggest one",
+        "The value vectors become zero"
+      ],
+      "explain": "Dot products of d-dimensional vectors have variance about d; without scaling, softmax becomes very peaked and gradients shrink."
+    },
+    "vi": {
+      "q": "Bạn quên chia điểm attention cho √d và dùng d = 512. Phần lớn các hàng attention gần như one-hot. Vì sao?",
+      "options": [
+        "Chia cho √d chỉ cần cho mặt nạ nhân quả",
+        "d lớn làm mọi điểm bằng nhau nên đầu ra là one-hot",
+        "Tích vô hướng tăng theo d, nên điểm lớn làm softmax bão hoà về giá trị lớn nhất",
+        "Các vector value trở thành 0"
+      ],
+      "explain": "Tích vô hướng của vector d chiều có phương sai khoảng d; không chia tỉ lệ thì softmax rất nhọn và gradient nhỏ dần."
+    }
+  },
+  {
+    "id": "ch10-03",
+    "lab": "ch10.transformer",
+    "answer": 1,
+    "en": {
+      "q": "You remove positional encoding from a Transformer and it can no longer tell \"dog bites man\" from \"man bites dog\". Why?",
+      "options": [
+        "Removing positional encoding also removes the residual connections",
+        "Self-attention is permutation-invariant, so without positions the token order is invisible",
+        "Layer normalization needs positions to work",
+        "The vocabulary shrinks when positions are removed"
+      ],
+      "explain": "Attention treats its inputs as a set; positional information is the only thing telling it which token came first."
+    },
+    "vi": {
+      "q": "Bạn bỏ mã hoá vị trí khỏi Transformer và nó không còn phân biệt được \"dog bites man\" với \"man bites dog\". Vì sao?",
+      "options": [
+        "Bỏ mã hoá vị trí cũng bỏ luôn kết nối tắt",
+        "Self-attention không phụ thuộc thứ tự, nên thiếu vị trí thì mô hình không thấy thứ tự token",
+        "Chuẩn hoá lớp cần vị trí mới hoạt động",
+        "Bảng từ vựng bị thu nhỏ khi bỏ vị trí"
+      ],
+      "explain": "Attention xem đầu vào như một tập hợp; thông tin vị trí là thứ duy nhất cho nó biết token nào đứng trước."
+    }
+  },
+  {
+    "id": "ch10-04",
+    "lab": "ch10.transformer",
+    "answer": 3,
+    "en": {
+      "q": "A 48-layer Transformer without residual connections barely trains: the loss stays flat. What is the most likely fix?",
+      "options": [
+        "Remove layer normalization",
+        "Use fewer attention heads",
+        "Increase the context window",
+        "Add residual (skip) connections around each sub-layer"
+      ],
+      "explain": "Residual connections give gradients a direct path through deep stacks; without them, signals and gradients degrade across many layers."
+    },
+    "vi": {
+      "q": "Một Transformer 48 lớp không có kết nối tắt gần như không học được: loss đi ngang. Cách sửa khả dĩ nhất là gì?",
+      "options": [
+        "Bỏ chuẩn hoá lớp",
+        "Dùng ít đầu attention hơn",
+        "Tăng cửa sổ ngữ cảnh",
+        "Thêm kết nối tắt quanh mỗi lớp con"
+      ],
+      "explain": "Kết nối tắt cho gradient một đường đi thẳng qua chồng lớp sâu; thiếu chúng, tín hiệu và gradient suy giảm qua nhiều lớp."
+    }
+  },
+  {
+    "id": "ch10-05",
+    "lab": "ch10.mini-gpt",
+    "answer": 2,
+    "en": {
+      "q": "Your mini GPT's training loss keeps falling while validation loss started rising after step 2,000. What is the best next step?",
+      "options": [
+        "Train longer because training loss is still falling",
+        "Increase the model size",
+        "Stop around step 2,000 or add regularization such as dropout, because the model is overfitting",
+        "Raise the learning rate"
+      ],
+      "explain": "Validation loss rising while training loss falls is the classic overfitting signal; early stopping or regularization addresses it."
+    },
+    "vi": {
+      "q": "Loss huấn luyện của mini GPT tiếp tục giảm còn loss kiểm định bắt đầu tăng sau bước 2.000. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Huấn luyện tiếp vì loss huấn luyện vẫn giảm",
+        "Tăng kích thước mô hình",
+        "Dừng quanh bước 2.000 hoặc thêm điều chuẩn như dropout, vì mô hình đang quá khớp",
+        "Tăng tốc độ học"
+      ],
+      "explain": "Loss kiểm định tăng trong khi loss huấn luyện giảm là dấu hiệu quá khớp điển hình; dừng sớm hoặc điều chuẩn sẽ giải quyết."
+    }
+  },
+  {
+    "id": "ch10-06",
+    "lab": "ch10.mini-gpt",
+    "answer": 0,
+    "en": {
+      "q": "Your mini GPT's validation loss is 1.39 nats per token. Roughly what is its perplexity?",
+      "options": [
+        "About 4: the model is as unsure as choosing among 4 tokens",
+        "About 1.39",
+        "About 13.9",
+        "About 0.25"
+      ],
+      "explain": "Perplexity is e raised to the loss; e^1.39 ≈ 4."
+    },
+    "vi": {
+      "q": "Loss kiểm định của mini GPT là 1,39 nat mỗi token. Perplexity xấp xỉ bao nhiêu?",
+      "options": [
+        "Khoảng 4: mô hình phân vân như khi chọn giữa 4 token",
+        "Khoảng 1,39",
+        "Khoảng 13,9",
+        "Khoảng 0,25"
+      ],
+      "explain": "Perplexity là e mũ loss; e^1,39 ≈ 4."
+    }
+  },
+  {
+    "id": "ch10-07",
+    "lab": "ch10.sampling",
+    "answer": 3,
+    "en": {
+      "q": "With top-p = 0.9, a chatbot sometimes still writes odd words when the model is very uncertain. Why?",
+      "options": [
+        "Top-p ignores the temperature",
+        "Top-p always keeps exactly 90% of the vocabulary",
+        "Top-p only works with beam search",
+        "When the distribution is flat, the nucleus that reaches 90% contains many low-probability tokens"
+      ],
+      "explain": "Top-p keeps the smallest set of tokens whose probabilities sum to p; a flat distribution needs many tokens to reach that sum."
+    },
+    "vi": {
+      "q": "Với top-p = 0,9, chatbot đôi khi vẫn viết ra từ lạ khi mô hình rất phân vân. Vì sao?",
+      "options": [
+        "Top-p bỏ qua nhiệt độ",
+        "Top-p luôn giữ đúng 90% bảng từ vựng",
+        "Top-p chỉ hoạt động cùng beam search",
+        "Khi phân phối phẳng, tập nhân đạt 90% chứa nhiều token xác suất thấp"
+      ],
+      "explain": "Top-p giữ tập token nhỏ nhất có tổng xác suất đạt p; phân phối phẳng cần nhiều token mới đạt tổng đó."
+    }
+  },
+  {
+    "id": "ch10-08",
+    "lab": "ch10.scaling",
+    "answer": 1,
+    "en": {
+      "q": "You have a fixed compute budget and train a huge model on very little data; it underperforms a smaller model. What do scaling laws suggest?",
+      "options": [
+        "Always use the largest model that fits in memory",
+        "Balance parameters and training tokens: use a smaller model trained on more data",
+        "Train the huge model for fewer steps",
+        "Scaling laws say data size does not matter"
+      ],
+      "explain": "Compute-optimal scaling (e.g. Chinchilla) grows parameters and tokens together; a large model starved of data wastes compute."
+    },
+    "vi": {
+      "q": "Với ngân sách tính toán cố định, bạn huấn luyện một mô hình rất lớn trên rất ít dữ liệu và nó kém hơn một mô hình nhỏ hơn. Quy luật mở rộng gợi ý gì?",
+      "options": [
+        "Luôn dùng mô hình lớn nhất vừa bộ nhớ",
+        "Cân bằng số tham số và số token huấn luyện: dùng mô hình nhỏ hơn với nhiều dữ liệu hơn",
+        "Huấn luyện mô hình lớn ít bước hơn",
+        "Quy luật mở rộng nói kích thước dữ liệu không quan trọng"
+      ],
+      "explain": "Mở rộng tối ưu tính toán (như Chinchilla) tăng tham số và token cùng nhau; mô hình lớn thiếu dữ liệu sẽ lãng phí tính toán."
+    }
+  },
+  {
+    "id": "ch10-09",
+    "lab": "ch10.prompting",
+    "answer": 0,
+    "en": {
+      "q": "A model gets multi-step arithmetic word problems wrong when asked for the answer directly. What prompt change most likely helps?",
+      "options": [
+        "Ask it to reason step by step before giving the final answer",
+        "Ask for the answer in fewer words",
+        "Raise the temperature to 2",
+        "Put the question in all capital letters"
+      ],
+      "explain": "Chain-of-thought prompting lets the model write intermediate steps, which improves multi-step reasoning."
+    },
+    "vi": {
+      "q": "Mô hình trả lời sai các bài toán đố nhiều bước khi được hỏi thẳng đáp án. Thay đổi prompt nào nhiều khả năng giúp nhất?",
+      "options": [
+        "Yêu cầu nó suy luận từng bước trước khi đưa ra đáp án cuối",
+        "Yêu cầu trả lời ngắn hơn",
+        "Tăng nhiệt độ lên 2",
+        "Viết câu hỏi bằng toàn chữ in hoa"
+      ],
+      "explain": "Prompt chuỗi suy luận cho mô hình viết ra các bước trung gian, giúp cải thiện suy luận nhiều bước."
+    }
+  },
+  {
+    "id": "ch10-10",
+    "lab": "ch10.prompting",
+    "answer": 2,
+    "en": {
+      "q": "You want the model to output product labels in a strict custom format, but zero-shot answers vary in format. What is the cheapest fix?",
+      "options": [
+        "Fine-tune a new model from scratch",
+        "Lower the context window",
+        "Add a few input–output examples in the prompt (few-shot)",
+        "Switch to beam search with width 10"
+      ],
+      "explain": "Few-shot examples show the exact format in context, which is often enough without changing any weights."
+    },
+    "vi": {
+      "q": "Bạn muốn mô hình xuất nhãn sản phẩm theo một định dạng riêng chặt chẽ, nhưng câu trả lời zero-shot có định dạng lộn xộn. Cách sửa rẻ nhất là gì?",
+      "options": [
+        "Huấn luyện từ đầu một mô hình mới",
+        "Giảm cửa sổ ngữ cảnh",
+        "Thêm vài ví dụ đầu vào – đầu ra vào prompt (few-shot)",
+        "Chuyển sang beam search độ rộng 10"
+      ],
+      "explain": "Ví dụ few-shot cho thấy đúng định dạng ngay trong ngữ cảnh, thường đủ mà không cần đổi trọng số nào."
+    }
+  },
+  {
+    "id": "ch10-11",
+    "lab": "ch10.fine-tuning",
+    "answer": 1,
+    "en": {
+      "q": "After fully fine-tuning a model on legal contracts, it writes great clauses but can no longer answer simple general questions. What happened?",
+      "options": [
+        "The tokenizer changed during fine-tuning",
+        "Catastrophic forgetting: updating all weights on narrow data overwrote earlier abilities",
+        "The learning rate was too small",
+        "The model's context window shrank"
+      ],
+      "explain": "Training only on new data moves all weights toward that task; mixing in general data, a lower learning rate or LoRA reduces forgetting."
+    },
+    "vi": {
+      "q": "Sau khi fine-tune toàn bộ mô hình trên hợp đồng pháp lý, nó viết điều khoản rất tốt nhưng không còn trả lời được câu hỏi phổ thông đơn giản. Chuyện gì đã xảy ra?",
+      "options": [
+        "Bộ tách token bị thay đổi khi fine-tune",
+        "Quên thảm khốc: cập nhật mọi trọng số trên dữ liệu hẹp đã ghi đè khả năng cũ",
+        "Tốc độ học quá nhỏ",
+        "Cửa sổ ngữ cảnh của mô hình bị thu hẹp"
+      ],
+      "explain": "Chỉ huấn luyện trên dữ liệu mới kéo mọi trọng số về nhiệm vụ đó; trộn thêm dữ liệu chung, giảm tốc độ học hoặc dùng LoRA giúp giảm quên."
+    }
+  },
+  {
+    "id": "ch10-12",
+    "lab": "ch10.lora",
+    "answer": 3,
+    "en": {
+      "q": "You apply LoRA with rank r = 8 to a 4096×4096 weight matrix. How many trainable parameters does that adapter add?",
+      "options": [
+        "16,777,216",
+        "32,768",
+        "4,096",
+        "65,536 (two matrices of 4096×8 and 8×4096)"
+      ],
+      "explain": "LoRA trains A (d×r) and B (r×d), so 2 × 4096 × 8 = 65,536 instead of 16.7 million for the full matrix."
+    },
+    "vi": {
+      "q": "Bạn áp dụng LoRA hạng r = 8 cho ma trận trọng số 4096×4096. Bộ chuyển đổi đó thêm bao nhiêu tham số cần huấn luyện?",
+      "options": [
+        "16.777.216",
+        "32.768",
+        "4.096",
+        "65.536 (hai ma trận 4096×8 và 8×4096)"
+      ],
+      "explain": "LoRA huấn luyện A (d×r) và B (r×d), tức 2 × 4096 × 8 = 65.536 thay vì 16,7 triệu cho cả ma trận."
+    }
+  },
+  {
+    "id": "ch10-13",
+    "lab": "ch10.rag",
+    "answer": 2,
+    "en": {
+      "q": "Your RAG bot answers questions about a refund policy with outdated rules, although the new policy is in the document store. Retrieval logs show the old policy chunk ranked first. What is the best next step?",
+      "options": [
+        "Raise the generation temperature",
+        "Fine-tune the model on random web text",
+        "Fix retrieval: remove or down-rank the outdated document and check the chunk ranking",
+        "Increase the maximum output length"
+      ],
+      "explain": "The generator can only use what retrieval passes to it; if the wrong chunk ranks first, the answer will be wrong no matter how good the model is."
+    },
+    "vi": {
+      "q": "Bot RAG trả lời câu hỏi về chính sách hoàn tiền bằng quy định cũ, dù chính sách mới có trong kho tài liệu. Nhật ký truy xuất cho thấy đoạn chính sách cũ đứng đầu. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Tăng nhiệt độ khi sinh",
+        "Fine-tune mô hình trên văn bản web ngẫu nhiên",
+        "Sửa khâu truy xuất: bỏ hoặc hạ hạng tài liệu cũ và kiểm tra thứ hạng các đoạn",
+        "Tăng độ dài đầu ra tối đa"
+      ],
+      "explain": "Phần sinh chỉ dùng được những gì truy xuất đưa vào; nếu đoạn sai đứng đầu thì câu trả lời sẽ sai dù mô hình tốt đến đâu."
+    }
+  },
+  {
+    "id": "ch10-14",
+    "lab": "ch10.rag",
+    "answer": 0,
+    "en": {
+      "q": "Users search for an exact error code like \"E-4012\" and your embedding-only retriever returns loosely related pages. What helps most?",
+      "options": [
+        "Add a keyword retriever such as BM25 and combine it with the embedding search",
+        "Make the chunks much larger",
+        "Use a bigger generator model",
+        "Remove all numbers from the documents"
+      ],
+      "explain": "Dense embeddings capture meaning but can blur exact strings; BM25 matches exact terms, so a hybrid handles codes and names."
+    },
+    "vi": {
+      "q": "Người dùng tìm mã lỗi chính xác như \"E-4012\" và bộ truy xuất chỉ dùng embedding trả về các trang chỉ hơi liên quan. Cách nào giúp nhiều nhất?",
+      "options": [
+        "Thêm bộ truy xuất theo từ khoá như BM25 và kết hợp với tìm kiếm embedding",
+        "Làm các đoạn lớn hơn nhiều",
+        "Dùng mô hình sinh lớn hơn",
+        "Xoá hết số khỏi tài liệu"
+      ],
+      "explain": "Embedding nắm nghĩa nhưng có thể làm mờ chuỗi chính xác; BM25 khớp đúng từ, nên kết hợp cả hai xử lý tốt mã lỗi và tên riêng."
+    }
+  },
+  {
+    "id": "ch10-15",
+    "lab": "ch10.quantization",
+    "answer": 3,
+    "en": {
+      "q": "A 7-billion-parameter model needs about 14 GB in 16-bit. Roughly how much memory do its weights need after 4-bit quantization?",
+      "options": [
+        "About 7 GB",
+        "About 14 GB",
+        "About 1 GB",
+        "About 3.5 GB"
+      ],
+      "explain": "Going from 16 to 4 bits per weight cuts weight memory by 4×: 7B × 0.5 byte ≈ 3.5 GB."
+    },
+    "vi": {
+      "q": "Một mô hình 7 tỉ tham số cần khoảng 14 GB ở dạng 16 bit. Sau khi lượng tử hoá 4 bit, trọng số cần khoảng bao nhiêu bộ nhớ?",
+      "options": [
+        "Khoảng 7 GB",
+        "Khoảng 14 GB",
+        "Khoảng 1 GB",
+        "Khoảng 3,5 GB"
+      ],
+      "explain": "Từ 16 xuống 4 bit mỗi trọng số giảm bộ nhớ 4 lần: 7 tỉ × 0,5 byte ≈ 3,5 GB."
+    }
+  },
+  {
+    "id": "ch10-16",
+    "lab": "ch10.alignment",
+    "answer": 1,
+    "en": {
+      "q": "After RLHF, a model's reward-model score keeps climbing, yet human raters say answers became long and flattering. What is happening?",
+      "options": [
+        "The reward model is perfectly aligned, so the raters are wrong",
+        "Reward hacking: the policy exploits flaws in the reward model, which needs a KL penalty or better reward data",
+        "The learning rate of the reward model is too low",
+        "The model forgot its tokenizer"
+      ],
+      "explain": "A reward model is only an approximation of human preference; optimizing it too hard finds behaviours it overrates, so RLHF keeps the policy close to the reference with a KL penalty."
+    },
+    "vi": {
+      "q": "Sau RLHF, điểm của mô hình thưởng liên tục tăng nhưng người đánh giá nói câu trả lời trở nên dài dòng và nịnh nọt. Chuyện gì đang xảy ra?",
+      "options": [
+        "Mô hình thưởng hoàn toàn đúng nên người đánh giá sai",
+        "Lách phần thưởng: chính sách khai thác điểm yếu của mô hình thưởng, cần phạt KL hoặc dữ liệu thưởng tốt hơn",
+        "Tốc độ học của mô hình thưởng quá thấp",
+        "Mô hình đã quên bộ tách token"
+      ],
+      "explain": "Mô hình thưởng chỉ xấp xỉ sở thích con người; tối ưu nó quá mạnh sẽ tìm ra hành vi nó chấm cao sai, nên RLHF giữ chính sách gần mô hình gốc bằng phạt KL."
+    }
+  }
+]

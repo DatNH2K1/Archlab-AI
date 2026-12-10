@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch02-01",
+    "lab": "ch02.logistic-regression",
+    "answer": 0,
+    "en": {
+      "q": "A logistic regression outputs z = 0 for a point before the sigmoid. What probability does it predict?",
+      "options": [
+        "0.5",
+        "0",
+        "1",
+        "It cannot be computed"
+      ],
+      "explain": "sigmoid(0) = 1/(1+e⁰) = 0.5, so the point lies exactly on the decision boundary."
+    },
+    "vi": {
+      "q": "Hồi quy logistic cho ra z = 0 với một điểm trước khi qua hàm sigmoid. Xác suất dự đoán là bao nhiêu?",
+      "options": [
+        "0,5",
+        "0",
+        "1",
+        "Không tính được"
+      ],
+      "explain": "sigmoid(0) = 1/(1+e⁰) = 0,5, nên điểm này nằm đúng trên ranh giới quyết định."
+    }
+  },
+  {
+    "id": "ch02-02",
+    "lab": "ch02.logistic-regression",
+    "answer": 1,
+    "en": {
+      "q": "Two classes form an inner disc surrounded by a ring. Plain logistic regression on (x, y) gets about 50% accuracy. Why?",
+      "options": [
+        "The learning rate is too small",
+        "Its decision boundary is a straight line, which cannot separate a disc from a ring",
+        "Cross-entropy cannot be used for two classes",
+        "The classes are perfectly balanced"
+      ],
+      "explain": "Logistic regression is a linear classifier; separating concentric classes needs a curved boundary, e.g. by adding features like x² + y²."
+    },
+    "vi": {
+      "q": "Hai lớp tạo thành một đĩa ở trong và một vành khuyên bao quanh. Hồi quy logistic trên (x, y) chỉ đạt khoảng 50% độ chính xác. Vì sao?",
+      "options": [
+        "Tốc độ học quá nhỏ",
+        "Ranh giới quyết định của nó là đường thẳng, không thể tách đĩa khỏi vành khuyên",
+        "Không dùng được cross-entropy cho hai lớp",
+        "Hai lớp cân bằng hoàn toàn"
+      ],
+      "explain": "Hồi quy logistic là bộ phân loại tuyến tính; tách hai lớp đồng tâm cần ranh giới cong, chẳng hạn thêm đặc trưng x² + y²."
+    }
+  },
+  {
+    "id": "ch02-03",
+    "lab": "ch02.precision-recall",
+    "answer": 2,
+    "en": {
+      "q": "A cancer-screening model must miss as few sick patients as possible. Which change best serves that goal?",
+      "options": [
+        "Raise the decision threshold to raise precision",
+        "Optimize accuracy only",
+        "Lower the decision threshold to raise recall",
+        "Remove the positive class from training"
+      ],
+      "explain": "Missing sick patients means false negatives; lowering the threshold flags more cases as positive, raising recall at some cost to precision."
+    },
+    "vi": {
+      "q": "Một mô hình sàng lọc ung thư phải bỏ sót càng ít bệnh nhân càng tốt. Thay đổi nào phục vụ mục tiêu đó tốt nhất?",
+      "options": [
+        "Nâng ngưỡng quyết định để tăng độ chuẩn xác",
+        "Chỉ tối ưu độ chính xác",
+        "Hạ ngưỡng quyết định để tăng độ phủ",
+        "Bỏ lớp dương tính khỏi dữ liệu huấn luyện"
+      ],
+      "explain": "Bỏ sót bệnh nhân là âm tính giả; hạ ngưỡng khiến nhiều trường hợp được gắn dương tính hơn, tăng độ phủ đổi lại giảm phần nào độ chuẩn xác."
+    }
+  },
+  {
+    "id": "ch02-04",
+    "lab": "ch02.precision-recall",
+    "answer": 3,
+    "en": {
+      "q": "You raise the threshold from 0.5 to 0.9. Precision goes up. What usually happens to recall?",
+      "options": [
+        "It goes up too",
+        "It stays exactly the same",
+        "It becomes undefined",
+        "It goes down"
+      ],
+      "explain": "A stricter threshold predicts positive only when very confident, so fewer false positives but more missed positives (false negatives)."
+    },
+    "vi": {
+      "q": "Bạn nâng ngưỡng từ 0,5 lên 0,9. Độ chuẩn xác tăng. Độ phủ thường thay đổi thế nào?",
+      "options": [
+        "Cũng tăng",
+        "Giữ nguyên hoàn toàn",
+        "Không xác định được",
+        "Giảm"
+      ],
+      "explain": "Ngưỡng chặt hơn chỉ dự đoán dương tính khi rất chắc chắn, nên ít dương tính giả hơn nhưng bỏ sót nhiều dương tính thật hơn (âm tính giả)."
+    }
+  },
+  {
+    "id": "ch02-05",
+    "lab": "ch02.knn",
+    "answer": 0,
+    "en": {
+      "q": "With k = 1, k-NN reaches 100% training accuracy but its decision boundary is jagged with tiny islands. What is the best next step?",
+      "options": [
+        "Increase k and choose it with cross-validation",
+        "Decrease k to 0",
+        "Add more noise to the labels",
+        "Stop using a validation set"
+      ],
+      "explain": "k = 1 memorizes every training point, including noise; a larger k averages over neighbors and smooths the boundary."
+    },
+    "vi": {
+      "q": "Với k = 1, k-NN đạt 100% độ chính xác trên tập huấn luyện nhưng ranh giới quyết định lởm chởm với nhiều đảo nhỏ. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Tăng k và chọn k bằng kiểm định chéo",
+        "Giảm k xuống 0",
+        "Thêm nhiễu vào nhãn",
+        "Bỏ tập kiểm định"
+      ],
+      "explain": "k = 1 ghi nhớ mọi điểm huấn luyện kể cả nhiễu; k lớn hơn lấy trung bình theo láng giềng và làm ranh giới mượt hơn."
+    }
+  },
+  {
+    "id": "ch02-06",
+    "lab": "ch02.knn",
+    "answer": 1,
+    "en": {
+      "q": "Your k-NN uses features 'age' (20–80) and 'income' (20,000–200,000) without scaling. What goes wrong?",
+      "options": [
+        "Age dominates the distance",
+        "Distances are dominated by income, so age is effectively ignored",
+        "k-NN automatically rescales features",
+        "Nothing; k-NN is scale-invariant"
+      ],
+      "explain": "Euclidean distance adds squared differences, so the feature with the largest range swamps the others unless features are standardized."
+    },
+    "vi": {
+      "q": "Mô hình k-NN của bạn dùng đặc trưng 'tuổi' (20–80) và 'thu nhập' (20.000–200.000) mà không chuẩn hoá. Điều gì sai?",
+      "options": [
+        "Tuổi chi phối khoảng cách",
+        "Khoảng cách bị thu nhập chi phối, tuổi gần như bị bỏ qua",
+        "k-NN tự động chuẩn hoá đặc trưng",
+        "Không sao, k-NN không phụ thuộc thang đo"
+      ],
+      "explain": "Khoảng cách Euclid cộng các bình phương chênh lệch, nên đặc trưng có khoảng giá trị lớn nhất lấn át các đặc trưng khác nếu không chuẩn hoá."
+    }
+  },
+  {
+    "id": "ch02-07",
+    "lab": "ch02.trees",
+    "answer": 2,
+    "en": {
+      "q": "A single deep decision tree fits the training data perfectly but performs poorly on validation. Which change is most likely to help?",
+      "options": [
+        "Grow the tree even deeper",
+        "Remove the validation set",
+        "Limit max depth or use a random forest",
+        "Train on fewer features without changing depth"
+      ],
+      "explain": "An unrestricted tree carves a leaf for nearly every point and overfits; limiting depth or averaging many randomized trees reduces variance."
+    },
+    "vi": {
+      "q": "Một cây quyết định sâu khớp hoàn hảo tập huấn luyện nhưng kém trên tập kiểm định. Thay đổi nào có khả năng giúp nhất?",
+      "options": [
+        "Cho cây sâu thêm nữa",
+        "Bỏ tập kiểm định",
+        "Giới hạn độ sâu tối đa hoặc dùng rừng ngẫu nhiên",
+        "Dùng ít đặc trưng hơn mà không đổi độ sâu"
+      ],
+      "explain": "Cây không giới hạn tạo một lá cho gần như mỗi điểm nên quá khớp; giới hạn độ sâu hoặc lấy trung bình nhiều cây ngẫu nhiên giúp giảm phương sai."
+    }
+  },
+  {
+    "id": "ch02-08",
+    "lab": "ch02.trees",
+    "answer": 3,
+    "en": {
+      "q": "A node contains 50% class A and 50% class B. A candidate split produces two children that are each 100% one class. What happens to Gini impurity?",
+      "options": [
+        "It rises from 0 to 0.5",
+        "It stays at 0.5",
+        "It becomes 1",
+        "It drops from 0.5 to 0"
+      ],
+      "explain": "Gini = 1 − Σp²; a 50/50 node has 0.5 and a pure node has 0, so this split is the best possible."
+    },
+    "vi": {
+      "q": "Một nút chứa 50% lớp A và 50% lớp B. Một cách chia tạo ra hai nút con, mỗi nút thuần 100% một lớp. Độ vẩn đục Gini thay đổi thế nào?",
+      "options": [
+        "Tăng từ 0 lên 0,5",
+        "Giữ nguyên 0,5",
+        "Trở thành 1",
+        "Giảm từ 0,5 xuống 0"
+      ],
+      "explain": "Gini = 1 − Σp²; nút 50/50 có Gini 0,5 còn nút thuần có Gini 0, nên đây là cách chia tốt nhất có thể."
+    }
+  },
+  {
+    "id": "ch02-09",
+    "lab": "ch02.svm",
+    "answer": 0,
+    "en": {
+      "q": "A linear SVM cannot separate two classes arranged in concentric circles. What is the best next step?",
+      "options": [
+        "Switch to an RBF kernel",
+        "Increase the margin width only",
+        "Use fewer support vectors manually",
+        "Remove one of the classes"
+      ],
+      "explain": "A non-linear kernel such as RBF implicitly maps points into a space where a separating hyperplane exists, giving a curved boundary in the original space."
+    },
+    "vi": {
+      "q": "SVM tuyến tính không tách được hai lớp xếp thành các vòng tròn đồng tâm. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Chuyển sang hàm nhân RBF",
+        "Chỉ tăng độ rộng lề",
+        "Tự giảm số vector hỗ trợ",
+        "Bỏ một trong hai lớp"
+      ],
+      "explain": "Hàm nhân phi tuyến như RBF ngầm ánh xạ điểm sang không gian có siêu phẳng phân tách, cho ra ranh giới cong trong không gian gốc."
+    }
+  },
+  {
+    "id": "ch02-10",
+    "lab": "ch02.svm",
+    "answer": 1,
+    "en": {
+      "q": "You delete a training point that lies far from the margin of a trained SVM and retrain. How does the boundary change?",
+      "options": [
+        "It shifts strongly toward the deleted point",
+        "It stays the same, because only support vectors define it",
+        "The margin doubles",
+        "The SVM can no longer be trained"
+      ],
+      "explain": "The SVM boundary depends only on the support vectors on or inside the margin; points far from it have no influence."
+    },
+    "vi": {
+      "q": "Bạn xoá một điểm huấn luyện nằm xa lề của một SVM đã huấn luyện rồi huấn luyện lại. Ranh giới thay đổi thế nào?",
+      "options": [
+        "Dịch mạnh về phía điểm bị xoá",
+        "Giữ nguyên, vì chỉ các vector hỗ trợ quyết định ranh giới",
+        "Lề rộng gấp đôi",
+        "Không huấn luyện SVM được nữa"
+      ],
+      "explain": "Ranh giới SVM chỉ phụ thuộc vào các vector hỗ trợ nằm trên hoặc trong lề; các điểm ở xa không ảnh hưởng."
+    }
+  },
+  {
+    "id": "ch02-11",
+    "lab": "ch02.imbalanced",
+    "answer": 2,
+    "en": {
+      "q": "Only 1% of transactions are fraud. Your model reports 99% accuracy but catches no fraud at all. What is going on?",
+      "options": [
+        "The model is excellent",
+        "The test set is too small to measure accuracy",
+        "It predicts 'not fraud' for everything; accuracy hides this on imbalanced data",
+        "Fraud cases were labeled twice"
+      ],
+      "explain": "Always predicting the majority class already yields 99% accuracy; recall, precision or F1 for the minority class reveal the failure."
+    },
+    "vi": {
+      "q": "Chỉ 1% giao dịch là gian lận. Mô hình báo độ chính xác 99% nhưng không bắt được vụ gian lận nào. Chuyện gì đang xảy ra?",
+      "options": [
+        "Mô hình rất xuất sắc",
+        "Tập kiểm tra quá nhỏ để đo độ chính xác",
+        "Nó dự đoán 'không gian lận' cho mọi thứ; độ chính xác che giấu điều này trên dữ liệu mất cân bằng",
+        "Các vụ gian lận bị gán nhãn hai lần"
+      ],
+      "explain": "Luôn đoán lớp đa số đã đạt 99% độ chính xác; độ phủ, độ chuẩn xác hoặc F1 của lớp thiểu số mới cho thấy thất bại."
+    }
+  },
+  {
+    "id": "ch02-12",
+    "lab": "ch02.imbalanced",
+    "answer": 3,
+    "en": {
+      "q": "On a heavily imbalanced dataset, the model ignores the rare class. Which change most directly addresses this during training?",
+      "options": [
+        "Remove the rare class from training",
+        "Report accuracy instead of F1",
+        "Shuffle the labels randomly",
+        "Give the rare class a higher weight in the loss (or oversample it)"
+      ],
+      "explain": "Class weighting or oversampling makes errors on the rare class cost more, so the model can no longer win by ignoring it."
+    },
+    "vi": {
+      "q": "Trên dữ liệu mất cân bằng nặng, mô hình bỏ qua lớp hiếm. Thay đổi nào xử lý trực tiếp nhất vấn đề này khi huấn luyện?",
+      "options": [
+        "Bỏ lớp hiếm khỏi dữ liệu huấn luyện",
+        "Báo cáo độ chính xác thay vì F1",
+        "Xáo trộn nhãn ngẫu nhiên",
+        "Tăng trọng số của lớp hiếm trong hàm mất mát (hoặc lấy mẫu lặp lớp đó)"
+      ],
+      "explain": "Đặt trọng số lớp hoặc lấy mẫu lặp khiến lỗi trên lớp hiếm tốn kém hơn, nên mô hình không thể thắng bằng cách bỏ qua nó nữa."
+    }
+  }
+]

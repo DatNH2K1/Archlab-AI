@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch05-01",
+    "lab": "ch05.decomposition",
+    "answer": 0,
+    "en": {
+      "q": "You decompose daily store sales with a 7-day moving average. The residual still shows a clear spike every Saturday. What is the most likely problem?",
+      "options": [
+        "The seasonal component was not separated correctly, e.g. the period was set wrong",
+        "The trend is rising too fast for any decomposition",
+        "The residual is supposed to contain the weekly pattern",
+        "There is too little random noise in the data"
+      ],
+      "explain": "If the residual still repeats every week, the weekly seasonality leaked into it. A correctly chosen period (7 days) moves that pattern into the seasonal component, leaving a patternless residual."
+    },
+    "vi": {
+      "q": "Bạn phân rã doanh số hằng ngày của cửa hàng bằng trung bình trượt 7 ngày. Phần dư vẫn có đỉnh rõ vào mỗi thứ Bảy. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Thành phần mùa vụ chưa được tách đúng, ví dụ chu kỳ bị đặt sai",
+        "Xu hướng tăng quá nhanh nên không phân rã được",
+        "Phần dư vốn phải chứa khuôn mẫu theo tuần",
+        "Dữ liệu có quá ít nhiễu ngẫu nhiên"
+      ],
+      "explain": "Nếu phần dư vẫn lặp lại theo tuần thì mùa vụ tuần đã lọt vào đó. Chọn đúng chu kỳ (7 ngày) sẽ đưa khuôn mẫu này vào thành phần mùa vụ, để phần dư không còn quy luật."
+    }
+  },
+  {
+    "id": "ch05-02",
+    "lab": "ch05.decomposition",
+    "answer": 1,
+    "en": {
+      "q": "After decomposition, the trend component of a shop's sales rises steadily while the seasonal component looks the same every week. A manager asks why last Monday was unusually low. Where should you look first?",
+      "options": [
+        "The trend component",
+        "The residual for that Monday",
+        "The seasonal component",
+        "The 7-day moving average window size"
+      ],
+      "explain": "Trend and seasonality describe the regular, expected behaviour; a one-off unusual day shows up as a large value in the residual."
+    },
+    "vi": {
+      "q": "Sau khi phân rã, xu hướng doanh số tăng đều còn thành phần mùa vụ tuần nào cũng giống nhau. Quản lý hỏi vì sao thứ Hai tuần trước thấp bất thường. Bạn nên xem chỗ nào trước?",
+      "options": [
+        "Thành phần xu hướng",
+        "Phần dư của ngày thứ Hai đó",
+        "Thành phần mùa vụ",
+        "Kích thước cửa sổ trung bình trượt 7 ngày"
+      ],
+      "explain": "Xu hướng và mùa vụ mô tả hành vi đều đặn, dự đoán được; một ngày bất thường riêng lẻ sẽ hiện ra thành giá trị lớn trong phần dư."
+    }
+  },
+  {
+    "id": "ch05-03",
+    "lab": "ch05.baselines",
+    "answer": 2,
+    "en": {
+      "q": "Your new forecasting model gets MASE = 1.3 on the test period. What does this tell you?",
+      "options": [
+        "It is 30% better than the naive forecast",
+        "Its errors are 1.3 sales per day on average",
+        "It is worse than the naive \"tomorrow equals today\" forecast",
+        "It is overfitting, because MASE above 1 always means overfitting"
+      ],
+      "explain": "MASE divides your error by the naive forecast's error, so a value above 1 means the simple baseline wins. You should not ship the model until it beats that yardstick."
+    },
+    "vi": {
+      "q": "Mô hình dự báo mới của bạn đạt MASE = 1,3 trên giai đoạn kiểm tra. Điều này cho biết gì?",
+      "options": [
+        "Nó tốt hơn dự báo ngây thơ 30%",
+        "Sai số trung bình của nó là 1,3 đơn hàng mỗi ngày",
+        "Nó kém hơn dự báo ngây thơ \"mai giống hôm nay\"",
+        "Nó bị quá khớp, vì MASE trên 1 luôn nghĩa là quá khớp"
+      ],
+      "explain": "MASE chia sai số của bạn cho sai số của dự báo ngây thơ, nên giá trị trên 1 nghĩa là cách đơn giản thắng. Chưa nên dùng mô hình cho tới khi nó vượt được thước đo này."
+    }
+  },
+  {
+    "id": "ch05-04",
+    "lab": "ch05.baselines",
+    "answer": 3,
+    "en": {
+      "q": "Sales have a strong weekly pattern. Which simple baseline is most likely to beat \"tomorrow equals today\" over the next 30 days?",
+      "options": [
+        "Use the overall mean of all past sales",
+        "Use tomorrow equals today but add random noise",
+        "Use the value from exactly 30 days ago",
+        "Repeat the value from the same weekday last week"
+      ],
+      "explain": "A seasonal naive forecast copies last week's same weekday, so it captures the weekly pattern that \"tomorrow equals today\" misses. A flat mean or a 30-day lag ignores that 7-day cycle."
+    },
+    "vi": {
+      "q": "Doanh số có khuôn mẫu theo tuần rất rõ. Cách cơ sở đơn giản nào nhiều khả năng thắng \"mai giống hôm nay\" trong 30 ngày tới?",
+      "options": [
+        "Dùng trung bình của toàn bộ doanh số quá khứ",
+        "Dùng \"mai giống hôm nay\" nhưng cộng thêm nhiễu ngẫu nhiên",
+        "Dùng giá trị của đúng 30 ngày trước",
+        "Lặp lại giá trị của cùng thứ trong tuần trước"
+      ],
+      "explain": "Dự báo ngây thơ theo mùa chép lại cùng thứ của tuần trước nên bắt được khuôn mẫu tuần mà \"mai giống hôm nay\" bỏ lỡ. Trung bình phẳng hay độ trễ 30 ngày đều bỏ qua chu kỳ 7 ngày."
+    }
+  },
+  {
+    "id": "ch05-05",
+    "lab": "ch05.sliding-window",
+    "answer": 0,
+    "en": {
+      "q": "You build (14 past days → next day) windows, shuffle them randomly and split 80/20. Test error is excellent, but the model fails badly in production. What is the most likely cause?",
+      "options": [
+        "Random shuffling let the model train on days after the test days, leaking the future",
+        "The window of 14 days is too short",
+        "80/20 is the wrong ratio for time series",
+        "The model needs more epochs"
+      ],
+      "explain": "With time series the split must be chronological: train on the past, test on what comes after. Random shuffling puts future days in training, so the test score is overly optimistic."
+    },
+    "vi": {
+      "q": "Bạn tạo các cửa sổ (14 ngày quá khứ → ngày kế tiếp), xáo trộn ngẫu nhiên rồi chia 80/20. Sai số kiểm tra rất tốt nhưng mô hình thất bại khi chạy thật. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Xáo trộn ngẫu nhiên khiến mô hình được học các ngày nằm sau ngày kiểm tra, làm rò rỉ tương lai",
+        "Cửa sổ 14 ngày quá ngắn",
+        "Tỉ lệ 80/20 không hợp với chuỗi thời gian",
+        "Mô hình cần thêm epoch"
+      ],
+      "explain": "Với chuỗi thời gian phải chia theo thứ tự thời gian: học trên quá khứ, kiểm tra trên phần đến sau. Xáo trộn ngẫu nhiên đưa ngày tương lai vào tập huấn luyện nên điểm kiểm tra lạc quan quá mức."
+    }
+  },
+  {
+    "id": "ch05-06",
+    "lab": "ch05.sliding-window",
+    "answer": 1,
+    "en": {
+      "q": "Your sales have a weekly cycle and you use a sliding window of 3 past days as input. The model cannot learn the weekend peak. What is the best next step?",
+      "options": [
+        "Shuffle the windows before training",
+        "Widen the window to at least 7 days so one full cycle is visible",
+        "Remove the weekend days from the data",
+        "Shrink the window to 1 day"
+      ],
+      "explain": "With only 3 days of input, the model cannot see where in the week it is. A window covering at least one full 7-day cycle gives it the information needed to predict the weekend peak."
+    },
+    "vi": {
+      "q": "Doanh số có chu kỳ tuần và bạn dùng cửa sổ trượt 3 ngày quá khứ làm đầu vào. Mô hình không học được đỉnh cuối tuần. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Xáo trộn các cửa sổ trước khi huấn luyện",
+        "Mở rộng cửa sổ lên ít nhất 7 ngày để thấy trọn một chu kỳ",
+        "Bỏ các ngày cuối tuần khỏi dữ liệu",
+        "Thu nhỏ cửa sổ còn 1 ngày"
+      ],
+      "explain": "Chỉ với 3 ngày đầu vào, mô hình không biết đang ở vị trí nào trong tuần. Cửa sổ phủ ít nhất một chu kỳ 7 ngày cho nó đủ thông tin để dự báo đỉnh cuối tuần."
+    }
+  },
+  {
+    "id": "ch05-07",
+    "lab": "ch05.rnn",
+    "answer": 2,
+    "en": {
+      "q": "Your RNN forecasts day 1 well, but by day 30 the forecast has drifted far from reality. Why does this happen?",
+      "options": [
+        "The hidden state is reset at every step",
+        "The RNN only sees the last day of input",
+        "Each forecast is fed back as the next input, so errors pile up over the horizon",
+        "The learning rate was too low"
+      ],
+      "explain": "To forecast many days ahead the RNN uses its own predictions as inputs, so a small error at day 1 is carried forward and grows. Long-horizon drift is the typical symptom."
+    },
+    "vi": {
+      "q": "RNN của bạn dự báo ngày 1 tốt nhưng tới ngày 30 dự báo đã lệch xa thực tế. Vì sao?",
+      "options": [
+        "Trạng thái ẩn bị đặt lại ở mỗi bước",
+        "RNN chỉ thấy ngày cuối cùng của đầu vào",
+        "Mỗi dự báo được đưa lại làm đầu vào kế tiếp nên sai số cộng dồn theo tầm dự báo",
+        "Tốc độ học quá thấp"
+      ],
+      "explain": "Để dự báo nhiều ngày, RNN dùng chính dự báo của mình làm đầu vào, nên sai số nhỏ ở ngày 1 bị mang theo và lớn dần. Trôi lệch ở tầm xa là triệu chứng điển hình."
+    }
+  },
+  {
+    "id": "ch05-08",
+    "lab": "ch05.rnn",
+    "answer": 3,
+    "en": {
+      "q": "A plain RNN on long sequences fails to use information from many steps back, and training loss plateaus early. What change is most likely to help?",
+      "options": [
+        "Shuffle the time steps inside each sequence",
+        "Remove the hidden state and use only the current value",
+        "Use a smaller window so sequences are even shorter than the pattern",
+        "Switch to an LSTM, whose gates help keep information over long ranges"
+      ],
+      "explain": "Plain RNNs suffer from vanishing gradients over long sequences. LSTM gates control what to keep and forget, so they retain long-range information much better."
+    },
+    "vi": {
+      "q": "Một RNN thường trên chuỗi dài không tận dụng được thông tin từ nhiều bước trước, và hàm mất mát chững lại sớm. Thay đổi nào nhiều khả năng giúp được nhất?",
+      "options": [
+        "Xáo trộn các bước thời gian bên trong mỗi chuỗi",
+        "Bỏ trạng thái ẩn, chỉ dùng giá trị hiện tại",
+        "Dùng cửa sổ nhỏ hơn để chuỗi còn ngắn hơn cả khuôn mẫu",
+        "Chuyển sang LSTM, với các cổng giúp giữ thông tin qua khoảng dài"
+      ],
+      "explain": "RNN thường bị gradient biến mất trên chuỗi dài. Các cổng của LSTM điều khiển việc giữ và quên, nên giữ thông tin xa tốt hơn nhiều."
+    }
+  },
+  {
+    "id": "ch05-09",
+    "lab": "ch05.intervals",
+    "answer": 0,
+    "en": {
+      "q": "You build a 95% forecast interval as ±2σ using errors measured on the training data. On new data, only about 70% of real values fall inside. What is the cause?",
+      "options": [
+        "Training errors are smaller than real errors, so the interval is too narrow",
+        "The interval should use ±1σ instead",
+        "The model is underfitting the training data",
+        "95% intervals always cover only 70% in practice"
+      ],
+      "explain": "Errors on data the model has learned are optimistic. Estimating σ from held-out (validation) errors gives an interval whose coverage matches the target."
+    },
+    "vi": {
+      "q": "Bạn dựng khoảng dự báo 95% là ±2σ, với σ lấy từ sai số trên dữ liệu huấn luyện. Trên dữ liệu mới chỉ khoảng 70% giá trị thật nằm trong khoảng. Nguyên nhân là gì?",
+      "options": [
+        "Sai số trên dữ liệu huấn luyện nhỏ hơn sai số thực tế nên khoảng quá hẹp",
+        "Khoảng phải dùng ±1σ mới đúng",
+        "Mô hình đang chưa khớp dữ liệu huấn luyện",
+        "Khoảng 95% trong thực tế luôn chỉ phủ 70%"
+      ],
+      "explain": "Sai số trên dữ liệu mô hình đã học luôn lạc quan. Ước lượng σ từ sai số trên tập kiểm định sẽ cho khoảng có độ phủ khớp với mục tiêu."
+    }
+  },
+  {
+    "id": "ch05-10",
+    "lab": "ch05.intervals",
+    "answer": 1,
+    "en": {
+      "q": "Your forecast interval uses the same width ±k·σ for day 1 and day 30 ahead. What is likely wrong with day-30 coverage?",
+      "options": [
+        "It will be too high, because errors shrink over time",
+        "It will be too low, because uncertainty grows the further ahead you forecast",
+        "It will be identical, since σ does not depend on the horizon",
+        "It cannot be measured for multi-day forecasts"
+      ],
+      "explain": "Forecast errors usually grow with the horizon, especially when predictions feed into later ones. A constant width is too narrow far ahead, so the interval should widen with the horizon."
+    },
+    "vi": {
+      "q": "Khoảng dự báo của bạn dùng cùng độ rộng ±k·σ cho ngày thứ 1 và ngày thứ 30. Độ phủ ở ngày thứ 30 nhiều khả năng sai thế nào?",
+      "options": [
+        "Sẽ quá cao, vì sai số giảm dần theo thời gian",
+        "Sẽ quá thấp, vì độ bất định tăng khi dự báo càng xa",
+        "Sẽ y hệt, vì σ không phụ thuộc tầm dự báo",
+        "Không thể đo được với dự báo nhiều ngày"
+      ],
+      "explain": "Sai số dự báo thường tăng theo tầm xa, nhất là khi dự báo trước được dùng cho dự báo sau. Độ rộng cố định sẽ quá hẹp ở xa, nên khoảng cần nới rộng theo tầm dự báo."
+    }
+  },
+  {
+    "id": "ch05-11",
+    "lab": "ch05.intervals",
+    "answer": 2,
+    "en": {
+      "q": "Two models have the same mean error. Model A's 90% intervals cover 90% of test values; model B's cover 99% but are three times wider. Which is more useful to a store manager?",
+      "options": [
+        "Model B, because higher coverage is always better",
+        "Model B, because wider intervals mean a more accurate point forecast",
+        "Model A, because its intervals are calibrated and still narrow",
+        "Neither, because intervals are useless when mean error is equal"
+      ],
+      "explain": "A good interval hits its stated coverage while being as narrow as possible. B's intervals are over-wide, so they say little about what will actually happen."
+    },
+    "vi": {
+      "q": "Hai mô hình có sai số trung bình như nhau. Khoảng 90% của mô hình A phủ 90% giá trị kiểm tra; của mô hình B phủ 99% nhưng rộng gấp ba. Mô hình nào hữu ích hơn cho quản lý cửa hàng?",
+      "options": [
+        "Mô hình B, vì độ phủ càng cao càng tốt",
+        "Mô hình B, vì khoảng rộng hơn nghĩa là dự báo điểm chính xác hơn",
+        "Mô hình A, vì khoảng của nó đúng độ phủ mà vẫn hẹp",
+        "Không mô hình nào, vì khoảng vô dụng khi sai số trung bình bằng nhau"
+      ],
+      "explain": "Khoảng tốt đạt đúng độ phủ đã nêu trong khi hẹp nhất có thể. Khoảng của B rộng quá mức nên nói được rất ít về điều sẽ xảy ra."
+    }
+  },
+  {
+    "id": "ch05-12",
+    "lab": "ch05.baselines",
+    "answer": 3,
+    "en": {
+      "q": "A colleague's complex model beats a moving-average baseline but you never compared it to the naive forecast. Why should you still check the naive forecast?",
+      "options": [
+        "The naive forecast is always the best model",
+        "A moving average cannot be evaluated on a test set",
+        "The naive forecast removes seasonality from the data",
+        "It is the reference MASE is built on; a model can beat a weak baseline and still lose to naive"
+      ],
+      "explain": "Beating one baseline does not mean beating the simplest one. MASE uses the naive forecast as the yardstick, so it is the minimum bar every model should clear."
+    },
+    "vi": {
+      "q": "Mô hình phức tạp của đồng nghiệp thắng cách trung bình trượt, nhưng chưa ai so với dự báo ngây thơ. Vì sao vẫn nên kiểm tra dự báo ngây thơ?",
+      "options": [
+        "Dự báo ngây thơ luôn là mô hình tốt nhất",
+        "Trung bình trượt không thể đánh giá trên tập kiểm tra",
+        "Dự báo ngây thơ loại bỏ mùa vụ khỏi dữ liệu",
+        "Nó là mốc mà MASE dựa vào; mô hình có thể thắng một cách cơ sở yếu mà vẫn thua dự báo ngây thơ"
+      ],
+      "explain": "Thắng một cách cơ sở không có nghĩa là thắng cách đơn giản nhất. MASE lấy dự báo ngây thơ làm thước đo, nên đó là mức tối thiểu mọi mô hình phải vượt."
+    }
+  }
+]

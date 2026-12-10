@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch12-01",
+    "lab": "ch12.bandit",
+    "answer": 0,
+    "en": {
+      "q": "A purely greedy bandit agent (ε = 0) picks arm 2 on its first lucky pull and never tries the others, though arm 4 is actually best. What is the best fix?",
+      "options": [
+        "Add exploration, e.g. ε-greedy with ε = 0.1",
+        "Set ε = 0 permanently",
+        "Reduce the number of arms to 1",
+        "Reset the value estimates to zero every step"
+      ],
+      "explain": "Without exploration the agent locks onto an early lucky estimate; occasional random pulls let it discover better arms."
+    },
+    "vi": {
+      "q": "Một tác tử máy đánh bạc hoàn toàn tham lam (ε = 0) chọn tay cần 2 sau lần kéo may mắn đầu tiên và không bao giờ thử tay khác, dù tay cần 4 mới thực sự tốt nhất. Cách sửa tốt nhất là gì?",
+      "options": [
+        "Thêm khám phá, ví dụ ε-greedy với ε = 0,1",
+        "Giữ ε = 0 mãi mãi",
+        "Giảm số tay cần xuống 1",
+        "Đặt lại ước lượng giá trị về 0 ở mỗi bước"
+      ],
+      "explain": "Không khám phá thì tác tử bám vào ước lượng may mắn ban đầu; thỉnh thoảng kéo ngẫu nhiên giúp nó tìm ra tay cần tốt hơn."
+    }
+  },
+  {
+    "id": "ch12-02",
+    "lab": "ch12.bandit",
+    "answer": 2,
+    "en": {
+      "q": "With ε = 0.5 fixed forever, your bandit quickly finds the best arm, but its average reward stays well below the best arm's mean. Why?",
+      "options": [
+        "It has not found the best arm yet",
+        "The reward estimates diverge with high ε",
+        "Half of all pulls are still random, so it keeps wasting pulls on worse arms",
+        "ε only affects the first 10 pulls"
+      ],
+      "explain": "Exploration has a cost; once the best arm is known, a high fixed ε keeps paying it, so decaying ε or a smaller ε improves total reward."
+    },
+    "vi": {
+      "q": "Với ε = 0,5 cố định mãi, tác tử nhanh chóng tìm ra tay cần tốt nhất nhưng phần thưởng trung bình vẫn thấp hơn hẳn mức trung bình của tay cần đó. Vì sao?",
+      "options": [
+        "Nó chưa tìm ra tay cần tốt nhất",
+        "Ước lượng phần thưởng phân kỳ khi ε cao",
+        "Một nửa số lần kéo vẫn ngẫu nhiên, nên nó tiếp tục phí lượt vào các tay cần kém hơn",
+        "ε chỉ ảnh hưởng 10 lần kéo đầu"
+      ],
+      "explain": "Khám phá có cái giá; khi đã biết tay cần tốt nhất, ε cao cố định vẫn tiếp tục trả giá đó, nên giảm dần ε hoặc dùng ε nhỏ hơn sẽ tăng tổng phần thưởng."
+    }
+  },
+  {
+    "id": "ch12-03",
+    "lab": "ch12.bandit",
+    "answer": 1,
+    "en": {
+      "q": "You use UCB instead of ε-greedy. Which arm will UCB tend to try even if its current average reward is a bit lower?",
+      "options": [
+        "The arm pulled most often",
+        "An arm that has been pulled only a few times, because its uncertainty bonus is large",
+        "A random arm chosen uniformly",
+        "Never any arm other than the current best"
+      ],
+      "explain": "UCB adds a bonus that shrinks as an arm is pulled more, so rarely tried arms get explored on purpose rather than at random."
+    },
+    "vi": {
+      "q": "Bạn dùng UCB thay cho ε-greedy. UCB có xu hướng thử tay cần nào dù phần thưởng trung bình hiện tại của nó thấp hơn một chút?",
+      "options": [
+        "Tay cần được kéo nhiều nhất",
+        "Tay cần mới được kéo ít lần, vì phần thưởng thêm cho độ bất định của nó lớn",
+        "Một tay cần chọn ngẫu nhiên đều",
+        "Không bao giờ chọn tay cần nào khác tay tốt nhất hiện tại"
+      ],
+      "explain": "UCB cộng thêm một phần thưởng giảm dần khi tay cần được kéo nhiều, nên tay ít được thử sẽ được khám phá có chủ đích chứ không ngẫu nhiên."
+    }
+  },
+  {
+    "id": "ch12-04",
+    "lab": "ch12.gridworld",
+    "answer": 3,
+    "en": {
+      "q": "In a gridworld with a goal 20 steps away, your Q-learning agent with γ = 0.1 wanders and never values heading toward the goal. What is the likely cause?",
+      "options": [
+        "The learning rate is too small to ever update Q",
+        "γ should be negative for distant goals",
+        "ε-greedy cannot explore grids",
+        "The discount factor is too small, so a reward 20 steps away is worth almost nothing now"
+      ],
+      "explain": "With γ = 0.1, a reward 20 steps ahead is scaled by 0.1^20; a γ near 0.9–0.99 lets distant rewards matter."
+    },
+    "vi": {
+      "q": "Trên lưới có đích cách 20 bước, tác tử Q-learning với γ = 0,1 đi lang thang và không bao giờ thấy giá trị khi tiến về đích. Nguyên nhân khả dĩ là gì?",
+      "options": [
+        "Tốc độ học quá nhỏ nên Q không bao giờ cập nhật",
+        "γ phải âm với đích ở xa",
+        "ε-greedy không thể khám phá trên lưới",
+        "Hệ số chiết khấu quá nhỏ, nên phần thưởng cách 20 bước gần như không đáng gì ở hiện tại"
+      ],
+      "explain": "Với γ = 0,1, phần thưởng cách 20 bước bị nhân 0,1^20; γ khoảng 0,9–0,99 giúp phần thưởng xa có ý nghĩa."
+    }
+  },
+  {
+    "id": "ch12-05",
+    "lab": "ch12.gridworld",
+    "answer": 2,
+    "en": {
+      "q": "Your gridworld gives −1 per step and +10 at the goal, but the agent learns to walk into a −5 pit right next to the start. Why might that be rational?",
+      "options": [
+        "Q-learning always prefers negative rewards",
+        "The pit is treated as the goal by default",
+        "If the goal is far, ending early at −5 can beat many −1 steps plus +10",
+        "The agent cannot see negative rewards"
+      ],
+      "explain": "The agent maximizes total discounted return; when reaching the goal costs more than −5 in step penalties, the pit is the better deal, so the reward design needs fixing."
+    },
+    "vi": {
+      "q": "Lưới của bạn cho −1 mỗi bước và +10 ở đích, nhưng tác tử học cách bước vào hố −5 ngay cạnh điểm xuất phát. Vì sao điều đó có thể hợp lý?",
+      "options": [
+        "Q-learning luôn ưa phần thưởng âm",
+        "Mặc định hố được coi là đích",
+        "Nếu đích ở xa, kết thúc sớm với −5 có thể tốt hơn nhiều bước −1 cộng +10",
+        "Tác tử không thấy được phần thưởng âm"
+      ],
+      "explain": "Tác tử tối đa hoá tổng phần thưởng chiết khấu; khi chi phí các bước để tới đích lớn hơn −5, hố là lựa chọn lợi hơn, nên cần sửa thiết kế phần thưởng."
+    }
+  },
+  {
+    "id": "ch12-06",
+    "lab": "ch12.gridworld",
+    "answer": 0,
+    "en": {
+      "q": "In Q-learning, after taking action a in state s, receiving reward r and landing in s', what target is Q(s, a) moved toward?",
+      "options": [
+        "r + γ · max over a' of Q(s', a')",
+        "r only",
+        "The average of Q over all states",
+        "Q(s', a) for the same action a"
+      ],
+      "explain": "Q-learning bootstraps from the best estimated action in the next state, which makes it off-policy."
+    },
+    "vi": {
+      "q": "Trong Q-learning, sau khi thực hiện hành động a ở trạng thái s, nhận phần thưởng r và tới s', Q(s, a) được kéo về mục tiêu nào?",
+      "options": [
+        "r + γ · max theo a' của Q(s', a')",
+        "Chỉ r",
+        "Trung bình Q trên mọi trạng thái",
+        "Q(s', a) với cùng hành động a"
+      ],
+      "explain": "Q-learning ước lượng từ hành động tốt nhất ở trạng thái tiếp theo, điều này làm nó là phương pháp off-policy."
+    }
+  },
+  {
+    "id": "ch12-07",
+    "lab": "ch12.gridworld",
+    "answer": 3,
+    "en": {
+      "q": "Your Q-table stops changing and the agent always follows a long detour, never finding a shorter path that exists. What is the best next step?",
+      "options": [
+        "Set ε to 0 to commit to the current path",
+        "Lower γ to 0",
+        "Remove the step penalty",
+        "Increase exploration (raise or slow the decay of ε) so it tries unvisited actions"
+      ],
+      "explain": "Q-learning can only learn values of actions it actually tries; too little exploration leaves the shorter route unseen."
+    },
+    "vi": {
+      "q": "Bảng Q ngừng thay đổi và tác tử luôn đi đường vòng dài, không bao giờ tìm ra đường ngắn hơn đang tồn tại. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Đặt ε = 0 để bám đường hiện tại",
+        "Giảm γ về 0",
+        "Bỏ phạt mỗi bước",
+        "Tăng khám phá (tăng ε hoặc giảm ε chậm hơn) để nó thử các hành động chưa đi"
+      ],
+      "explain": "Q-learning chỉ học được giá trị của những hành động nó thực sự thử; khám phá quá ít khiến đường ngắn hơn không bao giờ được thấy."
+    }
+  },
+  {
+    "id": "ch12-08",
+    "lab": "ch12.cartpole",
+    "answer": 1,
+    "en": {
+      "q": "Your REINFORCE agent on CartPole improves, but its episode lengths jump wildly between 20 and 200 from one update to the next. What helps most?",
+      "options": [
+        "Remove the discount factor entirely",
+        "Subtract a baseline (e.g. average return) from returns to reduce gradient variance",
+        "Use a larger learning rate",
+        "Train on a single episode per update with no averaging"
+      ],
+      "explain": "REINFORCE gradients are very noisy; a baseline keeps them unbiased while lowering variance, giving steadier learning."
+    },
+    "vi": {
+      "q": "Tác tử REINFORCE trên CartPole có tiến bộ nhưng độ dài lượt chơi nhảy lung tung từ 20 đến 200 giữa các lần cập nhật. Cách nào giúp nhiều nhất?",
+      "options": [
+        "Bỏ hẳn hệ số chiết khấu",
+        "Trừ một đường cơ sở (ví dụ lợi nhuận trung bình) khỏi lợi nhuận để giảm phương sai gradient",
+        "Dùng tốc độ học lớn hơn",
+        "Mỗi lần cập nhật chỉ dùng một lượt chơi, không lấy trung bình"
+      ],
+      "explain": "Gradient của REINFORCE rất nhiễu; đường cơ sở giữ chúng không chệch nhưng giảm phương sai, giúp học ổn định hơn."
+    }
+  },
+  {
+    "id": "ch12-09",
+    "lab": "ch12.cartpole",
+    "answer": 0,
+    "en": {
+      "q": "Why does CartPole suit a policy-gradient method better than a plain Q-table?",
+      "options": [
+        "Its state is continuous (positions, velocities, angle), so a table cannot list every state, while a policy network generalizes",
+        "CartPole has no rewards",
+        "Policy gradients need fewer environment steps in every task",
+        "Q-learning only works with two actions"
+      ],
+      "explain": "A Q-table needs a row per discrete state; CartPole's continuous state calls for function approximation such as a neural policy."
+    },
+    "vi": {
+      "q": "Vì sao CartPole phù hợp với phương pháp gradient chính sách hơn bảng Q đơn thuần?",
+      "options": [
+        "Trạng thái của nó liên tục (vị trí, vận tốc, góc), nên bảng không liệt kê được mọi trạng thái, còn mạng chính sách thì khái quát được",
+        "CartPole không có phần thưởng",
+        "Gradient chính sách luôn cần ít bước môi trường hơn ở mọi bài toán",
+        "Q-learning chỉ dùng được với hai hành động"
+      ],
+      "explain": "Bảng Q cần một hàng cho mỗi trạng thái rời rạc; trạng thái liên tục của CartPole cần xấp xỉ hàm như mạng chính sách."
+    }
+  },
+  {
+    "id": "ch12-10",
+    "lab": "ch12.cartpole",
+    "answer": 2,
+    "en": {
+      "q": "After a good start, your CartPole policy suddenly collapses: average episode length drops from 180 to 15 after one update. What is the most likely cause?",
+      "options": [
+        "The discount factor is too close to 1",
+        "The baseline removed all the signal",
+        "The learning rate is too high, so one large update pushed the policy into a bad region",
+        "The environment changed its physics"
+      ],
+      "explain": "Policy-gradient updates change the data the agent will collect next; a too-large step can wreck a good policy, so smaller steps or clipped updates help."
+    },
+    "vi": {
+      "q": "Sau khởi đầu tốt, chính sách CartPole đột ngột sụp: độ dài lượt chơi trung bình rơi từ 180 xuống 15 sau một lần cập nhật. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Hệ số chiết khấu quá gần 1",
+        "Đường cơ sở đã xoá hết tín hiệu",
+        "Tốc độ học quá cao, nên một lần cập nhật lớn đẩy chính sách vào vùng tệ",
+        "Môi trường thay đổi định luật vật lý"
+      ],
+      "explain": "Cập nhật gradient chính sách làm thay đổi dữ liệu tác tử thu thập tiếp theo; bước quá lớn có thể phá một chính sách tốt, nên bước nhỏ hơn hoặc cập nhật có cắt giúp ích."
+    }
+  },
+  {
+    "id": "ch12-11",
+    "lab": "ch12.cartpole",
+    "answer": 1,
+    "en": {
+      "q": "In REINFORCE, an action taken early in a 200-step CartPole episode and one taken at the last step get the same weight because you multiplied every log-probability by the total episode return. What is the better choice?",
+      "options": [
+        "Weight every action by the first reward only",
+        "Weight each action by the return from that step onward (reward-to-go)",
+        "Ignore returns and maximize log-probabilities",
+        "Weight each action by the reward of the previous step"
+      ],
+      "explain": "An action cannot affect rewards that came before it; using reward-to-go removes that noise and lowers variance."
+    },
+    "vi": {
+      "q": "Trong REINFORCE, một hành động đầu lượt CartPole 200 bước và một hành động ở bước cuối nhận cùng trọng số vì bạn nhân mọi log xác suất với tổng lợi nhuận của cả lượt. Lựa chọn nào tốt hơn?",
+      "options": [
+        "Nhân mọi hành động với phần thưởng đầu tiên",
+        "Nhân mỗi hành động với lợi nhuận tính từ bước đó trở đi (reward-to-go)",
+        "Bỏ qua lợi nhuận và tối đa hoá log xác suất",
+        "Nhân mỗi hành động với phần thưởng của bước trước đó"
+      ],
+      "explain": "Một hành động không thể ảnh hưởng phần thưởng đến trước nó; dùng reward-to-go loại bỏ nhiễu đó và giảm phương sai."
+    }
+  },
+  {
+    "id": "ch12-12",
+    "lab": "ch12.bandit",
+    "answer": 3,
+    "en": {
+      "q": "Arm rewards in your bandit slowly drift over time, and the agent using a sample average keeps favouring an arm that used to be best. What is the best fix?",
+      "options": [
+        "Use a sample average over all history",
+        "Set ε to 0",
+        "Pull each arm exactly once and stop learning",
+        "Use a constant step size so recent rewards count more than old ones"
+      ],
+      "explain": "A sample average weights all past rewards equally and adapts ever more slowly; a constant step size tracks a changing (non-stationary) problem."
+    },
+    "vi": {
+      "q": "Phần thưởng các tay cần trôi dần theo thời gian, và tác tử dùng trung bình mẫu vẫn ưu tiên tay cần từng là tốt nhất. Cách sửa tốt nhất là gì?",
+      "options": [
+        "Dùng trung bình mẫu trên toàn bộ lịch sử",
+        "Đặt ε = 0",
+        "Kéo mỗi tay cần đúng một lần rồi ngừng học",
+        "Dùng bước cập nhật cố định để phần thưởng gần đây được tính nhiều hơn phần thưởng cũ"
+      ],
+      "explain": "Trung bình mẫu coi mọi phần thưởng cũ như nhau và thích nghi ngày càng chậm; bước cập nhật cố định theo kịp bài toán thay đổi theo thời gian."
+    }
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch09-01",
+    "lab": "ch09.tokenization",
+    "answer": 0,
+    "en": {
+      "q": "You tokenize a medical text with a BPE vocabulary trained only on news articles and see words like \"pneumothorax\" split into 7 tiny pieces. What is the most likely cause?",
+      "options": [
+        "Rare domain words never got merged because the BPE merges were learned from news text where they almost never appear",
+        "BPE always splits words longer than 10 characters into single letters",
+        "The tokenizer is lowercasing the text, which breaks merges",
+        "The vocabulary is too large, so merges collide"
+      ],
+      "explain": "BPE merges the pairs that were frequent in its training corpus; words absent from news text keep falling back to small pieces."
+    },
+    "vi": {
+      "q": "Bạn tách token một văn bản y khoa bằng bảng token BPE chỉ được huấn luyện trên báo chí và thấy từ \"pneumothorax\" bị cắt thành 7 mảnh rất nhỏ. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Các từ hiếm của lĩnh vực y khoa chưa bao giờ được ghép vì BPE học các phép ghép từ báo chí, nơi những từ này gần như không xuất hiện",
+        "BPE luôn cắt từ dài hơn 10 ký tự thành từng chữ cái",
+        "Bộ tách token đang chuyển chữ thường nên làm hỏng phép ghép",
+        "Bảng token quá lớn nên các phép ghép bị trùng nhau"
+      ],
+      "explain": "BPE ghép các cặp xuất hiện nhiều trong kho văn bản huấn luyện; từ không có trong báo chí sẽ phải chia thành các mảnh nhỏ."
+    }
+  },
+  {
+    "id": "ch09-02",
+    "lab": "ch09.tokenization",
+    "answer": 2,
+    "en": {
+      "q": "A Vietnamese prompt uses about 3 times as many tokens as its English translation with the same tokenizer. What explains this?",
+      "options": [
+        "Vietnamese sentences contain more words of meaning",
+        "Tokenizers count diacritics as separate words by design",
+        "The tokenizer's merges were learned mostly from English, so Vietnamese syllables with diacritics break into more pieces",
+        "The model reads Vietnamese right to left"
+      ],
+      "explain": "Token counts depend on how well the training corpus of the tokenizer covered a language; under-represented scripts get fewer merges and longer sequences."
+    },
+    "vi": {
+      "q": "Một prompt tiếng Việt tốn khoảng gấp 3 lần số token so với bản dịch tiếng Anh khi dùng cùng bộ tách token. Điều gì giải thích hiện tượng này?",
+      "options": [
+        "Câu tiếng Việt chứa nhiều ý nghĩa hơn",
+        "Bộ tách token được thiết kế để coi dấu là một từ riêng",
+        "Các phép ghép của bộ tách token được học chủ yếu từ tiếng Anh, nên âm tiết tiếng Việt có dấu bị cắt thành nhiều mảnh hơn",
+        "Mô hình đọc tiếng Việt từ phải sang trái"
+      ],
+      "explain": "Số token phụ thuộc vào việc kho văn bản huấn luyện bộ tách token có nhiều ngôn ngữ đó không; ngôn ngữ ít dữ liệu có ít phép ghép và chuỗi dài hơn."
+    }
+  },
+  {
+    "id": "ch09-03",
+    "lab": "ch09.tfidf",
+    "answer": 1,
+    "en": {
+      "q": "In a TF-IDF search over support tickets, the word \"the\" gets a weight close to 0 in every document. Why?",
+      "options": [
+        "Its term frequency is too low",
+        "It appears in almost every document, so its inverse document frequency is near zero",
+        "TF-IDF ignores words shorter than four letters",
+        "Cosine similarity cancels out common words after weighting"
+      ],
+      "explain": "IDF is the log of total documents over documents containing the word; a word in nearly all documents gets log(≈1) ≈ 0."
+    },
+    "vi": {
+      "q": "Khi tìm kiếm phiếu hỗ trợ bằng TF-IDF, từ \"the\" có trọng số gần 0 ở mọi văn bản. Vì sao?",
+      "options": [
+        "Tần suất từ của nó quá thấp",
+        "Từ này xuất hiện ở gần như mọi văn bản nên tần suất nghịch đảo văn bản của nó gần bằng 0",
+        "TF-IDF bỏ qua các từ ngắn hơn bốn chữ cái",
+        "Độ tương đồng cosine triệt tiêu các từ phổ biến sau khi đánh trọng số"
+      ],
+      "explain": "IDF là log của tổng số văn bản chia cho số văn bản chứa từ; từ có trong gần như mọi văn bản nhận log(≈1) ≈ 0."
+    }
+  },
+  {
+    "id": "ch09-04",
+    "lab": "ch09.tfidf",
+    "answer": 3,
+    "en": {
+      "q": "Your bag-of-words spam filter marks \"not good at all\" and \"good, not bad at all\" as nearly identical. What is the core limitation?",
+      "options": [
+        "The vocabulary is too small to contain \"not\"",
+        "TF-IDF weights negative words as zero",
+        "The documents are too short for cosine similarity",
+        "Bag-of-words throws away word order, so different arrangements of the same words look the same"
+      ],
+      "explain": "A bag-of-words vector only counts words; it cannot tell which word a negation applies to."
+    },
+    "vi": {
+      "q": "Bộ lọc thư rác dùng túi từ của bạn coi \"not good at all\" và \"good, not bad at all\" gần như giống hệt nhau. Hạn chế cốt lõi là gì?",
+      "options": [
+        "Bảng từ vựng quá nhỏ nên không chứa \"not\"",
+        "TF-IDF gán trọng số 0 cho các từ phủ định",
+        "Văn bản quá ngắn để dùng độ tương đồng cosine",
+        "Túi từ bỏ đi thứ tự từ, nên cùng các từ sắp xếp khác nhau trông giống nhau"
+      ],
+      "explain": "Vector túi từ chỉ đếm từ; nó không biết từ phủ định áp dụng cho từ nào."
+    }
+  },
+  {
+    "id": "ch09-05",
+    "lab": "ch09.word-embeddings",
+    "answer": 2,
+    "en": {
+      "q": "You compute king − man + woman with trained word vectors and the nearest neighbour is \"king\" itself. What is the most likely fix?",
+      "options": [
+        "Retrain the embeddings with a larger learning rate",
+        "Use Euclidean distance instead of cosine similarity",
+        "Exclude the input words from the nearest-neighbour search",
+        "Normalize by subtracting the mean of all vectors from the answer only"
+      ],
+      "explain": "The result vector usually stays close to the query words, so analogy evaluation excludes them; the next nearest word is then typically \"queen\"."
+    },
+    "vi": {
+      "q": "Bạn tính king − man + woman với các vector từ đã huấn luyện và láng giềng gần nhất lại chính là \"king\". Cách sửa hợp lý nhất là gì?",
+      "options": [
+        "Huấn luyện lại embedding với tốc độ học lớn hơn",
+        "Dùng khoảng cách Euclid thay cho độ tương đồng cosine",
+        "Loại các từ đầu vào khỏi việc tìm láng giềng gần nhất",
+        "Chỉ trừ vector trung bình khỏi kết quả"
+      ],
+      "explain": "Vector kết quả thường vẫn gần các từ trong câu hỏi, nên khi đánh giá phép loại suy người ta loại chúng ra; khi đó từ gần nhất thường là \"queen\"."
+    }
+  },
+  {
+    "id": "ch09-06",
+    "lab": "ch09.word-embeddings",
+    "answer": 0,
+    "en": {
+      "q": "Your embeddings place \"hot\" and \"cold\" very close together (cosine 0.8). Why does this happen?",
+      "options": [
+        "Antonyms appear in very similar contexts, and embeddings are learned from context",
+        "The training diverged and all vectors collapsed",
+        "Cosine similarity cannot be above 0.5 for unrelated words",
+        "The vectors were not normalized to length 1"
+      ],
+      "explain": "Distributional embeddings put words that share contexts close together; \"hot\" and \"cold\" fill the same slots in sentences, so they end up similar."
+    },
+    "vi": {
+      "q": "Embedding của bạn đặt \"hot\" và \"cold\" rất gần nhau (cosine 0,8). Vì sao?",
+      "options": [
+        "Từ trái nghĩa xuất hiện trong ngữ cảnh rất giống nhau, mà embedding được học từ ngữ cảnh",
+        "Huấn luyện bị phân kỳ và mọi vector sụp về một điểm",
+        "Độ tương đồng cosine không thể vượt 0,5 với các từ không liên quan",
+        "Các vector chưa được chuẩn hoá về độ dài 1"
+      ],
+      "explain": "Embedding theo phân phối đặt các từ có chung ngữ cảnh gần nhau; \"hot\" và \"cold\" đứng ở cùng vị trí trong câu nên trở nên giống nhau."
+    }
+  },
+  {
+    "id": "ch09-07",
+    "lab": "ch09.text-rnn",
+    "answer": 3,
+    "en": {
+      "q": "Your character-level model generates text that repeats \"the the the the\" forever at temperature 0.1. What is the best next step?",
+      "options": [
+        "Lower the temperature to 0",
+        "Shrink the hidden state size",
+        "Train for fewer epochs",
+        "Raise the sampling temperature so less likely characters get picked sometimes"
+      ],
+      "explain": "Near-greedy sampling keeps choosing the single most likely continuation and falls into loops; a higher temperature adds variety."
+    },
+    "vi": {
+      "q": "Mô hình theo ký tự của bạn sinh văn bản lặp mãi \"the the the the\" ở nhiệt độ 0,1. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Giảm nhiệt độ về 0",
+        "Thu nhỏ trạng thái ẩn",
+        "Huấn luyện ít epoch hơn",
+        "Tăng nhiệt độ lấy mẫu để thỉnh thoảng chọn các ký tự ít khả năng hơn"
+      ],
+      "explain": "Lấy mẫu gần như tham lam luôn chọn phần tiếp theo khả năng nhất và rơi vào vòng lặp; nhiệt độ cao hơn thêm sự đa dạng."
+    }
+  },
+  {
+    "id": "ch09-08",
+    "lab": "ch09.text-rnn",
+    "answer": 1,
+    "en": {
+      "q": "Two character models report 4.6 and 2.1 bits per character on the same held-out text. Which statement is correct?",
+      "options": [
+        "The 4.6 model is better because it stores more information per character",
+        "The 2.1 model predicts the next character better, because fewer bits per character means less surprise",
+        "They cannot be compared without perplexity",
+        "The 2.1 model must be overfitting"
+      ],
+      "explain": "Bits per character is the average cross-entropy in base 2 on unseen text; lower means the model assigns higher probability to the real next character."
+    },
+    "vi": {
+      "q": "Hai mô hình theo ký tự đạt 4,6 và 2,1 bit mỗi ký tự trên cùng văn bản kiểm tra. Phát biểu nào đúng?",
+      "options": [
+        "Mô hình 4,6 tốt hơn vì lưu nhiều thông tin hơn cho mỗi ký tự",
+        "Mô hình 2,1 đoán ký tự tiếp theo tốt hơn, vì ít bit mỗi ký tự hơn nghĩa là ít bất ngờ hơn",
+        "Không thể so sánh nếu không có perplexity",
+        "Mô hình 2,1 chắc chắn đang quá khớp"
+      ],
+      "explain": "Số bit mỗi ký tự là cross-entropy trung bình cơ số 2 trên văn bản chưa thấy; càng thấp thì mô hình càng gán xác suất cao cho ký tự thật."
+    }
+  },
+  {
+    "id": "ch09-09",
+    "lab": "ch09.text-rnn",
+    "answer": 0,
+    "en": {
+      "q": "An n-gram model with n = 8 trained on a small book outputs long passages copied word for word from the book. What is happening?",
+      "options": [
+        "Most 8-character contexts appeared only once, so the model just replays what followed them in training",
+        "n is too small to capture style",
+        "The temperature is too high",
+        "The model has a vanishing gradient"
+      ],
+      "explain": "With long contexts and little data, each context has a single continuation, so the n-gram model memorizes instead of generalizing."
+    },
+    "vi": {
+      "q": "Một mô hình n-gram với n = 8 huấn luyện trên một cuốn sách nhỏ sinh ra những đoạn dài chép y nguyên từ sách. Chuyện gì đang xảy ra?",
+      "options": [
+        "Hầu hết ngữ cảnh 8 ký tự chỉ xuất hiện một lần, nên mô hình chỉ lặp lại đúng những gì theo sau chúng khi huấn luyện",
+        "n quá nhỏ để nắm được văn phong",
+        "Nhiệt độ quá cao",
+        "Mô hình bị gradient biến mất"
+      ],
+      "explain": "Với ngữ cảnh dài và ít dữ liệu, mỗi ngữ cảnh chỉ có một phần tiếp theo, nên mô hình n-gram ghi nhớ thay vì khái quát."
+    }
+  },
+  {
+    "id": "ch09-10",
+    "lab": "ch09.sentiment",
+    "answer": 2,
+    "en": {
+      "q": "Your small sentiment Transformer trained from scratch on 500 reviews reaches 99% train accuracy but 62% test accuracy. What is the best next step?",
+      "options": [
+        "Train for more epochs",
+        "Add more Transformer layers",
+        "Start from a pretrained encoder and fine-tune it on the reviews",
+        "Remove the validation set to train on more data"
+      ],
+      "explain": "500 examples are too few to learn language from scratch; a pretrained model already knows word meaning and only needs to learn the sentiment head."
+    },
+    "vi": {
+      "q": "Transformer nhỏ phân tích cảm xúc của bạn, huấn luyện từ đầu trên 500 đánh giá, đạt 99% trên tập huấn luyện nhưng chỉ 62% trên tập kiểm tra. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Huấn luyện thêm nhiều epoch",
+        "Thêm nhiều lớp Transformer",
+        "Bắt đầu từ một bộ mã hoá đã tiền huấn luyện rồi fine-tune trên các đánh giá",
+        "Bỏ tập kiểm định để có thêm dữ liệu huấn luyện"
+      ],
+      "explain": "500 mẫu quá ít để học ngôn ngữ từ đầu; mô hình đã tiền huấn luyện đã hiểu nghĩa từ và chỉ cần học phần phân loại cảm xúc."
+    }
+  },
+  {
+    "id": "ch09-11",
+    "lab": "ch09.sentiment",
+    "answer": 1,
+    "en": {
+      "q": "A sentiment model labels \"The battery is not bad at all\" as negative. Which model would most likely get it right?",
+      "options": [
+        "A bag-of-words logistic regression with more stop words removed",
+        "A Transformer whose attention can link \"not\" with \"bad\"",
+        "The same model with a higher decision threshold",
+        "A TF-IDF model that drops the word \"not\" as a stop word"
+      ],
+      "explain": "Attention mixes context into each token's representation, so the model can learn that \"not\" flips the meaning of \"bad\"."
+    },
+    "vi": {
+      "q": "Một mô hình cảm xúc gán nhãn tiêu cực cho \"The battery is not bad at all\". Mô hình nào nhiều khả năng đoán đúng nhất?",
+      "options": [
+        "Hồi quy logistic túi từ, bỏ thêm nhiều từ dừng",
+        "Một Transformer mà attention có thể liên kết \"not\" với \"bad\"",
+        "Chính mô hình đó với ngưỡng quyết định cao hơn",
+        "Một mô hình TF-IDF coi \"not\" là từ dừng và bỏ đi"
+      ],
+      "explain": "Attention trộn ngữ cảnh vào biểu diễn của từng token, nên mô hình học được rằng \"not\" đảo nghĩa của \"bad\"."
+    }
+  },
+  {
+    "id": "ch09-12",
+    "lab": "ch09.tfidf",
+    "answer": 3,
+    "en": {
+      "q": "You use Naive Bayes for spam and an email containing a word never seen in training gets probability 0 for both classes. What fixes this?",
+      "options": [
+        "Remove all stop words",
+        "Switch from TF-IDF to raw counts",
+        "Raise the decision threshold",
+        "Add Laplace (add-one) smoothing to the word counts"
+      ],
+      "explain": "Without smoothing, an unseen word has zero probability and the product of probabilities becomes zero; add-one smoothing keeps every word slightly possible."
+    },
+    "vi": {
+      "q": "Bạn dùng Naive Bayes lọc thư rác và một email chứa từ chưa từng gặp khi huấn luyện nhận xác suất 0 cho cả hai lớp. Cách nào khắc phục?",
+      "options": [
+        "Bỏ hết từ dừng",
+        "Chuyển từ TF-IDF sang số đếm thô",
+        "Tăng ngưỡng quyết định",
+        "Thêm làm trơn Laplace (cộng một) vào số đếm từ"
+      ],
+      "explain": "Không làm trơn thì từ chưa gặp có xác suất 0 và tích các xác suất bằng 0; cộng một giúp mọi từ đều có xác suất nhỏ khác 0."
+    }
+  }
+]

@@ -16,6 +16,7 @@ export function SiteHeader() {
     { href: `/${locale}/play/nn/`, label: t('playground'), match: '/play' },
     { href: `/${locale}/data/`, label: t('data'), match: '/data' },
     { href: `/${locale}/experiments/`, label: t('experiments'), match: '/experiments' },
+    { href: `/${locale}/review/`, label: t('review'), match: '/review' },
     { href: `/${locale}/glossary/`, label: t('glossary'), match: '/glossary' },
   ];
   return (

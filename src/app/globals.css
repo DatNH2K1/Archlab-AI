@@ -73,7 +73,6 @@ body {
   background: var(--color-canvas);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease;
 }
 
 input[type="range"] {

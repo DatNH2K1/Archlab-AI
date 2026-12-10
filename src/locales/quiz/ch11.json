@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch11-01",
+    "lab": "ch11.autoencoder",
+    "answer": 0,
+    "en": {
+      "q": "Your autoencoder with a 2-dimensional bottleneck reconstructs digits as blurry blobs. What is the most direct way to sharpen reconstructions?",
+      "options": [
+        "Increase the size of the latent code",
+        "Remove the decoder",
+        "Add more noise to the inputs",
+        "Shrink the latent code to 1 dimension"
+      ],
+      "explain": "A tiny bottleneck forces heavy compression; a larger latent code keeps more detail at the cost of less compression."
+    },
+    "vi": {
+      "q": "Autoencoder của bạn với nút thắt 2 chiều tái tạo chữ số thành những vệt mờ. Cách trực tiếp nhất để tái tạo nét hơn là gì?",
+      "options": [
+        "Tăng kích thước mã ẩn",
+        "Bỏ bộ giải mã",
+        "Thêm nhiễu vào đầu vào",
+        "Giảm mã ẩn xuống 1 chiều"
+      ],
+      "explain": "Nút thắt quá nhỏ ép nén rất mạnh; mã ẩn lớn hơn giữ nhiều chi tiết hơn với cái giá là nén ít hơn."
+    }
+  },
+  {
+    "id": "ch11-02",
+    "lab": "ch11.autoencoder",
+    "answer": 2,
+    "en": {
+      "q": "You use an autoencoder trained only on normal sensor readings to detect faults. A faulty reading comes in. What do you expect?",
+      "options": [
+        "A reconstruction error of exactly zero",
+        "A lower error than normal readings",
+        "A high reconstruction error, because the model never learned to rebuild that pattern",
+        "The same error as any normal reading"
+      ],
+      "explain": "An autoencoder rebuilds well only what resembles its training data, so unusual inputs give large errors that flag anomalies."
+    },
+    "vi": {
+      "q": "Bạn dùng autoencoder chỉ huấn luyện trên số đo cảm biến bình thường để phát hiện lỗi. Một số đo lỗi xuất hiện. Bạn kỳ vọng điều gì?",
+      "options": [
+        "Sai số tái tạo đúng bằng 0",
+        "Sai số thấp hơn số đo bình thường",
+        "Sai số tái tạo cao, vì mô hình chưa từng học cách dựng lại mẫu đó",
+        "Sai số giống mọi số đo bình thường"
+      ],
+      "explain": "Autoencoder chỉ dựng lại tốt những gì giống dữ liệu huấn luyện, nên đầu vào bất thường cho sai số lớn và bị đánh dấu."
+    }
+  },
+  {
+    "id": "ch11-03",
+    "lab": "ch11.autoencoder",
+    "answer": 1,
+    "en": {
+      "q": "You sample random points in the latent space of a plain autoencoder and decode them; most outputs look like garbage. Why?",
+      "options": [
+        "The decoder weights were not saved",
+        "A plain autoencoder does not organize its latent space, so random points fall in regions it never used",
+        "Random points are always decoded as noise by design",
+        "The encoder is too large"
+      ],
+      "explain": "Without a prior on the latent space, codes cluster in scattered regions; a VAE adds a KL term to make the space smooth and samplable."
+    },
+    "vi": {
+      "q": "Bạn lấy ngẫu nhiên các điểm trong không gian ẩn của một autoencoder thường rồi giải mã; phần lớn kết quả trông vô nghĩa. Vì sao?",
+      "options": [
+        "Trọng số bộ giải mã chưa được lưu",
+        "Autoencoder thường không sắp xếp không gian ẩn, nên điểm ngẫu nhiên rơi vào vùng nó chưa từng dùng",
+        "Theo thiết kế, điểm ngẫu nhiên luôn được giải mã thành nhiễu",
+        "Bộ mã hoá quá lớn"
+      ],
+      "explain": "Không có phân phối tiên nghiệm cho không gian ẩn, các mã tụ ở những vùng rời rạc; VAE thêm số hạng KL để không gian liền mạch và lấy mẫu được."
+    }
+  },
+  {
+    "id": "ch11-04",
+    "lab": "ch11.vae",
+    "answer": 3,
+    "en": {
+      "q": "You increase the KL weight β in a VAE from 1 to 20. Samples become smoother but reconstructions get very blurry. Why?",
+      "options": [
+        "The reconstruction loss is now weighted 20×",
+        "β only affects sampling, not training",
+        "The decoder becomes deterministic",
+        "The KL term now dominates, pushing codes toward the prior and discarding detail"
+      ],
+      "explain": "The VAE loss trades reconstruction against KL; a large β favours a tidy latent space over faithful reconstructions."
+    },
+    "vi": {
+      "q": "Bạn tăng trọng số KL β của VAE từ 1 lên 20. Mẫu sinh mượt hơn nhưng ảnh tái tạo rất mờ. Vì sao?",
+      "options": [
+        "Loss tái tạo giờ được nhân 20 lần",
+        "β chỉ ảnh hưởng khi lấy mẫu, không ảnh hưởng huấn luyện",
+        "Bộ giải mã trở nên tất định",
+        "Số hạng KL giờ chiếm ưu thế, đẩy các mã về phân phối tiên nghiệm và bỏ đi chi tiết"
+      ],
+      "explain": "Loss của VAE cân bằng giữa tái tạo và KL; β lớn ưu tiên không gian ẩn gọn gàng hơn là tái tạo chính xác."
+    }
+  },
+  {
+    "id": "ch11-05",
+    "lab": "ch11.vae",
+    "answer": 2,
+    "en": {
+      "q": "A VAE implementation samples z directly from N(μ, σ²) with a random call, and the encoder's gradients are always zero. What fixes it?",
+      "options": [
+        "Set σ to zero",
+        "Remove the KL term",
+        "The reparameterization trick: z = μ + σ·ε with ε drawn from N(0, 1)",
+        "Use a larger batch size"
+      ],
+      "explain": "Sampling is not differentiable with respect to μ and σ; writing z as a deterministic function of them plus external noise lets gradients flow."
+    },
+    "vi": {
+      "q": "Một bản cài đặt VAE lấy z trực tiếp từ N(μ, σ²) bằng một lệnh ngẫu nhiên, và gradient của bộ mã hoá luôn bằng 0. Cách nào khắc phục?",
+      "options": [
+        "Đặt σ bằng 0",
+        "Bỏ số hạng KL",
+        "Thủ thuật tái tham số hoá: z = μ + σ·ε với ε lấy từ N(0, 1)",
+        "Dùng kích thước batch lớn hơn"
+      ],
+      "explain": "Phép lấy mẫu không khả vi theo μ và σ; viết z thành hàm tất định của chúng cộng nhiễu bên ngoài giúp gradient đi qua."
+    }
+  },
+  {
+    "id": "ch11-06",
+    "lab": "ch11.gan",
+    "answer": 0,
+    "en": {
+      "q": "Your GAN's generator produces only the digit \"1\" in slightly different styles, no matter the noise input. What is this called?",
+      "options": [
+        "Mode collapse",
+        "Vanishing KL divergence",
+        "Posterior collapse in the discriminator",
+        "Overfitting of the noise vector"
+      ],
+      "explain": "Mode collapse is when the generator finds a few outputs that fool the discriminator and stops covering the rest of the data."
+    },
+    "vi": {
+      "q": "Bộ sinh của GAN chỉ tạo ra chữ số \"1\" với vài kiểu hơi khác nhau, bất kể đầu vào nhiễu. Hiện tượng này gọi là gì?",
+      "options": [
+        "Sụp mode",
+        "Độ phân kỳ KL biến mất",
+        "Sụp hậu nghiệm trong bộ phân biệt",
+        "Vector nhiễu bị quá khớp"
+      ],
+      "explain": "Sụp mode là khi bộ sinh tìm được vài đầu ra lừa được bộ phân biệt và thôi không phủ phần còn lại của dữ liệu."
+    }
+  },
+  {
+    "id": "ch11-07",
+    "lab": "ch11.gan",
+    "answer": 3,
+    "en": {
+      "q": "Early in GAN training the discriminator reaches 100% accuracy and the generator's loss stops improving. What is the best next step?",
+      "options": [
+        "Train the discriminator for more steps per generator step",
+        "Remove the generator's noise input",
+        "Stop training because the GAN has converged",
+        "Weaken the discriminator or slow it down (e.g. lower its learning rate) so the generator still gets useful gradients"
+      ],
+      "explain": "A perfect discriminator saturates and gives the generator almost no gradient; keeping the two players balanced is key to GAN training."
+    },
+    "vi": {
+      "q": "Đầu quá trình huấn luyện GAN, bộ phân biệt đạt độ chính xác 100% và loss của bộ sinh ngừng cải thiện. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Huấn luyện bộ phân biệt nhiều bước hơn cho mỗi bước của bộ sinh",
+        "Bỏ đầu vào nhiễu của bộ sinh",
+        "Dừng huấn luyện vì GAN đã hội tụ",
+        "Làm yếu hoặc chậm bộ phân biệt (ví dụ giảm tốc độ học của nó) để bộ sinh vẫn nhận được gradient hữu ích"
+      ],
+      "explain": "Bộ phân biệt hoàn hảo bị bão hoà và hầu như không cho bộ sinh gradient; giữ hai bên cân bằng là chìa khoá khi huấn luyện GAN."
+    }
+  },
+  {
+    "id": "ch11-08",
+    "lab": "ch11.gan",
+    "answer": 1,
+    "en": {
+      "q": "A GAN's losses oscillate and never settle, while samples keep changing between epochs. Why is this not necessarily a bug?",
+      "options": [
+        "GAN losses must always go to zero when training works",
+        "GAN training is a two-player game, so losses need not decrease steadily like in supervised learning",
+        "Oscillation means the dataset is corrupted",
+        "The generator is computing the loss on the test set"
+      ],
+      "explain": "Each player's loss depends on the other; good GANs often show oscillating losses, so sample quality is judged directly."
+    },
+    "vi": {
+      "q": "Loss của GAN dao động mãi không ổn định, còn mẫu sinh thay đổi qua mỗi epoch. Vì sao điều này chưa chắc là lỗi?",
+      "options": [
+        "Loss của GAN phải luôn về 0 khi huấn luyện ổn",
+        "Huấn luyện GAN là trò chơi hai bên, nên loss không cần giảm đều như học có giám sát",
+        "Dao động nghĩa là dữ liệu bị hỏng",
+        "Bộ sinh đang tính loss trên tập kiểm tra"
+      ],
+      "explain": "Loss của mỗi bên phụ thuộc bên kia; GAN tốt vẫn thường có loss dao động, nên chất lượng được đánh giá trực tiếp qua mẫu sinh."
+    }
+  },
+  {
+    "id": "ch11-09",
+    "lab": "ch11.diffusion",
+    "answer": 0,
+    "en": {
+      "q": "You cut a diffusion model's sampling from 1,000 steps to 10 steps with the same simple sampler, and images become noisy and broken. Why?",
+      "options": [
+        "Each denoising step was trained to remove only a small amount of noise, so huge jumps go far off what it learned",
+        "Fewer steps always give sharper images",
+        "The noise schedule only affects training speed",
+        "The model needs a larger latent code"
+      ],
+      "explain": "The reverse process approximates many small steps; skipping most of them without a sampler designed for it accumulates large errors."
+    },
+    "vi": {
+      "q": "Bạn giảm số bước lấy mẫu của mô hình diffusion từ 1.000 xuống 10 với cùng bộ lấy mẫu đơn giản, và ảnh trở nên nhiễu, vỡ. Vì sao?",
+      "options": [
+        "Mỗi bước khử nhiễu được huấn luyện để chỉ bỏ một lượng nhiễu nhỏ, nên bước nhảy lớn đi xa khỏi những gì nó đã học",
+        "Ít bước hơn luôn cho ảnh nét hơn",
+        "Lịch nhiễu chỉ ảnh hưởng tốc độ huấn luyện",
+        "Mô hình cần mã ẩn lớn hơn"
+      ],
+      "explain": "Quá trình ngược xấp xỉ nhiều bước nhỏ; bỏ qua phần lớn các bước mà không có bộ lấy mẫu được thiết kế cho việc đó sẽ tích luỹ sai số lớn."
+    }
+  },
+  {
+    "id": "ch11-10",
+    "lab": "ch11.diffusion",
+    "answer": 2,
+    "en": {
+      "q": "During diffusion training, what does the network usually learn to predict for a noisy image x_t?",
+      "options": [
+        "The class label of the image",
+        "The next pixel in raster order",
+        "The noise that was added to get x_t",
+        "The discriminator's score"
+      ],
+      "explain": "The standard objective trains the network to predict the added noise ε; subtracting the predicted noise step by step recovers an image."
+    },
+    "vi": {
+      "q": "Khi huấn luyện diffusion, mạng thường học dự đoán điều gì cho ảnh nhiễu x_t?",
+      "options": [
+        "Nhãn lớp của ảnh",
+        "Điểm ảnh tiếp theo theo thứ tự quét",
+        "Lượng nhiễu đã được thêm vào để tạo ra x_t",
+        "Điểm của bộ phân biệt"
+      ],
+      "explain": "Mục tiêu chuẩn huấn luyện mạng dự đoán nhiễu ε đã thêm; trừ dần nhiễu dự đoán qua từng bước sẽ khôi phục ảnh."
+    }
+  },
+  {
+    "id": "ch11-11",
+    "lab": "ch11.diffusion",
+    "answer": 1,
+    "en": {
+      "q": "You make the noise schedule so aggressive that images are almost pure noise after only 5% of the forward steps. What is the likely problem?",
+      "options": [
+        "The model will train faster with no downside",
+        "Most steps are spent on pure noise, so the model gets little training on the steps that shape the image",
+        "The forward process becomes reversible without a network",
+        "The images will be too sharp"
+      ],
+      "explain": "A noise schedule spreads difficulty across steps; destroying the signal too early wastes most steps and hurts sample quality."
+    },
+    "vi": {
+      "q": "Bạn đặt lịch nhiễu quá mạnh đến mức ảnh gần như chỉ còn nhiễu sau 5% số bước xuôi. Vấn đề khả dĩ là gì?",
+      "options": [
+        "Mô hình sẽ huấn luyện nhanh hơn mà không có nhược điểm",
+        "Phần lớn các bước rơi vào nhiễu thuần, nên mô hình ít được huấn luyện ở các bước định hình ảnh",
+        "Quá trình xuôi trở nên đảo ngược được mà không cần mạng",
+        "Ảnh sinh ra sẽ quá nét"
+      ],
+      "explain": "Lịch nhiễu phân bổ độ khó qua các bước; phá huỷ tín hiệu quá sớm làm phí phần lớn số bước và giảm chất lượng mẫu."
+    }
+  },
+  {
+    "id": "ch11-12",
+    "lab": "ch11.vae",
+    "answer": 3,
+    "en": {
+      "q": "You decode points along a straight line between two codes in a trained VAE and see one digit morph smoothly into another. What property does this show?",
+      "options": [
+        "The decoder memorized every training image",
+        "The VAE has collapsed to a single mode",
+        "Interpolation only works because the encoder is linear",
+        "The KL term made the latent space continuous, so nearby codes decode to similar images"
+      ],
+      "explain": "By pulling codes toward a shared prior, the VAE fills gaps in latent space, so paths between codes produce meaningful images."
+    },
+    "vi": {
+      "q": "Bạn giải mã các điểm trên đường thẳng nối hai mã trong một VAE đã huấn luyện và thấy chữ số này biến đổi mượt thành chữ số kia. Điều này cho thấy tính chất gì?",
+      "options": [
+        "Bộ giải mã đã ghi nhớ mọi ảnh huấn luyện",
+        "VAE đã sụp về một mode duy nhất",
+        "Nội suy chỉ hoạt động vì bộ mã hoá tuyến tính",
+        "Số hạng KL làm không gian ẩn liên tục, nên các mã gần nhau được giải mã thành ảnh giống nhau"
+      ],
+      "explain": "Khi kéo các mã về chung một phân phối tiên nghiệm, VAE lấp kín khoảng trống trong không gian ẩn, nên đường nối giữa các mã cho ra ảnh có nghĩa."
+    }
+  }
+]

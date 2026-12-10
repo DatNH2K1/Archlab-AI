@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch08-01",
+    "lab": "ch08.frames",
+    "answer": 0,
+    "en": {
+      "q": "You detect motion by subtracting consecutive frames. A ball moving across the screen shows two bright blobs instead of one. Why?",
+      "options": [
+        "The difference lights up both where the ball was and where it is now",
+        "The camera is shaking",
+        "The frame rate is too high",
+        "The ball is changing colour"
+      ],
+      "explain": "Frame differencing marks every pixel that changed: the place the ball left and the place it arrived. It shows that something moved, not which way."
+    },
+    "vi": {
+      "q": "Bạn phát hiện chuyển động bằng cách lấy hiệu hai khung liên tiếp. Một quả bóng lăn qua màn hình hiện thành hai đốm sáng thay vì một. Vì sao?",
+      "options": [
+        "Hiệu khung sáng lên cả ở chỗ bóng vừa rời đi lẫn chỗ bóng đang ở",
+        "Camera đang rung",
+        "Tốc độ khung hình quá cao",
+        "Quả bóng đang đổi màu"
+      ],
+      "explain": "Hiệu khung đánh dấu mọi pixel đã thay đổi: chỗ bóng rời đi và chỗ bóng tới. Nó cho biết có chuyển động, chứ không cho biết hướng."
+    }
+  },
+  {
+    "id": "ch08-02",
+    "lab": "ch08.frames",
+    "answer": 1,
+    "en": {
+      "q": "Your frame-difference motion detector fires on a static scene whenever a cloud changes the room's lighting. What is the most likely cause?",
+      "options": [
+        "The frame rate is too low to see motion",
+        "A global brightness change alters almost every pixel, so the difference is large everywhere",
+        "The scene contains too few edges",
+        "Frame differencing only works on colour video"
+      ],
+      "explain": "Differencing cannot tell motion from any other pixel change. A lighting shift changes all pixels at once, so a threshold on the difference triggers even though nothing moved."
+    },
+    "vi": {
+      "q": "Bộ phát hiện chuyển động bằng hiệu khung của bạn báo động trên cảnh tĩnh mỗi khi mây làm đổi ánh sáng trong phòng. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Tốc độ khung hình quá thấp để thấy chuyển động",
+        "Thay đổi độ sáng toàn cục làm gần như mọi pixel đổi, nên hiệu lớn ở khắp nơi",
+        "Cảnh có quá ít cạnh",
+        "Hiệu khung chỉ dùng được với video màu"
+      ],
+      "explain": "Hiệu khung không phân biệt chuyển động với các thay đổi pixel khác. Ánh sáng đổi làm mọi pixel đổi cùng lúc, nên ngưỡng trên hiệu khung bị vượt dù không có gì chuyển động."
+    }
+  },
+  {
+    "id": "ch08-03",
+    "lab": "ch08.pose-estimation",
+    "answer": 2,
+    "en": {
+      "q": "You compute the elbow angle from shoulder, elbow and wrist keypoints, but the angle jumps wildly when your arm is behind your body. What should you do?",
+      "options": [
+        "Use more decimal places in the angle",
+        "Switch from 33 to 17 keypoints",
+        "Check each keypoint's visibility score and ignore or smooth low-visibility frames",
+        "Increase the video frame rate"
+      ],
+      "explain": "When a joint is hidden, the model guesses its position and reports low visibility. Filtering or smoothing those frames avoids treating guesses as measurements."
+    },
+    "vi": {
+      "q": "Bạn tính góc khuỷu tay từ các điểm mốc vai, khuỷu và cổ tay, nhưng góc nhảy loạn khi tay ở sau người. Bạn nên làm gì?",
+      "options": [
+        "Lấy thêm chữ số thập phân cho góc",
+        "Chuyển từ 33 xuống 17 điểm mốc",
+        "Kiểm tra điểm nhìn thấy của từng điểm mốc và bỏ qua hoặc làm mượt các khung có điểm thấp",
+        "Tăng tốc độ khung hình của video"
+      ],
+      "explain": "Khi khớp bị che, mô hình đoán vị trí và báo mức nhìn thấy thấp. Lọc hoặc làm mượt các khung đó giúp không coi phỏng đoán là số đo thật."
+    }
+  },
+  {
+    "id": "ch08-04",
+    "lab": "ch08.pose-estimation",
+    "answer": 3,
+    "en": {
+      "q": "Measured from a front-facing camera, a person's knee angle barely changes during a squat, though they bend deeply. Why?",
+      "options": [
+        "BlazePose cannot detect knees",
+        "The frame rate is too low",
+        "Joint angles need four keypoints, not three",
+        "2D keypoints lose depth, so bending toward the camera hardly changes the angle in the image"
+      ],
+      "explain": "Angles from 2D image coordinates only capture motion in the image plane. A squat bends forward toward the camera, so a side view measures it far better."
+    },
+    "vi": {
+      "q": "Đo từ camera đặt chính diện, góc gối của một người hầu như không đổi khi squat dù họ khuỵu rất sâu. Vì sao?",
+      "options": [
+        "BlazePose không phát hiện được đầu gối",
+        "Tốc độ khung hình quá thấp",
+        "Góc khớp cần bốn điểm mốc chứ không phải ba",
+        "Điểm mốc 2D mất chiều sâu, nên gập về phía camera hầu như không làm đổi góc trên ảnh"
+      ],
+      "explain": "Góc tính từ toạ độ ảnh 2D chỉ thấy chuyển động trong mặt phẳng ảnh. Squat gập về phía trước hướng camera, nên nhìn nghiêng sẽ đo tốt hơn nhiều."
+    }
+  },
+  {
+    "id": "ch08-05",
+    "lab": "ch08.squat-classifier",
+    "answer": 0,
+    "en": {
+      "q": "You classify squat reps as good or bad using the knee angle from a single middle frame. Many shallow squats are marked good. What is the best next step?",
+      "options": [
+        "Use features summarizing the whole repetition, such as the deepest knee angle",
+        "Use a frame from the very start of each rep",
+        "Add more hidden layers to the classifier",
+        "Use the raw pixel values of the middle frame"
+      ],
+      "explain": "A squat is a movement over time; one frame may not be at the bottom. Features like the minimum knee angle over the rep capture depth regardless of timing."
+    },
+    "vi": {
+      "q": "Bạn phân loại các lần squat đúng hay sai bằng góc gối của một khung ở giữa. Nhiều lần squat nông bị chấm là đúng. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Dùng đặc trưng tóm tắt cả lần lặp, như góc gối sâu nhất",
+        "Dùng khung ngay đầu mỗi lần lặp",
+        "Thêm lớp ẩn cho bộ phân loại",
+        "Dùng giá trị pixel thô của khung ở giữa"
+      ],
+      "explain": "Squat là một chuyển động theo thời gian; một khung có thể không rơi vào điểm thấp nhất. Đặc trưng như góc gối nhỏ nhất trong lần lặp bắt được độ sâu bất kể thời điểm."
+    }
+  },
+  {
+    "id": "ch08-06",
+    "lab": "ch08.squat-classifier",
+    "answer": 1,
+    "en": {
+      "q": "Your squat classifier uses deepest knee angle only. It passes reps where the person leans far forward with their chest. Which feature should you add?",
+      "options": [
+        "The total number of frames in the rep",
+        "The largest forward torso lean during the rep",
+        "The average brightness of the video",
+        "The wrist position"
+      ],
+      "explain": "Depth alone cannot catch a back-posture fault. The maximum torso lean, from shoulder and hip keypoints, captures that second fault directly."
+    },
+    "vi": {
+      "q": "Bộ phân loại squat của bạn chỉ dùng góc gối sâu nhất. Nó cho qua những lần người tập nghiêng ngực rất nhiều về phía trước. Bạn nên thêm đặc trưng nào?",
+      "options": [
+        "Tổng số khung của lần lặp",
+        "Độ nghiêng thân người về trước lớn nhất trong lần lặp",
+        "Độ sáng trung bình của video",
+        "Vị trí cổ tay"
+      ],
+      "explain": "Chỉ độ sâu thì không bắt được lỗi tư thế lưng. Độ nghiêng thân lớn nhất, tính từ điểm mốc vai và hông, bắt trực tiếp lỗi thứ hai này."
+    }
+  },
+  {
+    "id": "ch08-07",
+    "lab": "ch08.hand-gesture",
+    "answer": 2,
+    "en": {
+      "q": "Your k-NN gesture classifier works when you record close to the camera, but fails when you step back. What is the best fix?",
+      "options": [
+        "Increase k",
+        "Record only from one fixed distance forever",
+        "Normalize the landmarks: move the wrist to the origin and scale by hand size",
+        "Use the raw pixel image instead of landmarks"
+      ],
+      "explain": "Raw coordinates encode where the hand is and how big it appears. Translating to the wrist and scaling by hand size leaves only the finger pattern, which defines the gesture."
+    },
+    "vi": {
+      "q": "Bộ phân loại cử chỉ k láng giềng gần nhất của bạn chạy tốt khi bạn ghi gần camera nhưng sai khi bạn lùi ra xa. Cách sửa tốt nhất là gì?",
+      "options": [
+        "Tăng k",
+        "Chỉ ghi ở một khoảng cách cố định mãi mãi",
+        "Chuẩn hoá điểm mốc: dời cổ tay về gốc toạ độ và co giãn theo kích thước bàn tay",
+        "Dùng ảnh pixel thô thay vì điểm mốc"
+      ],
+      "explain": "Toạ độ thô chứa cả vị trí và kích thước bàn tay trên ảnh. Dời về cổ tay và co giãn theo cỡ bàn tay chỉ giữ lại khuôn mẫu ngón tay, thứ quyết định cử chỉ."
+    }
+  },
+  {
+    "id": "ch08-08",
+    "lab": "ch08.hand-gesture",
+    "answer": 3,
+    "en": {
+      "q": "With 3 examples per gesture and k = 7, your k-NN classifier keeps predicting whichever gesture has the most stored examples. What is wrong?",
+      "options": [
+        "k-NN cannot work with hand landmarks",
+        "The landmarks are normalized",
+        "There are too many examples in total",
+        "k is larger than the number of examples per class, so neighbours from other classes always outvote the right one"
+      ],
+      "explain": "With only 3 examples of the correct gesture, at most 3 of 7 neighbours can match it, so the majority comes from other classes. Use a small k (e.g. 1–3) or record more examples."
+    },
+    "vi": {
+      "q": "Với 3 ví dụ mỗi cử chỉ và k = 7, bộ phân loại k láng giềng gần nhất cứ đoán cử chỉ có nhiều ví dụ lưu nhất. Sai ở đâu?",
+      "options": [
+        "k láng giềng gần nhất không dùng được với điểm mốc bàn tay",
+        "Các điểm mốc đã được chuẩn hoá",
+        "Tổng số ví dụ quá nhiều",
+        "k lớn hơn số ví dụ mỗi lớp, nên láng giềng từ lớp khác luôn áp đảo lớp đúng"
+      ],
+      "explain": "Chỉ có 3 ví dụ của cử chỉ đúng nên tối đa 3 trong 7 láng giềng khớp với nó, đa số đến từ lớp khác. Hãy dùng k nhỏ (ví dụ 1–3) hoặc ghi thêm ví dụ."
+    }
+  },
+  {
+    "id": "ch08-09",
+    "lab": "ch08.frames",
+    "answer": 0,
+    "en": {
+      "q": "A 30 FPS video of a fast tennis serve shows the racket in only two frames during the swing. What is the best next step to analyse the swing?",
+      "options": [
+        "Record at a higher frame rate so the fast motion is sampled more often",
+        "Convert the video to grayscale",
+        "Lower the resolution",
+        "Average every two consecutive frames"
+      ],
+      "explain": "Frame rate is how often time is sampled. Fast motion between frames is simply not captured, so a higher FPS is needed, just like a higher sampling rate for high-pitched sound."
+    },
+    "vi": {
+      "q": "Video 30 FPS của một cú giao bóng tennis nhanh chỉ thấy cây vợt trong hai khung trong suốt cú vung. Bước tiếp theo tốt nhất để phân tích cú vung là gì?",
+      "options": [
+        "Quay với tốc độ khung hình cao hơn để chuyển động nhanh được lấy mẫu dày hơn",
+        "Chuyển video sang ảnh xám",
+        "Giảm độ phân giải",
+        "Lấy trung bình mỗi hai khung liên tiếp"
+      ],
+      "explain": "Tốc độ khung hình là mức lấy mẫu theo thời gian. Chuyển động nhanh giữa các khung sẽ không được ghi lại, nên cần FPS cao hơn, giống như cần tần số lấy mẫu cao hơn cho âm cao."
+    }
+  },
+  {
+    "id": "ch08-10",
+    "lab": "ch08.pose-estimation",
+    "answer": 1,
+    "en": {
+      "q": "You want to count bicep curls from the elbow angle, but the raw angle jitters by a few degrees each frame and causes extra counts. What is the best fix?",
+      "options": [
+        "Count every local minimum of the raw angle",
+        "Smooth the angle over a few frames and use separate up/down thresholds (hysteresis)",
+        "Use only the wrist's x coordinate",
+        "Lower the frame rate to 1 FPS"
+      ],
+      "explain": "Keypoint jitter creates false local peaks. Smoothing removes small noise, and two thresholds require a full movement before a rep is counted."
+    },
+    "vi": {
+      "q": "Bạn muốn đếm số lần cuộn tạ tay từ góc khuỷu, nhưng góc thô rung vài độ mỗi khung và làm đếm thừa. Cách sửa tốt nhất là gì?",
+      "options": [
+        "Đếm mọi cực tiểu cục bộ của góc thô",
+        "Làm mượt góc qua vài khung và dùng hai ngưỡng lên/xuống riêng (trễ)",
+        "Chỉ dùng toạ độ x của cổ tay",
+        "Giảm tốc độ khung hình xuống 1 FPS"
+      ],
+      "explain": "Điểm mốc rung tạo ra các đỉnh cục bộ giả. Làm mượt loại bỏ nhiễu nhỏ, còn hai ngưỡng buộc phải có một chuyển động trọn vẹn mới tính một lần."
+    }
+  },
+  {
+    "id": "ch08-11",
+    "lab": "ch08.squat-classifier",
+    "answer": 2,
+    "en": {
+      "q": "Your squat classifier was trained only on side-view reps from a stick-figure generator. It performs poorly on real users filmed at a 45° angle. What is the most likely cause?",
+      "options": [
+        "The classifier needs more epochs on the same data",
+        "Real users squat too slowly",
+        "The test data comes from a different distribution (camera angle) than the training data",
+        "Knee angles cannot be computed from real video"
+      ],
+      "explain": "Angle features from 2D keypoints change with camera viewpoint. A model trained only on side views has never seen 45° views, so it needs matching data or viewpoint-robust features."
+    },
+    "vi": {
+      "q": "Bộ phân loại squat chỉ được huấn luyện trên các lần lặp nhìn nghiêng sinh từ hình que. Nó chạy kém với người dùng thật quay ở góc 45°. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Bộ phân loại cần thêm epoch trên cùng dữ liệu",
+        "Người dùng thật squat quá chậm",
+        "Dữ liệu kiểm tra có phân phối khác (góc camera) so với dữ liệu huấn luyện",
+        "Không thể tính góc gối từ video thật"
+      ],
+      "explain": "Đặc trưng góc từ điểm mốc 2D thay đổi theo góc nhìn của camera. Mô hình chỉ học góc nghiêng chưa từng thấy góc 45°, nên cần thêm dữ liệu tương ứng hoặc đặc trưng ít phụ thuộc góc nhìn."
+    }
+  },
+  {
+    "id": "ch08-12",
+    "lab": "ch08.hand-gesture",
+    "answer": 3,
+    "en": {
+      "q": "Your gesture recognizer confuses \"thumbs up\" with \"thumbs down\" after you normalized landmarks by also rotating every hand to a fixed orientation. Why?",
+      "options": [
+        "Normalization always makes k-NN worse",
+        "The model has too few landmarks per finger",
+        "Thumbs up and thumbs down use different hand models",
+        "Rotation normalization removed the orientation that distinguishes these two gestures"
+      ],
+      "explain": "Normalization should remove only what does not define the gesture. Thumbs up and down differ mainly by orientation, so rotating hands to a fixed direction erases the key difference."
+    },
+    "vi": {
+      "q": "Bộ nhận dạng cử chỉ nhầm \"ngón cái lên\" với \"ngón cái xuống\" sau khi bạn chuẩn hoá điểm mốc bằng cách xoay mọi bàn tay về cùng một hướng. Vì sao?",
+      "options": [
+        "Chuẩn hoá luôn làm k láng giềng gần nhất kém đi",
+        "Mô hình có quá ít điểm mốc mỗi ngón",
+        "Hai cử chỉ dùng hai mô hình bàn tay khác nhau",
+        "Chuẩn hoá phép xoay đã xoá mất hướng, chính là điều phân biệt hai cử chỉ này"
+      ],
+      "explain": "Chuẩn hoá chỉ nên bỏ những gì không quyết định cử chỉ. Ngón cái lên và xuống khác nhau chủ yếu ở hướng, nên xoay bàn tay về một hướng cố định xoá mất khác biệt then chốt."
+    }
+  }
+]

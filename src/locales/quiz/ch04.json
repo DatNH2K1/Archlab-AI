@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch04-01",
+    "lab": "ch04.kmeans",
+    "answer": 0,
+    "en": {
+      "q": "You run k-means with k = 3 twice on the same data and get different clusterings. What is the most likely reason?",
+      "options": [
+        "The centroids were initialized randomly and k-means converged to different local optima",
+        "k-means is not deterministic even with fixed starting centroids",
+        "The data changed between runs",
+        "k must be an even number"
+      ],
+      "explain": "k-means only finds a local optimum that depends on the starting centroids; multiple restarts or k-means++ initialization reduce this."
+    },
+    "vi": {
+      "q": "Bạn chạy k-Means với k = 3 hai lần trên cùng dữ liệu và được hai cách phân cụm khác nhau. Lý do khả dĩ nhất là gì?",
+      "options": [
+        "Tâm cụm được khởi tạo ngẫu nhiên và k-Means hội tụ về các cực tiểu cục bộ khác nhau",
+        "k-Means không xác định kể cả khi cố định tâm cụm ban đầu",
+        "Dữ liệu đã thay đổi giữa hai lần chạy",
+        "k phải là số chẵn"
+      ],
+      "explain": "k-Means chỉ tìm cực tiểu cục bộ phụ thuộc vào tâm cụm ban đầu; chạy lại nhiều lần hoặc khởi tạo bằng k-means++ giúp giảm hiện tượng này."
+    }
+  },
+  {
+    "id": "ch04-02",
+    "lab": "ch04.kmeans",
+    "answer": 1,
+    "en": {
+      "q": "Plotting within-cluster distance versus k, the curve drops sharply until k = 4 and then flattens. Which k is a reasonable choice?",
+      "options": [
+        "1",
+        "4",
+        "The largest k you tried",
+        "Any k; the curve carries no information"
+      ],
+      "explain": "The elbow method picks the point where adding clusters stops giving large improvements, here k = 4."
+    },
+    "vi": {
+      "q": "Khi vẽ tổng khoảng cách trong cụm theo k, đường cong giảm mạnh đến k = 4 rồi đi ngang. Giá trị k hợp lý là bao nhiêu?",
+      "options": [
+        "1",
+        "4",
+        "Giá trị k lớn nhất bạn đã thử",
+        "k nào cũng được, đường cong không mang thông tin gì"
+      ],
+      "explain": "Phương pháp khuỷu tay chọn điểm mà thêm cụm không còn cải thiện nhiều, ở đây là k = 4."
+    }
+  },
+  {
+    "id": "ch04-03",
+    "lab": "ch04.kmeans",
+    "answer": 2,
+    "en": {
+      "q": "Your data forms two interlocking crescent moons. k-means with k = 2 splits each moon in half instead of separating them. Why?",
+      "options": [
+        "k is too small",
+        "The data must be standardized first",
+        "k-means assumes roughly round, convex clusters around a centroid",
+        "k-means only works in 3D"
+      ],
+      "explain": "k-means assigns each point to the nearest centroid, producing convex regions; non-convex shapes like moons need methods such as DBSCAN."
+    },
+    "vi": {
+      "q": "Dữ liệu của bạn tạo thành hai hình trăng lưỡi liềm lồng vào nhau. k-Means với k = 2 cắt đôi mỗi hình trăng thay vì tách chúng ra. Vì sao?",
+      "options": [
+        "k quá nhỏ",
+        "Phải chuẩn hoá dữ liệu trước",
+        "k-Means giả định các cụm gần tròn, lồi quanh một tâm",
+        "k-Means chỉ chạy được trong không gian 3D"
+      ],
+      "explain": "k-Means gán mỗi điểm vào tâm gần nhất nên tạo ra các vùng lồi; hình dạng không lồi như trăng lưỡi liềm cần phương pháp như DBSCAN."
+    }
+  },
+  {
+    "id": "ch04-04",
+    "lab": "ch04.dbscan",
+    "answer": 3,
+    "en": {
+      "q": "DBSCAN labels almost every point as noise. Which parameter change is most likely to fix this?",
+      "options": [
+        "Decrease eps",
+        "Increase minPts a lot",
+        "Set the number of clusters to 10",
+        "Increase eps (or decrease minPts)"
+      ],
+      "explain": "If eps is too small, few points have enough neighbors to be core points; enlarging the neighborhood lets dense regions form clusters."
+    },
+    "vi": {
+      "q": "DBSCAN gắn nhãn nhiễu cho gần như mọi điểm. Thay đổi tham số nào nhiều khả năng sửa được?",
+      "options": [
+        "Giảm eps",
+        "Tăng minPts thật nhiều",
+        "Đặt số cụm bằng 10",
+        "Tăng eps (hoặc giảm minPts)"
+      ],
+      "explain": "Nếu eps quá nhỏ, rất ít điểm có đủ láng giềng để làm điểm lõi; mở rộng vùng lân cận cho phép các vùng dày đặc hình thành cụm."
+    }
+  },
+  {
+    "id": "ch04-05",
+    "lab": "ch04.dbscan",
+    "answer": 0,
+    "en": {
+      "q": "With a very large eps, DBSCAN merges all of your clearly separate groups into one cluster. What happened?",
+      "options": [
+        "The neighborhood radius now bridges the gaps between groups",
+        "eps has no effect on the number of clusters",
+        "DBSCAN always finds exactly one cluster",
+        "minPts was reset to 0"
+      ],
+      "explain": "When eps exceeds the gap between groups, points in different groups become density-reachable from each other, so they merge."
+    },
+    "vi": {
+      "q": "Với eps rất lớn, DBSCAN gộp tất cả các nhóm vốn tách biệt rõ thành một cụm. Chuyện gì đã xảy ra?",
+      "options": [
+        "Bán kính lân cận giờ đủ lớn để nối qua khoảng trống giữa các nhóm",
+        "eps không ảnh hưởng đến số cụm",
+        "DBSCAN luôn tìm ra đúng một cụm",
+        "minPts bị đặt lại về 0"
+      ],
+      "explain": "Khi eps vượt quá khoảng trống giữa các nhóm, các điểm ở nhóm khác nhau trở nên liên thông theo mật độ với nhau nên bị gộp lại."
+    }
+  },
+  {
+    "id": "ch04-06",
+    "lab": "ch04.dbscan",
+    "answer": 1,
+    "en": {
+      "q": "You need to cluster GPS points into an unknown number of dense hotspots and leave scattered points unassigned. Why is DBSCAN a better fit than k-means here?",
+      "options": [
+        "It requires you to set k in advance",
+        "It finds the number of clusters from density and labels sparse points as noise",
+        "It forces every point into a cluster",
+        "It only finds spherical clusters"
+      ],
+      "explain": "DBSCAN grows clusters from dense core points, so it needs no preset k and leaves low-density points as noise, while k-means needs k and assigns every point."
+    },
+    "vi": {
+      "q": "Bạn cần phân cụm các điểm GPS thành một số điểm nóng dày đặc chưa biết trước và để các điểm rải rác không thuộc cụm nào. Vì sao DBSCAN phù hợp hơn k-Means?",
+      "options": [
+        "Nó yêu cầu đặt trước k",
+        "Nó tự xác định số cụm dựa trên mật độ và gắn nhãn nhiễu cho các điểm thưa",
+        "Nó buộc mọi điểm phải thuộc một cụm",
+        "Nó chỉ tìm được cụm hình cầu"
+      ],
+      "explain": "DBSCAN phát triển cụm từ các điểm lõi dày đặc nên không cần đặt trước k và để các điểm mật độ thấp là nhiễu, còn k-Means cần k và gán mọi điểm vào cụm."
+    }
+  },
+  {
+    "id": "ch04-07",
+    "lab": "ch04.pca",
+    "answer": 2,
+    "en": {
+      "q": "You run PCA on features measured in grams and kilometres without scaling. The first component points almost exactly along the feature with the largest numbers. Why?",
+      "options": [
+        "PCA ignores feature scale",
+        "The first component is always the first column",
+        "PCA maximizes variance, and unscaled features with large values dominate the variance",
+        "PCA only works with two features"
+      ],
+      "explain": "PCA finds directions of largest variance, so a feature with a much larger numeric range wins unless features are standardized first."
+    },
+    "vi": {
+      "q": "Bạn chạy PCA trên các đặc trưng đo bằng gam và kilômét mà không chuẩn hoá. Thành phần chính thứ nhất gần như trùng hướng với đặc trưng có giá trị số lớn nhất. Vì sao?",
+      "options": [
+        "PCA bỏ qua thang đo đặc trưng",
+        "Thành phần chính thứ nhất luôn là cột đầu tiên",
+        "PCA cực đại hoá phương sai, và đặc trưng chưa chuẩn hoá có giá trị lớn chi phối phương sai",
+        "PCA chỉ chạy được với hai đặc trưng"
+      ],
+      "explain": "PCA tìm các hướng có phương sai lớn nhất, nên đặc trưng có khoảng giá trị lớn hơn nhiều sẽ thắng nếu không chuẩn hoá trước."
+    }
+  },
+  {
+    "id": "ch04-08",
+    "lab": "ch04.pca",
+    "answer": 3,
+    "en": {
+      "q": "The first 2 principal components of a 50-feature dataset explain 95% of the variance. What does this suggest?",
+      "options": [
+        "Only 2 of the original features matter and the rest can be deleted",
+        "PCA failed on this data",
+        "The data has 95 clusters",
+        "The data lies close to a 2D plane, so reducing to 2 dimensions loses little information"
+      ],
+      "explain": "Explained variance measures how much spread is kept; 95% in two components means a 2D projection preserves most of the structure. Each component mixes all original features."
+    },
+    "vi": {
+      "q": "Hai thành phần chính đầu tiên của một tập dữ liệu 50 đặc trưng giải thích 95% phương sai. Điều này gợi ý gì?",
+      "options": [
+        "Chỉ có 2 đặc trưng gốc là quan trọng, có thể xoá phần còn lại",
+        "PCA đã thất bại trên dữ liệu này",
+        "Dữ liệu có 95 cụm",
+        "Dữ liệu nằm gần một mặt phẳng 2D, nên giảm xuống 2 chiều mất rất ít thông tin"
+      ],
+      "explain": "Phương sai được giải thích đo mức trải của dữ liệu được giữ lại; 95% trong hai thành phần nghĩa là hình chiếu 2D giữ được phần lớn cấu trúc. Mỗi thành phần là tổ hợp của mọi đặc trưng gốc."
+    }
+  },
+  {
+    "id": "ch04-09",
+    "lab": "ch04.tsne",
+    "answer": 0,
+    "en": {
+      "q": "In a t-SNE plot, cluster A looks twice as large as cluster B, and the two are far apart. What can you safely conclude?",
+      "options": [
+        "Little about real sizes or distances; t-SNE mainly preserves local neighborhoods",
+        "A truly has twice the variance of B",
+        "A and B are the most dissimilar groups in the data",
+        "The plot is wrong and must be rerun"
+      ],
+      "explain": "t-SNE distorts global geometry: cluster sizes and between-cluster distances are not reliable, only which points are neighbors."
+    },
+    "vi": {
+      "q": "Trên biểu đồ t-SNE, cụm A trông lớn gấp đôi cụm B và hai cụm cách xa nhau. Bạn có thể kết luận chắc chắn điều gì?",
+      "options": [
+        "Rất ít về kích thước hay khoảng cách thật; t-SNE chủ yếu giữ quan hệ lân cận cục bộ",
+        "A thực sự có phương sai gấp đôi B",
+        "A và B là hai nhóm khác nhau nhất trong dữ liệu",
+        "Biểu đồ sai và phải chạy lại"
+      ],
+      "explain": "t-SNE làm méo cấu trúc toàn cục: kích thước cụm và khoảng cách giữa các cụm không đáng tin, chỉ quan hệ láng giềng là đáng tin."
+    }
+  },
+  {
+    "id": "ch04-10",
+    "lab": "ch04.tsne",
+    "answer": 1,
+    "en": {
+      "q": "You change t-SNE's perplexity from 5 to 50 and the layout changes noticeably. Why?",
+      "options": [
+        "Perplexity is the number of output dimensions",
+        "Perplexity sets roughly how many neighbors each point considers, shifting the balance between local and broader structure",
+        "Perplexity only changes the colors",
+        "t-SNE ignores perplexity after the first iteration"
+      ],
+      "explain": "Low perplexity focuses on very local neighborhoods and can fragment clusters; higher perplexity takes more neighbors into account."
+    },
+    "vi": {
+      "q": "Bạn đổi perplexity của t-SNE từ 5 lên 50 và bố cục thay đổi rõ rệt. Vì sao?",
+      "options": [
+        "Perplexity là số chiều đầu ra",
+        "Perplexity xấp xỉ số láng giềng mỗi điểm xét đến, làm thay đổi cân bằng giữa cấu trúc cục bộ và rộng hơn",
+        "Perplexity chỉ đổi màu sắc",
+        "t-SNE bỏ qua perplexity sau vòng lặp đầu tiên"
+      ],
+      "explain": "Perplexity thấp chỉ chú ý đến lân cận rất gần và có thể làm cụm bị vụn; perplexity cao hơn xét nhiều láng giềng hơn."
+    }
+  },
+  {
+    "id": "ch04-11",
+    "lab": "ch04.anomaly",
+    "answer": 2,
+    "en": {
+      "q": "You use an Isolation Forest on sensor readings. A point is isolated after very few random splits on average. What does that indicate?",
+      "options": [
+        "It is a typical point in a dense region",
+        "It is a cluster centroid",
+        "It is likely an anomaly",
+        "It has a missing value"
+      ],
+      "explain": "Anomalies are few and different, so random splits separate them quickly; a short average path length means a high anomaly score."
+    },
+    "vi": {
+      "q": "Bạn dùng Isolation Forest trên dữ liệu cảm biến. Một điểm bị cô lập chỉ sau rất ít lần chia ngẫu nhiên trung bình. Điều đó cho thấy gì?",
+      "options": [
+        "Đó là điểm điển hình trong vùng dày đặc",
+        "Đó là tâm của một cụm",
+        "Nhiều khả năng đó là điểm bất thường",
+        "Điểm đó bị thiếu giá trị"
+      ],
+      "explain": "Điểm bất thường ít và khác biệt, nên các lần chia ngẫu nhiên tách chúng ra nhanh; độ dài đường đi trung bình ngắn nghĩa là điểm bất thường cao."
+    }
+  },
+  {
+    "id": "ch04-12",
+    "lab": "ch04.anomaly",
+    "answer": 3,
+    "en": {
+      "q": "Your anomaly detector flags 20% of normal production data as anomalies, overwhelming the on-call team. What is the best next step?",
+      "options": [
+        "Flag even more points to be safe",
+        "Retrain only on the flagged points",
+        "Drop the anomaly score entirely",
+        "Lower the expected contamination rate or raise the anomaly-score threshold"
+      ],
+      "explain": "The alert rate is controlled by the threshold (or contamination setting); setting it closer to the true anomaly rate cuts false alarms."
+    },
+    "vi": {
+      "q": "Bộ phát hiện bất thường gắn cờ 20% dữ liệu bình thường trong vận hành là bất thường, khiến đội trực quá tải. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Gắn cờ thêm nhiều điểm cho chắc",
+        "Chỉ huấn luyện lại trên các điểm bị gắn cờ",
+        "Bỏ hẳn điểm bất thường",
+        "Giảm tỉ lệ bất thường kỳ vọng hoặc nâng ngưỡng điểm bất thường"
+      ],
+      "explain": "Tỉ lệ cảnh báo do ngưỡng (hoặc tham số tỉ lệ bất thường) quyết định; đặt nó gần tỉ lệ bất thường thật sẽ giảm báo động giả."
+    }
+  }
+]

@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { type CardState, type Deck, review as reviewCard } from '@/content/srs';
 
 /** Best stars per lab id; `coded` once the learner passed every test of the lab's Code mode. */
 export type Progress = Record<string, { stars: number; coded?: boolean }>;
@@ -39,8 +40,15 @@ export const MAX_RUNS = 300;
 const NO_RUNS: Run[] = [];
 let runs: Run[] = NO_RUNS;
 
+/** Review section state: flashcard boxes and whether the last answer to each quiz question was right. */
+export type ReviewState = { deck: Deck; quiz: Record<string, boolean> };
+const REVIEW_KEY = 'review';
+const NO_REVIEW: ReviewState = { deck: {}, quiz: {} };
+let reviewState: ReviewState = NO_REVIEW;
+
 /** Change sent to other tabs so they stay in sync. */
-type Message = { type: 'progress'; progress: Progress } | { type: 'config'; labId: string; config: unknown } | { type: 'runs'; runs: Run[] };
+type Message = { type: 'progress'; progress: Progress } | { type: 'config'; labId: string; config: unknown } | { type: 'runs'; runs: Run[] }
+  | { type: 'review'; review: ReviewState };
 
 let progress: Progress = EMPTY;
 let configs: Record<string, unknown> = {};
@@ -83,6 +91,7 @@ const readStored = async () => {
     const name = String(key);
     if (name === PROGRESS_KEY) stored = values[i] as Progress;
     else if (name === RUNS_KEY) runs = values[i] as Run[];
+    else if (name === REVIEW_KEY) reviewState = { ...NO_REVIEW, ...(values[i] as ReviewState) };
     else if (name.startsWith(CONFIG_PREFIX)) configs[name.slice(CONFIG_PREFIX.length)] = values[i];
   });
   return stored;
@@ -128,6 +137,9 @@ const hydrate = async () => {
         emit();
       } else if (event.data.type === 'runs') {
         runs = event.data.runs;
+        emit();
+      } else if (event.data.type === 'review') {
+        reviewState = event.data.review;
         emit();
       } else {
         configs = { ...configs, [event.data.labId]: event.data.config };
@@ -246,4 +258,29 @@ export const recordRun = (run: Omit<Run, 'id' | 'time'>) => {
 
 export const deleteRuns = (ids: readonly string[]) => {
   void load().then(() => storeRuns(runs.filter((r) => !ids.includes(r.id))));
+};
+
+/** Flashcard and quiz state; re-renders on change (also from other tabs). */
+export const useReview = () => useSyncExternalStore(subscribe, () => reviewState, () => NO_REVIEW);
+
+const storeReview = (next: ReviewState) => {
+  reviewState = next;
+  emit();
+  put(REVIEW_KEY, reviewState).catch(() => {
+    // Storage can be full or blocked; the review state then lives for this tab only.
+  });
+  channel?.postMessage({ type: 'review', review: reviewState } satisfies Message);
+};
+
+/** Records a flashcard answer and schedules the card's next review. */
+export const recordCard = (key: string, knew: boolean) => {
+  void load().then(() => {
+    const next: CardState = reviewCard(reviewState.deck[key], knew, Date.now());
+    storeReview({ ...reviewState, deck: { ...reviewState.deck, [key]: next } });
+  });
+};
+
+/** Records whether a quiz question was answered right (the latest answer wins). */
+export const recordAnswer = (id: string, correct: boolean) => {
+  void load().then(() => storeReview({ ...reviewState, quiz: { ...reviewState.quiz, [id]: correct } }));
 };

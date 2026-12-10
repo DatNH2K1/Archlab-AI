@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch03-01",
+    "lab": "ch03.xor",
+    "answer": 0,
+    "en": {
+      "q": "You train a single perceptron (no hidden layer) on XOR and accuracy never exceeds 75%. Why?",
+      "options": [
+        "XOR is not linearly separable, and a single perceptron draws only one straight line",
+        "The learning rate is too small",
+        "XOR needs more training samples",
+        "The perceptron needs a sigmoid output"
+      ],
+      "explain": "No single line separates XOR's two classes; at least one hidden layer is required to combine multiple linear boundaries."
+    },
+    "vi": {
+      "q": "Bạn huấn luyện một perceptron đơn (không có lớp ẩn) trên XOR và độ chính xác không bao giờ vượt quá 75%. Vì sao?",
+      "options": [
+        "XOR không tách được tuyến tính, còn perceptron đơn chỉ vẽ được một đường thẳng",
+        "Tốc độ học quá nhỏ",
+        "XOR cần nhiều mẫu huấn luyện hơn",
+        "Perceptron cần đầu ra sigmoid"
+      ],
+      "explain": "Không có đường thẳng nào tách được hai lớp của XOR; cần ít nhất một lớp ẩn để kết hợp nhiều ranh giới tuyến tính."
+    }
+  },
+  {
+    "id": "ch03-02",
+    "lab": "ch03.xor",
+    "answer": 1,
+    "en": {
+      "q": "You add a hidden layer with 2 neurons and a non-linear activation to the XOR network. What do you expect?",
+      "options": [
+        "It still cannot exceed 75% accuracy",
+        "It can solve XOR by combining two linear boundaries",
+        "It will always diverge",
+        "It only works if the hidden layer has 100 neurons"
+      ],
+      "explain": "Two hidden units can each draw a line and the output neuron combines them into a band, which separates XOR."
+    },
+    "vi": {
+      "q": "Bạn thêm một lớp ẩn 2 nơ-ron với hàm kích hoạt phi tuyến vào mạng XOR. Bạn kỳ vọng điều gì?",
+      "options": [
+        "Vẫn không vượt quá 75% độ chính xác",
+        "Mạng giải được XOR bằng cách kết hợp hai ranh giới tuyến tính",
+        "Luôn phân kỳ",
+        "Chỉ chạy được nếu lớp ẩn có 100 nơ-ron"
+      ],
+      "explain": "Mỗi nơ-ron ẩn vẽ một đường thẳng và nơ-ron đầu ra kết hợp chúng thành một dải, đủ để tách XOR."
+    }
+  },
+  {
+    "id": "ch03-03",
+    "lab": "ch03.hidden-activation",
+    "answer": 2,
+    "en": {
+      "q": "You build a 3-layer network but use the identity (linear) activation everywhere. On curved data it behaves like logistic regression. Why?",
+      "options": [
+        "Three layers are too many",
+        "The identity function has zero gradient",
+        "Stacking linear layers is still a linear function",
+        "The output layer ignores hidden layers"
+      ],
+      "explain": "A composition of linear maps is one linear map, so without a non-linear activation extra layers add no expressive power."
+    },
+    "vi": {
+      "q": "Bạn xây mạng 3 lớp nhưng dùng hàm kích hoạt đồng nhất (tuyến tính) ở mọi nơi. Trên dữ liệu cong, mạng hoạt động y như hồi quy logistic. Vì sao?",
+      "options": [
+        "Ba lớp là quá nhiều",
+        "Hàm đồng nhất có gradient bằng 0",
+        "Chồng các lớp tuyến tính vẫn chỉ là một hàm tuyến tính",
+        "Lớp đầu ra bỏ qua các lớp ẩn"
+      ],
+      "explain": "Hợp của các ánh xạ tuyến tính vẫn là một ánh xạ tuyến tính, nên không có hàm kích hoạt phi tuyến thì thêm lớp cũng không tăng khả năng biểu diễn."
+    }
+  },
+  {
+    "id": "ch03-04",
+    "lab": "ch03.hidden-activation",
+    "answer": 3,
+    "en": {
+      "q": "Some ReLU neurons output 0 for every input and their weights never change during training. What is this called and why does it happen?",
+      "options": [
+        "Exploding gradients from a large learning rate",
+        "Overfitting caused by too many neurons",
+        "Normal behavior of sigmoid saturation",
+        "'Dead' ReLUs: their input is always negative, so the gradient is 0"
+      ],
+      "explain": "ReLU's gradient is 0 for negative inputs; if a neuron's pre-activation is negative for all data, it receives no updates and stays dead."
+    },
+    "vi": {
+      "q": "Một số nơ-ron ReLU cho ra 0 với mọi đầu vào và trọng số của chúng không bao giờ thay đổi khi huấn luyện. Hiện tượng này là gì và vì sao xảy ra?",
+      "options": [
+        "Gradient bùng nổ do tốc độ học lớn",
+        "Quá khớp vì có quá nhiều nơ-ron",
+        "Hiện tượng bão hoà bình thường của sigmoid",
+        "ReLU 'chết': đầu vào của nó luôn âm nên gradient bằng 0"
+      ],
+      "explain": "Gradient của ReLU bằng 0 với đầu vào âm; nếu giá trị trước kích hoạt của nơ-ron âm với mọi dữ liệu, nó không được cập nhật và chết hẳn."
+    }
+  },
+  {
+    "id": "ch03-05",
+    "lab": "ch03.backprop",
+    "answer": 0,
+    "en": {
+      "q": "In backpropagation, how is the gradient of the loss with respect to a first-layer weight obtained?",
+      "options": [
+        "By multiplying local derivatives along the path from the loss back to that weight (chain rule)",
+        "By adding up all the weights in the network",
+        "By measuring the loss once with that weight set to 0",
+        "Directly from the training labels without any derivatives"
+      ],
+      "explain": "Backprop applies the chain rule: it multiplies the derivatives of each operation from the output back to the weight."
+    },
+    "vi": {
+      "q": "Trong lan truyền ngược, gradient của hàm mất mát theo một trọng số ở lớp đầu tiên được tính thế nào?",
+      "options": [
+        "Nhân các đạo hàm cục bộ dọc đường đi từ hàm mất mát về trọng số đó (quy tắc chuỗi)",
+        "Cộng tất cả trọng số trong mạng",
+        "Đo hàm mất mát một lần khi đặt trọng số đó bằng 0",
+        "Lấy trực tiếp từ nhãn huấn luyện, không cần đạo hàm"
+      ],
+      "explain": "Lan truyền ngược áp dụng quy tắc chuỗi: nhân đạo hàm của từng phép toán từ đầu ra ngược về trọng số."
+    }
+  },
+  {
+    "id": "ch03-06",
+    "lab": "ch03.backprop",
+    "answer": 1,
+    "en": {
+      "q": "You check a backprop gradient by nudging one weight by ±0.0001 and measuring the loss change. The numeric and backprop values disagree by a factor of 10. What is the best conclusion?",
+      "options": [
+        "Numeric gradients are always wrong",
+        "There is likely a bug in the backprop implementation",
+        "The network has converged",
+        "The learning rate is too large"
+      ],
+      "explain": "Gradient checking with finite differences should closely match a correct analytic gradient; a large mismatch points to an implementation bug."
+    },
+    "vi": {
+      "q": "Bạn kiểm tra gradient của lan truyền ngược bằng cách dịch một trọng số ±0,0001 và đo thay đổi của hàm mất mát. Giá trị số và giá trị từ lan truyền ngược lệch nhau 10 lần. Kết luận hợp lý nhất là gì?",
+      "options": [
+        "Gradient tính bằng số luôn sai",
+        "Nhiều khả năng cài đặt lan truyền ngược có lỗi",
+        "Mạng đã hội tụ",
+        "Tốc độ học quá lớn"
+      ],
+      "explain": "Kiểm tra gradient bằng sai phân hữu hạn phải khớp sát với gradient giải tích đúng; chênh lệch lớn cho thấy cài đặt có lỗi."
+    }
+  },
+  {
+    "id": "ch03-07",
+    "lab": "ch03.spiral",
+    "answer": 2,
+    "en": {
+      "q": "On the two-spiral dataset, a network with 1 hidden layer of 4 neurons stays at about 60% accuracy. What is the best next step?",
+      "options": [
+        "Remove the hidden layer",
+        "Switch to a linear activation",
+        "Add capacity: more neurons or more hidden layers",
+        "Train on fewer points"
+      ],
+      "explain": "Interleaved spirals need a highly curved boundary; a tiny network underfits, so it needs more width or depth."
+    },
+    "vi": {
+      "q": "Trên tập dữ liệu hai xoắn ốc, mạng có 1 lớp ẩn 4 nơ-ron chỉ dừng ở khoảng 60% độ chính xác. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Bỏ lớp ẩn",
+        "Đổi sang hàm kích hoạt tuyến tính",
+        "Tăng năng lực mô hình: thêm nơ-ron hoặc thêm lớp ẩn",
+        "Huấn luyện trên ít điểm hơn"
+      ],
+      "explain": "Hai xoắn ốc đan xen cần ranh giới rất cong; mạng quá nhỏ bị chưa khớp nên cần rộng hơn hoặc sâu hơn."
+    }
+  },
+  {
+    "id": "ch03-08",
+    "lab": "ch03.tuning",
+    "answer": 3,
+    "en": {
+      "q": "You tune a network by trying learning rates 0.0001, 0.001, 0.01, 0.1 and picking the one with the lowest test-set error. Why is this a problem?",
+      "options": [
+        "Learning rates should never be tried on a log scale",
+        "Four values are too many to compare",
+        "Test-set error cannot be measured for neural networks",
+        "The test set is used for selection, so its score is now an optimistic estimate; tune on a validation set instead"
+      ],
+      "explain": "Choosing hyperparameters on the test set leaks it into model selection; use a validation set (or cross-validation) and keep the test set for one final check."
+    },
+    "vi": {
+      "q": "Bạn tinh chỉnh mạng bằng cách thử tốc độ học 0,0001; 0,001; 0,01; 0,1 rồi chọn giá trị có sai số thấp nhất trên tập kiểm tra. Vì sao làm vậy là sai?",
+      "options": [
+        "Không bao giờ nên thử tốc độ học theo thang log",
+        "Bốn giá trị là quá nhiều để so sánh",
+        "Không đo được sai số trên tập kiểm tra với mạng nơ-ron",
+        "Tập kiểm tra đã bị dùng để lựa chọn nên điểm của nó giờ lạc quan quá mức; hãy tinh chỉnh trên tập kiểm định"
+      ],
+      "explain": "Chọn siêu tham số trên tập kiểm tra làm nó bị rò rỉ vào quá trình chọn mô hình; hãy dùng tập kiểm định (hoặc kiểm định chéo) và chỉ dùng tập kiểm tra cho lần đánh giá cuối."
+    }
+  },
+  {
+    "id": "ch03-09",
+    "lab": "ch03.overfitting",
+    "answer": 0,
+    "en": {
+      "q": "Training loss keeps falling, but validation loss starts rising after epoch 40. What is the best next step?",
+      "options": [
+        "Use early stopping around epoch 40 or add regularization such as dropout",
+        "Train for many more epochs",
+        "Increase the model size",
+        "Increase the learning rate"
+      ],
+      "explain": "Diverging train and validation loss is the classic overfitting signal; stopping early or regularizing keeps the model at its best generalization point."
+    },
+    "vi": {
+      "q": "Hàm mất mát huấn luyện tiếp tục giảm, nhưng hàm mất mát kiểm định bắt đầu tăng sau epoch 40. Bước tiếp theo hợp lý nhất là gì?",
+      "options": [
+        "Dừng sớm quanh epoch 40 hoặc thêm điều chuẩn như dropout",
+        "Huấn luyện thêm nhiều epoch nữa",
+        "Tăng kích thước mô hình",
+        "Tăng tốc độ học"
+      ],
+      "explain": "Hàm mất mát huấn luyện và kiểm định tách nhau là dấu hiệu quá khớp kinh điển; dừng sớm hoặc điều chuẩn giữ mô hình ở điểm tổng quát hoá tốt nhất."
+    }
+  },
+  {
+    "id": "ch03-10",
+    "lab": "ch03.overfitting",
+    "answer": 1,
+    "en": {
+      "q": "With dropout enabled, training loss is slightly higher than without it, yet validation loss is lower. Is this a problem?",
+      "options": [
+        "Yes; dropout is broken",
+        "No; dropout trades a bit of training fit for better generalization",
+        "Yes; the validation set leaked into training",
+        "No; dropout always lowers training loss"
+      ],
+      "explain": "Dropout randomly disables neurons during training, making the fit harder on purpose; the payoff is a model that relies less on any single neuron and generalizes better."
+    },
+    "vi": {
+      "q": "Khi bật dropout, hàm mất mát huấn luyện cao hơn một chút so với khi tắt, nhưng hàm mất mát kiểm định lại thấp hơn. Đây có phải là vấn đề không?",
+      "options": [
+        "Có; dropout bị lỗi",
+        "Không; dropout đánh đổi một chút độ khớp huấn luyện để tổng quát hoá tốt hơn",
+        "Có; tập kiểm định đã rò rỉ vào tập huấn luyện",
+        "Không; dropout luôn làm giảm hàm mất mát huấn luyện"
+      ],
+      "explain": "Dropout tắt ngẫu nhiên các nơ-ron khi huấn luyện, cố tình làm việc khớp khó hơn; đổi lại mô hình ít phụ thuộc vào từng nơ-ron và tổng quát hoá tốt hơn."
+    }
+  },
+  {
+    "id": "ch03-11",
+    "lab": "ch03.initialization",
+    "answer": 2,
+    "en": {
+      "q": "You initialize all weights of a hidden layer to exactly 0. After training, every hidden neuron has learned the same thing. Why?",
+      "options": [
+        "Zero weights cause exploding gradients",
+        "The learning rate is ignored when weights are zero",
+        "Identical weights get identical gradients, so the symmetry is never broken",
+        "ReLU cannot be used with zero weights"
+      ],
+      "explain": "Neurons that start identical receive identical updates; random initialization is needed to break symmetry."
+    },
+    "vi": {
+      "q": "Bạn khởi tạo mọi trọng số của một lớp ẩn bằng đúng 0. Sau khi huấn luyện, mọi nơ-ron ẩn đều học giống hệt nhau. Vì sao?",
+      "options": [
+        "Trọng số bằng 0 gây gradient bùng nổ",
+        "Tốc độ học bị bỏ qua khi trọng số bằng 0",
+        "Trọng số giống nhau nhận gradient giống nhau, nên tính đối xứng không bao giờ bị phá vỡ",
+        "Không dùng được ReLU với trọng số bằng 0"
+      ],
+      "explain": "Các nơ-ron bắt đầu giống nhau sẽ nhận cập nhật giống nhau; cần khởi tạo ngẫu nhiên để phá vỡ tính đối xứng."
+    }
+  },
+  {
+    "id": "ch03-12",
+    "lab": "ch03.initialization",
+    "answer": 3,
+    "en": {
+      "q": "In a 10-layer sigmoid network, gradients in the first layers are almost 0 and those layers barely learn. What is the best fix?",
+      "options": [
+        "Use even more sigmoid layers",
+        "Initialize all weights to very large values",
+        "Lower the learning rate",
+        "Use ReLU with He initialization (or add batch normalization)"
+      ],
+      "explain": "Sigmoid's derivative is at most 0.25, so multiplying many of them shrinks gradients exponentially; ReLU with proper initialization keeps them at a usable scale."
+    },
+    "vi": {
+      "q": "Trong mạng sigmoid 10 lớp, gradient ở các lớp đầu gần bằng 0 và các lớp đó hầu như không học được. Cách sửa tốt nhất là gì?",
+      "options": [
+        "Dùng thêm nhiều lớp sigmoid",
+        "Khởi tạo mọi trọng số bằng giá trị rất lớn",
+        "Giảm tốc độ học",
+        "Dùng ReLU với khởi tạo He (hoặc thêm chuẩn hoá theo lô)"
+      ],
+      "explain": "Đạo hàm của sigmoid tối đa chỉ 0,25, nên nhân nhiều lần làm gradient nhỏ dần theo hàm mũ; ReLU với khởi tạo phù hợp giữ gradient ở mức dùng được."
+    }
+  }
+]

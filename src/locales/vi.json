@@ -4,7 +4,8 @@
     "playground": "Thực hành",
     "data": "Dữ liệu",
     "glossary": "Thuật ngữ",
-    "experiments": "Thí nghiệm"
+    "experiments": "Thí nghiệm",
+    "review": "Ôn tập"
   },
   "Home": {
     "badge": "Học AI/ML bằng cách tự tay thử",
@@ -3287,5 +3288,45 @@
     "balanced": "Bước {t} / {max}",
     "lengthCurve": "Số bước giữ được mỗi lượt",
     "meanReward": "Số bước giữ được"
+  },
+  "Review": {
+    "title": "Ôn tập",
+    "intro": "{questions} câu hỏi tình huống và {cards} thẻ ghi nhớ từ bảng thuật ngữ. Câu trả lời được lưu trong trình duyệt này.",
+    "tabs": {
+      "quiz": "Câu hỏi",
+      "cards": "Thẻ ghi nhớ"
+    },
+    "quizStats": "Đã trả lời {answered} / {total} câu, {right} câu đúng ở lần gần nhất.",
+    "chapter": "Chương",
+    "allChapters": "Tất cả các chương",
+    "onlyMissed": "Chỉ những câu lần trước trả lời sai",
+    "poolSize": "Có {n} câu phù hợp.",
+    "practice": "Luyện từng câu",
+    "exam": "Làm bài kiểm tra {n} câu",
+    "modesHint": "Chế độ luyện tập hiện đáp án và giải thích sau mỗi câu. Bài kiểm tra chỉ hiện ở cuối.",
+    "score": "Điểm: {score} / {total}",
+    "done": "Quay lại",
+    "questionOf": "Câu {n} / {total}",
+    "finish": "Kết thúc",
+    "correct": "Chính xác.",
+    "wrong": "Chưa đúng.",
+    "next": "Câu tiếp theo",
+    "seeScore": "Xem điểm",
+    "openLab": "Thử trong bài {name}",
+    "yourAnswer": "Bạn chọn",
+    "skipped": "(chưa trả lời)",
+    "rightAnswer": "Đáp án đúng",
+    "cardsLeft": "Còn {n} thẻ trong lượt này",
+    "flip": "Lật thẻ",
+    "flipHint": "Nhớ lại nghĩa, rồi bấm để lật thẻ.",
+    "again": "Chưa nhớ",
+    "knew": "Đã nhớ",
+    "roundDone": "Xong lượt ôn. Thẻ đã nhớ sẽ quay lại sau; thẻ chưa nhớ sẽ sớm quay lại.",
+    "dueNow": "{n} thẻ cần ôn bây giờ.",
+    "boxNew": "Ôn lại",
+    "boxDays": "{d} ngày",
+    "cardsHint": "{total} thuật ngữ. Mỗi thẻ đã nhớ chuyển sang hộp chờ lâu hơn (1, 3, 7, 14, 30 ngày); thẻ chưa nhớ quay về hộp đầu.",
+    "startCards": "Ôn các thẻ đến hạn",
+    "allCards": "Luyện tất cả thẻ"
   }
 }

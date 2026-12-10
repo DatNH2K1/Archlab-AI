@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch06-01",
+    "lab": "ch06.pixels",
+    "answer": 0,
+    "en": {
+      "q": "You feed raw 0–255 grayscale pixels into a small network and training loss jumps around and barely decreases. What is the best first fix?",
+      "options": [
+        "Scale the pixels, e.g. divide by 255 or standardize them",
+        "Convert the images to colour",
+        "Add more dense layers",
+        "Increase the learning rate"
+      ],
+      "explain": "Networks learn best when inputs are small and centred near 0. Raw 0–255 values make activations and gradients large, so scaling the input is the standard first step."
+    },
+    "vi": {
+      "q": "Bạn đưa pixel ảnh xám thô 0–255 vào một mạng nhỏ và hàm mất mát nhảy loạn, gần như không giảm. Cách sửa đầu tiên tốt nhất là gì?",
+      "options": [
+        "Chuẩn hoá pixel, ví dụ chia cho 255 hoặc chuẩn hoá z",
+        "Chuyển ảnh sang ảnh màu",
+        "Thêm lớp dense",
+        "Tăng tốc độ học"
+      ],
+      "explain": "Mạng học tốt nhất khi đầu vào nhỏ và xoay quanh 0. Giá trị thô 0–255 làm kích hoạt và gradient lớn, nên chuẩn hoá đầu vào là bước đầu tiên quen thuộc."
+    }
+  },
+  {
+    "id": "ch06-02",
+    "lab": "ch06.convolution",
+    "answer": 1,
+    "en": {
+      "q": "You apply a 3×3 kernel to a photo and the output is a smoothed, blurry version of it. What kernel did you most likely use?",
+      "options": [
+        "Centre weight high, neighbours negative",
+        "All nine weights equal (e.g. each 1/9)",
+        "Left column positive, right column negative",
+        "Only the centre weight set to 1"
+      ],
+      "explain": "Equal weights average each pixel with its neighbours, which blurs. Centre-minus-neighbours sharpens, left-minus-right detects vertical edges and a lone centre 1 returns the image unchanged."
+    },
+    "vi": {
+      "q": "Bạn áp một kernel 3×3 lên ảnh và đầu ra là bản mượt, mờ của ảnh gốc. Nhiều khả năng bạn đã dùng kernel nào?",
+      "options": [
+        "Tâm lớn, các ô lân cận âm",
+        "Chín trọng số bằng nhau (ví dụ mỗi ô 1/9)",
+        "Cột trái dương, cột phải âm",
+        "Chỉ ô tâm bằng 1"
+      ],
+      "explain": "Trọng số bằng nhau lấy trung bình mỗi pixel với lân cận nên làm mờ. Tâm trừ lân cận làm nét, trái trừ phải tìm cạnh dọc, còn chỉ ô tâm bằng 1 thì giữ nguyên ảnh."
+    }
+  },
+  {
+    "id": "ch06-03",
+    "lab": "ch06.convolution",
+    "answer": 2,
+    "en": {
+      "q": "A kernel with positive weights on the left column and negative on the right gives strong output along a door frame but almost none on the floor. Why?",
+      "options": [
+        "It responds to uniform regions",
+        "It blurs vertical lines away",
+        "It responds to vertical edges, where brightness changes from left to right",
+        "It detects colour rather than brightness"
+      ],
+      "explain": "Left-minus-right sums cancel out in flat regions and become large where brightness changes horizontally, which is exactly a vertical edge like a door frame."
+    },
+    "vi": {
+      "q": "Một kernel có cột trái dương, cột phải âm cho đầu ra mạnh dọc khung cửa nhưng gần như bằng 0 trên sàn nhà. Vì sao?",
+      "options": [
+        "Nó phản ứng với vùng đồng đều",
+        "Nó làm mờ mất các đường dọc",
+        "Nó phản ứng với cạnh dọc, nơi độ sáng đổi từ trái sang phải",
+        "Nó phát hiện màu sắc chứ không phải độ sáng"
+      ],
+      "explain": "Tổng trái trừ phải triệt tiêu ở vùng phẳng và lớn ở nơi độ sáng thay đổi theo chiều ngang, đúng là một cạnh dọc như khung cửa."
+    }
+  },
+  {
+    "id": "ch06-04",
+    "lab": "ch06.mnist-cnn",
+    "answer": 3,
+    "en": {
+      "q": "A dense network and a small CNN reach similar MNIST accuracy, but the dense one has far more parameters and does worse when digits are shifted a few pixels. What explains the CNN's advantage?",
+      "options": [
+        "The CNN uses a larger learning rate",
+        "Dense networks cannot use softmax",
+        "The CNN sees colour information",
+        "Convolutions share small filters across positions and keep neighbouring pixels together"
+      ],
+      "explain": "A CNN applies the same small filters everywhere, so it needs few weights and recognizes a stroke wherever it appears. A dense network flattens the image and needs a weight per pixel per neuron."
+    },
+    "vi": {
+      "q": "Một mạng dense và một CNN nhỏ đạt độ chính xác tương tự trên MNIST, nhưng mạng dense có nhiều tham số hơn hẳn và kém hơn khi chữ số bị dịch vài pixel. Điều gì giải thích ưu thế của CNN?",
+      "options": [
+        "CNN dùng tốc độ học lớn hơn",
+        "Mạng dense không dùng được softmax",
+        "CNN nhìn thấy thông tin màu",
+        "Tích chập dùng chung filter nhỏ ở mọi vị trí và giữ quan hệ giữa các pixel cạnh nhau"
+      ],
+      "explain": "CNN áp cùng các filter nhỏ ở mọi nơi nên cần ít trọng số và nhận ra nét chữ dù nó ở đâu. Mạng dense duỗi phẳng ảnh và cần một trọng số cho mỗi pixel ở mỗi nơ-ron."
+    }
+  },
+  {
+    "id": "ch06-05",
+    "lab": "ch06.fashion-augment",
+    "answer": 0,
+    "en": {
+      "q": "Training on a small Fashion-MNIST subset, your CNN hits 99% train accuracy while test accuracy stalls at 80%. What is the best next step?",
+      "options": [
+        "Add data augmentation such as small shifts and horizontal flips",
+        "Train for many more epochs",
+        "Remove the pooling layers",
+        "Evaluate on the training set instead"
+      ],
+      "explain": "The gap shows the model memorized the few training images. Augmentation creates new varied examples so the model must learn the clothing shape, not exact pixels."
+    },
+    "vi": {
+      "q": "Huấn luyện trên một phần nhỏ Fashion-MNIST, CNN của bạn đạt 99% trên tập huấn luyện nhưng độ chính xác kiểm tra chững ở 80%. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Thêm tăng cường dữ liệu như dịch nhẹ và lật ngang",
+        "Huấn luyện thêm thật nhiều epoch",
+        "Bỏ các lớp pooling",
+        "Đánh giá trên tập huấn luyện thay thế"
+      ],
+      "explain": "Khoảng cách này cho thấy mô hình đã học thuộc số ít ảnh huấn luyện. Tăng cường dữ liệu tạo thêm ví dụ đa dạng nên mô hình phải học hình dáng quần áo chứ không phải từng pixel."
+    }
+  },
+  {
+    "id": "ch06-06",
+    "lab": "ch06.fashion-augment",
+    "answer": 1,
+    "en": {
+      "q": "You augment a digit dataset (like MNIST) with random horizontal flips and accuracy drops. Why might this augmentation hurt here when it helped on clothing?",
+      "options": [
+        "Flipping always hurts every dataset",
+        "Flipped digits are not valid digits (a mirrored 2 or 7 changes meaning), so the labels become wrong",
+        "Flips make the images larger",
+        "The network cannot process flipped images"
+      ],
+      "explain": "Augmentation must keep the label true. A mirrored shirt is still a shirt, but a mirrored digit often is not a valid digit, so the model learns misleading examples."
+    },
+    "vi": {
+      "q": "Bạn tăng cường một bộ chữ số (như MNIST) bằng cách lật ngang ngẫu nhiên và độ chính xác giảm. Vì sao phép này có hại ở đây trong khi lại giúp với ảnh quần áo?",
+      "options": [
+        "Lật ảnh luôn có hại với mọi bộ dữ liệu",
+        "Chữ số bị lật không còn là chữ số hợp lệ (số 2 hay 7 soi gương đổi nghĩa) nên nhãn trở thành sai",
+        "Lật làm ảnh to hơn",
+        "Mạng không xử lý được ảnh bị lật"
+      ],
+      "explain": "Tăng cường dữ liệu phải giữ nhãn đúng. Áo sơ mi soi gương vẫn là áo sơ mi, nhưng chữ số soi gương thường không còn hợp lệ, nên mô hình học phải ví dụ gây nhầm."
+    }
+  },
+  {
+    "id": "ch06-07",
+    "lab": "ch06.what-model-sees",
+    "answer": 2,
+    "en": {
+      "q": "A classifier labels photos as \"wolf\" with high confidence. The saliency map lights up the snowy background, not the animal. What does this suggest?",
+      "options": [
+        "The saliency map is broken and should be ignored",
+        "The model is correctly focusing on the wolf's fur",
+        "The model learned a shortcut from the background instead of the animal",
+        "The first-layer filters are not edge detectors"
+      ],
+      "explain": "Saliency shows which pixels most change the class score. If those are the snow, the model relies on a spurious correlation in the training data and will fail on wolves without snow."
+    },
+    "vi": {
+      "q": "Một bộ phân loại gắn nhãn \"sói\" cho ảnh với độ tin cậy cao. Bản đồ chú ý (saliency) sáng ở nền tuyết chứ không ở con vật. Điều này gợi ý gì?",
+      "options": [
+        "Bản đồ chú ý bị lỗi, nên bỏ qua",
+        "Mô hình đang tập trung đúng vào bộ lông con sói",
+        "Mô hình học một lối tắt từ nền thay vì từ con vật",
+        "Các filter lớp đầu không phải bộ dò cạnh"
+      ],
+      "explain": "Bản đồ chú ý cho thấy pixel nào làm điểm của lớp thay đổi nhiều nhất. Nếu đó là tuyết, mô hình đang dựa vào một tương quan giả trong dữ liệu huấn luyện và sẽ sai với sói không có tuyết."
+    }
+  },
+  {
+    "id": "ch06-08",
+    "lab": "ch06.transfer",
+    "answer": 3,
+    "en": {
+      "q": "You have 30 photos per class for a custom 3-class camera classifier. Training a CNN from scratch overfits badly. What is the best approach?",
+      "options": [
+        "Train a bigger CNN from scratch",
+        "Remove all validation images to get more training data",
+        "Use raw pixels as features for a linear model",
+        "Use a pretrained network (like MobileNet) as a feature extractor and train only a small new layer on top"
+      ],
+      "explain": "Transfer learning reuses features learned on millions of photos, so only a small head with few parameters must be learned from your few images."
+    },
+    "vi": {
+      "q": "Bạn có 30 ảnh mỗi lớp cho một bộ phân loại camera 3 lớp tự làm. Huấn luyện CNN từ đầu bị quá khớp nặng. Cách tốt nhất là gì?",
+      "options": [
+        "Huấn luyện từ đầu một CNN lớn hơn",
+        "Bỏ hết ảnh kiểm định để có thêm dữ liệu huấn luyện",
+        "Dùng pixel thô làm đặc trưng cho mô hình tuyến tính",
+        "Dùng một mạng đã huấn luyện sẵn (như MobileNet) để trích đặc trưng và chỉ huấn luyện một lớp nhỏ mới phía trên"
+      ],
+      "explain": "Học chuyển giao dùng lại các đặc trưng đã học trên hàng triệu ảnh, nên chỉ cần học một lớp nhỏ ít tham số từ vài ảnh của bạn."
+    }
+  },
+  {
+    "id": "ch06-09",
+    "lab": "ch06.detection",
+    "answer": 0,
+    "en": {
+      "q": "Your detector draws three overlapping boxes around the same car. Which change most directly fixes this?",
+      "options": [
+        "Apply non-maximum suppression (NMS) with a suitable IoU threshold",
+        "Lower the score threshold",
+        "Increase the image resolution",
+        "Train the classifier for more epochs"
+      ],
+      "explain": "NMS keeps the highest-scoring box and removes others that overlap it beyond an IoU threshold, collapsing duplicates into one box per object."
+    },
+    "vi": {
+      "q": "Bộ phát hiện của bạn vẽ ba hộp chồng lên nhau quanh cùng một chiếc xe. Thay đổi nào sửa trực tiếp nhất?",
+      "options": [
+        "Áp dụng non-maximum suppression (NMS) với ngưỡng IoU phù hợp",
+        "Hạ ngưỡng điểm",
+        "Tăng độ phân giải ảnh",
+        "Huấn luyện bộ phân loại thêm epoch"
+      ],
+      "explain": "NMS giữ hộp có điểm cao nhất và bỏ các hộp chồng lên nó vượt ngưỡng IoU, gộp các hộp trùng thành một hộp cho mỗi vật."
+    }
+  },
+  {
+    "id": "ch06-10",
+    "lab": "ch06.detection",
+    "answer": 1,
+    "en": {
+      "q": "You raise the detector's score threshold from 0.3 to 0.8. False alarms disappear, but a partly hidden pedestrian is no longer detected. What trade-off did you hit?",
+      "options": [
+        "Higher recall at the cost of lower precision",
+        "Higher precision at the cost of lower recall",
+        "NMS removed the pedestrian box as a duplicate",
+        "The IoU threshold changed automatically"
+      ],
+      "explain": "A higher score threshold keeps only confident boxes: fewer false positives (precision up) but weak real objects are dropped too (recall down)."
+    },
+    "vi": {
+      "q": "Bạn nâng ngưỡng điểm của bộ phát hiện từ 0,3 lên 0,8. Báo động giả biến mất nhưng một người đi bộ bị che khuất một phần không còn được phát hiện. Bạn gặp đánh đổi nào?",
+      "options": [
+        "Độ phủ (recall) tăng nhưng độ chuẩn xác (precision) giảm",
+        "Độ chuẩn xác (precision) tăng nhưng độ phủ (recall) giảm",
+        "NMS đã xoá hộp người đi bộ vì coi là trùng",
+        "Ngưỡng IoU tự động thay đổi"
+      ],
+      "explain": "Ngưỡng điểm cao chỉ giữ các hộp tự tin: ít dương tính giả hơn (độ chuẩn xác tăng) nhưng vật thật bị mờ cũng bị bỏ (độ phủ giảm)."
+    }
+  },
+  {
+    "id": "ch06-11",
+    "lab": "ch06.adversarial",
+    "answer": 2,
+    "en": {
+      "q": "Adding random noise of size ε = 0.1 to test digits barely changes accuracy, but an FGSM perturbation of the same ε drops it to 20%. Why the difference?",
+      "options": [
+        "FGSM uses a larger ε than the random noise",
+        "Random noise is removed by pooling",
+        "FGSM moves every pixel in the direction of the loss gradient, so all changes push toward a wrong answer",
+        "The model was never trained on digits"
+      ],
+      "explain": "Random noise points in random directions and mostly cancels out. FGSM uses the sign of the gradient, so every small change adds up to maximally increase the loss."
+    },
+    "vi": {
+      "q": "Thêm nhiễu ngẫu nhiên độ lớn ε = 0,1 vào ảnh chữ số kiểm tra hầu như không đổi độ chính xác, nhưng nhiễu FGSM cùng ε làm nó tụt xuống 20%. Vì sao khác nhau?",
+      "options": [
+        "FGSM dùng ε lớn hơn nhiễu ngẫu nhiên",
+        "Nhiễu ngẫu nhiên bị pooling loại bỏ",
+        "FGSM dịch mọi pixel theo hướng gradient của hàm mất mát, nên mọi thay đổi đều đẩy về đáp án sai",
+        "Mô hình chưa từng được huấn luyện trên chữ số"
+      ],
+      "explain": "Nhiễu ngẫu nhiên có hướng ngẫu nhiên nên phần lớn triệt tiêu nhau. FGSM dùng dấu của gradient nên mọi thay đổi nhỏ cộng dồn để tăng hàm mất mát nhiều nhất."
+    }
+  },
+  {
+    "id": "ch06-12",
+    "lab": "ch06.what-model-sees",
+    "answer": 3,
+    "en": {
+      "q": "You visualize the first-layer filters of a trained CNN and they look like pure random noise, while accuracy is near chance. What is the most likely explanation?",
+      "options": [
+        "This is normal: trained first-layer filters always look random",
+        "The saliency map overwrote the filters",
+        "First-layer filters only become meaningful after pooling",
+        "The network has not really learned yet, e.g. training failed or barely ran"
+      ],
+      "explain": "In a trained CNN most first-layer filters become edge and blob detectors. Noise-like filters plus chance accuracy point to a model that has not learned."
+    },
+    "vi": {
+      "q": "Bạn hiển thị các filter lớp đầu của một CNN đã huấn luyện và chúng trông như nhiễu ngẫu nhiên, trong khi độ chính xác chỉ ngang đoán mò. Giải thích khả dĩ nhất là gì?",
+      "options": [
+        "Bình thường thôi: filter lớp đầu đã huấn luyện luôn trông ngẫu nhiên",
+        "Bản đồ chú ý đã ghi đè lên filter",
+        "Filter lớp đầu chỉ có ý nghĩa sau khi pooling",
+        "Mạng thực chất chưa học được gì, ví dụ huấn luyện thất bại hoặc chạy quá ít"
+      ],
+      "explain": "Ở CNN đã huấn luyện, phần lớn filter lớp đầu trở thành bộ dò cạnh và đốm. Filter giống nhiễu cùng độ chính xác ngang đoán mò cho thấy mô hình chưa học."
+    }
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch07-01",
+    "lab": "ch07.sampling",
+    "answer": 0,
+    "en": {
+      "q": "You record a 6 kHz tone at a sampling rate of 8 kHz. On playback you hear a lower 2 kHz tone. What happened?",
+      "options": [
+        "Aliasing: the tone is above half the sampling rate (4 kHz), so it folds to a wrong lower frequency",
+        "The bit depth was too low",
+        "The microphone filtered out high frequencies",
+        "The file was played back at the wrong volume"
+      ],
+      "explain": "By the Nyquist rule a sampling rate can only represent frequencies below half of it. 6 kHz is above 4 kHz and folds down to 8 − 6 = 2 kHz."
+    },
+    "vi": {
+      "q": "Bạn thu một âm 6 kHz với tần số lấy mẫu 8 kHz. Khi phát lại bạn nghe thấy một âm thấp hơn, 2 kHz. Chuyện gì đã xảy ra?",
+      "options": [
+        "Aliasing: âm vượt quá một nửa tần số lấy mẫu (4 kHz) nên bị gập thành một tần số thấp hơn, sai",
+        "Độ sâu bit quá thấp",
+        "Micro đã lọc mất tần số cao",
+        "Tệp được phát lại sai âm lượng"
+      ],
+      "explain": "Theo quy tắc Nyquist, tần số lấy mẫu chỉ biểu diễn được các tần số dưới một nửa của nó. 6 kHz vượt 4 kHz nên bị gập xuống 8 − 6 = 2 kHz."
+    }
+  },
+  {
+    "id": "ch07-02",
+    "lab": "ch07.sampling",
+    "answer": 1,
+    "en": {
+      "q": "You reduce a recording from 16-bit to 4-bit while keeping the sampling rate. The pitch is unchanged but there is a constant hiss. Why?",
+      "options": [
+        "Lower bit depth causes aliasing",
+        "Fewer levels mean larger rounding (quantization) error, heard as noise",
+        "Lower bit depth shifts every pitch down",
+        "4-bit audio cannot store frequencies above 1 kHz"
+      ],
+      "explain": "Bit depth sets how many levels each sample is rounded to. With few levels the rounding error is large and sounds like noise, while pitch depends on the sampling rate, which did not change."
+    },
+    "vi": {
+      "q": "Bạn giảm một bản ghi từ 16 bit xuống 4 bit mà giữ nguyên tần số lấy mẫu. Cao độ không đổi nhưng có tiếng xì liên tục. Vì sao?",
+      "options": [
+        "Độ sâu bit thấp gây ra aliasing",
+        "Ít mức hơn nghĩa là sai số làm tròn (lượng tử hoá) lớn hơn, nghe như nhiễu",
+        "Độ sâu bit thấp làm mọi cao độ bị hạ xuống",
+        "Âm thanh 4 bit không lưu được tần số trên 1 kHz"
+      ],
+      "explain": "Độ sâu bit quyết định mỗi mẫu được làm tròn về bao nhiêu mức. Ít mức thì sai số làm tròn lớn và nghe như nhiễu, còn cao độ phụ thuộc tần số lấy mẫu vốn không đổi."
+    }
+  },
+  {
+    "id": "ch07-03",
+    "lab": "ch07.spectrogram",
+    "answer": 2,
+    "en": {
+      "q": "In your spectrogram, the notes of a fast drum roll blur together in time, though the pitches are sharp. What should you change?",
+      "options": [
+        "Use a longer FFT window",
+        "Raise the sampling rate",
+        "Use a shorter FFT window to gain time resolution",
+        "Switch to a linear amplitude colour scale"
+      ],
+      "explain": "Window size trades time against frequency resolution. A shorter window separates quick events in time at the cost of blurrier frequencies."
+    },
+    "vi": {
+      "q": "Trên spectrogram của bạn, các tiếng trống dồn nhanh bị nhoè vào nhau theo thời gian dù cao độ vẫn rõ. Bạn nên thay đổi gì?",
+      "options": [
+        "Dùng cửa sổ FFT dài hơn",
+        "Tăng tần số lấy mẫu",
+        "Dùng cửa sổ FFT ngắn hơn để tăng độ phân giải thời gian",
+        "Chuyển sang thang màu biên độ tuyến tính"
+      ],
+      "explain": "Kích thước cửa sổ đánh đổi giữa độ phân giải thời gian và tần số. Cửa sổ ngắn tách được các sự kiện nhanh theo thời gian nhưng tần số sẽ nhoè hơn."
+    }
+  },
+  {
+    "id": "ch07-04",
+    "lab": "ch07.spectrogram",
+    "answer": 3,
+    "en": {
+      "q": "Two close notes, 440 Hz and 450 Hz, appear as one thick band in the spectrogram. What is the best next step?",
+      "options": [
+        "Use a shorter FFT window",
+        "Lower the bit depth",
+        "Lower the sampling rate below 900 Hz",
+        "Use a longer FFT window to sharpen frequency resolution"
+      ],
+      "explain": "Frequency resolution is roughly sampling rate divided by window length, so a longer window gives finer frequency bins that can separate notes 10 Hz apart."
+    },
+    "vi": {
+      "q": "Hai nốt gần nhau, 440 Hz và 450 Hz, hiện thành một dải dày trên spectrogram. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Dùng cửa sổ FFT ngắn hơn",
+        "Giảm độ sâu bit",
+        "Giảm tần số lấy mẫu xuống dưới 900 Hz",
+        "Dùng cửa sổ FFT dài hơn để tăng độ phân giải tần số"
+      ],
+      "explain": "Độ phân giải tần số xấp xỉ tần số lấy mẫu chia cho độ dài cửa sổ, nên cửa sổ dài hơn cho các ô tần số mịn hơn, tách được hai nốt cách nhau 10 Hz."
+    }
+  },
+  {
+    "id": "ch07-05",
+    "lab": "ch07.keyword-spotting",
+    "answer": 0,
+    "en": {
+      "q": "Your keyword classifier trained on raw waveforms mostly separates words by how loud you spoke them. What input change most likely helps?",
+      "options": [
+        "Use spectrogram features such as MFCC that describe which frequencies occur",
+        "Feed even longer raw waveforms",
+        "Record all words at the same volume only",
+        "Remove the quiet parts of every recording and keep raw samples"
+      ],
+      "explain": "A raw waveform mostly encodes loudness and timing. MFCC or mel features summarize the frequency content that actually distinguishes one word from another."
+    },
+    "vi": {
+      "q": "Bộ phân loại từ khoá của bạn học trên dạng sóng thô và chủ yếu phân biệt các từ theo việc bạn nói to hay nhỏ. Thay đổi đầu vào nào nhiều khả năng giúp nhất?",
+      "options": [
+        "Dùng đặc trưng phổ như MFCC, mô tả những tần số xuất hiện",
+        "Đưa vào dạng sóng thô dài hơn nữa",
+        "Chỉ ghi mọi từ ở cùng một âm lượng",
+        "Cắt phần im lặng của mỗi bản ghi rồi giữ mẫu thô"
+      ],
+      "explain": "Dạng sóng thô chủ yếu chứa độ to và thời điểm. Đặc trưng MFCC hay mel tóm tắt nội dung tần số, thứ thật sự phân biệt từ này với từ khác."
+    }
+  },
+  {
+    "id": "ch07-06",
+    "lab": "ch07.keyword-spotting",
+    "answer": 1,
+    "en": {
+      "q": "Your wake-word model scores 98% on your own held-out recordings but often misses when a friend says the word. What is the most likely cause?",
+      "options": [
+        "The model is underfitting your recordings",
+        "The training data covers only your voice, so the model does not generalize to other speakers",
+        "The sampling rate is too high",
+        "MFCC features cannot represent other voices"
+      ],
+      "explain": "The test set came from the same speaker as training, so it overestimates real performance. Recording more speakers (and testing on unseen ones) fixes this."
+    },
+    "vi": {
+      "q": "Mô hình từ đánh thức đạt 98% trên các bản ghi giữ lại của chính bạn nhưng hay bỏ sót khi bạn bè nói từ đó. Nguyên nhân khả dĩ nhất là gì?",
+      "options": [
+        "Mô hình chưa khớp các bản ghi của bạn",
+        "Dữ liệu huấn luyện chỉ có giọng bạn nên mô hình không tổng quát hoá sang người nói khác",
+        "Tần số lấy mẫu quá cao",
+        "Đặc trưng MFCC không biểu diễn được giọng người khác"
+      ],
+      "explain": "Tập kiểm tra đến từ cùng người nói với tập huấn luyện nên đánh giá quá cao hiệu năng thật. Ghi thêm nhiều người nói (và kiểm tra trên người chưa thấy) sẽ khắc phục."
+    }
+  },
+  {
+    "id": "ch07-07",
+    "lab": "ch07.speech-to-text",
+    "answer": 2,
+    "en": {
+      "q": "You give Whisper a 2-minute recording in one piece and the transcript stops after about 30 seconds. Why?",
+      "options": [
+        "The decoder runs out of vocabulary",
+        "The browser limits audio to 30 seconds per file",
+        "Whisper's encoder takes at most 30 seconds of log-mel spectrogram, so longer audio must be split into chunks",
+        "The model only transcribes the loudest segment"
+      ],
+      "explain": "Whisper processes windows of up to 30 seconds. Longer audio has to be chunked and the pieces transcribed one after another."
+    },
+    "vi": {
+      "q": "Bạn đưa cho Whisper một bản ghi 2 phút liền một khối và bản chép lời dừng sau khoảng 30 giây. Vì sao?",
+      "options": [
+        "Decoder hết từ vựng",
+        "Trình duyệt giới hạn mỗi tệp âm thanh 30 giây",
+        "Encoder của Whisper nhận tối đa 30 giây spectrogram log-mel, nên âm thanh dài hơn phải chia thành từng đoạn",
+        "Mô hình chỉ chép đoạn to nhất"
+      ],
+      "explain": "Whisper xử lý từng cửa sổ tối đa 30 giây. Âm thanh dài hơn phải được chia đoạn và chép lần lượt từng đoạn."
+    }
+  },
+  {
+    "id": "ch07-08",
+    "lab": "ch07.speech-to-text",
+    "answer": 3,
+    "en": {
+      "q": "The reference transcript has 20 words. Whisper's output has 2 substituted words, 1 deleted and 1 inserted. What is the word error rate (WER)?",
+      "options": [
+        "15%",
+        "10%",
+        "5%",
+        "20%"
+      ],
+      "explain": "WER = (substitutions + deletions + insertions) / words in the reference = (2 + 1 + 1) / 20 = 20%."
+    },
+    "vi": {
+      "q": "Bản chép lời chuẩn có 20 từ. Đầu ra của Whisper có 2 từ bị thay, 1 từ bị thiếu và 1 từ bị chèn thêm. Tỉ lệ lỗi từ (WER) là bao nhiêu?",
+      "options": [
+        "15%",
+        "10%",
+        "5%",
+        "20%"
+      ],
+      "explain": "WER = (số từ bị thay + bị thiếu + bị chèn) / số từ của bản chuẩn = (2 + 1 + 1) / 20 = 20%."
+    }
+  },
+  {
+    "id": "ch07-09",
+    "lab": "ch07.speech-to-text",
+    "answer": 0,
+    "en": {
+      "q": "A tiny Whisper model transcribes clear speech fine but makes many mistakes on a noisy street recording. Which change is most likely to lower the error rate?",
+      "options": [
+        "Use a larger Whisper model, trading speed and download size for accuracy",
+        "Use a shorter FFT window in the encoder",
+        "Lower the sampling rate before transcription",
+        "Translate the audio to English first"
+      ],
+      "explain": "Larger Whisper variants are more robust to noise and accents. The cost is a bigger download and slower in-browser inference."
+    },
+    "vi": {
+      "q": "Mô hình Whisper cỡ nhỏ chép tốt giọng nói rõ nhưng sai nhiều với bản ghi ngoài phố ồn ào. Thay đổi nào nhiều khả năng giảm tỉ lệ lỗi nhất?",
+      "options": [
+        "Dùng mô hình Whisper lớn hơn, đổi tốc độ và dung lượng tải để lấy độ chính xác",
+        "Dùng cửa sổ FFT ngắn hơn trong encoder",
+        "Giảm tần số lấy mẫu trước khi chép",
+        "Dịch âm thanh sang tiếng Anh trước"
+      ],
+      "explain": "Các phiên bản Whisper lớn hơn chịu nhiễu và giọng địa phương tốt hơn. Cái giá là tải về nặng hơn và chạy trong trình duyệt chậm hơn."
+    }
+  },
+  {
+    "id": "ch07-10",
+    "lab": "ch07.sampling",
+    "answer": 1,
+    "en": {
+      "q": "A phone app records speech at 8 kHz. Users say \"s\" and \"f\" sounds are hard to tell apart. What is the most likely reason?",
+      "options": [
+        "The bit depth is too high",
+        "8 kHz can only capture frequencies up to 4 kHz, and those sounds have important energy above that",
+        "Speech has no content above 1 kHz",
+        "8 kHz sampling causes clipping"
+      ],
+      "explain": "Fricatives like \"s\" and \"f\" carry energy well above 4 kHz. At 8 kHz everything above the Nyquist limit of 4 kHz is lost, so they sound alike."
+    },
+    "vi": {
+      "q": "Một ứng dụng điện thoại ghi giọng nói ở 8 kHz. Người dùng nói các âm \"s\" và \"f\" khó phân biệt. Lý do khả dĩ nhất là gì?",
+      "options": [
+        "Độ sâu bit quá cao",
+        "8 kHz chỉ ghi được tần số tới 4 kHz, trong khi các âm này có năng lượng quan trọng ở trên mức đó",
+        "Giọng nói không có thành phần nào trên 1 kHz",
+        "Lấy mẫu 8 kHz gây méo cắt đỉnh"
+      ],
+      "explain": "Các âm xát như \"s\" và \"f\" có năng lượng ở trên 4 kHz. Ở 8 kHz mọi thứ trên giới hạn Nyquist 4 kHz bị mất, nên chúng nghe giống nhau."
+    }
+  },
+  {
+    "id": "ch07-11",
+    "lab": "ch07.spectrogram",
+    "answer": 2,
+    "en": {
+      "q": "On a spectrogram of someone whistling, you see one bright horizontal line rising slowly over time. What is happening to the sound?",
+      "options": [
+        "The volume is gradually rising while pitch stays constant",
+        "The sound is getting noisier",
+        "The pitch is gradually rising",
+        "The recording is clipping"
+      ],
+      "explain": "In a spectrogram, vertical position is frequency and colour is loudness. A single line moving upward means one frequency (the pitch) increasing over time."
+    },
+    "vi": {
+      "q": "Trên spectrogram của một người huýt sáo, bạn thấy một đường ngang sáng duy nhất từ từ đi lên theo thời gian. Âm thanh đang thay đổi thế nào?",
+      "options": [
+        "Âm lượng tăng dần còn cao độ giữ nguyên",
+        "Âm thanh ngày càng nhiễu",
+        "Cao độ đang tăng dần",
+        "Bản ghi đang bị méo cắt đỉnh"
+      ],
+      "explain": "Trên spectrogram, trục dọc là tần số, màu là độ to. Một đường đi lên nghĩa là một tần số (cao độ) tăng dần theo thời gian."
+    }
+  },
+  {
+    "id": "ch07-12",
+    "lab": "ch07.keyword-spotting",
+    "answer": 3,
+    "en": {
+      "q": "Your wake-word detector triggers whenever the TV is on, even when nobody says the word. What is the best next step?",
+      "options": [
+        "Remove the silence class",
+        "Increase the number of recordings of the wake word only",
+        "Lower the confidence threshold",
+        "Add a background/unknown class with recordings of TV, noise and other words"
+      ],
+      "explain": "A classifier forced to choose among only the keywords will pick one for any sound. Training a background or unknown class gives it a way to say \"none of these\"."
+    },
+    "vi": {
+      "q": "Bộ phát hiện từ đánh thức kích hoạt mỗi khi TV bật, dù không ai nói từ đó. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        "Bỏ lớp im lặng",
+        "Chỉ ghi thêm thật nhiều lần từ đánh thức",
+        "Hạ ngưỡng tin cậy",
+        "Thêm một lớp nền/không xác định với bản ghi tiếng TV, tiếng ồn và các từ khác"
+      ],
+      "explain": "Bộ phân loại bị buộc chọn giữa các từ khoá sẽ gán một từ cho mọi âm thanh. Huấn luyện thêm lớp nền hay không xác định cho nó cách nói \"không phải từ nào cả\"."
+    }
+  }
+]

@@ -4,7 +4,8 @@
     "playground": "Playground",
     "data": "Data",
     "glossary": "Glossary",
-    "experiments": "Experiments"
+    "experiments": "Experiments",
+    "review": "Review"
   },
   "Home": {
     "badge": "Learn AI/ML by doing",
@@ -3287,5 +3288,45 @@
     "balanced": "Step {t} / {max}",
     "lengthCurve": "Steps balanced per episode",
     "meanReward": "Steps balanced"
+  },
+  "Review": {
+    "title": "Review",
+    "intro": "{questions} scenario questions and {cards} flashcards from the glossary. Your answers are saved in this browser.",
+    "tabs": {
+      "quiz": "Quiz",
+      "cards": "Flashcards"
+    },
+    "quizStats": "Answered {answered} of {total} questions, {right} right on the latest try.",
+    "chapter": "Chapter",
+    "allChapters": "All chapters",
+    "onlyMissed": "Only questions I got wrong last time",
+    "poolSize": "{n} questions match.",
+    "practice": "Practise one by one",
+    "exam": "Take a {n}-question test",
+    "modesHint": "Practice shows the answer and explanation after each question. The test shows them only at the end.",
+    "score": "Score: {score} / {total}",
+    "done": "Back",
+    "questionOf": "Question {n} of {total}",
+    "finish": "End now",
+    "correct": "Correct.",
+    "wrong": "Not quite.",
+    "next": "Next question",
+    "seeScore": "See score",
+    "openLab": "Try it in {name}",
+    "yourAnswer": "Your answer",
+    "skipped": "(none)",
+    "rightAnswer": "Right answer",
+    "cardsLeft": "{n} cards left in this round",
+    "flip": "Flip card",
+    "flipHint": "Recall the meaning, then click to flip.",
+    "again": "Not yet",
+    "knew": "I knew it",
+    "roundDone": "Round finished. Cards you knew come back later; the ones you missed return soon.",
+    "dueNow": "{n} cards to review now.",
+    "boxNew": "Again",
+    "boxDays": "{d} d",
+    "cardsHint": "{total} terms. Each card you know moves to a box that waits longer (1, 3, 7, 14, 30 days); a card you miss goes back to the first box.",
+    "startCards": "Review due cards",
+    "allCards": "Practise all cards"
   }
 }
