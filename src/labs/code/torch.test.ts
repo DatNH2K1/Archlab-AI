@@ -14,6 +14,15 @@ const hasTorch = (() => {
   }
 })();
 
+const hasOnnx = hasTorch && (() => {
+  try {
+    execFileSync('python3', ['-c', 'import onnx'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
 const text: TorchText = { title: 'T', intro: 'I', data: 'D', model: 'M', train: 'Tr', weights: 'W', check: 'C', onnx: 'O' };
 const codeCells = (nb: { cells: { cell_type: string; source: string[] }[] }) => nb.cells.filter((c) => c.cell_type === 'code').map((c) => c.source.join(''));
 const run = (src: string[]) => execFileSync('python3', ['-'], { input: src.join('\n\n'), encoding: 'utf8' });
@@ -28,9 +37,11 @@ describe.skipIf(!hasTorch)('PyTorch notebooks', () => {
     for (const precision of ['float32', 'int8'] as const) {
       const r = runExport({ width: 3, precision }, 5);
       const samples = r.test.slice(0, 8).map((p) => ({ x: [p.x1, p.x2], p: predict(r.exported, [p.x1, p.x2]) }));
-      // The last cell needs the onnx package; the checks before it are what matter.
-      const out = run(codeCells(torchExportNotebook(r.exported, samples, text)).slice(0, -1));
+      // The last cell saves to ONNX and needs the onnx package; it runs in a temporary folder.
+      const cells = codeCells(torchExportNotebook(r.exported, samples, text));
+      const out = run(hasOnnx ? ['import os, tempfile; os.chdir(tempfile.mkdtemp())', ...cells] : cells.slice(0, -1));
       expect(out).toContain('max difference');
+      if (hasOnnx) expect(out).toContain('saved model.pt and model.onnx');
     }
   });
 
