@@ -56,6 +56,16 @@ import { vaeLab } from './ch11-generative/vae';
 import { ganLab } from './ch11-generative/gan';
 import { diffusionLab } from './ch11-generative/diffusion';
 import { attentionLab } from './ch10-llm/attention';
+import { transformerLab } from './ch10-llm/transformer-architecture';
+import { miniGptLab } from './ch10-llm/mini-gpt';
+import { textSamplingLab } from './ch10-llm/sampling';
+import { scalingLab } from './ch10-llm/scaling';
+import { promptingLab } from './ch10-llm/prompting';
+import { fineTuningLab } from './ch10-llm/fine-tuning';
+import { loraLab } from './ch10-llm/lora';
+import { ragLab } from './ch10-llm/rag';
+import { quantizationLab } from './ch10-llm/quantization';
+import { alignmentLab } from './ch10-llm/alignment';
 import { type ChapterId, chapterSlugs } from './chapters';
 import { type LabDefinition, labSchema, starCount } from './schema';
 
@@ -71,7 +81,7 @@ export const labs: LabDefinition[] = [
   samplingAudioLab, spectrogramLab, keywordLab, speechToTextLab,
   framesLab, poseEstimationLab, squatLab, handGestureLab,
   tokenizationLab, tfidfLab, wordEmbeddingsLab, textRnnLab, sentimentLab,
-  attentionLab,
+  attentionLab, transformerLab, miniGptLab, textSamplingLab, scalingLab, promptingLab, fineTuningLab, loraLab, ragLab, quantizationLab, alignmentLab,
   autoencoderLab, vaeLab, ganLab, diffusionLab];
 
 const parsed = labs.map((l) => labSchema.parse(l));

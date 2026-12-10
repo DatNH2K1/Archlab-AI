@@ -14,9 +14,17 @@ import { runSquat } from '@/engine/pose';
 import { runBowSentiment } from '@/engine/transformers';
 import { aeStaticMetrics } from '@/engine/autoencoder';
 import { runDiffusion, runGan } from '@/engine/generative2d';
+import { alignmentMetrics } from '@/engine/alignment';
+import { gptCompute, gptParams } from '@/engine/gpt';
+import { pretrainedFrom, runQuant, runSampling as runTextSampling } from '@/engine/llm';
+import { rankAndGrade } from '@/engine/rag';
+import miniGpt from '@/content/mini-gpt.json';
 import { runMotion } from '@/engine/video';
 import type { Metrics } from './evaluate';
 import type { MetricLab } from './schema';
+
+let weights: ReturnType<typeof pretrainedFrom> | null = null;
+const pretrained = () => (weights ??= pretrainedFrom(miniGpt as Parameters<typeof pretrainedFrom>[0]));
 
 /** Headless run of a lab config to its final metrics, used by the balance tests. */
 export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metrics {
@@ -53,6 +61,15 @@ export function runLabConfig(lab: MetricLab, cfg: MetricLab['solution']): Metric
     case 'sentiment': return (cfg as typeof lab.solution).model === 'bow' ? runBowSentiment().metrics : {};
     case 'squat': return runSquat(cfg as typeof lab.solution, lab.seed).metrics;
     case 'autoencoder': return aeStaticMetrics(cfg as typeof lab.solution);
+    case 'gptarch': case 'gpttrain': case 'gptscale': {
+      const c = cfg as Parameters<typeof gptParams>[0];
+      return { params: gptParams(c), compute: gptCompute(c) };
+    }
+    case 'textsampling': return runTextSampling(pretrained(), cfg as typeof lab.solution, lab.seed).metrics;
+    case 'quant': return runQuant(pretrained(), cfg as typeof lab.solution).metrics;
+    case 'rag': return (cfg as { method: string }).method === 'keyword' ? rankAndGrade(cfg as typeof lab.solution, null, null).metrics : {};
+    case 'alignment': return alignmentMetrics(cfg as typeof lab.solution);
+    case 'prompting': case 'finetune': case 'lora': return {};
     case 'gan': return runGan(cfg as typeof lab.solution, lab.seed).metrics;
     case 'diffusion': return runDiffusion(cfg as typeof lab.solution, lab.seed).metrics;
     case 'anomaly': return runAnomaly(cfg as typeof lab.solution, lab.seed).metrics;

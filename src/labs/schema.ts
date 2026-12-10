@@ -15,6 +15,11 @@ import { gestureConfigSchema, poseConfigSchema } from '@/engine/mediapipe';
 import { squatConfigSchema } from '@/engine/pose';
 import { sentimentConfigSchema, whisperConfigSchema } from '@/engine/transformers';
 import { aeConfigSchema } from '@/engine/autoencoder';
+import { alignmentConfigSchema } from '@/engine/alignment';
+import { finetuneConfigSchema, gptConfigSchema } from '@/engine/gpt';
+import { quantConfigSchema, textSamplingConfigSchema } from '@/engine/llm';
+import { promptConfigSchema } from '@/engine/prompting';
+import { ragConfigSchema } from '@/engine/rag';
 import { diffusionConfigSchema, ganConfigSchema } from '@/engine/generative2d';
 import { motionConfigSchema } from '@/engine/video';
 import { codeExerciseSchema } from './code/schema';
@@ -56,6 +61,16 @@ export const playgroundMetrics = {
   whisper: ['wer'],
   sentiment: ['test_accuracy'],
   gan: ['modes_covered', 'sample_quality'],
+  gptarch: ['val_loss', 'perplexity', 'params', 'train_loss', 'compute'],
+  gpttrain: ['val_loss', 'perplexity', 'params', 'train_loss', 'compute'],
+  gptscale: ['val_loss', 'perplexity', 'params', 'train_loss', 'compute'],
+  textsampling: ['valid_words', 'distinct'],
+  prompting: ['tasks_correct'],
+  finetune: ['style_loss', 'forgetting', 'trainable_pct'],
+  lora: ['style_loss', 'forgetting', 'trainable_pct'],
+  rag: ['answers_correct', 'context_chars'],
+  quant: ['size_pct', 'loss_increase', 'size_kb'],
+  alignment: ['quiz_correct'],
   autoencoder: ['recon_mse', 'latent_dim', 'latent_mismatch'],
   diffusion: ['chamfer', 'T'],
   squat: ['test_accuracy', 'n_features'],
@@ -130,6 +145,16 @@ export const gestureLabSchema = metricLab('gesture', gestureConfigSchema);
 export const keywordLabSchema = metricLab('keyword', keywordConfigSchema);
 export const whisperLabSchema = metricLab('whisper', whisperConfigSchema);
 export const sentimentLabSchema = metricLab('sentiment', sentimentConfigSchema);
+export const gptArchLabSchema = metricLab('gptarch', gptConfigSchema);
+export const gptTrainLabSchema = metricLab('gpttrain', gptConfigSchema);
+export const gptScaleLabSchema = metricLab('gptscale', gptConfigSchema);
+export const textSamplingLabSchema = metricLab('textsampling', textSamplingConfigSchema);
+export const promptingLabSchema = metricLab('prompting', promptConfigSchema);
+export const finetuneLabSchema = metricLab('finetune', finetuneConfigSchema);
+export const loraLabSchema = metricLab('lora', finetuneConfigSchema);
+export const ragLabSchema = metricLab('rag', ragConfigSchema);
+export const quantLabSchema = metricLab('quant', quantConfigSchema);
+export const alignmentLabSchema = metricLab('alignment', alignmentConfigSchema);
 export const aeLabSchema = metricLab('autoencoder', aeConfigSchema);
 export const ganLabSchema = metricLab('gan', ganConfigSchema);
 export const diffusionLabSchema = metricLab('diffusion', diffusionConfigSchema);
@@ -160,10 +185,13 @@ export const labSchema = z.union([
   waveLabSchema, spectroLabSchema, motionLabSchema, spamLabSchema, wordvecLabSchema, charLmLabSchema,
   poseCamLabSchema, squatLabSchema, gestureLabSchema, keywordLabSchema, whisperLabSchema, sentimentLabSchema,
   aeLabSchema, ganLabSchema, diffusionLabSchema,
+  gptArchLabSchema, gptTrainLabSchema, gptScaleLabSchema, textSamplingLabSchema, promptingLabSchema, finetuneLabSchema,
+  loraLabSchema, ragLabSchema, quantLabSchema, alignmentLabSchema,
 ]);
 
 /** Playgrounds whose metrics need a browser (TF.js training), so a headless run reports only static metrics. */
-export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial', 'posecam', 'gesture', 'keyword', 'whisper', 'sentiment', 'autoencoder'] as const;
+export const browserOnly = ['cnn', 'inspect', 'transfer', 'adversarial', 'posecam', 'gesture', 'keyword', 'whisper', 'sentiment', 'autoencoder',
+  'gptarch', 'gpttrain', 'gptscale', 'prompting', 'finetune', 'lora', 'rag'] as const;
 
 export type LabDefinition = z.input<typeof labSchema>;
 export type Lab = z.output<typeof labSchema>;

@@ -18,6 +18,11 @@ import type { GestureConfig, PoseConfig } from '@/engine/mediapipe';
 import type { SquatConfig } from '@/engine/pose';
 import type { SentimentConfig, WhisperConfig } from '@/engine/transformers';
 import type { AeConfig } from '@/engine/autoencoder';
+import type { AlignmentConfig } from '@/engine/alignment';
+import type { FinetuneConfig, GptConfig } from '@/engine/gpt';
+import type { QuantConfig, TextSamplingConfig as TextSamplingConfig } from '@/engine/llm';
+import type { PromptConfig } from '@/engine/prompting';
+import type { RagConfig } from '@/engine/rag';
 import type { DiffusionConfig, GanConfig } from '@/engine/generative2d';
 import type { MotionConfig } from '@/engine/video';
 import { type Metrics, passes, scoreStars } from '@/labs/evaluate';
@@ -65,6 +70,13 @@ const GesturePlayground = dynamic(() => import('../playground/PosePlayground').t
 const KeywordPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.KeywordPlayground), { ssr: false, loading: placeholder });
 const WhisperPlayground = dynamic(() => import('../playground/AudioPlayground').then((m) => m.WhisperPlayground), { ssr: false, loading: placeholder });
 const SentimentPlayground = dynamic(() => import('../playground/NlpPlayground').then((m) => m.SentimentPlayground), { ssr: false, loading: placeholder });
+const LlmGptPlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.GptPlayground), { ssr: false, loading: placeholder });
+const LlmSamplingPlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.SamplingPlayground), { ssr: false, loading: placeholder });
+const LlmFinetunePlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.FinetunePlayground), { ssr: false, loading: placeholder });
+const LlmQuantPlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.QuantPlayground), { ssr: false, loading: placeholder });
+const LlmPromptPlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.PromptPlayground), { ssr: false, loading: placeholder });
+const LlmRagPlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.RagPlayground), { ssr: false, loading: placeholder });
+const LlmAlignmentPlayground = dynamic(() => import('../playground/LlmPlayground').then((m) => m.AlignmentPlayground), { ssr: false, loading: placeholder });
 const AePlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.AePlayground), { ssr: false, loading: placeholder });
 const GanPlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.GanPlayground), { ssr: false, loading: placeholder });
 const DiffusionPlayground = dynamic(() => import('../playground/GenerativePlayground').then((m) => m.DiffusionPlayground), { ssr: false, loading: placeholder });
@@ -82,7 +94,7 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
 
   // Live playgrounds report on every change, so "no stars yet" would show before the learner did anything, and
   // their runs are saved with a button instead of on every slider move.
-  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam', 'squat'].includes(lab.playground);
+  const live = ['regression', 'classic', 'matrix', 'sampling', 'cluster', 'pca', 'embed', 'anomaly', 'decompose', 'forecast', 'pixels', 'convolve', 'inspect', 'detect', 'adversarial', 'wave', 'motion', 'spam', 'squat', 'quant'].includes(lab.playground);
   const configRef = useRef<unknown>(null);
   const [saved, setSaved] = useState(false);
   const save = useCallback((m: Metrics, curve?: Run['curve']) => {
@@ -180,6 +192,13 @@ export function LabView({ lab, prev, next }: { lab: MetricLab; prev: Neighbor; n
       {lab.playground === 'keyword' && <KeywordPlayground {...props} initialConfig={initialConfig as KeywordConfig} locked={lab.locked as (keyof KeywordConfig)[]} />}
       {lab.playground === 'whisper' && <WhisperPlayground {...props} initialConfig={initialConfig as WhisperConfig} locked={lab.locked as (keyof WhisperConfig)[]} />}
       {lab.playground === 'sentiment' && <SentimentPlayground {...props} initialConfig={initialConfig as SentimentConfig} locked={lab.locked as (keyof SentimentConfig)[]} />}
+      {(lab.playground === 'gptarch' || lab.playground === 'gpttrain' || lab.playground === 'gptscale') && <LlmGptPlayground {...props} mode={lab.playground === 'gptarch' ? 'architecture' : lab.playground === 'gptscale' ? 'scaling' : 'train'} initialConfig={initialConfig as GptConfig} locked={lab.locked as (keyof GptConfig)[]} />}
+      {lab.playground === 'textsampling' && <LlmSamplingPlayground {...props} initialConfig={initialConfig as TextSamplingConfig} locked={lab.locked as (keyof TextSamplingConfig)[]} />}
+      {(lab.playground === 'finetune' || lab.playground === 'lora') && <LlmFinetunePlayground {...props} lora={lab.playground === 'lora'} initialConfig={initialConfig as FinetuneConfig} locked={lab.locked as (keyof FinetuneConfig)[]} />}
+      {lab.playground === 'quant' && <LlmQuantPlayground {...props} initialConfig={initialConfig as QuantConfig} locked={lab.locked as (keyof QuantConfig)[]} />}
+      {lab.playground === 'prompting' && <LlmPromptPlayground {...props} initialConfig={initialConfig as PromptConfig} locked={lab.locked as (keyof PromptConfig)[]} />}
+      {lab.playground === 'rag' && <LlmRagPlayground {...props} initialConfig={initialConfig as RagConfig} locked={lab.locked as (keyof RagConfig)[]} />}
+      {lab.playground === 'alignment' && <LlmAlignmentPlayground {...props} initialConfig={initialConfig as AlignmentConfig} locked={lab.locked as (keyof AlignmentConfig)[]} />}
       {lab.playground === 'autoencoder' && <AePlayground {...props} initialConfig={initialConfig as AeConfig} locked={lab.locked as (keyof AeConfig)[]} />}
       {lab.playground === 'gan' && <GanPlayground {...props} initialConfig={initialConfig as GanConfig} locked={lab.locked as (keyof GanConfig)[]} />}
       {lab.playground === 'diffusion' && <DiffusionPlayground {...props} initialConfig={initialConfig as DiffusionConfig} locked={lab.locked as (keyof DiffusionConfig)[]} />}

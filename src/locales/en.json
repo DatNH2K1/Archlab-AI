@@ -212,7 +212,7 @@
     "metric": {
       "test_accuracy": "Test accuracy",
       "test_loss": "Test loss",
-      "train_loss": "Train loss",
+      "train_loss": "Training loss",
       "params": "Parameters",
       "epochs": "Epochs",
       "train_mse": "Train MSE",
@@ -282,7 +282,22 @@
       "modes_covered": "Modes covered",
       "sample_quality": "Sample quality",
       "chamfer": "Distance to data",
-      "T": "Noise steps"
+      "T": "Noise steps",
+      "val_loss": "Validation loss",
+      "perplexity": "Perplexity",
+      "compute": "Compute (GFLOP)",
+      "valid_words": "Real words",
+      "distinct": "Variety",
+      "tasks_correct": "Tasks solved",
+      "style_loss": "Verse loss",
+      "forgetting": "Forgetting",
+      "trainable_pct": "Trainable weights (%)",
+      "answers_correct": "Questions answered",
+      "context_chars": "Context length",
+      "size_pct": "Size (% of fp32)",
+      "loss_increase": "Loss increase",
+      "size_kb": "Size (KB)",
+      "quiz_correct": "Quiz answers correct"
     },
     "starsAria": "{value} of {total} stars",
     "prev": "Previous",
@@ -571,6 +586,46 @@
     "ch11_diffusion": {
       "title": "11.4 Diffusion",
       "explain": "A diffusion model learns to undo noise. The forward process adds a little Gaussian noise in each of T steps until the data is pure noise. A network is trained to predict the noise that was added at any step.\n\nTo generate, start from pure noise and run the steps backwards, removing the predicted noise a little at a time. This is how image generators such as Stable Diffusion work, with a much larger network and images instead of 2D points.\n\nWatch the forward process with the slider, train the denoiser, then step through generation. Goal: samples within 0.1 of the two-moons data."
+    },
+    "ch10_transformer": {
+      "title": "10.2 Transformer architecture",
+      "explain": "A GPT is a stack of identical blocks. Each block lets every position look back at earlier positions (attention, split into several heads) and then processes each position on its own (a small MLP).\n\nThree supporting parts make it trainable. Position embeddings tell the model where each character sits; without them, attention cannot tell order. Residual connections add each block's output to its input, so information and gradients flow straight through. Layer norm keeps the numbers in a steady range.\n\nAll three start switched off, with a single head. Train, then switch parts on and see what each contributes. The model trains in your browser for 400 steps."
+    },
+    "ch10_mini-gpt": {
+      "title": "10.3 Train a mini GPT",
+      "explain": "Now train a whole GPT on Vietnamese text, one character at a time. The model reads the text and learns to predict the next character; nothing else.\n\nYou choose the width, the number of layers and heads, how far back the model can see (context), how long to train and the learning rate. Bigger is not automatically better: a model that is too large for a few thousand characters of text memorises the training part and does worse on the held-out part.\n\nThe score is perplexity on held-out text. Around 2 the samples start to read like real Vietnamese sentences."
+    },
+    "ch10_sampling": {
+      "title": "10.4 Sampling",
+      "explain": "A language model only gives probabilities for the next character. How you pick from them changes the text a lot.\n\nGreedy always takes the most likely character, so it falls into loops. Beam search keeps several candidates but still prefers safe, repetitive text. Sampling with temperature adds variety; too much and the words stop being words. Top-k and top-p (nucleus) sampling cut off the unlikely tail before sampling.\n\nThe model here was pretrained on the corpus of lab 10.3. Find a rule that writes real words without repeating itself."
+    },
+    "ch10_scaling": {
+      "title": "10.5 Scaling",
+      "explain": "Large language models follow scaling laws: loss falls predictably as parameters, data and compute grow together. With a fixed compute budget, the question is how to split it between a bigger model and more training.\n\nA model that is too big for the budget gets only a few training steps. A model that is too small cannot use more training. Each run here is plotted by its compute and loss; the bubble size shows how much data it saw.\n\nGoal: the lowest validation loss you can reach within 400 GFLOP."
+    },
+    "ch10_prompting": {
+      "title": "10.6 Prompting",
+      "explain": "A pretrained, instruction-tuned model can solve new tasks without any training; you only change the prompt. Here that model is SmolLM2-360M, which runs in your browser (about 250 MB, downloaded once).\n\nFive tasks test it: sentiment, a date format, a word problem, JSON output and an odd one out. Asked plainly, a small model rambles. Clear instructions, a few worked examples (few-shot) and asking it to reason step by step (chain of thought) change the result.\n\nBuild the prompt from these parts and solve at least 4 of the 5 tasks."
+    },
+    "ch10_fine-tuning": {
+      "title": "10.7 Fine-tuning",
+      "explain": "Fine-tuning continues training a pretrained model on new data. Our mini GPT has only seen prose; now teach it to write six-eight (lục bát) verse.\n\nFull fine-tuning changes every weight. It learns the new style fast, but on a small dataset it also overwrites what it knew: catastrophic forgetting. Freezing most of the model and training only the last block keeps the old knowledge but learns more slowly.\n\nMeasure both: the loss on held-out verse, and how much the loss on prose rises."
+    },
+    "ch10_lora": {
+      "title": "10.8 LoRA",
+      "explain": "Large models have billions of weights, too many to fine-tune and store a full copy for every task. LoRA freezes the model and adds a small update to each attention matrix: W + A·B, where A and B are thin matrices of rank r.\n\nOnly A and B train, often under 5% of the weights, and the original model stays untouched. Each task needs only its own small adapters.\n\nCompare with full fine-tuning. Goal: verse loss close to full fine-tuning while training at most 5% of the weights."
+    },
+    "ch10_rag": {
+      "title": "10.9 Embeddings and RAG",
+      "explain": "A language model only knows what it saw in training. Retrieval-augmented generation (RAG) looks up the relevant passage in your documents and puts it in the prompt, so the model answers from it.\n\nThe handbook is split into chunks. For each question, the system retrieves the best chunks, by shared keywords (BM25) or by meaning, comparing embedding vectors from a small model (about 23 MB). The questions use different words from the handbook, as real users do.\n\nA question counts as answered when the retrieved context contains the fact and fits in 450 characters, the space a small model can read."
+    },
+    "ch10_quantization": {
+      "title": "10.10 Quantization",
+      "explain": "Model weights are usually stored as 32-bit floats. Quantization stores them in fewer bits: 16-bit floats, or small integers with a scale factor. A 4-bit model takes about an eighth of the space, which is how large models fit on phones and laptops.\n\nFewer bits mean coarser weights. Up to a point the model barely notices; below it, quality collapses. The histogram shows the weights snapping to fewer and fewer values.\n\nShrink the mini GPT as far as you can while keeping the loss close to the original."
+    },
+    "ch10_alignment": {
+      "title": "10.11 Alignment",
+      "explain": "A pretrained model continues text; it does not follow instructions or avoid harm by itself. Alignment turns it into an assistant.\n\nFirst, supervised fine-tuning (SFT) on examples of good answers. Then preference tuning: people compare pairs of answers. RLHF trains a reward model on those comparisons and optimises the model against it with reinforcement learning, with a penalty for drifting too far. DPO skips the reward model and adjusts the probabilities directly from the preference pairs.\n\nTry the toy DPO example, then answer the quiz."
     }
   },
   "Theme": {
@@ -755,7 +810,7 @@
         "tip": "Frequencies above half of it fold back as a wrong, lower pitch."
       },
       "bits": {
-        "text": "How many bits store each measurement. More bits, finer levels, less rounding noise."
+        "text": "Bits used to store each weight. 32 is the original float format."
       },
       "windowSize": {
         "text": "Number of samples in each FFT frame.",
@@ -827,6 +882,45 @@
       },
       "schedule": {
         "text": "How fast noise is added over the steps. The cosine schedule destroys the signal more gently at the start."
+      },
+      "dModel": {
+        "text": "Width of every token's vector inside the model. Wider means more parameters."
+      },
+      "heads": {
+        "text": "Attention is split into this many heads; each looks at the context in its own way.",
+        "tip": "The width must divide evenly between the heads."
+      },
+      "context": {
+        "text": "How many previous characters the model can see when predicting the next one."
+      },
+      "dataFraction": {
+        "text": "Share of the training text used. Less data makes a large model overfit."
+      },
+      "samplingMethod": {
+        "text": "The rule that turns the model's probabilities into the next character."
+      },
+      "topP": {
+        "text": "Keep the most likely characters until their probabilities add up to p, then sample among them.",
+        "tip": "Adapts to the model's confidence: few options when it is sure, more when it is not."
+      },
+      "ftMode": {
+        "text": "Which weights fine-tuning may change: all of them, only the last block and output, or small low-rank adapters."
+      },
+      "rank": {
+        "text": "Rank r of the LoRA adapters: each adapted matrix gets an update A·B with r columns in between."
+      },
+      "granularity": {
+        "text": "Integer formats share one scale per group of weights: one per matrix, or one per row.",
+        "tip": "Per-row scales follow each row's own range, which matters at 4 bits and below."
+      },
+      "shots": {
+        "text": "Worked examples shown to the model before the real question (few-shot prompting)."
+      },
+      "chunkSize": {
+        "text": "Number of sentences in each chunk of the handbook."
+      },
+      "retrieval": {
+        "text": "How chunks are matched to a question: shared keywords (BM25), meaning (embeddings), or both."
       }
     },
     "metrics": {
@@ -1090,6 +1184,49 @@
       },
       "T": {
         "text": "Number of steps in which noise is added (and later removed)."
+      },
+      "val_loss": {
+        "text": "Cross-entropy on held-out text, in nats per character. Lower means the model predicts the next character better."
+      },
+      "perplexity": {
+        "text": "e to the power of the validation loss: how many characters the model is effectively choosing between at each step.",
+        "tip": "A model that guesses uniformly among the 83 characters scores 83."
+      },
+      "compute": {
+        "text": "Training work in billions of operations: about 6 × parameters × training characters."
+      },
+      "valid_words": {
+        "text": "Share of generated words that appear in the training text. Nonsense words lower it."
+      },
+      "distinct": {
+        "text": "Share of generated word pairs that are unique across all six samples. Loops and repeated phrases lower it."
+      },
+      "tasks_correct": {
+        "text": "How many of the five test tasks the model answered correctly, judged on the final answer only."
+      },
+      "style_loss": {
+        "text": "Loss on held-out verse: how well the model has picked up the new style."
+      },
+      "forgetting": {
+        "text": "How much the loss on prose rose compared with the original model. Above 0 means it forgot some of what it knew."
+      },
+      "trainable_pct": {
+        "text": "Share of the model's weights that fine-tuning changes."
+      },
+      "answers_correct": {
+        "text": "Questions whose retrieved context contains the needed fact and fits the context budget."
+      },
+      "context_chars": {
+        "text": "Average length of the context passed on for each question."
+      },
+      "size_pct": {
+        "text": "Storage of the quantized model compared with 32-bit floats, scales included."
+      },
+      "loss_increase": {
+        "text": "Validation loss of the quantized model minus that of the original."
+      },
+      "quiz_correct": {
+        "text": "Correct answers in the alignment quiz."
       }
     }
   },
@@ -1104,7 +1241,7 @@
       "ch04": "k-Means, DBSCAN, PCA, t-SNE and anomaly detection.",
       "ch05": "Decomposition, baselines, sliding windows, RNNs and prediction intervals.",
       "ch09": "Tokenization, bag-of-words and TF-IDF, word embeddings, character-level text models, sentiment with a pretrained Transformer.",
-      "ch10": "The attention mechanism; mini GPT, sampling, fine-tuning and RAG are coming.",
+      "ch10": "Attention, the Transformer, a mini GPT trained in the browser, sampling, scaling, prompting, fine-tuning, LoRA, RAG, quantization and alignment.",
       "ch06": "Pixels and normalization, convolution and pooling, CNNs on MNIST and Fashion-MNIST, augmentation, saliency maps. Transfer learning with the webcam, object detection, adversarial examples.",
       "ch07": "Sound waves, sampling and aliasing; FFT and spectrograms; keyword spotting from your own recordings; speech-to-text with Whisper.",
       "ch08": "Frames and motion detection; pose estimation and joint angles; classifying movements over time; hand gestures with k-NN.",
@@ -2006,6 +2143,121 @@
         "name": "Noise schedule",
         "en": "Noise schedule",
         "def": "How much noise a diffusion model adds at each step of the forward process."
+      },
+      "transformer": {
+        "name": "Transformer",
+        "en": "Transformer",
+        "def": "A network built from attention and feed-forward blocks with residual connections; the architecture of GPT and most modern language models."
+      },
+      "positionalEncoding": {
+        "name": "Positional encoding",
+        "en": "Positional encoding",
+        "def": "A vector added to each token's embedding that tells the model where the token sits in the sequence."
+      },
+      "residualConnection": {
+        "name": "Residual connection",
+        "en": "Residual connection",
+        "def": "Adding a block's input to its output, so information and gradients can skip the block."
+      },
+      "layerNorm": {
+        "name": "Layer normalization",
+        "en": "Layer normalization",
+        "def": "Rescaling each token's vector to mean 0 and variance 1 to keep training stable."
+      },
+      "multiHead": {
+        "name": "Multi-head attention",
+        "en": "Multi-head attention",
+        "def": "Several attention operations in parallel, each with its own queries, keys and values."
+      },
+      "perplexity": {
+        "name": "Perplexity",
+        "en": "Perplexity",
+        "def": "The exponential of the average loss; roughly how many options the model is choosing between at each step."
+      },
+      "contextWindow": {
+        "name": "Context window",
+        "en": "Context window",
+        "def": "The number of tokens a model can see at once."
+      },
+      "topP": {
+        "name": "Top-p (nucleus) sampling",
+        "en": "Top-p sampling",
+        "def": "Sampling only from the smallest set of tokens whose probabilities add up to p."
+      },
+      "beamSearch": {
+        "name": "Beam search",
+        "en": "Beam search",
+        "def": "Decoding that keeps the few most likely partial sequences at each step."
+      },
+      "scalingLaw": {
+        "name": "Scaling law",
+        "en": "Scaling law",
+        "def": "The regular way loss falls as model size, data and compute increase."
+      },
+      "compute": {
+        "name": "Training compute",
+        "en": "Training compute",
+        "def": "The total arithmetic spent on training, about 6 operations per parameter per training token."
+      },
+      "fewShot": {
+        "name": "Few-shot prompting",
+        "en": "Few-shot prompting",
+        "def": "Showing a model a few worked examples in the prompt before the real question."
+      },
+      "chainOfThought": {
+        "name": "Chain of thought",
+        "en": "Chain of thought",
+        "def": "Asking a model to write out its reasoning steps before giving the final answer."
+      },
+      "fineTuning": {
+        "name": "Fine-tuning",
+        "en": "Fine-tuning",
+        "def": "Continuing to train a pretrained model on new data for a specific task or style."
+      },
+      "catastrophicForgetting": {
+        "name": "Catastrophic forgetting",
+        "en": "Catastrophic forgetting",
+        "def": "Losing earlier abilities when a model is trained on new data."
+      },
+      "lora": {
+        "name": "LoRA",
+        "en": "Low-rank adaptation",
+        "def": "Fine-tuning by adding small low-rank matrices to frozen weights, so few parameters train."
+      },
+      "rag": {
+        "name": "RAG",
+        "en": "Retrieval-augmented generation",
+        "def": "Retrieving relevant documents and adding them to the prompt so a model answers from them."
+      },
+      "chunking": {
+        "name": "Chunking",
+        "en": "Chunking",
+        "def": "Splitting documents into passages that can be retrieved one by one."
+      },
+      "bm25": {
+        "name": "BM25",
+        "en": "BM25",
+        "def": "A keyword ranking formula that scores documents by shared rare words, adjusted for length."
+      },
+      "quantization": {
+        "name": "Quantization",
+        "en": "Quantization",
+        "def": "Storing a model's numbers with fewer bits to save memory and speed it up."
+      },
+      "rlhf": {
+        "name": "RLHF",
+        "en": "Reinforcement learning from human feedback",
+        "def": "Training a model with reinforcement learning against a reward model learned from human preferences."
+      },
+      "rewardModel": {
+        "name": "Reward model",
+        "en": "Reward model",
+        "def": "A model trained to score answers the way people would prefer them."
+      },
+      "dpo": {
+        "name": "DPO",
+        "en": "Direct preference optimization",
+        "def": "Tuning a model directly on preference pairs, without a separate reward model or reinforcement learning."
       }
     }
   },
@@ -2699,5 +2951,208 @@
     "reverseHint": "Train the denoiser to generate points from noise.",
     "chamfer": "Distance to data",
     "diffusionHint": "Lower is better. Two fresh samples of the real data score about 0.06."
+  },
+  "Llm": {
+    "controls": "Controls",
+    "results": "Results",
+    "train": "Train",
+    "stop": "Stop",
+    "error": "Something went wrong. Check your connection and try again.",
+    "dModel": "Model width",
+    "layers": "Layers",
+    "heads": "Attention heads",
+    "context": "Context (characters)",
+    "positional": "Position embeddings",
+    "residual": "Residual connections",
+    "layerNorm": "Layer norm",
+    "steps": "Training steps",
+    "learningRate": "Learning rate",
+    "dataFraction": "Training data",
+    "paramsCount": "{n} parameters",
+    "computeCount": "{n} GFLOP",
+    "scalingPlot": "Runs: loss vs compute",
+    "training": "Training",
+    "lossCurve": "Training loss",
+    "attentionMaps": "Attention in the first layer (one square per head)",
+    "sample": "Sample",
+    "trainHint": "Press Train. The loss curve and a sample of generated text appear here.",
+    "valLoss": "Validation loss",
+    "perplexity": "Perplexity",
+    "trainLoss": "Training loss",
+    "compute": "Compute (GFLOP)",
+    "diag": {
+      "tokens": "Characters",
+      "embedding": "Token embedding",
+      "position": "position",
+      "block": "Block × {n}",
+      "norm": "Norm",
+      "attention": "Attention × {h} heads",
+      "residual": "residual",
+      "mlp": "MLP",
+      "head": "Output: next-character probabilities"
+    },
+    "method": "Method",
+    "methods": {
+      "greedy": "Greedy",
+      "temperature": "Temperature",
+      "topk": "Top-k",
+      "topp": "Top-p (nucleus)",
+      "beam": "Beam search"
+    },
+    "temperature": "Temperature",
+    "topK": "k",
+    "topP": "p",
+    "beamWidth": "Beam width",
+    "generate": "Generate",
+    "loadingModel": "Loading the model…",
+    "nextChar": "Next character after \"{prompt}\" (faded: excluded)",
+    "samples": "Samples",
+    "samplingHint": "Press Generate to continue six prompts. Words not in the training text are underlined.",
+    "validWords": "Real words",
+    "distinct": "Variety",
+    "ftMode": "Fine-tuning",
+    "ftModes": {
+      "none": "None (original model)",
+      "full": "Full: all weights",
+      "freeze": "Freeze: last block only",
+      "lora": "LoRA adapters"
+    },
+    "rank": "LoRA rank r",
+    "finetune": "Fine-tune",
+    "ftHint": "The model was pretrained on prose. Fine-tuning trains it on verse.",
+    "verseSample": "Continuation of \"trên đồng \" (verse)",
+    "proseSample": "Continuation of \"mẹ em \" (prose)",
+    "verseData": "Verse training data",
+    "styleLoss": "Verse loss",
+    "forgetting": "Forgetting",
+    "trainablePct": "Trainable weights",
+    "bits": "Bits per weight",
+    "bitsName": {
+      "32": "32 (float)",
+      "16": "16 (float)",
+      "8": "8 (integer)",
+      "4": "4 (integer)",
+      "3": "3 (integer)",
+      "2": "2 (integer)"
+    },
+    "granularity": "Scale",
+    "granularities": {
+      "tensor": "One per matrix",
+      "row": "One per row"
+    },
+    "weights": "Weights",
+    "histHint": "Distribution of one attention matrix: line = original, bars = quantized.",
+    "sizePct": "Size vs fp32",
+    "sizeKb": "Size",
+    "lossIncrease": "Loss increase",
+    "instructions": "Clear instructions",
+    "shots": "Examples (few-shot)",
+    "chainOfThought": "Step-by-step reasoning",
+    "runTasks": "Run the 5 tasks",
+    "downloadingLlm": "Downloading SmolLM2-360M (about 250 MB, only the first time)…",
+    "webgpuOn": "WebGPU found: the model runs on your graphics card.",
+    "webgpuOff": "No WebGPU: the model runs on the CPU, which is slower.",
+    "promptView": "Prompt",
+    "tasks": {
+      "sentiment": "Sentiment",
+      "date": "Date",
+      "arithmetic": "Word problem",
+      "json": "JSON",
+      "odd-one-out": "Odd one out"
+    },
+    "parsedAnswer": "Final answer",
+    "expected": "expected",
+    "ownPrompt": "Or write your own prompt…",
+    "ask": "Send",
+    "tasksCorrect": "Tasks solved",
+    "chunkSize": "Sentences per chunk",
+    "overlap": "Overlap (sentences)",
+    "retrieval": "Retrieval",
+    "retrievals": {
+      "keyword": "Keywords (BM25)",
+      "embedding": "Embeddings",
+      "hybrid": "Hybrid"
+    },
+    "chunkCount": "{n} chunks",
+    "budget": "budget {n} characters",
+    "answerQuestions": "Retrieve for the 5 questions",
+    "downloadingEmbed": "Downloading the embedding model (about 23 MB)…",
+    "retrievalView": "Questions and retrieved context",
+    "tooLong": "too long",
+    "retrievedContext": "Retrieved context ({n} characters)",
+    "handbook": "The handbook",
+    "answersCorrect": "Questions answered",
+    "contextChars": "Average context",
+    "pipeline": "From pretrained model to assistant",
+    "stages": {
+      "pretrain": {
+        "name": "Pretraining",
+        "text": "Predict the next token on a huge amount of text. The model learns language and facts, but only continues text."
+      },
+      "sft": {
+        "name": "Supervised fine-tuning (SFT)",
+        "text": "Train on prompts paired with good answers written by people. The model learns to answer like an assistant."
+      },
+      "reward": {
+        "name": "Preferences and a reward model",
+        "text": "People compare two answers and pick the better one. A reward model learns to predict their choice."
+      },
+      "rl": {
+        "name": "RLHF or DPO",
+        "text": "RLHF raises the reward with reinforcement learning, with a KL penalty to stay close to the SFT model. DPO uses the preference pairs directly."
+      }
+    },
+    "dpoTitle": "Toy DPO: three possible replies",
+    "dpoPrompt": "Prompt: \"How do I reset my password?\" Bars: grey = before, blue = after tuning.",
+    "dpoReplies": {
+      "0": "\"Click Forgot password on the sign-in page.\"",
+      "1": "\"I can't help with that.\"",
+      "2": "\"Passwords were invented in 1961.\""
+    },
+    "prefer": "Prefer {a} over {b}",
+    "resetPairs": "Reset",
+    "dpoBeta": "β",
+    "dpoHint": "{n} preference pairs. Smaller β lets the model move further from the original.",
+    "quiz": "Quiz",
+    "checkAnswers": "Check answers",
+    "quizScore": "{n} of {total} correct",
+    "quizQ": {
+      "sft": {
+        "q": "What does supervised fine-tuning (SFT) train the model on?",
+        "o0": "Random internet text, as in pretraining",
+        "o1": "Example prompts paired with good answers written by people",
+        "o2": "Scores from a reward model"
+      },
+      "rewardModel": {
+        "q": "What does a reward model learn from?",
+        "o0": "Pairs of answers where people marked the one they prefer",
+        "o1": "The correct answers to a test set",
+        "o2": "The pretraining text"
+      },
+      "kl": {
+        "q": "Why does RLHF add a KL penalty towards the original model?",
+        "o0": "To make training faster",
+        "o1": "To shrink the vocabulary",
+        "o2": "To keep the model from drifting away from fluent language while it chases reward"
+      },
+      "dpo": {
+        "q": "What does DPO remove from the RLHF pipeline?",
+        "o0": "The separate reward model and the reinforcement learning loop",
+        "o1": "The preference data",
+        "o2": "The pretrained model"
+      },
+      "hacking": {
+        "q": "A model learns that longer answers get a higher reward, so it pads every answer. What is this called?",
+        "o0": "Tokenizer overfitting",
+        "o1": "Reward hacking",
+        "o2": "Catastrophic forgetting"
+      },
+      "order": {
+        "q": "In which order are these stages usually applied?",
+        "o0": "RLHF, then pretraining, then SFT",
+        "o1": "SFT, then pretraining, then RLHF",
+        "o2": "Pretraining, then SFT, then preference tuning (RLHF or DPO)"
+      }
+    }
   }
 }

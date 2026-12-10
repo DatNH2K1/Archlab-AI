@@ -212,7 +212,7 @@
     "metric": {
       "test_accuracy": "Độ chính xác kiểm tra",
       "test_loss": "Lỗi kiểm tra",
-      "train_loss": "Lỗi huấn luyện",
+      "train_loss": "Loss huấn luyện",
       "params": "Số tham số",
       "epochs": "Số vòng",
       "train_mse": "MSE huấn luyện",
@@ -282,7 +282,22 @@
       "modes_covered": "Số cụm phủ được",
       "sample_quality": "Chất lượng mẫu",
       "chamfer": "Khoảng cách tới dữ liệu",
-      "T": "Số bước nhiễu"
+      "T": "Số bước nhiễu",
+      "val_loss": "Loss kiểm định",
+      "perplexity": "Perplexity",
+      "compute": "Lượng tính toán (GFLOP)",
+      "valid_words": "Từ có thật",
+      "distinct": "Độ đa dạng",
+      "tasks_correct": "Số tác vụ giải đúng",
+      "style_loss": "Loss trên thơ",
+      "forgetting": "Mức quên",
+      "trainable_pct": "Trọng số được huấn luyện (%)",
+      "answers_correct": "Số câu trả lời được",
+      "context_chars": "Độ dài ngữ cảnh",
+      "size_pct": "Dung lượng (% so với fp32)",
+      "loss_increase": "Mức tăng loss",
+      "size_kb": "Dung lượng (KB)",
+      "quiz_correct": "Số câu trắc nghiệm đúng"
     },
     "starsAria": "{value} trên {total} sao",
     "prev": "Bài trước",
@@ -571,6 +586,46 @@
     "ch11_diffusion": {
       "title": "11.4 Diffusion",
       "explain": "Mô hình diffusion học cách gỡ nhiễu. Quá trình xuôi thêm một chút nhiễu Gauss ở mỗi bước trong T bước cho tới khi dữ liệu thành nhiễu thuần. Một mạng được huấn luyện để đoán phần nhiễu đã thêm ở bước bất kỳ.\n\nĐể sinh dữ liệu, bắt đầu từ nhiễu thuần rồi chạy ngược các bước, mỗi lần gỡ đi một ít nhiễu đã đoán. Các mô hình sinh ảnh như Stable Diffusion hoạt động đúng như vậy, với mạng lớn hơn nhiều và ảnh thay vì điểm 2D.\n\nXem quá trình xuôi bằng thanh trượt, huấn luyện bộ gỡ nhiễu, rồi đi qua từng bước sinh. Mục tiêu: mẫu cách dữ liệu hai mặt trăng không quá 0,1."
+    },
+    "ch10_transformer": {
+      "title": "10.2 Kiến trúc Transformer",
+      "explain": "GPT là một chồng các khối giống nhau. Mỗi khối cho mọi vị trí nhìn lại các vị trí trước nó (attention, chia thành nhiều head), rồi xử lý riêng từng vị trí (một MLP nhỏ).\n\nBa bộ phận phụ giúp mô hình huấn luyện được. Embedding vị trí cho mô hình biết mỗi ký tự nằm ở đâu; thiếu nó, attention không phân biệt được thứ tự. Kết nối tắt (residual) cộng đầu ra của khối vào đầu vào, để thông tin và gradient đi thẳng qua. Layer norm giữ các con số trong một khoảng ổn định.\n\nCả ba ban đầu đều tắt, và chỉ có một head. Hãy huấn luyện, rồi bật từng bộ phận để xem mỗi phần đóng góp gì. Mô hình được huấn luyện ngay trong trình duyệt, 400 bước."
+    },
+    "ch10_mini-gpt": {
+      "title": "10.3 Huấn luyện mini GPT",
+      "explain": "Giờ hãy huấn luyện cả một GPT trên văn bản tiếng Việt, từng ký tự một. Mô hình đọc văn bản và học đoán ký tự tiếp theo; chỉ vậy thôi.\n\nBạn chọn độ rộng, số lớp và số head, mô hình nhìn lại được bao xa (ngữ cảnh), huấn luyện bao lâu và tốc độ học. Lớn hơn chưa chắc đã tốt hơn: mô hình quá lớn so với vài nghìn ký tự văn bản sẽ học thuộc phần huấn luyện và làm kém hơn trên phần giữ lại.\n\nĐiểm số là perplexity trên văn bản giữ lại. Khoảng 2 thì văn bản sinh ra bắt đầu đọc giống câu tiếng Việt thật."
+    },
+    "ch10_sampling": {
+      "title": "10.4 Lấy mẫu",
+      "explain": "Mô hình ngôn ngữ chỉ cho ra xác suất của ký tự tiếp theo. Chọn từ các xác suất đó theo cách nào sẽ làm văn bản khác nhau rất nhiều.\n\nGreedy luôn lấy ký tự có xác suất cao nhất nên dễ rơi vào vòng lặp. Beam search giữ vài ứng viên nhưng vẫn thích văn bản an toàn, lặp lại. Lấy mẫu với nhiệt độ thêm sự đa dạng; nhiệt độ quá cao thì từ không còn là từ. Top-k và top-p (nucleus) cắt bỏ phần đuôi ít khả năng trước khi lấy mẫu.\n\nMô hình ở đây đã được huấn luyện sẵn trên văn bản của bài 10.3. Hãy tìm quy tắc viết ra từ có thật mà không lặp lại."
+    },
+    "ch10_scaling": {
+      "title": "10.5 Quy luật mở rộng",
+      "explain": "Các mô hình ngôn ngữ lớn tuân theo quy luật mở rộng (scaling law): loss giảm đều đặn khi số tham số, dữ liệu và lượng tính toán cùng tăng. Với một ngân sách tính toán cố định, câu hỏi là chia nó cho mô hình lớn hơn hay huấn luyện lâu hơn.\n\nMô hình quá lớn so với ngân sách chỉ được huấn luyện vài bước. Mô hình quá nhỏ thì huấn luyện thêm cũng không dùng hết. Mỗi lần chạy được vẽ theo lượng tính toán và loss; kích thước bong bóng cho biết nó thấy bao nhiêu dữ liệu.\n\nMục tiêu: loss kiểm định thấp nhất có thể trong 400 GFLOP."
+    },
+    "ch10_prompting": {
+      "title": "10.6 Viết prompt",
+      "explain": "Một mô hình đã huấn luyện sẵn và được dạy làm theo chỉ dẫn có thể giải tác vụ mới mà không cần huấn luyện thêm; bạn chỉ thay đổi prompt. Mô hình ở đây là SmolLM2-360M, chạy ngay trong trình duyệt (khoảng 250 MB, chỉ tải lần đầu).\n\nNăm tác vụ để kiểm tra: cảm xúc, định dạng ngày, bài toán đố, đầu ra JSON và tìm từ khác loại. Hỏi trống không thì mô hình nhỏ nói lan man. Chỉ dẫn rõ ràng, vài ví dụ mẫu (few-shot) và yêu cầu suy luận từng bước (chain of thought) sẽ thay đổi kết quả.\n\nHãy ghép prompt từ các phần này và giải được ít nhất 4 trên 5 tác vụ."
+    },
+    "ch10_fine-tuning": {
+      "title": "10.7 Fine-tuning",
+      "explain": "Fine-tune là tiếp tục huấn luyện một mô hình có sẵn trên dữ liệu mới. Mini GPT của chúng ta mới chỉ thấy văn xuôi; giờ hãy dạy nó làm thơ lục bát.\n\nFine-tune toàn bộ thay đổi mọi trọng số. Nó học phong cách mới nhanh, nhưng với dữ liệu ít, nó cũng ghi đè lên những gì đã biết: hiện tượng quên thảm khốc (catastrophic forgetting). Đóng băng phần lớn mô hình và chỉ huấn luyện khối cuối thì giữ được kiến thức cũ nhưng học chậm hơn.\n\nĐo cả hai: loss trên thơ giữ lại, và loss trên văn xuôi tăng bao nhiêu."
+    },
+    "ch10_lora": {
+      "title": "10.8 LoRA",
+      "explain": "Mô hình lớn có hàng tỉ trọng số, quá nhiều để fine-tune và lưu một bản đầy đủ cho mỗi tác vụ. LoRA đóng băng mô hình và thêm một cập nhật nhỏ cho mỗi ma trận attention: W + A·B, với A và B là hai ma trận mỏng hạng r.\n\nChỉ A và B được huấn luyện, thường dưới 5% số trọng số, còn mô hình gốc giữ nguyên. Mỗi tác vụ chỉ cần bộ adapter nhỏ của riêng nó.\n\nHãy so với fine-tune toàn bộ. Mục tiêu: loss trên thơ gần bằng fine-tune toàn bộ trong khi chỉ huấn luyện tối đa 5% trọng số."
+    },
+    "ch10_rag": {
+      "title": "10.9 Embedding và RAG",
+      "explain": "Mô hình ngôn ngữ chỉ biết những gì nó thấy khi huấn luyện. RAG (sinh văn bản có truy xuất) tìm đoạn liên quan trong tài liệu của bạn rồi đưa vào prompt, để mô hình trả lời dựa trên đó.\n\nCuốn sổ tay được chia thành các đoạn. Với mỗi câu hỏi, hệ thống lấy ra các đoạn phù hợp nhất, theo từ khoá chung (BM25) hoặc theo nghĩa, bằng cách so vector embedding từ một mô hình nhỏ (khoảng 23 MB). Các câu hỏi dùng từ khác với sổ tay, như người dùng thật vẫn hỏi.\n\nMột câu hỏi được tính là trả lời được khi ngữ cảnh truy xuất chứa đúng thông tin và vừa trong 450 ký tự, khoảng mà một mô hình nhỏ đọc được."
+    },
+    "ch10_quantization": {
+      "title": "10.10 Lượng tử hoá",
+      "explain": "Trọng số mô hình thường được lưu bằng số thực 32 bit. Lượng tử hoá lưu chúng bằng ít bit hơn: số thực 16 bit, hoặc số nguyên nhỏ kèm một hệ số tỉ lệ. Mô hình 4 bit chỉ chiếm khoảng một phần tám dung lượng, nhờ vậy mô hình lớn chạy được trên điện thoại và máy tính xách tay.\n\nÍt bit hơn thì trọng số thô hơn. Tới một mức nào đó mô hình gần như không nhận ra; vượt quá mức đó thì chất lượng sụp đổ. Biểu đồ cho thấy trọng số dồn về ngày càng ít giá trị.\n\nHãy thu nhỏ mini GPT hết mức có thể mà vẫn giữ loss gần với bản gốc."
+    },
+    "ch10_alignment": {
+      "title": "10.11 Alignment",
+      "explain": "Mô hình huấn luyện sẵn chỉ biết viết tiếp văn bản; nó không tự làm theo chỉ dẫn hay tự tránh gây hại. Alignment biến nó thành một trợ lý.\n\nĐầu tiên là fine-tune có giám sát (SFT) trên các ví dụ câu trả lời tốt. Sau đó là tinh chỉnh theo sở thích: con người so sánh từng cặp câu trả lời. RLHF huấn luyện một mô hình thưởng (reward model) trên các so sánh đó rồi tối ưu mô hình theo nó bằng học tăng cường, có phạt nếu đi quá xa. DPO bỏ qua mô hình thưởng và điều chỉnh xác suất trực tiếp từ các cặp ưu tiên.\n\nHãy thử ví dụ DPO đơn giản, rồi làm bài trắc nghiệm."
     }
   },
   "Theme": {
@@ -755,7 +810,7 @@
         "tip": "Tần số cao hơn một nửa giá trị này sẽ gập lại thành một cao độ thấp hơn, sai."
       },
       "bits": {
-        "text": "Số bit lưu mỗi lần đo. Nhiều bit thì nhiều mức hơn, ít nhiễu làm tròn hơn."
+        "text": "Số bit dùng để lưu mỗi trọng số. 32 là định dạng số thực gốc."
       },
       "windowSize": {
         "text": "Số mẫu trong mỗi khung FFT.",
@@ -827,6 +882,45 @@
       },
       "schedule": {
         "text": "Nhiễu được thêm nhanh hay chậm qua các bước. Lịch cosine phá tín hiệu nhẹ nhàng hơn ở đầu."
+      },
+      "dModel": {
+        "text": "Độ dài vector của mỗi token bên trong mô hình. Rộng hơn thì nhiều tham số hơn."
+      },
+      "heads": {
+        "text": "Attention được chia thành bấy nhiêu head; mỗi head nhìn ngữ cảnh theo cách riêng.",
+        "tip": "Độ rộng mô hình phải chia hết cho số head."
+      },
+      "context": {
+        "text": "Mô hình nhìn được bao nhiêu ký tự phía trước khi đoán ký tự tiếp theo."
+      },
+      "dataFraction": {
+        "text": "Tỉ lệ văn bản huấn luyện được dùng. Ít dữ liệu thì mô hình lớn dễ quá khớp."
+      },
+      "samplingMethod": {
+        "text": "Quy tắc biến xác suất của mô hình thành ký tự tiếp theo."
+      },
+      "topP": {
+        "text": "Giữ các ký tự có xác suất cao nhất cho tới khi tổng xác suất đạt p, rồi lấy mẫu trong số đó.",
+        "tip": "Tự điều chỉnh theo độ tự tin của mô hình: ít lựa chọn khi chắc chắn, nhiều hơn khi không."
+      },
+      "ftMode": {
+        "text": "Fine-tune được phép thay đổi trọng số nào: tất cả, chỉ khối cuối và lớp đầu ra, hay chỉ các adapter hạng thấp."
+      },
+      "rank": {
+        "text": "Hạng r của adapter LoRA: mỗi ma trận được thêm cập nhật A·B với r cột ở giữa."
+      },
+      "granularity": {
+        "text": "Định dạng số nguyên dùng chung một hệ số tỉ lệ cho một nhóm trọng số: mỗi ma trận một hệ số, hoặc mỗi hàng một hệ số.",
+        "tip": "Hệ số theo hàng bám theo khoảng giá trị riêng của từng hàng, rất quan trọng khi chỉ còn 4 bit trở xuống."
+      },
+      "shots": {
+        "text": "Số ví dụ mẫu cho mô hình xem trước câu hỏi thật (few-shot)."
+      },
+      "chunkSize": {
+        "text": "Số câu trong mỗi đoạn của cuốn sổ tay."
+      },
+      "retrieval": {
+        "text": "Cách so đoạn văn với câu hỏi: theo từ khoá chung (BM25), theo nghĩa (embedding), hoặc kết hợp cả hai."
       }
     },
     "metrics": {
@@ -1090,6 +1184,49 @@
       },
       "T": {
         "text": "Số bước thêm nhiễu (và sau đó gỡ nhiễu)."
+      },
+      "val_loss": {
+        "text": "Cross-entropy trên văn bản giữ lại, tính bằng nat mỗi ký tự. Càng thấp thì mô hình đoán ký tự tiếp theo càng tốt."
+      },
+      "perplexity": {
+        "text": "e mũ loss kiểm định: mỗi bước mô hình thực chất đang phân vân giữa bấy nhiêu ký tự.",
+        "tip": "Mô hình đoán đều ngẫu nhiên trong 83 ký tự sẽ có perplexity 83."
+      },
+      "compute": {
+        "text": "Khối lượng tính toán khi huấn luyện, tính bằng tỉ phép tính: khoảng 6 × số tham số × số ký tự huấn luyện."
+      },
+      "valid_words": {
+        "text": "Tỉ lệ từ sinh ra có xuất hiện trong văn bản huấn luyện. Từ vô nghĩa làm nó giảm."
+      },
+      "distinct": {
+        "text": "Tỉ lệ cặp từ liên tiếp không lặp lại trong cả sáu mẫu. Vòng lặp và cụm lặp lại làm nó giảm."
+      },
+      "tasks_correct": {
+        "text": "Mô hình giải đúng bao nhiêu trong năm tác vụ, chỉ xét câu trả lời cuối cùng."
+      },
+      "style_loss": {
+        "text": "Loss trên thơ giữ lại: mô hình đã học được phong cách mới đến đâu."
+      },
+      "forgetting": {
+        "text": "Loss trên văn xuôi tăng bao nhiêu so với mô hình gốc. Lớn hơn 0 nghĩa là mô hình đã quên một phần những gì nó biết."
+      },
+      "trainable_pct": {
+        "text": "Tỉ lệ trọng số của mô hình bị thay đổi khi fine-tune."
+      },
+      "answers_correct": {
+        "text": "Số câu hỏi có ngữ cảnh truy xuất chứa đúng thông tin cần và vừa trong giới hạn ngữ cảnh."
+      },
+      "context_chars": {
+        "text": "Độ dài trung bình của ngữ cảnh đưa vào cho mỗi câu hỏi."
+      },
+      "size_pct": {
+        "text": "Dung lượng mô hình sau lượng tử hoá so với số thực 32 bit, kể cả các hệ số tỉ lệ."
+      },
+      "loss_increase": {
+        "text": "Loss kiểm định của mô hình đã lượng tử hoá trừ đi loss của mô hình gốc."
+      },
+      "quiz_correct": {
+        "text": "Số câu trả lời đúng trong bài trắc nghiệm về alignment."
       }
     }
   },
@@ -1104,7 +1241,7 @@
       "ch04": "k-Means, DBSCAN, PCA, t-SNE và phát hiện bất thường.",
       "ch05": "Phân rã chuỗi, baseline, cửa sổ trượt, RNN và khoảng dự đoán.",
       "ch09": "Tokenization, bag-of-words và TF-IDF, word embeddings, mô hình văn bản theo ký tự, phân tích cảm xúc với Transformer huấn luyện sẵn.",
-      "ch10": "Cơ chế attention; sắp có mini GPT, sampling, fine-tuning và RAG.",
+      "ch10": "Attention, Transformer, mini GPT huấn luyện trong trình duyệt, lấy mẫu, quy luật mở rộng, viết prompt, fine-tuning, LoRA, RAG, lượng tử hoá và alignment.",
       "ch06": "Pixel và chuẩn hoá, tích chập và pooling, CNN trên MNIST và Fashion-MNIST, tăng cường dữ liệu, bản đồ chú ý. Học chuyển giao với webcam, phát hiện vật thể, ví dụ đối kháng.",
       "ch07": "Sóng âm, lấy mẫu và aliasing; FFT và spectrogram; nhận dạng từ khoá từ bản ghi của bạn; chuyển giọng nói thành văn bản với Whisper.",
       "ch08": "Khung hình và phát hiện chuyển động; ước lượng tư thế và góc khớp; phân loại động tác theo thời gian; cử chỉ tay với k-NN.",
@@ -2006,6 +2143,121 @@
         "name": "Lịch nhiễu",
         "en": "Noise schedule",
         "def": "Lượng nhiễu mô hình diffusion thêm vào ở mỗi bước của quá trình xuôi."
+      },
+      "transformer": {
+        "name": "Transformer",
+        "en": "Transformer",
+        "def": "Mạng gồm các khối attention và feed-forward có kết nối tắt; kiến trúc của GPT và hầu hết mô hình ngôn ngữ hiện đại."
+      },
+      "positionalEncoding": {
+        "name": "Mã hoá vị trí",
+        "en": "Positional encoding",
+        "def": "Vector cộng vào embedding của mỗi token để mô hình biết token nằm ở vị trí nào trong chuỗi."
+      },
+      "residualConnection": {
+        "name": "Kết nối tắt",
+        "en": "Residual connection",
+        "def": "Cộng đầu vào của một khối vào đầu ra của nó, để thông tin và gradient có thể đi vòng qua khối."
+      },
+      "layerNorm": {
+        "name": "Chuẩn hoá theo lớp",
+        "en": "Layer normalization",
+        "def": "Đưa vector của mỗi token về trung bình 0, phương sai 1 để việc huấn luyện ổn định."
+      },
+      "multiHead": {
+        "name": "Attention nhiều head",
+        "en": "Multi-head attention",
+        "def": "Nhiều phép attention chạy song song, mỗi cái có query, key và value riêng."
+      },
+      "perplexity": {
+        "name": "Perplexity",
+        "en": "Perplexity",
+        "def": "Hàm mũ của loss trung bình; đại khái là mô hình đang phân vân giữa bao nhiêu lựa chọn ở mỗi bước."
+      },
+      "contextWindow": {
+        "name": "Cửa sổ ngữ cảnh",
+        "en": "Context window",
+        "def": "Số token mô hình nhìn thấy cùng một lúc."
+      },
+      "topP": {
+        "name": "Lấy mẫu top-p (nucleus)",
+        "en": "Top-p sampling",
+        "def": "Chỉ lấy mẫu trong tập token nhỏ nhất có tổng xác suất đạt p."
+      },
+      "beamSearch": {
+        "name": "Beam search",
+        "en": "Beam search",
+        "def": "Cách giải mã giữ lại vài chuỗi dang dở có khả năng cao nhất ở mỗi bước."
+      },
+      "scalingLaw": {
+        "name": "Quy luật mở rộng",
+        "en": "Scaling law",
+        "def": "Quy luật loss giảm đều đặn khi kích thước mô hình, dữ liệu và lượng tính toán tăng."
+      },
+      "compute": {
+        "name": "Lượng tính toán huấn luyện",
+        "en": "Training compute",
+        "def": "Tổng số phép tính dùng để huấn luyện, khoảng 6 phép tính cho mỗi tham số trên mỗi token huấn luyện."
+      },
+      "fewShot": {
+        "name": "Prompt few-shot",
+        "en": "Few-shot prompting",
+        "def": "Cho mô hình xem vài ví dụ mẫu trong prompt trước câu hỏi thật."
+      },
+      "chainOfThought": {
+        "name": "Chuỗi suy luận",
+        "en": "Chain of thought",
+        "def": "Yêu cầu mô hình viết ra các bước suy luận trước khi đưa câu trả lời cuối cùng."
+      },
+      "fineTuning": {
+        "name": "Fine-tuning",
+        "en": "Fine-tuning",
+        "def": "Tiếp tục huấn luyện một mô hình có sẵn trên dữ liệu mới cho một tác vụ hoặc phong cách cụ thể."
+      },
+      "catastrophicForgetting": {
+        "name": "Quên thảm khốc",
+        "en": "Catastrophic forgetting",
+        "def": "Mất các khả năng cũ khi mô hình được huấn luyện trên dữ liệu mới."
+      },
+      "lora": {
+        "name": "LoRA",
+        "en": "Low-rank adaptation",
+        "def": "Fine-tune bằng cách thêm các ma trận hạng thấp nhỏ vào trọng số đã đóng băng, nên chỉ ít tham số được huấn luyện."
+      },
+      "rag": {
+        "name": "RAG",
+        "en": "Retrieval-augmented generation",
+        "def": "Truy xuất tài liệu liên quan và thêm vào prompt để mô hình trả lời dựa trên đó."
+      },
+      "chunking": {
+        "name": "Chia đoạn",
+        "en": "Chunking",
+        "def": "Cắt tài liệu thành các đoạn có thể truy xuất riêng lẻ."
+      },
+      "bm25": {
+        "name": "BM25",
+        "en": "BM25",
+        "def": "Công thức xếp hạng theo từ khoá, chấm điểm tài liệu theo các từ hiếm trùng nhau, có điều chỉnh theo độ dài."
+      },
+      "quantization": {
+        "name": "Lượng tử hoá",
+        "en": "Quantization",
+        "def": "Lưu các con số của mô hình bằng ít bit hơn để tiết kiệm bộ nhớ và chạy nhanh hơn."
+      },
+      "rlhf": {
+        "name": "RLHF",
+        "en": "Reinforcement learning from human feedback",
+        "def": "Huấn luyện mô hình bằng học tăng cường theo một mô hình thưởng học từ sở thích của con người."
+      },
+      "rewardModel": {
+        "name": "Mô hình thưởng",
+        "en": "Reward model",
+        "def": "Mô hình được huấn luyện để chấm điểm câu trả lời theo cách con người ưa thích."
+      },
+      "dpo": {
+        "name": "DPO",
+        "en": "Direct preference optimization",
+        "def": "Tinh chỉnh mô hình trực tiếp trên các cặp ưu tiên, không cần mô hình thưởng riêng hay học tăng cường."
       }
     }
   },
@@ -2699,5 +2951,208 @@
     "reverseHint": "Huấn luyện bộ gỡ nhiễu để sinh điểm từ nhiễu.",
     "chamfer": "Khoảng cách tới dữ liệu",
     "diffusionHint": "Càng thấp càng tốt. Hai lần lấy mẫu dữ liệu thật cho khoảng 0,06."
+  },
+  "Llm": {
+    "controls": "Điều khiển",
+    "results": "Kết quả",
+    "train": "Huấn luyện",
+    "stop": "Dừng",
+    "error": "Có lỗi xảy ra. Hãy kiểm tra kết nối rồi thử lại.",
+    "dModel": "Độ rộng mô hình",
+    "layers": "Số lớp",
+    "heads": "Số head attention",
+    "context": "Ngữ cảnh (ký tự)",
+    "positional": "Embedding vị trí",
+    "residual": "Kết nối tắt",
+    "layerNorm": "Layer norm",
+    "steps": "Số bước huấn luyện",
+    "learningRate": "Tốc độ học",
+    "dataFraction": "Dữ liệu huấn luyện",
+    "paramsCount": "{n} tham số",
+    "computeCount": "{n} GFLOP",
+    "scalingPlot": "Các lần chạy: loss theo lượng tính toán",
+    "training": "Huấn luyện",
+    "lossCurve": "Loss huấn luyện",
+    "attentionMaps": "Attention ở lớp đầu tiên (mỗi ô vuông là một head)",
+    "sample": "Văn bản mẫu",
+    "trainHint": "Bấm Huấn luyện. Đường loss và một đoạn văn bản sinh ra sẽ hiện ở đây.",
+    "valLoss": "Loss kiểm định",
+    "perplexity": "Perplexity",
+    "trainLoss": "Loss huấn luyện",
+    "compute": "Lượng tính toán (GFLOP)",
+    "diag": {
+      "tokens": "Ký tự",
+      "embedding": "Embedding token",
+      "position": "vị trí",
+      "block": "Khối × {n}",
+      "norm": "Norm",
+      "attention": "Attention × {h} head",
+      "residual": "tắt",
+      "mlp": "MLP",
+      "head": "Đầu ra: xác suất ký tự tiếp theo"
+    },
+    "method": "Phương pháp",
+    "methods": {
+      "greedy": "Greedy",
+      "temperature": "Nhiệt độ",
+      "topk": "Top-k",
+      "topp": "Top-p (nucleus)",
+      "beam": "Beam search"
+    },
+    "temperature": "Nhiệt độ",
+    "topK": "k",
+    "topP": "p",
+    "beamWidth": "Độ rộng beam",
+    "generate": "Sinh văn bản",
+    "loadingModel": "Đang tải mô hình…",
+    "nextChar": "Ký tự tiếp theo sau \"{prompt}\" (mờ: bị loại)",
+    "samples": "Văn bản sinh ra",
+    "samplingHint": "Bấm Sinh văn bản để viết tiếp sáu câu mở đầu. Từ không có trong văn bản huấn luyện được gạch chân.",
+    "validWords": "Từ có thật",
+    "distinct": "Độ đa dạng",
+    "ftMode": "Fine-tune",
+    "ftModes": {
+      "none": "Không (mô hình gốc)",
+      "full": "Toàn bộ trọng số",
+      "freeze": "Đóng băng: chỉ khối cuối",
+      "lora": "Adapter LoRA"
+    },
+    "rank": "Hạng LoRA r",
+    "finetune": "Fine-tune",
+    "ftHint": "Mô hình đã được huấn luyện sẵn trên văn xuôi. Fine-tune sẽ huấn luyện nó trên thơ.",
+    "verseSample": "Viết tiếp \"trên đồng \" (thơ)",
+    "proseSample": "Viết tiếp \"mẹ em \" (văn xuôi)",
+    "verseData": "Dữ liệu thơ để huấn luyện",
+    "styleLoss": "Loss trên thơ",
+    "forgetting": "Mức quên",
+    "trainablePct": "Trọng số được huấn luyện",
+    "bits": "Số bit mỗi trọng số",
+    "bitsName": {
+      "32": "32 (số thực)",
+      "16": "16 (số thực)",
+      "8": "8 (số nguyên)",
+      "4": "4 (số nguyên)",
+      "3": "3 (số nguyên)",
+      "2": "2 (số nguyên)"
+    },
+    "granularity": "Hệ số tỉ lệ",
+    "granularities": {
+      "tensor": "Mỗi ma trận một hệ số",
+      "row": "Mỗi hàng một hệ số"
+    },
+    "weights": "Trọng số",
+    "histHint": "Phân bố của một ma trận attention: đường = bản gốc, cột = sau lượng tử hoá.",
+    "sizePct": "Dung lượng so với fp32",
+    "sizeKb": "Dung lượng",
+    "lossIncrease": "Mức tăng loss",
+    "instructions": "Chỉ dẫn rõ ràng",
+    "shots": "Ví dụ mẫu (few-shot)",
+    "chainOfThought": "Suy luận từng bước",
+    "runTasks": "Chạy 5 tác vụ",
+    "downloadingLlm": "Đang tải SmolLM2-360M (khoảng 250 MB, chỉ lần đầu)…",
+    "webgpuOn": "Có WebGPU: mô hình chạy trên card đồ hoạ.",
+    "webgpuOff": "Không có WebGPU: mô hình chạy trên CPU, chậm hơn.",
+    "promptView": "Prompt",
+    "tasks": {
+      "sentiment": "Cảm xúc",
+      "date": "Ngày tháng",
+      "arithmetic": "Toán đố",
+      "json": "JSON",
+      "odd-one-out": "Từ khác loại"
+    },
+    "parsedAnswer": "Câu trả lời cuối",
+    "expected": "đáp án",
+    "ownPrompt": "Hoặc tự viết prompt của bạn…",
+    "ask": "Gửi",
+    "tasksCorrect": "Số tác vụ giải đúng",
+    "chunkSize": "Số câu mỗi đoạn",
+    "overlap": "Phần chồng (số câu)",
+    "retrieval": "Truy xuất",
+    "retrievals": {
+      "keyword": "Từ khoá (BM25)",
+      "embedding": "Embedding",
+      "hybrid": "Kết hợp"
+    },
+    "chunkCount": "{n} đoạn",
+    "budget": "giới hạn {n} ký tự",
+    "answerQuestions": "Truy xuất cho 5 câu hỏi",
+    "downloadingEmbed": "Đang tải mô hình embedding (khoảng 23 MB)…",
+    "retrievalView": "Câu hỏi và ngữ cảnh truy xuất",
+    "tooLong": "quá dài",
+    "retrievedContext": "Ngữ cảnh truy xuất ({n} ký tự)",
+    "handbook": "Cuốn sổ tay",
+    "answersCorrect": "Số câu trả lời được",
+    "contextChars": "Ngữ cảnh trung bình",
+    "pipeline": "Từ mô hình huấn luyện sẵn tới trợ lý",
+    "stages": {
+      "pretrain": {
+        "name": "Huấn luyện sẵn",
+        "text": "Đoán token tiếp theo trên một lượng văn bản khổng lồ. Mô hình học ngôn ngữ và kiến thức, nhưng chỉ biết viết tiếp."
+      },
+      "sft": {
+        "name": "Fine-tune có giám sát (SFT)",
+        "text": "Huấn luyện trên các cặp prompt và câu trả lời tốt do con người viết. Mô hình học cách trả lời như một trợ lý."
+      },
+      "reward": {
+        "name": "Sở thích và mô hình thưởng",
+        "text": "Con người so sánh hai câu trả lời và chọn câu tốt hơn. Mô hình thưởng học cách đoán lựa chọn đó."
+      },
+      "rl": {
+        "name": "RLHF hoặc DPO",
+        "text": "RLHF tăng điểm thưởng bằng học tăng cường, kèm phạt KL để không đi xa mô hình SFT. DPO dùng thẳng các cặp ưu tiên."
+      }
+    },
+    "dpoTitle": "DPO đơn giản: ba câu trả lời có thể có",
+    "dpoPrompt": "Prompt: \"Làm sao để đặt lại mật khẩu?\" Cột xám = trước, xanh = sau khi tinh chỉnh.",
+    "dpoReplies": {
+      "0": "\"Bấm Quên mật khẩu ở trang đăng nhập.\"",
+      "1": "\"Tôi không giúp được việc đó.\"",
+      "2": "\"Mật khẩu được phát minh năm 1961.\""
+    },
+    "prefer": "Chọn {a} hơn {b}",
+    "resetPairs": "Làm lại",
+    "dpoBeta": "β",
+    "dpoHint": "{n} cặp ưu tiên. β nhỏ hơn cho phép mô hình đi xa bản gốc hơn.",
+    "quiz": "Trắc nghiệm",
+    "checkAnswers": "Kiểm tra đáp án",
+    "quizScore": "Đúng {n} trên {total} câu",
+    "quizQ": {
+      "sft": {
+        "q": "Fine-tune có giám sát (SFT) huấn luyện mô hình trên gì?",
+        "o0": "Văn bản ngẫu nhiên trên mạng, như lúc huấn luyện sẵn",
+        "o1": "Các prompt mẫu kèm câu trả lời tốt do con người viết",
+        "o2": "Điểm số từ mô hình thưởng"
+      },
+      "rewardModel": {
+        "q": "Mô hình thưởng học từ đâu?",
+        "o0": "Các cặp câu trả lời mà con người đã đánh dấu câu họ thích hơn",
+        "o1": "Đáp án đúng của một bộ đề kiểm tra",
+        "o2": "Văn bản huấn luyện sẵn"
+      },
+      "kl": {
+        "q": "Vì sao RLHF thêm phạt KL hướng về mô hình gốc?",
+        "o0": "Để huấn luyện nhanh hơn",
+        "o1": "Để thu nhỏ bộ từ vựng",
+        "o2": "Để mô hình không trôi xa khỏi ngôn ngữ trôi chảy khi chạy theo điểm thưởng"
+      },
+      "dpo": {
+        "q": "DPO bỏ bớt phần nào trong quy trình RLHF?",
+        "o0": "Mô hình thưởng riêng và vòng lặp học tăng cường",
+        "o1": "Dữ liệu sở thích",
+        "o2": "Mô hình huấn luyện sẵn"
+      },
+      "hacking": {
+        "q": "Mô hình phát hiện câu trả lời dài được thưởng cao hơn nên câu nào cũng kéo dài ra. Hiện tượng này gọi là gì?",
+        "o0": "Quá khớp bộ tách từ",
+        "o1": "Lách điểm thưởng (reward hacking)",
+        "o2": "Quên thảm khốc"
+      },
+      "order": {
+        "q": "Các giai đoạn này thường được áp dụng theo thứ tự nào?",
+        "o0": "RLHF, rồi huấn luyện sẵn, rồi SFT",
+        "o1": "SFT, rồi huấn luyện sẵn, rồi RLHF",
+        "o2": "Huấn luyện sẵn, rồi SFT, rồi tinh chỉnh theo sở thích (RLHF hoặc DPO)"
+      }
+    }
   }
 }

@@ -9,14 +9,18 @@ import reviews from '@/content/reviews.json';
 type Pipe = (input: unknown, opts?: Record<string, unknown>) => Promise<unknown>;
 const pipes = new Map<string, Promise<Pipe>>();
 
-export function loadPipeline(task: 'automatic-speech-recognition' | 'sentiment-analysis', model: string, onProgress?: (p: number) => void) {
-  const key = `${task}:${model}`;
+export function loadPipeline(
+  task: 'automatic-speech-recognition' | 'sentiment-analysis' | 'text-generation' | 'feature-extraction', model: string,
+  onProgress?: (p: number) => void, opts: { dtype?: 'q8' | 'q4'; device?: 'webgpu' | 'wasm' } = {},
+) {
+  const key = `${task}:${model}:${opts.dtype ?? 'q8'}:${opts.device ?? ''}`;
   if (!pipes.has(key)) {
     const p = (async () => {
       const { env, pipeline } = await import('@huggingface/transformers');
       env.allowLocalModels = false;
       return (await pipeline(task, model, {
-        dtype: 'q8',
+        dtype: opts.dtype ?? 'q8',
+        ...(opts.device ? { device: opts.device } : {}),
         progress_callback: (e: { status?: string; progress?: number }) => { if (e.status === 'progress' && e.progress !== undefined) onProgress?.(e.progress / 100); },
       })) as unknown as Pipe;
     })();
